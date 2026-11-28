@@ -114,12 +114,12 @@
   {
    "name": "열린국회정보 국회의원 정보통합 API(ALLNAMEMBER)",
    "url": "https://open.assembly.go.kr/portal/data/service/selectAPIServicePage.do/OOWY4R001216HX11439",
-   "fetched": "2026-11-28"
+   "fetched": "2026-11-29"
   },
   {
    "name": "열린국회정보 국회의원 인적사항(nwvrqwxyaytdsfvhu)",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-11-28"
+   "fetched": "2026-11-29"
   }
  ],
  "bills": {
@@ -515,7 +515,7 @@
   "source": {
    "name": "열린국회정보 국회의원 발의법률안 API",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-11-28"
+   "fetched": "2026-11-29"
   }
  },
  "news": [
@@ -528,6 +528,16 @@
    "via": "NewsBoard 수집",
    "issue": "i81b7d99c",
    "linked": "2026-11-28"
+  },
+  {
+   "date": "2026-11-28",
+   "title": "최민희 '당원권 정지 2년'에 정청래 \"김민석은? 배가 산으로\"…민주당 내홍 격화",
+   "url": "https://n.news.naver.com/article/088/0001042816",
+   "press": "매일신문",
+   "img": "https://imgnews.pstatic.net/image/088/2026/11/28/0001042816_001_20261128085110387.jpg?type=w800",
+   "via": "NewsBoard 수집",
+   "issue": "ic907616d",
+   "linked": "2026-11-29"
   },
   {
    "date": "2026-11-27",
@@ -1794,7 +1804,7 @@
  ],
  "incidents": {
   "method": "자동 분류(기사 제목 키워드) — 사실 확인 전 단계 포함, 유무죄를 뜻하지 않음",
-  "updated": "2026-11-28",
+  "updated": "2026-11-29",
   "items": [
    {
     "date": "2026-03-14",
@@ -1807,7 +1817,7 @@
  },
  "media": {
   "method": "통계(연결된 기사 헤드라인 단어 빈도)",
-  "updated": "2026-11-28",
+  "updated": "2026-11-29",
   "top_words": [
    [
     "민주",
@@ -1827,7 +1837,7 @@
    ],
    [
     "최민희",
-    8
+    9
    ],
    [
     "만찬",
@@ -1836,6 +1846,10 @@
    [
     "합당",
     8
+   ],
+   [
+    "민주당",
+    7
    ],
    [
     "반대",
@@ -1847,10 +1861,6 @@
    ],
    [
     "징계",
-    6
-   ],
-   [
-    "민주당",
     6
    ],
    [
@@ -1931,6 +1941,12 @@
    ]
   ],
   "quotes": [
+   {
+    "date": "2026-11-28",
+    "quote": "김민석은? 배가 산으로",
+    "url": "https://n.news.naver.com/article/088/0001042816",
+    "press": "매일신문"
+   },
    {
     "date": "2026-11-24",
     "quote": "이보다 더 큰 해당행위 있나",
@@ -2287,7 +2303,7 @@
    "2026-08": 12,
    "2026-09": 6,
    "2026-10": 11,
-   "2026-11": 23
+   "2026-11": 24
   },
   "presses": [
    [

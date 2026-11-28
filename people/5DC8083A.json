@@ -44,12 +44,12 @@
   {
    "name": "열린국회정보 국회의원 정보통합 API(ALLNAMEMBER)",
    "url": "https://open.assembly.go.kr/portal/data/service/selectAPIServicePage.do/OOWY4R001216HX11439",
-   "fetched": "2026-11-28"
+   "fetched": "2026-11-29"
   },
   {
    "name": "열린국회정보 국회의원 인적사항(nwvrqwxyaytdsfvhu)",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-11-28"
+   "fetched": "2026-11-29"
   }
  ],
  "bills": {
@@ -108,10 +108,442 @@
   "source": {
    "name": "열린국회정보 국회의원 발의법률안 API",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-11-28"
+   "fetched": "2026-11-29"
   }
  },
  "news": [
+  {
+   "date": "2026-11-28",
+   "title": "장동혁 “한동훈 징계취소 확정되면 당원권 3년 정지 다시 하면 돼”",
+   "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFBDVm9ZMDYyZE5sNTY4MC0zTGpZOFpGX3NlNkw5d2RqUGU3azhHWmsxbkxUTFFUcDFxNUs2VlJmQy12VElrT1NUVFVzZWNqUTNnSFdqbEhRaDFCYlFQWmc?oc=5",
+   "press": "주간경향",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2026-11-29"
+  },
+  {
+   "date": "2026-11-28",
+   "title": "한동훈 “경찰, 대통령한테 잘못된 교육 받았나”…‘민주당 지팡이 자처’ 정면 비판",
+   "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9QQlV1aUtfZ0Q1M2ZvUTVVR3NhTncwVzVHbGtySG9yNDdNZnowT1ZIbTU0RlhvRklzRFg4WkVyclFIaFlsb0JLa2J0N2xzblVK?oc=5",
+   "press": "문화일보",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2026-11-29"
+  },
+  {
+   "date": "2026-11-28",
+   "title": "경찰, 한동훈 ‘문건 유출 의혹’ 강제수사…대가성이 처벌 관건",
+   "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE12d0dsbk1GQzROTW8zNDBSWUJ2VC1XdklfRlBRc0ZmNmtPckdNTUVIdF9qbDBzWXdyS2o4aFpmeXB0QVNBc0tLLXlEZzJOOC14WWZNSHhuNVl6Y2t1UWZqWUU4cjlST01CYktqYXo4TkpKUQ?oc=5",
+   "press": "한겨레",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2026-11-29"
+  },
+  {
+   "date": "2026-11-28",
+   "title": "한동훈 \"지금이 오빠가 나설 타이밍?\"…김승원·경찰 동시 직격",
+   "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFAzZVRnTFpXdm1udEM1SWh5S1lNLW41ODRtVGVZajh3Y01JVXpoSTdsbUZnT2piX09Ea05UQ2xMZzQyNnpaQzZXRmhvcmlJdGo5dHZKYVAybTJaSFhjdmhTeTRB?oc=5",
+   "press": "매일신문",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2026-11-29"
+  },
+  {
+   "date": "2026-11-28",
+   "title": "한동훈 자료 유출 압수수색‥문건 출처 밝히나",
+   "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE1IU2NlUVIxdkdTNERMdWJ6dHB1NW4zc0tnc1NqOE5xMWpiUXdpbVJpME8tLVRGS0dzQXBNakxMREp4cFNhLVpLcG9fZ0J0aW5odlFSYlhuUFVFTnI5c1JITnhTdTFqMWNoWDlzZnZKMnN2Y3FuTENYbmpn0gF6QVVfeXFMTUhTY2VRUjF2R1M0REx1Ynp0cHU1bjNzS2dzU2o4TnExamJRd2ltUmkwTy0tVEZLR3NBcE1qTExESnhwU2EtWktwb19nQnRpbmh2UVJiWG5QVUVOcjlzUkhOeFN1MWoxY2hYOXNmdkoyc3ZjcW5MQ1huamc?oc=5",
+   "press": "MBC 뉴스",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2026-11-29"
+  },
+  {
+   "date": "2026-11-28",
+   "title": "'조작' 폭로전 넘어 진흙탕 싸움...한동훈 법원가나",
+   "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9uQmFDWnJ4YWZkSmRvV1VoSHdELUxQc0tpZVJ1YlVDTUFueTE1ZFpZdkZWWUhrcDJwdkdtZnBNQl83aS1VcG9LbUJTYTdmbm5mTnJicGNpckgyaEhtaGc?oc=5",
+   "press": "YTN",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2026-11-29"
+  },
+  {
+   "date": "2026-11-27",
+   "title": "일 잘하는 현역 국회의원 1위 한동훈, 2위 서영교",
+   "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFAzRERYUFFFSWxFeVlQWVlVSktzOWRQbGdYTHlzTE1XaGpDcDVCRWNhVHFLdHFCR2FGb2t0VTkxeG1wbldMSUVnblRCa0xsbk11SmE0VlV4NmNxOFdSZnJrV1pIZ3FLa281X1E?oc=5",
+   "press": "경북도민일보",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2026-11-29"
+  },
+  {
+   "date": "2026-11-27",
+   "title": "경찰, ‘한동훈 자료 유출’ 법무부·공소청 압수수색",
+   "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1lOENsZ0Z0YVlDc2k2ZFpfUkpTQTNITFZEUldROFRXMm11VTE5Wld0MzllNjdqQk1sRUI0aEhwR1hWZFRxeHR4b1ZLUUhWNXJwSmRyQ1VSMkJXN2RTbVVNRlFOb3lINkNGV1R6SzNn0gFyQVVfeXFMTklhaGFXWENsSXRmVXRtR05TOXA5WWp2b2NqU3B3b0x2emFGWWRyZFJYY1I0cXVUU3ZsYkRjaVdNclQ4UWM2MmhOTF9Qc2ZwZjYzaWhyYS1KN3RyTFNmSFBveXBuQWZmNlRjeGU1NDNmWnVn?oc=5",
+   "press": "법률신문",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2026-11-29"
+  },
+  {
+   "date": "2026-11-27",
+   "title": "장동혁, 한동훈 복당 요구에 “법적으로 해결하라…복당해도 재징계 할 수 있어”",
+   "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBqb0J0LU1ERUk3RHpQOWxaWFJ2N3d0elpCZ3d3NUpabmdaeEFOYVlJc2diVHB1MENNeXJKeGplNzdhX1E4b2wtWndYQjJTZw?oc=5",
+   "press": "전자신문",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2026-11-29"
+  },
+  {
+   "date": "2026-11-27",
+   "title": "한동훈 \"경찰은 민주당의 지팡이\"‥공소청 압수수색에 반발",
+   "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE9fV2VTcXd2eEpXdlhmSGdhc0FhNVcxUlczc0w2TGZ2aXNXRlZTYzN3cVAwUDAwSHM0aXZ1NTMwTk0xalJRRFNrWWJRaFFIRExEYy1iUXJVc19HWnkzWFgwUm9mRlhGUzR6d1BXWUczSUZORkdKRzFUR9IBeEFVX3lxTFBYamVnMmV0TVdRTkRGV3lFb0tlTUNpd0lWWlZxZUFiejFTaHptLV9hWU5rZ2h1SGRZeFd2MjhEN1NYdU1ubXB2SmVZSWY3Y2ZJdzVvRHg5bl9od2tiR3lOOUljWE9sMmN4YU1iUFh2R19WXzRjYWxZQQ?oc=5",
+   "press": "MBC 뉴스",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2026-11-29"
+  },
+  {
+   "date": "2026-11-27",
+   "title": "'한동훈 자료 유출' 강제 수사...법무부·공소청 압수수색",
+   "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFAybzlwLUk5eVBEV1UwQ0VqOGg3SVpXZnFucnAyV1lWVW02blhudHJVQ2hkblkxNmctYU9IS2M0MTFGYU1RcVFRTTJGZ2NsYmdUUjRYaXBIN2dGTE1oQ2c?oc=5",
+   "press": "YTN",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2026-11-29"
+  },
+  {
+   "date": "2026-11-27",
+   "title": "‘직 건다’는 한동훈에…박지원 “나가면 국힘 의원들 박수”",
+   "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1tZmZPM0xHRndiYkhST0V5QUdETU1pN3JGNzI1SVctT0xfOUlxd19NLW5fTlI1M0VYRC1hRHVtWmN5bUJ2N080aXlNMmlQN2RaNGhCeTZJRVNWWmVoTy1XOTVjRElheHBPVEZtdTVPd3VoYjh3?oc=5",
+   "press": "한겨레",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2026-11-29"
+  },
+  {
+   "date": "2026-11-27",
+   "title": "한동훈 “오빠가 나설 타이밍?” VS 김승원 “조선제일 법꾸라지”",
+   "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFBmdHVITjJnRXl0OFBYMDNiSktFVmJFMzhMc0tBOUhrUjFIanp1LVFEZFE0bXBxUHlWalFyOUN2R3RjMFFXUGt3WnV6V0dCM0RYa1gyQ1FyMzFZRTFrOGc?oc=5",
+   "press": "주간경향",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2026-11-29"
+  },
+  {
+   "date": "2026-11-27",
+   "title": "한동훈 \"민주당의 지팡이 된 경찰, 어디 마음대로 해 봐라\"",
+   "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE4xR2hZSnA1VXJONHhJYzhrdkhKOGtodlRJQlBxYldfb1daUThDYVdyYWtPbjVpejRDRk5Wb0NQR1ZDbXRvYzdTMlE5SjNuYmk2R1ZwUQ?oc=5",
+   "press": "JTBC",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2026-11-29"
+  },
+  {
+   "date": "2026-11-27",
+   "title": "김승원, 한동훈에 반격 “조선제일법꾸라지 실체 밝힐 것”",
+   "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1pb1ZQWkFWMlh0ZmpkdWg4WmZpUzNRRFJoUWF3VDJrYUx3WEkzczlLcFhtOHNFZS1Hbmp6dUFFaDQwYlBQdDVPMFZwdkdGaFRpWmQxTjVZZXllZmRXX0VZMjlRRkk0WUs1R1BEVHpkSDlEY2Mw?oc=5",
+   "press": "한겨레",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2026-11-29"
+  },
+  {
+   "date": "2026-11-27",
+   "title": "경찰, ‘한동훈 자료유출 의혹’ 법무부·공소청 등 압수수색",
+   "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1QaW5Ha09YVWVNMFhNZ3BVRVgwTVpZM09OSnBmdTFGOFF2MmN2aGlaSGlxZUNGTnREOHFZNXBTSFNmSm0tdHBMakFhY1RGR2ZqWG54V3VzdlU1Z9IBX0FVX3lxTFB1Y2lzNDFmeVJzeTRUcXRuREdmTXVPRWpVVWRVSUoyWURPQ0VLTHJXS3QyaGRnTWhFOEluczR1cjVjVlp2NkhtNUNBd3RYS2g4TTVIeVIxSlRVMS02RW44?oc=5",
+   "press": "경향신문",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2026-11-29"
+  },
+  {
+   "date": "2026-11-27",
+   "title": "‘내부자료 유출’ 의혹에 공소청 압수수색 들어간 경찰…한동훈 \"국무회의서 잘못된 교육 받았나\"",
+   "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE9SZUh4M3ljeHBMbjl0NGdzOHlDd1JhdVNSUDV6MkMyWWdWLTIwWUNPZXR1eGZYc19RdmZyVldSQm1pbFJuSDBPdVBkbk1WTDdhMFRTTg?oc=5",
+   "press": "JTBC",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2026-11-29"
+  },
+  {
+   "date": "2026-11-27",
+   "title": "'일 잘하는 의원' 현역은 한동훈·역대엔 박지원…국회입법조사처",
+   "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5fVlRnYXdSRWQ3d3JnYmg2OXozbEktQmFFWHhLejVSZkNsY3hBU1hUMjBiZlBUUExkQUFyYWt2U1hNd0RWWkJvUnJRcjZWZWlXUVJNTzVvTS14UQ?oc=5",
+   "press": "뉴스1",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2026-11-29"
+  },
+  {
+   "date": "2026-11-27",
+   "title": "[단독] '검찰 내부문건'을 한동훈에?‥\"유출자 찾는다\" 압수수색",
+   "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE81TEFrbkpsR0dxTFFaOTVrVDRZX2hqU1VPbzM1akRFYlhYUW5vbUR0N2JUUmZhd1lhRlRMVVpWeGhxNW01dm84eS1VbjFUblhUYi16WUNhNTlFdlV2aDlBNGw5d3pNa0tua1hIMktqMHF2YzM0QzZwTtIBeEFVX3lxTFBWRkc5ZWE0X2RMX2I3eEhOWnVDX1B0T3VMS1hlMGozQk1lRVhHd05ZcWREYzNnVW1IZVNiVUQ4NV90T2RzZjJBamtsbV9iZzZWZ01IcHlldms1T2pUUncwUHVld0R4TVRRMG1UUUVNTmU1bFcydmh1LQ?oc=5",
+   "press": "MBC 뉴스",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2026-11-29"
+  },
+  {
+   "date": "2026-11-27",
+   "title": "김승원, 한동훈 향해 \"조선제일 법꾸라지 실체 밝힐 것\"",
+   "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5hWUNLeXRDUWJ0ZGVQNWRSeHVuUkxZNTdMMmViTnIyZ3RkRDY4YnRRQjJaY18zTjhQZmxPS0dYRXo3bkZIVFctLWdHUmEwTzg1dG50Nw?oc=5",
+   "press": "JTBC",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2026-11-29"
+  },
+  {
+   "date": "2026-11-27",
+   "title": "경찰, ‘한동훈 자료 유출 의혹’ 법무부·공소청 등 압수수색",
+   "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE5kVTFoaGlkOFIwRlg5MjhuR2FoREhfU2x1M1EzbU9Ec2xwYmV0R0ZHQU5JRzlDYkphUVJZU1BnaUpqZkc3d05YZ2l1anMyaGpuZXNQNmh1LWtqRUExTElPOFhERVF1VE43Y001VlhMSFU3QQ?oc=5",
+   "press": "한겨레",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2026-11-29"
+  },
+  {
+   "date": "2026-11-27",
+   "title": "장동혁 “한동훈, IP주소 까면 돼…복당해도 다시 제명”",
+   "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9uUW9Vc2VXN3daYWpaVjZ5RHpVR0RVSXNFemZqQTBOdUtjS3JLQXItMFdGWV9Fa3AxeTRqSEZZaEFVTkY5QlRCbVVfMmRELXZpYnVfZXRVOF9DWk1VaTl5T1lSS2gyZEwxeVE?oc=5",
+   "press": "한겨레",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2026-11-29"
+  },
+  {
+   "date": "2026-11-27",
+   "title": "장동혁 \"한동훈 징계정지 가처분 인용돼도 불복‥다시 징계\"",
+   "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE5OMnBXV3c1b1dMZDA0MlRsNmVVNmFEMm14bmtJcGljYlZLTFlMWW5vUGMtUHpaTkU4Nkk5QmtJVmxEUHFXdlVZNXhTNUdJU3RzWkZSTnYxdThaVFBMaW9mNms3bzFnNmpUUWh4ekZYcE54UWp4SnItRNIBeEFVX3lxTE13enVhakx0WXdCYmk4cndJN1FXa3d4VnNYTEh4OUVPWU9INTFGQ3VET0RMTHNTc0JYWlp1X01rdzB2VlpENEZ0VGZBakYxY3RSaHBIRllJZS1haVh4M1I1R282RE1jUDdvYVhkd2x2OXVsUlM3NTlnYQ?oc=5",
+   "press": "MBC 뉴스",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2026-11-29"
+  },
+  {
+   "date": "2026-11-27",
+   "title": "역대 일잘러 의원? 1위 박지원…현역 한동훈-국회입법조사처",
+   "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9DWWN0c1BlWWs3QnA1ZnE5SFNtcnVaaFh6Zmd1MnMxRGJNS3RVR0c1N3NvN0R2YWpzT2lGeUk4TzZsQXRiXy1YTkxtc3I1Y19s?oc=5",
+   "press": "문화일보",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2026-11-29"
+  },
+  {
+   "date": "2026-11-27",
+   "title": "장동혁, 한동훈 복당 요구 일축...\"징계 잘못됐다면 법적으로 해결해야\"",
+   "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5BelN3TVZhczNrVlVmdlBSREhNMS1QdC1uX1ZjM0Z0VzRnM3M3LXUwMDE5c0o2dzdYUkoxVHZ3X3FIVUI4RnBqQXI3YnN1NTFpVWRraktsX01hZ0JDd0dYcQ?oc=5",
+   "press": "KBC광주방송",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2026-11-29"
+  },
+  {
+   "date": "2026-11-27",
+   "title": "’한동훈 자료유출 의혹’ 본격 수사…법무부·공소청 압수수색",
+   "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1PampWQmVnYWZESEotR3U0MEtxRnZYTk9QMmc0TG9RRTllcHJDUk9FTHVWOVNKcFlBTXQtVWUwT0d4blJUMEcybm1EN2dSbm9IQXVSVDQxajFvUHJRLXNycmViZFNLYnM?oc=5",
+   "press": "연합뉴스TV",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2026-11-29"
+  },
+  {
+   "date": "2026-11-27",
+   "title": "\"한동훈 복당해도 다시 제명\"...장동혁 \"추가 징계사유도 있다\"",
+   "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE9CMS1kT21zVVVQd05WVkF2bjREUFZzczR2eFVpbFlpaTdGelVwUE0yLWJUQnMzbllHV0ZoZ09WcGRaaXNia0t1Z2c5aTBIZFFLU1UtNw?oc=5",
+   "press": "JTBC",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2026-11-29"
+  },
+  {
+   "date": "2026-11-27",
+   "title": "‘한동훈 기소계획서 유출 의혹’ 법무부·공소청 압수수색···“기소계획서 흔들라고 준 거겠느냐”",
+   "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFB3R05QRWlkaHhhNVhfbUN0ekpiTmxJOUZ3Qi02aXEyS2s0dGU1U21Wa2FFZUY4bnB3cE15aDNtVFU4V2NLUVkyS2p2akFwUWlJaGJqZGo5aXRrdXJqWXc?oc=5",
+   "press": "주간경향",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2026-11-29"
+  },
+  {
+   "date": "2026-11-27",
+   "title": "장동혁 \"한동훈 복당해도 다시 징계할 수 있어\"",
+   "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE4wZFFpOWV0T19fdmFSaHpxYkZ2UHpqd3Z0Z21JT1lPcW9vMEUtZWRaTGxfRkNRQ2hZUExkeWdNMENCcGxxc0xBNWVBNC1QdDFNVU9HSktTNXluTFNTelRBMEptYnc?oc=5",
+   "press": "매일일보",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2026-11-29"
+  },
+  {
+   "date": "2026-11-27",
+   "title": "경찰, ‘한동훈 자료유출 의혹’ 법무부·공소청 등 압수수색",
+   "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9lUmMxbjAyclBHQ1ZxdzVQSUNDY2RoSjUyNXRVSTVJbGtNNzJ6WjFLYVduWXhBOGlzdE1ZS0pMRW5teW9DRHE5NUprbFRkWUhiR3ZUVUh4SHNwVmM?oc=5",
+   "press": "경기일보",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2026-11-29"
+  },
+  {
+   "date": "2026-11-27",
+   "title": "경찰, 공소청 압수수색에 한동훈 “민중의 지팡이가 아니라 ‘민주당의 지팡이’”",
+   "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxONzlrRVhDQ1NiNGJRdGVtNkxKaHFPdV9md2d4S3BJSkh0SDNHY0hGX1h0Ny1uUWF4ek40cXRRZ0pEWUJBaFI4a1E4XzVVcG5fUlVrdUxnUm00SXBnTXF0U01uVUtna05Cd3BidkxLQzA0MFFZZHR2eFFvTkJoTDlib1pUOWxhdw?oc=5",
+   "press": "조선일보",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2026-11-29"
+  },
+  {
+   "date": "2026-11-27",
+   "title": "장동혁 \"한동훈, 복당해도 다시 징계\"…'법정다툼' 언급도",
+   "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE44RnVDOVpPRm9pMlh6UEl4d3V4cDR5eUVpLUlkSjl1eFVJZGJkZmdtRmxKcW1JdGd6ck84SEZ4bXhEVVJTcXVHbUFMRzJXLXYycFlXVjVvYU9mVTllZUlUT0lycEw5a2ZIMG9EdGQwTQ?oc=5",
+   "press": "조세일보",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2026-11-29"
+  },
+  {
+   "date": "2026-11-27",
+   "title": "경찰, ‘한동훈 공무상 비밀 누설’ 고발 관련 법무부·공소청 압수수색",
+   "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxORDU4ME45ZmhhQzBPMlB4U2VtQ08wSEZwVlgxVWV6SUJNQnF5N1k1RXRMQ19qdnBGNVpEVnRVb2VhYmFyTjR3UldSR1BBS0tqR2VNM21CeDZEdTFXVzFSRmUzZjhNazRpMWhaLUVNWkJGZjM0NUxyaEw1cDAweWdnVXF6MC1OeW94M1BDY2xPVmw?oc=5",
+   "press": "조선일보",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2026-11-29"
+  },
+  {
+   "date": "2026-11-27",
+   "title": "[성기노의 뉴스 피처링] ‘복당’ 길 막힌 한동훈, 신당 창당하면 성공할까",
+   "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE14TVhVaG1JbXNkM2h6c2hqR0xUa3ZxMDY4dW9vS1VJcUd4ZGlld1kwWkR6YkVyRTdjNDhQTEgzSWFwWlE5dUFsTC05ZEdodkZ0dEhYRGVXd1o5S1hyODZiU2MzMk1ZNF9KZTBQeWt3c9IBb0FVX3lxTE14TVhVaG1JbXNkM2h6c2hqR0xUa3ZxMDY4dW9vS1VJcUd4ZGlld1kwWkR6YkVyRTdjNDhQTEgzSWFwWlE5dUFsTC05ZEdodkZ0dEhYRGVXd1o5S1hyODZiU2MzMk1ZNF9KZTBQeWt3cw?oc=5",
+   "press": "투데이신문",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2026-11-29"
+  },
+  {
+   "date": "2026-11-27",
+   "title": "한동훈, ‘檢수사자료 유출 의혹’ 압색에 “참 속보이고 치졸한 정권”",
+   "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5UZEI1blpSbEY0T1RUeTBUeG5vb3NGTVlsWFBnbENiNXBod0JQZExjS3FRbHdYZ1RjWGtPT0xDNThCczdwZl8wVzVHZ2lwNUxEVloyd1VnMDJVVHB4Y3FyWGx1MHlROEx1ZXdYSVBDc9IBc0FVX3lxTFBEQlUzNFRFampweF9pMDZrNGpFQlB2QUFKQnpSUmtFWEd6cWdmeFJMcElaWjM4T1JIaFN1ZF9FbnhBT2VrNEdDMmlqTldyLUEzbV9vb3dDWEJqVk84UVVESEdsRkhxb0piZWdINk9QajFYR1E?oc=5",
+   "press": "시사저널",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2026-11-29"
+  },
+  {
+   "date": "2026-11-27",
+   "title": "장동혁 \"한동훈, 왜 국힘 오려하나…징계 잘못됐다면 소송내라\"",
+   "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBPamtRZzlNTGFJSENlTEVJeTlBenlWRW44dHVkZzNQc29UZW1ydTV5YURIN2NBYlZOZnNZOGkwZkhWTXk1MGZUTVFhVVdxclZNb0xDTGZ6cUNiOW40bjNXQdIBYEFVX3lxTFBPamtRZzlNTGFJSENlTEVJeTlBenlWRW44dHVkZzNQc29UZW1ydTV5YURIN2NBYlZOZnNZOGkwZkhWTXk1MGZUTVFhVVdxclZNb0xDTGZ6cUNiOW40bjNXQQ?oc=5",
+   "press": "연합뉴스",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2026-11-29"
+  },
+  {
+   "date": "2026-11-27",
+   "title": "[단독] 경찰, '한동훈 자료 유출' 법무부·공소청 등 압수수색",
+   "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE4wS2lrZFBhSThxSi10WVpnZHlYLXJDdk1xTTdacVhVNXNTX2E4QklTZ0FoMXNaQWYwNkw5WkhxbTFic1R0R0F0SDN4amVSWkR2bzRrLVY0TmZBNkVQSmJ5THFsOC1aSnhUNGlhdVdnUmpxRXhxSGN30gF3QVVfeXFMTkdZby1mWnRLVlZ0Q25obzRPTVZaUy11YzBQSEgzRGJlSVVua0VnX2pYTXFkUjhDVVo5eDA3aW13TWREbWVkNHp1aENmY0MxcGRyV3JQMjc4ajFFb1RBSW1pT1ZGTjJXVjRJUGJ0ZFRTLWZvT05hRG8?oc=5",
+   "press": "MBC 뉴스",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2026-11-29"
+  },
+  {
+   "date": "2026-11-27",
+   "title": "경찰, ‘한동훈 자료유출 의혹’ 법무부·공소청 등 압수수색",
+   "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE1xY25WcHBUcXZIRkw4ZEE5Mm1zQk85aGh3WC0xU2xEZjl3NEItUElfRU9JSXNlUXoxS3VtX21NSVhTbHZqNVAxYWkzM3ZHR1JJQVVsc1BQNUVuSndNejRMdC1lQVI5dFE4NjhUT3Q1OFpqdjRYTWRn0gFmQVVfeXFMTlZEM1FPNmNlS0JMUXpWR00xeGtyNm9ueVZWQ3k5Rmxkc0VxVWU3Njh4M1FSZ1hEeHowRTc0ZXdFYk9pRWcwV3BYbEhZUWFzMUlBN0t6RHE0THJnQTJUVFBXYlJza0VB?oc=5",
+   "press": "동아일보",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2026-11-29"
+  },
+  {
+   "date": "2026-11-27",
+   "title": "경찰, 법무부·공소청 등 압수수색...'한동훈 자료유출 의혹' 수사 본격화",
+   "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1YZXNrNHRaQ0tzbWhnUC1BZXpxajMxdXJjMGVyV1dvMFl3Ym9WV0MyV0lKanA3ZXdHRndGem5lNWF4SUU2ZlFWbWJuTzZkYVJIU0FTLUR3ZlhyMzMyUkE?oc=5",
+   "press": "YTN",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2026-11-29"
+  },
+  {
+   "date": "2026-11-27",
+   "title": "홍준표, 또 한동훈 저격 “용병세력들의 난동”",
+   "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9BZG9aOUpzaElGbzJpZkpRcW15NDRyYlJsUWE1NWVCNDBSMUNFUVozY2ltcFFnaXZMUDNRdmpGWlNJYnRmQ1FjTEc1b3FwUWE5c3k4Rk9rRUNpWURpTHc?oc=5",
+   "press": "주간경향",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2026-11-29"
+  },
+  {
+   "date": "2026-11-27",
+   "title": "한동훈, 압수수색에 “‘민주당의 지팡이’ 된 경찰, 마음대로 해 봐라”",
+   "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE55TTBnQmwydC1IT1ZWQlAzcUotelo4bVg5TDE2SWZuQlVleWFjUFVYNDhCR2RwT3Z1Nzgtd0tLRkFqd0dySXZyZGwxRVI3WHc1QlR6RXlHOTljRi1uUWl4dWF6WGp2bkdsSTJwWVJ0NFFVbkNieC1YWQ?oc=5",
+   "press": "부산일보",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2026-11-29"
+  },
+  {
+   "date": "2026-11-27",
+   "title": "‘일 잘하는 국회의원’ 누구?…현역 1위 한동훈, 2위 서영교",
+   "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5CbUluZEFZcG1NWlp1WjZHdjFQUTEwaTRWanN1WWE2OHY1TnJtU0FMams4bmZKX1AwNzU1N2FkbVU4NElPZVlXWmI0MnJMWTc5WFBKUnJ0V2tjdVNXUGY4aXJOclpkUDFv?oc=5",
+   "press": "JTBC",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2026-11-29"
+  },
+  {
+   "date": "2026-11-27",
+   "title": "“당 꼬라지하고는” 아수라장 하루 만에…장동혁, 한동훈 향해 ‘법정서 붙자·복당해도 재징계’ 직격",
+   "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE5KMTZQdHdvakw0bzNlOTNkdWluV21qblFCZmwtVG5JeFdja3FuZFJCNGdnVHN4b05YRHhPQ1Q1UDQ5Rlhob0Znam9pd01udw?oc=5",
+   "press": "www.dt.co.kr",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2026-11-29"
+  },
+  {
+   "date": "2026-11-27",
+   "title": "경찰, '한동훈 자료 유출 의혹' 압수수색..9시간만에 종료 - 머니투데이",
+   "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5JNU5peTRlSEZOZDdLWnNPbXZxX0NQcExSODVOUVdxT2RUd3o1R0pQRFNfeWNybmJmNFczSGl6TFBjdS1hQkpXNnVwSko5VlZiSG1MLUZVYjhBemxjWDNIQm14S0xYYjJaWlRv0gFwQVVfeXFMT0VMNDkwcVZFWHNEMVhQeUhFX09GZDdWVXdPay1EUkJKVmJZaV9XQjctYmQ4RWNwTTZTNThTdEJLNDl3MlktSGM1VjFnQ21aWnQ3Q3dWbjZFbHBLT1hmbHYzR3pvTllVeVZuOGRJZENRWA?oc=5",
+   "press": "머니투데이",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2026-11-29"
+  },
+  {
+   "date": "2026-11-27",
+   "title": "'한동훈 자료유출 의혹' 수사 본격화…법무부·공소청 압수수색(종합2보)",
+   "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBRWmt0Ynp3QjFtMVRCMnU0Ul85QnRmT2ZwMnl2WUExTkh6Qklrc0VYX1AyMGVvaWQ3TWNMbG15dGJTOHVzNFNnVEdUbENYeWYta21JM3A0OWhCM0XSAWBBVV95cUxPZkxqQzdYNTlWYks4TFU1ZldkRVlyckpfRnRndjVOZ0NpbXpreE9FeHYzN3JKbGpFaGRNaWp6TmNuQjltUzJib2hUOTZlUXJRd18talZDUVJOVnQ2WU80Sk0?oc=5",
+   "press": "연합뉴스",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2026-11-29"
+  },
+  {
+   "date": "2026-11-27",
+   "title": "경찰, '한동훈 수사자료 유출 의혹' 법무부·공소청 압수수색",
+   "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9CYlNibjNVQVEwWHpQTl9paUh0Mjg4QmVla3EtbF9xSFBFdkl2SjBvQUZ1QllrbDgwUWVqeTZsU0l6QjVIRVRFeVR6Z0puQWhIekNYZUxLNmo2UWVX?oc=5",
+   "press": "뉴스핌",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2026-11-29"
+  },
+  {
+   "date": "2026-11-27",
+   "title": "'한동훈 자료유출 의혹' 수사 본격화…법무부·공소청 압수수색(종합)",
+   "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBDeWp0M0hpZ1d1MUtFWnI3NUZyTDdlcmxWWGtkSG84T2pZUWF0TDFZaUVEV2gyOFBsTDQxdl9lS1N6d183dmF2VXRaNlkxWGNjQzZnN3daSnpfQVXSAWBBVV95cUxOa2N5bzk4ams5SFFJY3ZNMlR3WFM2ZTgwM3Y5dWNvTWY2amR5elRmNGsxN0cwbXQ0WXpVajlZVWNqbE5IOTJLX0FEWnNoMkNBb2JyaGRFWUFTR1AtUW50ejk?oc=5",
+   "press": "연합뉴스",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2026-11-29"
+  },
+  {
+   "date": "2026-11-27",
+   "title": "\"한동훈, 복당해도 다시 징계하면 된다\"…장동혁, 법정 다툼도 불사",
+   "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE13WTZrZVNXTHlYSXRjRm5LRFoyYTAzX3Zxc3k5OGp3R1NzRGZHTEd1cU1hZlZidXZGUTR2aVo4ZFB6bjhlSzVMcWlRMDFIUWRoTGlVa1pyaGhTMC1KaTZqUlN3?oc=5",
+   "press": "매일신문",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2026-11-29"
+  },
   {
    "date": "2026-11-26",
    "title": "한동훈 \"모든 방법 동원해 돌아갈 것\"…법적 절차 밟나",
@@ -264,6 +696,51 @@
    "img": "",
    "via": "구글 뉴스 검색",
    "linked": "2026-11-26"
+  },
+  {
+   "date": "2026-11-26",
+   "title": "`일 잘하는 의원` 물었더니…현역은 한동훈, 역대는 박지원 1위",
+   "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE5OTXVuUEk4SEJaYy1ha1BuaTFUcGV2TGI3SFQ1VFV1X2xxa1Q1MGdaeVZ5aDFGN2I1RGZCTkhHQ1U0eF9wVEhTUEZrMmZLNVRkLWF0RnhIbzNITXZpbzBtX2xn?oc=5",
+   "press": "매일신문",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2026-11-29"
+  },
+  {
+   "date": "2026-11-26",
+   "title": "이준석 “한동훈, 나는 무한방패 가지고 있다고 착각”",
+   "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1uZEZNX3luU2lSWkQxa1JnTGFmV3UzVlpQMWttUVNzeFdJalZDTWlxTVVQR01JM1pWVnFkQklxR0NTSDVmXy14QW1ZZ2pocTROQmZBeTFJSlNPbkZISVE?oc=5",
+   "press": "주간경향",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2026-11-29"
+  },
+  {
+   "date": "2026-11-26",
+   "title": "한동훈 “모든 방법 동원”…‘복당 내전’의 첫 분수령은 내달 2일 의총",
+   "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE52YUVoQ2QtQUlEenVOZkYtdVFPSFk5LUhsMTRGMzJMY3lzZlBfNWNSY1BzMGZvdHRIaU1GUld1aEpCdFQxcmlsTElENFFTRUNRNDc1TVotQXl0V1lPc0taX1k0YjNocDh5UVFvemd5b9IBc0FVX3lxTE16UDNzSzdmVXFBUy1BMmRBdXhQVnZjSThkc3gyY095UVcxT21vdi00aXdUaEliN2pEQjZudEZZMVFCSjc5X045YWcyc3g1Zi1kMVkwbV9hVk90WV9nN2xVVWxyZGZDQl9hRnI0S1FlYWxLTEE?oc=5",
+   "press": "시사저널",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2026-11-29"
+  },
+  {
+   "date": "2026-11-26",
+   "title": "국민의힘, 2일 의원총회 개최…한동훈 '조작 징계' 의혹 논의 - 머니투데이",
+   "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5ueTdxQWU2SzY0SGRfWmM2QlVaSUwxMmRkaXdfQkNkMGV0dktkOE1JTGxuREVDRG43aTJBbWVnMnlPdGFjS05Lc1RuUllBcWJBbk5oMFFGamNrVWJPV0sxZ1hxZXRmYllHNGtLedIBckFVX3lxTE51Nmt3OGg4d0dwbFlwRmNTcmgzQTBveGI3RWRvdHBOaHJqU1I0WTZVNkF1OHNGa2VwOGo1b2RrSXdSOUo5ZFdGS3E5d3g0Y19fYkk3eUNWTkpFSjUtMjNES1p1eW9NZHdfUmxZdDZNaFlkUQ?oc=5",
+   "press": "머니투데이",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2026-11-29"
+  },
+  {
+   "date": "2026-11-26",
+   "title": "외교통일위원회 전체회의 참석한 한동훈 무소속 의원",
+   "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBmSTNhZTNDcEpuQUZnVVNFelpEY1h1b2ZqbkhfcjRObGZwOWxFeUpMM3VmOWVUZDg3UGF3V0NpS2VHNGxiYjhRNFJlZjBPaUp4d3BELWlvbjg2bGFHLXF4OQ?oc=5",
+   "press": "뉴시스",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2026-11-29"
   },
   {
    "date": "2026-11-25",
@@ -6480,8 +6957,78 @@
  ],
  "incidents": {
   "method": "자동 분류(기사 제목 키워드) — 사실 확인 전 단계 포함, 유무죄를 뜻하지 않음",
-  "updated": "2026-11-28",
+  "updated": "2026-11-29",
   "items": [
+   {
+    "date": "2026-11-28",
+    "stage": "수사",
+    "title": "경찰, 한동훈 ‘문건 유출 의혹’ 강제수사…대가성이 처벌 관건",
+    "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE12d0dsbk1GQzROTW8zNDBSWUJ2VC1XdklfRlBRc0ZmNmtPckdNTUVIdF9qbDBzWXdyS2o4aFpmeXB0QVNBc0tLLXlEZzJOOC14WWZNSHhuNVl6Y2t1UWZqWUU4cjlST01CYktqYXo4TkpKUQ?oc=5",
+    "press": "한겨레"
+   },
+   {
+    "date": "2026-11-28",
+    "stage": "수사",
+    "title": "한동훈 자료 유출 압수수색‥문건 출처 밝히나",
+    "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE1IU2NlUVIxdkdTNERMdWJ6dHB1NW4zc0tnc1NqOE5xMWpiUXdpbVJpME8tLVRGS0dzQXBNakxMREp4cFNhLVpLcG9fZ0J0aW5odlFSYlhuUFVFTnI5c1JITnhTdTFqMWNoWDlzZnZKMnN2Y3FuTENYbmpn0gF6QVVfeXFMTUhTY2VRUjF2R1M0REx1Ynp0cHU1bjNzS2dzU2o4TnExamJRd2ltUmkwTy0tVEZLR3NBcE1qTExESnhwU2EtWktwb19nQnRpbmh2UVJiWG5QVUVOcjlzUkhOeFN1MWoxY2hYOXNmdkoyc3ZjcW5MQ1huamc?oc=5",
+    "press": "MBC 뉴스"
+   },
+   {
+    "date": "2026-11-28",
+    "stage": "의혹",
+    "title": "'조작' 폭로전 넘어 진흙탕 싸움...한동훈 법원가나",
+    "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9uQmFDWnJ4YWZkSmRvV1VoSHdELUxQc0tpZVJ1YlVDTUFueTE1ZFpZdkZWWUhrcDJwdkdtZnBNQl83aS1VcG9LbUJTYTdmbm5mTnJicGNpckgyaEhtaGc?oc=5",
+    "press": "YTN"
+   },
+   {
+    "date": "2026-11-27",
+    "stage": "기소·재판",
+    "title": "한동훈 \"경찰은 민주당의 지팡이\"‥공소청 압수수색에 반발",
+    "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE9fV2VTcXd2eEpXdlhmSGdhc0FhNVcxUlczc0w2TGZ2aXNXRlZTYzN3cVAwUDAwSHM0aXZ1NTMwTk0xalJRRFNrWWJRaFFIRExEYy1iUXJVc19HWnkzWFgwUm9mRlhGUzR6d1BXWUczSUZORkdKRzFUR9IBeEFVX3lxTFBYamVnMmV0TVdRTkRGV3lFb0tlTUNpd0lWWlZxZUFiejFTaHptLV9hWU5rZ2h1SGRZeFd2MjhEN1NYdU1ubXB2SmVZSWY3Y2ZJdzVvRHg5bl9od2tiR3lOOUljWE9sMmN4YU1iUFh2R19WXzRjYWxZQQ?oc=5",
+    "press": "MBC 뉴스"
+   },
+   {
+    "date": "2026-11-27",
+    "stage": "기소·재판",
+    "title": "‘내부자료 유출’ 의혹에 공소청 압수수색 들어간 경찰…한동훈 \"국무회의서 잘못된 교육 받았나\"",
+    "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE9SZUh4M3ljeHBMbjl0NGdzOHlDd1JhdVNSUDV6MkMyWWdWLTIwWUNPZXR1eGZYc19RdmZyVldSQm1pbFJuSDBPdVBkbk1WTDdhMFRTTg?oc=5",
+    "press": "JTBC"
+   },
+   {
+    "date": "2026-11-27",
+    "stage": "수사",
+    "title": "[단독] '검찰 내부문건'을 한동훈에?‥\"유출자 찾는다\" 압수수색",
+    "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE81TEFrbkpsR0dxTFFaOTVrVDRZX2hqU1VPbzM1akRFYlhYUW5vbUR0N2JUUmZhd1lhRlRMVVpWeGhxNW01dm84eS1VbjFUblhUYi16WUNhNTlFdlV2aDlBNGw5d3pNa0tua1hIMktqMHF2YzM0QzZwTtIBeEFVX3lxTFBWRkc5ZWE0X2RMX2I3eEhOWnVDX1B0T3VMS1hlMGozQk1lRVhHd05ZcWREYzNnVW1IZVNiVUQ4NV90T2RzZjJBamtsbV9iZzZWZ01IcHlldms1T2pUUncwUHVld0R4TVRRMG1UUUVNTmU1bFcydmh1LQ?oc=5",
+    "press": "MBC 뉴스"
+   },
+   {
+    "date": "2026-11-27",
+    "stage": "기소·재판",
+    "title": "’한동훈 자료유출 의혹’ 본격 수사…법무부·공소청 압수수색",
+    "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1PampWQmVnYWZESEotR3U0MEtxRnZYTk9QMmc0TG9RRTllcHJDUk9FTHVWOVNKcFlBTXQtVWUwT0d4blJUMEcybm1EN2dSbm9IQXVSVDQxajFvUHJRLXNycmViZFNLYnM?oc=5",
+    "press": "연합뉴스TV"
+   },
+   {
+    "date": "2026-11-27",
+    "stage": "기소·재판",
+    "title": "경찰, 공소청 압수수색에 한동훈 “민중의 지팡이가 아니라 ‘민주당의 지팡이’”",
+    "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxONzlrRVhDQ1NiNGJRdGVtNkxKaHFPdV9md2d4S3BJSkh0SDNHY0hGX1h0Ny1uUWF4ek40cXRRZ0pEWUJBaFI4a1E4XzVVcG5fUlVrdUxnUm00SXBnTXF0U01uVUtna05Cd3BidkxLQzA0MFFZZHR2eFFvTkJoTDlib1pUOWxhdw?oc=5",
+    "press": "조선일보"
+   },
+   {
+    "date": "2026-11-27",
+    "stage": "수사",
+    "title": "한동훈, 압수수색에 “‘민주당의 지팡이’ 된 경찰, 마음대로 해 봐라”",
+    "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE55TTBnQmwydC1IT1ZWQlAzcUotelo4bVg5TDE2SWZuQlVleWFjUFVYNDhCR2RwT3Z1Nzgtd0tLRkFqd0dySXZyZGwxRVI3WHc1QlR6RXlHOTljRi1uUWl4dWF6WGp2bkdsSTJwWVJ0NFFVbkNieC1YWQ?oc=5",
+    "press": "부산일보"
+   },
+   {
+    "date": "2026-11-26",
+    "stage": "의혹",
+    "title": "국민의힘, 2일 의원총회 개최…한동훈 '조작 징계' 의혹 논의 - 머니투데이",
+    "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5ueTdxQWU2SzY0SGRfWmM2QlVaSUwxMmRkaXdfQkNkMGV0dktkOE1JTGxuREVDRG43aTJBbWVnMnlPdGFjS05Lc1RuUllBcWJBbk5oMFFGamNrVWJPV0sxZ1hxZXRmYllHNGtLedIBckFVX3lxTE51Nmt3OGg4d0dwbFlwRmNTcmgzQTBveGI3RWRvdHBOaHJqU1I0WTZVNkF1OHNGa2VwOGo1b2RrSXdSOUo5ZFdGS3E5d3g0Y19fYkk3eUNWTkpFSjUtMjNES1p1eW9NZHdfUmxZdDZNaFlkUQ?oc=5",
+    "press": "머니투데이"
+   },
    {
     "date": "2026-11-24",
     "stage": "의혹",
@@ -6983,15 +7530,15 @@
  },
  "media": {
   "method": "통계(연결된 기사 헤드라인 단어 빈도)",
-  "updated": "2026-11-28",
+  "updated": "2026-11-29",
   "top_words": [
    [
     "장동혁",
-    123
+    134
    ],
    [
     "복당",
-    78
+    82
    ],
    [
     "오세훈",
@@ -6999,23 +7546,35 @@
    ],
    [
     "의혹",
-    53
+    67
+   ],
+   [
+    "경찰",
+    52
+   ],
+   [
+    "조작",
+    48
    ],
    [
     "대통령",
     47
    ],
    [
-    "조작",
-    46
+    "징계",
+    45
    ],
    [
     "국힘",
-    42
+    44
    ],
    [
-    "징계",
+    "수사",
     40
+   ],
+   [
+    "제명",
+    39
    ],
    [
     "조희대",
@@ -7026,23 +7585,11 @@
     37
    ],
    [
-    "제명",
-    37
-   ],
-   [
-    "경찰",
-    35
-   ],
-   [
-    "수사",
-    35
+    "민주당",
+    34
    ],
    [
     "조작징계",
-    33
-   ],
-   [
-    "민주당",
     33
    ],
    [
@@ -7058,12 +7605,12 @@
     27
    ],
    [
-    "최민희",
+    "국민의힘",
     26
    ],
    [
-    "국민의힘",
-    25
+    "최민희",
+    26
    ],
    [
     "의원직",
@@ -7071,11 +7618,23 @@
    ],
    [
     "무소속",
-    21
+    22
    ],
    [
     "특권법",
     20
+   ],
+   [
+    "김승원",
+    18
+   ],
+   [
+    "압수수색",
+    18
+   ],
+   [
+    "이준석",
+    18
    ],
    [
     "폭로",
@@ -7086,27 +7645,123 @@
     18
    ],
    [
-    "복당론",
+    "공소청",
     17
    ],
    [
-    "김민석",
-    17
-   ],
-   [
-    "이준석",
-    17
-   ],
-   [
-    "정치",
-    17
-   ],
-   [
-    "재판",
+    "추가",
     17
    ]
   ],
   "quotes": [
+   {
+    "date": "2026-11-28",
+    "quote": "경찰, 대통령한테 잘못된 교육 받았나",
+    "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9QQlV1aUtfZ0Q1M2ZvUTVVR3NhTncwVzVHbGtySG9yNDdNZnowT1ZIbTU0RlhvRklzRFg4WkVyclFIaFlsb0JLa2J0N2xzblVK?oc=5",
+    "press": "문화일보"
+   },
+   {
+    "date": "2026-11-28",
+    "quote": "지금이 오빠가 나설 타이밍?",
+    "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFAzZVRnTFpXdm1udEM1SWh5S1lNLW41ODRtVGVZajh3Y01JVXpoSTdsbUZnT2piX09Ea05UQ2xMZzQyNnpaQzZXRmhvcmlJdGo5dHZKYVAybTJaSFhjdmhTeTRB?oc=5",
+    "press": "매일신문"
+   },
+   {
+    "date": "2026-11-27",
+    "quote": "법적으로 해결하라…복당해도 재징계 할 수 있어",
+    "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBqb0J0LU1ERUk3RHpQOWxaWFJ2N3d0elpCZ3d3NUpabmdaeEFOYVlJc2diVHB1MENNeXJKeGplNzdhX1E4b2wtWndYQjJTZw?oc=5",
+    "press": "전자신문"
+   },
+   {
+    "date": "2026-11-27",
+    "quote": "경찰은 민주당의 지팡이",
+    "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE9fV2VTcXd2eEpXdlhmSGdhc0FhNVcxUlczc0w2TGZ2aXNXRlZTYzN3cVAwUDAwSHM0aXZ1NTMwTk0xalJRRFNrWWJRaFFIRExEYy1iUXJVc19HWnkzWFgwUm9mRlhGUzR6d1BXWUczSUZORkdKRzFUR9IBeEFVX3lxTFBYamVnMmV0TVdRTkRGV3lFb0tlTUNpd0lWWlZxZUFiejFTaHptLV9hWU5rZ2h1SGRZeFd2MjhEN1NYdU1ubXB2SmVZSWY3Y2ZJdzVvRHg5bl9od2tiR3lOOUljWE9sMmN4YU1iUFh2R19WXzRjYWxZQQ?oc=5",
+    "press": "MBC 뉴스"
+   },
+   {
+    "date": "2026-11-27",
+    "quote": "나가면 국힘 의원들 박수",
+    "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1tZmZPM0xHRndiYkhST0V5QUdETU1pN3JGNzI1SVctT0xfOUlxd19NLW5fTlI1M0VYRC1hRHVtWmN5bUJ2N080aXlNMmlQN2RaNGhCeTZJRVNWWmVoTy1XOTVjRElheHBPVEZtdTVPd3VoYjh3?oc=5",
+    "press": "한겨레"
+   },
+   {
+    "date": "2026-11-27",
+    "quote": "오빠가 나설 타이밍?",
+    "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFBmdHVITjJnRXl0OFBYMDNiSktFVmJFMzhMc0tBOUhrUjFIanp1LVFEZFE0bXBxUHlWalFyOUN2R3RjMFFXUGt3WnV6V0dCM0RYa1gyQ1FyMzFZRTFrOGc?oc=5",
+    "press": "주간경향"
+   },
+   {
+    "date": "2026-11-27",
+    "quote": "민주당의 지팡이 된 경찰, 어디 마음대로 해 봐라",
+    "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE4xR2hZSnA1VXJONHhJYzhrdkhKOGtodlRJQlBxYldfb1daUThDYVdyYWtPbjVpejRDRk5Wb0NQR1ZDbXRvYzdTMlE5SjNuYmk2R1ZwUQ?oc=5",
+    "press": "JTBC"
+   },
+   {
+    "date": "2026-11-27",
+    "quote": "조선제일법꾸라지 실체 밝힐 것",
+    "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1pb1ZQWkFWMlh0ZmpkdWg4WmZpUzNRRFJoUWF3VDJrYUx3WEkzczlLcFhtOHNFZS1Hbmp6dUFFaDQwYlBQdDVPMFZwdkdGaFRpWmQxTjVZZXllZmRXX0VZMjlRRkk0WUs1R1BEVHpkSDlEY2Mw?oc=5",
+    "press": "한겨레"
+   },
+   {
+    "date": "2026-11-27",
+    "quote": "국무회의서 잘못된 교육 받았나",
+    "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE9SZUh4M3ljeHBMbjl0NGdzOHlDd1JhdVNSUDV6MkMyWWdWLTIwWUNPZXR1eGZYc19RdmZyVldSQm1pbFJuSDBPdVBkbk1WTDdhMFRTTg?oc=5",
+    "press": "JTBC"
+   },
+   {
+    "date": "2026-11-27",
+    "quote": "유출자 찾는다",
+    "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE81TEFrbkpsR0dxTFFaOTVrVDRZX2hqU1VPbzM1akRFYlhYUW5vbUR0N2JUUmZhd1lhRlRMVVpWeGhxNW01dm84eS1VbjFUblhUYi16WUNhNTlFdlV2aDlBNGw5d3pNa0tua1hIMktqMHF2YzM0QzZwTtIBeEFVX3lxTFBWRkc5ZWE0X2RMX2I3eEhOWnVDX1B0T3VMS1hlMGozQk1lRVhHd05ZcWREYzNnVW1IZVNiVUQ4NV90T2RzZjJBamtsbV9iZzZWZ01IcHlldms1T2pUUncwUHVld0R4TVRRMG1UUUVNTmU1bFcydmh1LQ?oc=5",
+    "press": "MBC 뉴스"
+   },
+   {
+    "date": "2026-11-27",
+    "quote": "조선제일 법꾸라지 실체 밝힐 것",
+    "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5hWUNLeXRDUWJ0ZGVQNWRSeHVuUkxZNTdMMmViTnIyZ3RkRDY4YnRRQjJaY18zTjhQZmxPS0dYRXo3bkZIVFctLWdHUmEwTzg1dG50Nw?oc=5",
+    "press": "JTBC"
+   },
+   {
+    "date": "2026-11-27",
+    "quote": "징계 잘못됐다면 법적으로 해결해야",
+    "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5BelN3TVZhczNrVlVmdlBSREhNMS1QdC1uX1ZjM0Z0VzRnM3M3LXUwMDE5c0o2dzdYUkoxVHZ3X3FIVUI4RnBqQXI3YnN1NTFpVWRraktsX01hZ0JDd0dYcQ?oc=5",
+    "press": "KBC광주방송"
+   },
+   {
+    "date": "2026-11-27",
+    "quote": "...장동혁 ",
+    "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE9CMS1kT21zVVVQd05WVkF2bjREUFZzczR2eFVpbFlpaTdGelVwUE0yLWJUQnMzbllHV0ZoZ09WcGRaaXNia0t1Z2c5aTBIZFFLU1UtNw?oc=5",
+    "press": "JTBC"
+   },
+   {
+    "date": "2026-11-27",
+    "quote": "기소계획서 흔들라고 준 거겠느냐",
+    "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFB3R05QRWlkaHhhNVhfbUN0ekpiTmxJOUZ3Qi02aXEyS2s0dGU1U21Wa2FFZUY4bnB3cE15aDNtVFU4V2NLUVkyS2p2akFwUWlJaGJqZGo5aXRrdXJqWXc?oc=5",
+    "press": "주간경향"
+   },
+   {
+    "date": "2026-11-27",
+    "quote": "민중의 지팡이가 아니라 ‘민주당의 지팡이’",
+    "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxONzlrRVhDQ1NiNGJRdGVtNkxKaHFPdV9md2d4S3BJSkh0SDNHY0hGX1h0Ny1uUWF4ek40cXRRZ0pEWUJBaFI4a1E4XzVVcG5fUlVrdUxnUm00SXBnTXF0U01uVUtna05Cd3BidkxLQzA0MFFZZHR2eFFvTkJoTDlib1pUOWxhdw?oc=5",
+    "press": "조선일보"
+   },
+   {
+    "date": "2026-11-27",
+    "quote": "참 속보이고 치졸한 정권",
+    "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5UZEI1blpSbEY0T1RUeTBUeG5vb3NGTVlsWFBnbENiNXBod0JQZExjS3FRbHdYZ1RjWGtPT0xDNThCczdwZl8wVzVHZ2lwNUxEVloyd1VnMDJVVHB4Y3FyWGx1MHlROEx1ZXdYSVBDc9IBc0FVX3lxTFBEQlUzNFRFampweF9pMDZrNGpFQlB2QUFKQnpSUmtFWEd6cWdmeFJMcElaWjM4T1JIaFN1ZF9FbnhBT2VrNEdDMmlqTldyLUEzbV9vb3dDWEJqVk84UVVESEdsRkhxb0piZWdINk9QajFYR1E?oc=5",
+    "press": "시사저널"
+   },
+   {
+    "date": "2026-11-27",
+    "quote": "용병세력들의 난동",
+    "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9BZG9aOUpzaElGbzJpZkpRcW15NDRyYlJsUWE1NWVCNDBSMUNFUVozY2ltcFFnaXZMUDNRdmpGWlNJYnRmQ1FjTEc1b3FwUWE5c3k4Rk9rRUNpWURpTHc?oc=5",
+    "press": "주간경향"
+   },
+   {
+    "date": "2026-11-27",
+    "quote": "‘민주당의 지팡이’ 된 경찰, 마음대로 해 봐라",
+    "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE55TTBnQmwydC1IT1ZWQlAzcUotelo4bVg5TDE2SWZuQlVleWFjUFVYNDhCR2RwT3Z1Nzgtd0tLRkFqd0dySXZyZGwxRVI3WHc1QlR6RXlHOTljRi1uUWl4dWF6WGp2bkdsSTJwWVJ0NFFVbkNieC1YWQ?oc=5",
+    "press": "부산일보"
+   },
    {
     "date": "2026-11-26",
     "quote": "모든 방법 동원해 돌아갈 것",
@@ -7153,6 +7808,12 @@
     "date": "2026-11-26",
     "quote": "탄핵 확신? 직 걸라",
     "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBNcUdLMmlyRnhzU1Z4UUZoM2t3QTFYNHNRUUZKa3dod3dCRk02aDlxY3ZVTFhZUHdrU3VGdTB6ZzNETzU2NURlYTlmRjk3LXVYT3RRRjc0dnNGa21QQ21GQmN4M0ZfX2RINW9CRm15UdIBc0FVX3lxTFBwenpfZFIwOC1GTmN4elluNEo1QlRpNHV6SkN5Wmt0QnptQzJpaEZOTzBJcUxscWZrcURieExKN1QxSWtpN1lVWHBQMzF3V19ISkJkV1BuTUlWdmRld2RsMGtabW5IT2kwT0pCVXRqYl80MFk?oc=5",
+    "press": "시사저널"
+   },
+   {
+    "date": "2026-11-26",
+    "quote": "모든 방법 동원",
+    "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE52YUVoQ2QtQUlEenVOZkYtdVFPSFk5LUhsMTRGMzJMY3lzZlBfNWNSY1BzMGZvdHRIaU1GUld1aEpCdFQxcmlsTElENFFTRUNRNDc1TVotQXl0V1lPc0taX1k0YjNocDh5UVFvemd5b9IBc0FVX3lxTE16UDNzSzdmVXFBUy1BMmRBdXhQVnZjSThkc3gyY095UVcxT21vdi00aXdUaEliN2pEQjZudEZZMVFCSjc5X045YWcyc3g1Zi1kMVkwbV9hVk90WV9nN2xVVWxyZGZDQl9hRnI0S1FlYWxLTEE?oc=5",
     "press": "시사저널"
    },
    {
@@ -7352,120 +8013,6 @@
     "quote": "조작 제명·기획 숙청 원천 무효…장동혁 책임져야",
     "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE12R01ZWDluLVRCaXZiZ1UtY3BpTlRPNndqVklLR2ExTGNqRUlaODctMXBCaUI1NHQ5emJLWXR1SHpzMkhPbXJWQXJHa0pSckZ4czVzYUxybzZ4RTjSAWBBVV95cUxQUk1TaHBBR1lVS0dYdWpkMV8ybzZobHV0U3RWd0JuLUhvVkhuUThWdXAxdGFTcERrQTdWTE9kZWFuZ1VFbGZHMkJrU2Vsd0VkVW9BOVdob3R0U0o5bDRIOUQ?oc=5",
     "press": "연합뉴스"
-   },
-   {
-    "date": "2026-11-23",
-    "quote": "조작 제명 증거자료 드러나",
-    "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5Zd2hoT1FzVjNRVVpfOGtmanZ3bnBiZFJ0Z2UyUXBJWDBwQzIwcFZid0UydUFHLThGUURqT085ajE4bzZuM0JYOXRIOWt1cVhFa1pQcFBvSjhySHA3MlM3eUFTVDk2T2pR?oc=5",
-    "press": "대구일보"
-   },
-   {
-    "date": "2026-11-23",
-    "quote": "제명 날짜·시점 사전 조율 드러나…장동혁 책임져야",
-    "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE1PN3NFTTl6Q1NIdVFnTlczYWdfZGJOUU1mZlV2cnBfT1RMU2tzSE5DejZBalYtMmctcTAwZ2JKWGQybWZQNGZPNUwzUDNVN1RrOEcwWA?oc=5",
-    "press": "JTBC"
-   },
-   {
-    "date": "2026-11-23",
-    "quote": "장동혁, 조작 제명 책임져야…보수 대통합 자격 있나",
-    "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5jM2E3dHI4Mmc3aFY5eDRBOG1IcDhIcmdKbEt4cEdINU5mM29zanZoMENSanZmemNNUWgtZ185Mk96Wk9KN3NTem40Wm1yUHJMSkdsaFVFLTdPVjBCT04tc3NsUVpfcWdzX3hYZnJfYw?oc=5",
-    "press": "대전일보"
-   },
-   {
-    "date": "2026-11-23",
-    "quote": "이벤트 마무리중",
-    "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE5rVG1FSnd5V0RJaTFxdHBFNkNQcjVvQ1RVUEJPeFBKOTkzb2wtZUJLNVdKZndHTV85cDBYTUl6MGtta1VNXzJzSkZWUFQ1SGRULVVCLTVEaWhSUWVGbDRBUWgtZG5ndjFmQ092d1dBdHBKNVhOT1U00gFmQVVfeXFMUDI2dEtMUTVfbUFOdnZkMlZUXzVXc3ZTSU1NQlNCSXM2WFdBd0htZTlvWnpfSURPSnJqa2dzQk1CTHE5eUp3SEN2MUhXUkhnRmhPZ2xSa051NWVmb29ja1pQaktIMmlB?oc=5",
-    "press": "동아일보"
-   },
-   {
-    "date": "2026-11-23",
-    "quote": "장동혁, 기획 숙청 책임져야…국민의힘 돌아가 민주당과 싸울 것",
-    "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1nZGREdGlvVXVxUDRvRFNCMzZEbnJqWkFGZFdSekZ4Ql9iRENwelNMRjFvNGJZX3VFOXdMTGF3VnhwcEZORnh4VWRVWTg2OGJBV3AtWFdhdmJLUQ?oc=5",
-    "press": "경북매일"
-   },
-   {
-    "date": "2026-11-23",
-    "quote": "장동혁, 정적 기획 숙청·조작 징계 책임져야",
-    "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1VUGdEMEk4SHU3QTlmVnFUaVE0Qi1vaE9wZDhob092Rm1MajdORkljTlBSWi1lbmxrMUp1SmRBa3BPUGNCRE41NGl0UHJiTzFfRnlDS2xJc0Ywa0pYUm5N?oc=5",
-    "press": "뉴스1"
-   },
-   {
-    "date": "2026-11-23",
-    "quote": "장동혁 책임져야",
-    "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9ZNDdNX3A4Z2hjSmJ0UkFCQlpTNVVFQ2h0ZDE3SGFmT2pUWDM5WDBFUWJjT0xqUjg4eUpsQndRUXBKcmFONG1kMFVkMW1mU1NuVXRMcFRGN3VKSGpnYmFlNGdnZDY5bEd3UDJvOEpn0gFzQVVfeXFMUEJvLXE2c0haX0l1dXBzcjAtOTdNX3oxQzhIa04tOTBhc3lFNUc5akdjWVlfSWRHVDJ5Y1JpdFJ6eUltSzNXc19fUU9wd0ZkOXZnLXlSSVVPRWtRdElDUzd2WHVoMFZFci16WFBsRFg2SnBLdw?oc=5",
-    "press": "한국일보"
-   },
-   {
-    "date": "2026-11-23",
-    "quote": "조작 제명·기획 숙청…장동혁 책임져야",
-    "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5OT3hsWjJ4Ykk0SnB1ZDlERFdfT0o4MWVvc1FiVzlGNXgzUm1DdGZQcS1lUkJYTk1pcTNCbjBBRWRYRnREQXdBcnBLVTFySGVDaS1YM19MSFh2ZDhFcEc2bF83X3JGNTczdUE?oc=5",
-    "press": "월요신문"
-   },
-   {
-    "date": "2026-11-23",
-    "quote": "당원게시판 본질은 그대로",
-    "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1ZVjMwMk10ZDFEWHR3Y1RZV0lZbEpiV0NJNjZ3bEUyRWpuOG11V2lhTTlWY3Q1NGZYWlR0alRkTmNfd2Z4cjdHdVdIalhvUS1TTE1lUUNUVEpla2FjTEI3RW52bDN6WGh4N3hOelB30gFzQVVfeXFMUEZUZzBxVG41N3BmemxXUlpIdkozNUFVeDBCRk5vMUtHRnJqYXJnOTFJY2J6eE5kRHJic3ZEbGozTkt3N2hIZFcwakx5bzFuZGdEWWNhWmZ0dzdXaTRjMlhOQjZpR05ESE1zOXdWZ01oMTJVRQ?oc=5",
-    "press": "한국일보"
-   },
-   {
-    "date": "2026-11-23",
-    "quote": "제 조작 제명·기획 숙청은 원천 무효…장동혁 책임져야",
-    "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE5vWk9JOW10cG44bmdDZnB2a05fR2FURVE3Njl6TzgwX1BPUTNQaVI2OVJOMGxielNFNTd2MEY1Vy01X3ZFVVNsMk5wdzJPaFRzUW41d1k0TGRtZnpjS3VPdi13?oc=5",
-    "press": "뉴시스"
-   },
-   {
-    "date": "2026-11-23",
-    "quote": "尹 사형 구형날 제명 맞췄다",
-    "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5zR2tqSmxZdzFJbHUwVzZwM1BLS1lpNnlURG9OWmdDbTlzSGVNZjZrREhxMWV2LTlFQ1FpM2MwdlIzQlFzS0ZpTkd2czNEV1dPSFZXWndnRlBOZw?oc=5",
-    "press": "경북매일"
-   },
-   {
-    "date": "2026-11-23",
-    "quote": "진실이 드러나는 것 같다",
-    "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5KSFZHMG1uN3BfUEZUdTU4OFNFdU9XV2dBU3NwbHBPVEpFQTUtMUUtc1FtQk9JZjhQTUpGdTA5Y1pyT1Z0WjdybGlvX3ZKOWFIY2JOMmhCUk8zalVXdk5YQWd1V2g5SHk0TUQ4?oc=5",
-    "press": "프레시안"
-   },
-   {
-    "date": "2026-11-23",
-    "quote": "장동혁 책임져야",
-    "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPS2R3WHluUU1HOVBYSXRQcjN1STM4QjNJWkpCZ05wU0ZjZTZaTElnS3NObS1iemgxclh4eFZRRzhKNC1KMEFCY1d6YzBEdXB5YUtwdjNBT3huYzZCV2loVGtOOVFQcnNmRGVnVy1JRkl0ZVU3TVhfOWp3UmJNLXQ1Xw?oc=5",
-    "press": "이데일리"
-   },
-   {
-    "date": "2026-11-22",
-    "quote": "민주당, 대법원장 탄핵은 내란 자백…모두 감옥 갈 것",
-    "url": "https://n.news.naver.com/article/087/0001232324",
-    "press": "강원일보"
-   },
-   {
-    "date": "2026-11-22",
-    "quote": "민주당, 12·3에 조희대 탄핵 꼭 하라…모두 감옥갈 것",
-    "url": "https://n.news.naver.com/article/119/0003157931",
-    "press": "데일리안"
-   },
-   {
-    "date": "2026-11-22",
-    "quote": "與, 12·3에 무르지 말고 '曺 탄핵' 꼭 하라…이제 내란정당",
-    "url": "https://n.news.naver.com/article/008/0005444445",
-    "press": "머니투데이"
-   },
-   {
-    "date": "2026-11-22",
-    "quote": "심판열차 출발",
-    "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNck1fYWZUenBUZnFrdEVsdTJESXdhNXVTX242TUx3X0cyR2lzMzQ1MmtaR2t2S3Vnb2JDQm5oX25wV09KVDNCVjFyNGlESnJEdmhLbnZrWmVQUEFIcGpwR1BXYy1hbTJDWk9MeWFDc0FIZTFsLWR4U0pBTWNqNWdvTDgxWWJldw?oc=5",
-    "press": "조선일보"
-   },
-   {
-    "date": "2026-11-22",
-    "quote": "서부지법 폭력보다 나빠",
-    "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE1kaDZXR1VKYWVkc2pyQ2hjVEdneVZZMVNPdnhhVGQ5NU1jNHpSN3BRS0ZaUUdGNGY2YTVUU2hiU2pMTFZ0c01UY3NSV0FCVG5MOEpwaA?oc=5",
-    "press": "JTBC"
-   },
-   {
-    "date": "2026-11-22",
-    "quote": "조희대 탄핵 서부지법 폭동보다 훨씬 나빠···무르지 말고 꼭 해라",
-    "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9CMG5UNmZHVTREbmVNa2NWWHRMRjdoeDhmNl80cjlBYmJPZFpiMDNoc0JwQ1lMRzNpdm0yeE1faGgwYWZDSW9HMEFVc2ZwQXc4d2o3MnpKX0Y5cWtUWUE?oc=5",
-    "press": "주간경향"
    }
   ],
   "by_month": {
@@ -7473,47 +8020,47 @@
    "2026-08": 9,
    "2026-09": 5,
    "2026-10": 121,
-   "2026-11": 562
+   "2026-11": 615
   },
   "presses": [
    [
     "주간경향",
-    63
+    68
    ],
    [
     "뉴스1",
-    38
-   ],
-   [
-    "시사저널",
-    31
+    39
    ],
    [
     "JTBC",
-    28
+    33
+   ],
+   [
+    "시사저널",
+    33
    ],
    [
     "매일신문",
-    27
-   ],
-   [
-    "경기일보",
-    24
-   ],
-   [
-    "경향신문",
-    24
+    30
    ],
    [
     "문화일보",
-    23
+    25
+   ],
+   [
+    "경향신문",
+    25
+   ],
+   [
+    "경기일보",
+    25
    ],
    [
     "뉴시스",
-    22
+    23
    ],
    [
-    "주간조선",
+    "한겨레",
     20
    ]
   ]

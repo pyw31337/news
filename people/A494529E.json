@@ -53,12 +53,12 @@
   {
    "name": "열린국회정보 국회의원 정보통합 API(ALLNAMEMBER)",
    "url": "https://open.assembly.go.kr/portal/data/service/selectAPIServicePage.do/OOWY4R001216HX11439",
-   "fetched": "2026-11-28"
+   "fetched": "2026-11-29"
   },
   {
    "name": "열린국회정보 국회의원 인적사항(nwvrqwxyaytdsfvhu)",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-11-28"
+   "fetched": "2026-11-29"
   }
  ],
  "bills": {
@@ -458,7 +458,7 @@
   "source": {
    "name": "열린국회정보 국회의원 발의법률안 API",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-11-28"
+   "fetched": "2026-11-29"
   }
  },
  "news": [
@@ -710,6 +710,15 @@
    "linked": "2026-11-21"
   },
   {
+   "date": "2025-07-31",
+   "title": "민주 천준호, '이재명의 시간' 저서 출간…\"직접 목격한 3년 기록\"",
+   "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9VZXRLNjc3VmFWZExwSzRBLW5SWXNoVV9SUVlxdjlvTWY0ZW1TN3ZxNVBBU0hiQlByRGdtU3k5U1RYa3FYSUFrUGRnS1F0UF9qamZNeXE5M0NWQQ?oc=5",
+   "press": "뉴스1",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2026-11-29"
+  },
+  {
    "date": "2025-07-30",
    "title": "천준호 국토교통위원회 위원과 간담회 진행",
    "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE01MnRzSHl5eGl0QkhacklfOUtxaXh5OWk2TUhFdlpQcURfRkZLZVhaSDNWd1F1YlFwY3dYZ2Nubk8wZVJCTjBqN1pScUxvWFNoV21oYXp2VG1tdDZWb1RRTTZ5ZVZkbXBnXzVv?oc=5",
@@ -856,7 +865,7 @@
  ],
  "incidents": {
   "method": "자동 분류(기사 제목 키워드) — 사실 확인 전 단계 포함, 유무죄를 뜻하지 않음",
-  "updated": "2026-11-26",
+  "updated": "2026-11-29",
   "items": [
    {
     "date": "2025-11-18",
@@ -869,7 +878,7 @@
  },
  "media": {
   "method": "통계(연결된 기사 헤드라인 단어 빈도)",
-  "updated": "2026-11-26",
+  "updated": "2026-11-29",
   "top_words": [
    [
     "대통령",
@@ -896,11 +905,11 @@
     8
    ],
    [
-    "뒤서",
-    7
+    "민주",
+    8
    ],
    [
-    "민주",
+    "뒤서",
     7
    ],
    [
@@ -1054,6 +1063,12 @@
     "press": "뉴스1"
    },
    {
+    "date": "2025-07-31",
+    "quote": "직접 목격한 3년 기록",
+    "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9VZXRLNjc3VmFWZExwSzRBLW5SWXNoVV9SUVlxdjlvTWY0ZW1TN3ZxNVBBU0hiQlByRGdtU3k5U1RYa3FYSUFrUGRnS1F0UF9qamZNeXE5M0NWQQ?oc=5",
+    "press": "뉴스1"
+   },
+   {
     "date": "2024-07-18",
     "quote": "권익위, '이재명 헬기 이송' 조사 통보…'김건희 명품백' 국면전환용",
     "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFB0UlJxVmpjcjA5NVVONzRrRnB3alJpMmIzM1h2dHh2UHRCMnlhZUh4YTl1Qy0xWEFKNGlzTEdnMmdkRGFNYmhCZE1QYzZRMlVaTjRpc3lYemg2bHp4?oc=5",
@@ -1081,7 +1096,7 @@
    "2024-07": 1,
    "2024-08": 1,
    "2025-05": 1,
-   "2025-07": 1,
+   "2025-07": 2,
    "2025-11": 2,
    "2026-01": 4,
    "2026-03": 2,
@@ -1109,6 +1124,10 @@
     2
    ],
    [
+    "뉴스1",
+    2
+   ],
+   [
     "조선일보",
     2
    ],
@@ -1126,10 +1145,6 @@
    ],
    [
     "경향신문",
-    1
-   ],
-   [
-    "대전일보",
     1
    ]
   ]

@@ -64,12 +64,12 @@
   {
    "name": "열린국회정보 국회의원 정보통합 API(ALLNAMEMBER)",
    "url": "https://open.assembly.go.kr/portal/data/service/selectAPIServicePage.do/OOWY4R001216HX11439",
-   "fetched": "2026-11-28"
+   "fetched": "2026-11-29"
   },
   {
    "name": "열린국회정보 국회의원 인적사항(nwvrqwxyaytdsfvhu)",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-11-28"
+   "fetched": "2026-11-29"
   }
  ],
  "bills": {
@@ -466,7 +466,7 @@
   "source": {
    "name": "열린국회정보 국회의원 발의법률안 API",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-11-28"
+   "fetched": "2026-11-29"
   }
  },
  "news": [
@@ -587,6 +587,15 @@
    "img": "",
    "via": "구글 뉴스 검색",
    "linked": "2026-11-01"
+  },
+  {
+   "date": "2026-04-05",
+   "title": "민주 \"이 대통령 취임 전 사진 홍보 금지\"…한준호 \"현장 급박, 재고해 달라\"",
+   "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE9aV0lQcGE5aHlUWGhRRTJtRjJLcDV5RWxCaDN1M3dudzRCRlhaRV90RzB6ek5id2xOTGlyVFI5QlBDYkp2THN4MjloQjhvTmFaR2xudm5JNW96dGV2M0JjWUhSN0Q5YldDTzhrQ2FYMmR4M2pE?oc=5",
+   "press": "부산일보",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2026-11-29"
   },
   {
    "date": "2026-04-04",
@@ -922,6 +931,15 @@
    "linked": "2026-11-24"
   },
   {
+   "date": "2026-01-20",
+   "title": "이 대통령, 한준호에 취임 후 첫 감사패 전달…특사 성과 격려",
+   "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE94dEk2WU44QkNKLWk5eUJrOTRUdVNkNDJaVi1FYWU4UXRRdDFJZExtbW5Yc2dMZ2c1M1U5SzdzbURXXzlWcHFXNG1RRFVYZTljXzVWaQ?oc=5",
+   "press": "JTBC",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2026-11-29"
+  },
+  {
    "date": "2025-11-05",
    "title": "與 한준호, '대통령 특사' 자격으로 볼리비아행",
    "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE96Vk1nSGx6N3dYMTJhN0FZakJpTURtcHZMTlR0em90eF85Qm9nWlQ0c1ZXR2NnOFhGbzBZcHdhdmMzbmNHeTc5SllEZFdjRWZMYUFFUHd5c0FlSWZ2VFFJa1FMUnN6SkHSAWtBVV95cUxNb0wxSktGV0kyaGZqS05NWlpmNTFUNTU2QWFpbkZuZ2tpOFNnbkVVWEJEaTFHcXVIOVNHb19uMG9GVjFmR2FYTFpVV0duYms5RV9EcXdielJSZVh6SzNZM2ZmUmNQa1JhS2EyTQ?oc=5",
@@ -1120,6 +1138,15 @@
    "linked": "2026-11-21"
   },
   {
+   "date": "2024-07-01",
+   "title": "민주 한준호, 최고위원 출마…\"새 시대정신 적임자는 이재명\"",
+   "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE83NEtkeU9IRGZXMno3UlU2ZzVPODY3RmJtcmZrZ1VsRVFDUnJTdHlGUU5sdThTVnRnWUpLeEtPS09TVUV6UzhyMXYtNFl6S0VoUmlyZENWR0hUS28?oc=5",
+   "press": "연합뉴스",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2026-11-29"
+  },
+  {
    "date": "2023-12-15",
    "title": "민주, 한준호 사퇴한 홍보위원장 자리에 한웅현 전 LG전자 상무 임명",
    "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5tVllXVExpMnlhbjRjMTluZWhzWnByU1FPZ2dERGgzSGFZVVEyVEZRNmxQSm83LWJOcVlONnVrdHBRbUgwa3RLZml6bXh5a2V4Ylg1WlFIbF9CLVRX?oc=5",
@@ -1167,7 +1194,7 @@
  ],
  "incidents": {
   "method": "자동 분류(기사 제목 키워드) — 사실 확인 전 단계 포함, 유무죄를 뜻하지 않음",
-  "updated": "2026-11-26",
+  "updated": "2026-11-29",
   "items": [
    {
     "date": "2026-06-10",
@@ -1187,15 +1214,19 @@
  },
  "media": {
   "method": "통계(연결된 기사 헤드라인 단어 빈도)",
-  "updated": "2026-11-26",
+  "updated": "2026-11-29",
   "top_words": [
    [
     "민주",
-    24
+    26
    ],
    [
     "최고위원",
-    9
+    10
+   ],
+   [
+    "대통령",
+    8
    ],
    [
     "경기지사",
@@ -1214,16 +1245,12 @@
     7
    ],
    [
-    "대통령",
+    "이재명",
     6
    ],
    [
     "합당",
     6
-   ],
-   [
-    "이재명",
-    5
    ],
    [
     "김용",
@@ -1235,6 +1262,10 @@
    ],
    [
     "국회의원",
+    4
+   ],
+   [
+    "출마",
     4
    ],
    [
@@ -1259,6 +1290,10 @@
    ],
    [
     "경선",
+    3
+   ],
+   [
+    "취임",
     3
    ],
    [
@@ -1294,19 +1329,11 @@
     3
    ],
    [
-    "출마",
+    "적임자는",
     3
    ],
    [
     "강금실",
-    2
-   ],
-   [
-    "AI",
-    2
-   ],
-   [
-    "행안부",
     2
    ]
   ],
@@ -1328,6 +1355,12 @@
     "quote": "경선 후회 없이 뛰어…당 의사결정에 대통령 인용 옳지 않아",
     "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5pSkxaM292cjAyRzlycmdwb0MydHFPNjBSMnpvcURLOGhpOV90SXNmaFdVMHpVNnZOR2JmYlEwSkRHeWswRmRuVGNSdF9YdnJ6Z0tIb2laSjBoM2VMMnh4ekRQNTdMLVJVVFHSAWZBVV95cUxQYno0bTNVSWNoRWl5eVkzYUVKclhQYTVObEMydWoxQkFOTE1ITFh5em5fUVllWktpZHItaDdTUm5NNXJ1Y29JWFhNUFM4VDNEbXhZV1JvdVFYdGxtbm9xd0FhVEpqaFE?oc=5",
     "press": "SBS 뉴스"
+   },
+   {
+    "date": "2026-04-05",
+    "quote": "현장 급박, 재고해 달라",
+    "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE9aV0lQcGE5aHlUWGhRRTJtRjJLcDV5RWxCaDN1M3dudzRCRlhaRV90RzB6ek5id2xOTGlyVFI5QlBDYkp2THN4MjloQjhvTmFaR2xudm5JNW96dGV2M0JjWUhSN0Q5YldDTzhrQ2FYMmR4M2pE?oc=5",
+    "press": "부산일보"
    },
    {
     "date": "2026-03-29",
@@ -1468,6 +1501,12 @@
     "press": "뉴스핌"
    },
    {
+    "date": "2024-07-01",
+    "quote": "새 시대정신 적임자는 이재명",
+    "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE83NEtkeU9IRGZXMno3UlU2ZzVPODY3RmJtcmZrZ1VsRVFDUnJTdHlGUU5sdThTVnRnWUpLeEtPS09TVUV6UzhyMXYtNFl6S0VoUmlyZENWR0hUS28?oc=5",
+    "press": "연합뉴스"
+   },
+   {
     "date": "2021-04-23",
     "quote": "언론 징벌적 손해배상, 통과 의지 확고",
     "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBkQkxuaWhVYWtMR2NGdHNNYlNqRlRXQ3RzT2o0NDYxaXBZUE1CVmczaWJYMVdQRGhkeDFMVkdlLUpleHBSY0JIaDBweUJ4Y3gtcTZudkRFaDR5Rm04VnhxaV9HYzVIMVRvOWp5czRkS3dMamPSAXdBVV95cUxNZmRzQzVUZzItcE1GNEQyRzNmcjRQTUNKSWwxaTBzMlRfUkNvbkt5dkxUY1NHaTFQRnI4bmQyaXJWMjVncngtTzV3TjBpNkZnN0Eza081eHFMdXhjUko1WGZGcGQ4d3Rmc2VwLVY3LUQ4MnhIaFNyMA?oc=5",
@@ -1484,7 +1523,7 @@
    "2020-04": 1,
    "2021-04": 2,
    "2023-12": 2,
-   "2024-07": 8,
+   "2024-07": 9,
    "2024-08": 4,
    "2024-09": 1,
    "2024-12": 1,
@@ -1494,9 +1533,10 @@
    "2025-07": 2,
    "2025-10": 2,
    "2025-11": 1,
+   "2026-01": 1,
    "2026-02": 14,
    "2026-03": 22,
-   "2026-04": 3,
+   "2026-04": 4,
    "2026-06": 1,
    "2026-07": 1,
    "2026-09": 2,
@@ -1504,12 +1544,12 @@
   },
   "presses": [
    [
-    "경기일보",
+    "연합뉴스",
     6
    ],
    [
-    "연합뉴스",
-    5
+    "경기일보",
+    6
    ],
    [
     "뉴스핌",

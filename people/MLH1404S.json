@@ -93,12 +93,12 @@
   {
    "name": "열린국회정보 국회의원 정보통합 API(ALLNAMEMBER)",
    "url": "https://open.assembly.go.kr/portal/data/service/selectAPIServicePage.do/OOWY4R001216HX11439",
-   "fetched": "2026-11-28"
+   "fetched": "2026-11-29"
   },
   {
    "name": "열린국회정보 국회의원 인적사항(nwvrqwxyaytdsfvhu)",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-11-28"
+   "fetched": "2026-11-29"
   }
  ],
  "bills": {
@@ -257,10 +257,20 @@
   "source": {
    "name": "열린국회정보 국회의원 발의법률안 API",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-11-28"
+   "fetched": "2026-11-29"
   }
  },
  "news": [
+  {
+   "date": "2026-11-29",
+   "title": "[속보] 민주당 계파 갈등 절정…'최민희 중징계' 반발 '김민석 사퇴' 요구 장외 집회 열려",
+   "url": "https://n.news.naver.com/article/002/0002468034",
+   "press": "프레시안",
+   "img": "https://imgnews.pstatic.net/image/002/2026/11/28/0002468034_001_20261128204112470.jpg?type=w800",
+   "via": "NewsBoard 수집",
+   "issue": "ifbd22fd1",
+   "linked": "2026-11-29"
+  },
   {
    "date": "2026-11-28",
    "title": "민주당 윤리심판원 \"최민희 품위훼손 중징계…김민석 징계청원 조만간 심사\"",
@@ -280,6 +290,36 @@
    "via": "NewsBoard 수집",
    "issue": "i81b7d99c",
    "linked": "2026-11-28"
+  },
+  {
+   "date": "2026-11-28",
+   "title": "최민희 '당원권 정지 2년'에 정청래 \"김민석은? 배가 산으로\"…민주당 내홍 격화",
+   "url": "https://n.news.naver.com/article/088/0001042816",
+   "press": "매일신문",
+   "img": "https://imgnews.pstatic.net/image/088/2026/11/28/0001042816_001_20261128085110387.jpg?type=w800",
+   "via": "NewsBoard 수집",
+   "issue": "ic907616d",
+   "linked": "2026-11-29"
+  },
+  {
+   "date": "2026-11-28",
+   "title": "김민석 \"10대부터 크는 정당 돼야\"…최민희 중징계엔 말 아껴",
+   "url": "https://n.news.naver.com/article/055/0001406553",
+   "press": "SBS",
+   "img": "https://imgnews.pstatic.net/image/055/2026/11/28/0001406553_001_20261128172828431.jpg?type=w800",
+   "via": "NewsBoard 수집",
+   "issue": "ic907616d",
+   "linked": "2026-11-29"
+  },
+  {
+   "date": "2026-11-28",
+   "title": "김민석 “민주당은 원래 젊음이 주도하던 정당…청소년 목소리 듣겠다”",
+   "url": "https://n.news.naver.com/article/366/0001207927",
+   "press": "조선비즈",
+   "img": "https://imgnews.pstatic.net/image/366/2026/11/28/0001207927_001_20261128164511650.jpg?type=w800",
+   "via": "NewsBoard 수집",
+   "issue": "ic907616d",
+   "linked": "2026-11-29"
   },
   {
    "date": "2026-11-25",
@@ -1980,7 +2020,7 @@
  ],
  "incidents": {
   "method": "자동 분류(기사 제목 키워드) — 사실 확인 전 단계 포함, 유무죄를 뜻하지 않음",
-  "updated": "2026-11-28",
+  "updated": "2026-11-29",
   "items": [
    {
     "date": "2026-11-19",
@@ -2042,7 +2082,7 @@
  },
  "media": {
   "method": "통계(연결된 기사 헤드라인 단어 빈도)",
-  "updated": "2026-11-28",
+  "updated": "2026-11-29",
   "top_words": [
    [
     "민주",
@@ -2050,11 +2090,15 @@
    ],
    [
     "정청래",
-    29
+    30
    ],
    [
     "민주당",
-    26
+    28
+   ],
+   [
+    "최민희",
+    17
    ],
    [
     "대통령",
@@ -2063,10 +2107,6 @@
    [
     "이진숙",
     15
-   ],
-   [
-    "최민희",
-    14
    ],
    [
     "한동훈",
@@ -2101,6 +2141,10 @@
     8
    ],
    [
+    "반발",
+    7
+   ],
+   [
     "최고위원",
     7
    ],
@@ -2111,10 +2155,6 @@
    [
     "국힘",
     7
-   ],
-   [
-    "반발",
-    6
    ],
    [
     "의혹",
@@ -2166,6 +2206,18 @@
    ]
   ],
   "quotes": [
+   {
+    "date": "2026-11-28",
+    "quote": "10대부터 크는 정당 돼야",
+    "url": "https://n.news.naver.com/article/055/0001406553",
+    "press": "SBS"
+   },
+   {
+    "date": "2026-11-28",
+    "quote": "민주당은 원래 젊음이 주도하던 정당…청소년 목소리 듣겠다",
+    "url": "https://n.news.naver.com/article/366/0001207927",
+    "press": "조선비즈"
+   },
    {
     "date": "2026-11-25",
     "quote": "조희대 탄핵, 내란 종식 위해 조국혁신당, 시민사회와 연대 넓힐 것",
@@ -2513,18 +2565,6 @@
     "quote": "대한민국은 삼권분립 민주공화국",
     "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1CcTg5eTVva0R3eFhNaUh6QzNjOUhaN2JET21BUFVVM3ViLUJfVWQ0SW1Ja2Z5TU1QSUlpRkhRTUotS0N1amczT0NHT083MFphZVUteFVCRUtkbGJHd0J0NU01bGl0Z1AxTUlV?oc=5",
     "press": "주간조선"
-   },
-   {
-    "date": "2026-08-18",
-    "quote": "대통령 국정 방향 잘 뒷받침",
-    "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE14TjVqcXlRS01qb3Juc1d4TWxMSE0ycUJhdW1vZmJITUhvd1ZKclNQSUp0bWg4TVFSVkNrTVRkdXMxSTktVDdtZTVSdmhmU3NuNHZKdzNhd0ExdThJYXc?oc=5",
-    "press": "YTN"
-   },
-   {
-    "date": "2026-08-18",
-    "quote": "통합 이미지 인사",
-    "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE8ydXNOcENSUHM5SmhIQ3MyaUNWTk5fYms5UkpobTJMZkhXSk5IeGVjendEcEZsNXlEbDB5TV9TRFprdHF2RTd0b0JPTjlhWjBoYmlOSHdYTV9IbnhjMUxHb1A4UEg0cVpXUEpHX2J6T3BCamNC?oc=5",
-    "press": "한겨레"
    }
   ],
   "by_month": {
@@ -2541,7 +2581,7 @@
    "2026-08": 72,
    "2026-09": 18,
    "2026-10": 19,
-   "2026-11": 50
+   "2026-11": 54
   },
   "presses": [
    [

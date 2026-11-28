@@ -48,12 +48,12 @@
   {
    "name": "열린국회정보 국회의원 정보통합 API(ALLNAMEMBER)",
    "url": "https://open.assembly.go.kr/portal/data/service/selectAPIServicePage.do/OOWY4R001216HX11439",
-   "fetched": "2026-11-28"
+   "fetched": "2026-11-29"
   },
   {
    "name": "열린국회정보 국회의원 인적사항(nwvrqwxyaytdsfvhu)",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-11-28"
+   "fetched": "2026-11-29"
   }
  ],
  "bills": {
@@ -449,7 +449,7 @@
   "source": {
    "name": "열린국회정보 국회의원 발의법률안 API",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-11-28"
+   "fetched": "2026-11-29"
   }
  },
  "news": [
@@ -886,6 +886,15 @@
    "linked": "2026-10-30"
   },
   {
+   "date": "2023-08-07",
+   "title": "허종식 의원, 인천 국회의원 중 국회 본회의 재석률 1위",
+   "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE52N3JNTWp1ZVF3Mm9PampyUEhVQ3VzZlNfSGRCREVtY21JRWFSbVV1NkNXcndTeW5BYnR0TUZVak1HTy0zM2U2RnNQb1o2eExlclhqSTE3OGhxNW1aelRNb0R3?oc=5",
+   "press": "경기신문",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2026-11-29"
+  },
+  {
    "date": "2023-07-25",
    "title": "허종식 의원, 지방도시공사 재정건전성 확대 위한 ‘주택도시기금법’ 대표 발의",
    "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9VdjBwY1N1cXhIQlpRLUU2Qk1oMEFCUlRPLUphWC1GNk1jN0xFS1VMdktuVHlPWnNRWlZObnNqNTNIdFI2Um5EU2pvZnVrSlJDeFo5TnQyVDUtYnM?oc=5",
@@ -924,7 +933,7 @@
  ],
  "incidents": {
   "method": "자동 분류(기사 제목 키워드) — 사실 확인 전 단계 포함, 유무죄를 뜻하지 않음",
-  "updated": "2026-11-26",
+  "updated": "2026-11-29",
   "items": [
    {
     "date": "2026-08-13",
@@ -1021,7 +1030,7 @@
  },
  "media": {
   "method": "통계(연결된 기사 헤드라인 단어 빈도)",
-  "updated": "2026-11-26",
+  "updated": "2026-11-29",
   "top_words": [
    [
     "민주",
@@ -1049,7 +1058,7 @@
    ],
    [
     "인천",
-    7
+    8
    ],
    [
     "선거",
@@ -1259,6 +1268,7 @@
    "2022-06": 1,
    "2023-04": 1,
    "2023-07": 1,
+   "2023-08": 1,
    "2024-02": 1,
    "2024-03": 1,
    "2024-07": 2,
