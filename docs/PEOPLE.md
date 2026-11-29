@@ -8,7 +8,7 @@
 |---|---|---|---|
 | 인물 명부 `registry.json.gz` | 95,313명(이름 70,278) | data `db/people/` | 이전 에이전트(10.30), 매주 갱신 |
 | 인물사전 `people_bio.json` | 78,868 키(이름 또는 id), 사건 223,358 | data 브랜치 루트(73MB 원본 + 5MB gz) | 제미나이(11.09~) |
-| 엘리트 관계망 `elite_network.json` | 의원 951명·재산공개 가족 3,603건·공직 14,803·법조 958·기업 1,379·기자 668, 학교 묶음 301 | data·politicians 루트, 사이트 `data/` 공개 | 제미나이(11.11) |
+| 엘리트 관계망 `elite_network.json` | 의원 951명·재산공개 가족 3,603건·공직 14,803·법조 958·기업 1,379·기자 668, 학교 묶음 301 | data·politicians 루트(비공개 등급 분리 후 공개본), 사이트 `data/`에는 공개본만 | 제미나이(11.11) |
 | 국회의원 | 3,296명, 사진 3,263장 | politicians 브랜치 | 맥미니(매일) |
 | 인물별 기사 타임라인 | 2,950명 | data `db/people/t/` | collect(30분) |
 | 과거 블랙박스 | 15,702명 | history `h/p/` | news-history |
@@ -82,6 +82,7 @@
 3. `people_bio.json`은 이름이 키라서 동명이인이 한 사람으로 합쳐짐(예: '민주당'이 인물로 들어감). 출처 표기 중 '학교생활기록부' 같은 확인 불가 출처가 있음.
 4. (11.11 처리) `people_bio.json` 원본 73MB는 git에서 뺌(data/.gitignore). 압축본 `people_bio.json.gz`(5MB)만 git, 판본은 R2 `ledger/raw/people-bio/`(비공개). 사이트는 여전히 배포하지 않음(공개하면 `getOrSynthesizeDossier`가 7.9만 명 문서를 만들어 냄 → 사용자 결정 뒤).
 5. `elite_network.json`(6.7MB)이 사이트에 공개됨: 의원 배우자 재산 요약 포함(국회공보 공개 자료지만 재게시), 범죄조직 인물 목록 포함.
+   → 2026-11-29 정리: 사이트에는 `scripts/people/elite_split.py public`이 만든 공개본만 올린다(가족별 재산·고지거부, `crime_underworld`, `curated_families` 제외, 생년월일은 연도만). `elite-split.yml`이 비공개 등급을 렛츠피플 비공개 API(로그인 전용, 암호화 저장)로 옮긴 뒤 data 브랜치 원본도 공개본으로 바꾼다. 맥미니에서 이 파일을 다시 만들면 `PEOPLE_INGEST_KEY`·`PEOPLE_PRIVATE_API`를 넣고 `python scripts/people/elite_split.py split <경로>`를 실행한다.
 6. (11.11 처리) 사진·썸네일은 R2(`docs/DATA.md`). media 브랜치·Pages에서 빠짐.
 
 ## 9. 수집 보강·정합성 순환 (2026-11-11부터)

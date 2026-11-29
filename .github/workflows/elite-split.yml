@@ -1,0 +1,46 @@
+name: elite-network-split
+# elite_network.json의 비공개 등급(의원 가족별 재산·고지거부, 사건·조직 서술, 큐레이션 가족)을
+# 렛츠피플 비공개 API로 옮기고, data 브랜치에는 공개본만 남긴다.
+# 사이트 묶기(pages.yml·collect.yml)는 이 작업과 상관없이 늘 공개본만 배포한다.
+# PEOPLE_PRIVATE_API 변수가 없으면 원본을 그대로 둔다(옮길 곳이 생기기 전에는 지우지 않음).
+on:
+  schedule:
+    - cron: '47 */6 * * *'
+  workflow_run:
+    workflows: [corporate-intelligence]
+    types: [completed]
+  workflow_dispatch:
+permissions:
+  contents: write
+  id-token: write   # 렛츠피플 비공개 API용 GitHub OIDC 토큰(저장된 비밀값 없음)
+concurrency: { group: elite-network-split, cancel-in-progress: false }
+jobs:
+  split:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: 비공개 등급 분리 후 공개본 저장
+        env:
+          PEOPLE_PRIVATE_API: ${{ vars.PEOPLE_PRIVATE_API }}
+        run: |
+          repo="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          # 다른 작업이 그사이 data를 바꾸면 최신본을 다시 받아 처음부터 나눈다(남의 갱신을 덮어쓰지 않음).
+          for i in 1 2 3; do
+            rm -rf data && git clone -q --depth 1 --branch data "$repo" data
+            python scripts/people/elite_split.py split data/elite_network.json
+            cd data
+            if git diff --quiet -- elite_network.json; then exit 0; fi
+            git config user.name newsboard-bot
+            git config user.email bot@users.noreply.github.com
+            git add elite_network.json
+            git commit -qm "elite_network: 비공개 등급을 렛츠피플 비공개 API로 이관 $(TZ=Asia/Seoul date '+%Y-%m-%d %H:%M') KST"
+            if git push -q origin HEAD:data; then exit 0; fi
+            cd ..
+            sleep $((i * 10))
+          done
+          echo "::error::data 브랜치에 공개본을 저장하지 못했습니다"; exit 1
