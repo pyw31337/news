@@ -20,9 +20,10 @@ window.FederationBridge = {
       remote: 'https://pyw31337.github.io/asset/data/all_dimensions_dossier.json',
       local: '../asset/data/all_dimensions_dossier.json'
     },
+    // 렛츠피플 공개 등급 피드(계약 people.public.v1). 비공개 등급은 들어 있지 않다.
     people: {
-      remote: 'https://pyw31337.github.io/people/data/aging_photos_index.json',
-      local: '../people/data/aging_photos_index.json'
+      remote: 'https://pyw31337.github.io/people/data/feed/people.public.v1.json',
+      local: '../people/_site/data/feed/people.public.v1.json'
     }
   },
 
@@ -55,6 +56,20 @@ window.FederationBridge = {
     const data = await this.fetchLedger('insu');
     if (!data) return null;
     return data.policies?.find(p => (p.category || '').includes(categoryKeyword)) || null;
+  },
+
+  /** 렛츠피플 공개 프로필. qid는 'Q12612463', 'wd:Q12612463', 'wd-Q12612463' 모두 받는다. */
+  async getPerson(qid) {
+    const data = await this.fetchLedger('people');
+    if (!data || data.contract !== 'people.public.v1') return null;
+    const key = String(qid || '').replace(/^wd[:-]/, '');
+    this._peopleIndex ??= new Map(data.people.map((p) => [p.qid, p]));
+    return this._peopleIndex.get(key) || null;
+  },
+
+  /** 렛츠피플 프로필 주소(로그인한 허용 계정은 같은 화면에서 비공개 등급까지 본다). */
+  peopleProfileURL(qid) {
+    return 'https://pyw31337.github.io/people/person.html?id=wd-' + String(qid || '').replace(/^wd[:-]/, '');
   },
 
   async getCorp(stockCode) {
