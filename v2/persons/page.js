@@ -1,6 +1,6 @@
 (()=>{document.head.insertAdjacentHTML('beforeend','<link rel="stylesheet" href="../title.css?v=1">');
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),people=[];
-let kind='all',entities=[],ids=new Map(),photos=new Map(),portraits=new Map();
+let kind='all',entities=[],ids=new Map(),photos=new Map(),portraits=new Map(),polPhotos=new Map();
 
 const KNOWN_PORTRAITS = {
   '이재명': '../../data/pol/photos/IUD9392R.webp',
@@ -42,6 +42,8 @@ const KNOWN_PORTRAITS = {
 };
 
 const image = n => {
+  const official = polPhotos.get(n);
+  if (official) return `../../${official}`;
   if (KNOWN_PORTRAITS[n]) return KNOWN_PORTRAITS[n];
   const id = ids.get(n);
   if (id) {
@@ -62,4 +64,4 @@ function render(){
     const photo=image(p.name),href=ids.get(p.name)?`../../person/?id=${encodeURIComponent(ids.get(p.name))}`:'../../persons/';
     return `<a class="person" href="${href}"><span class="avatar">${photo ? `<img class="avatar-img" src="${esc(photo)}" alt="${esc(p.name)}" referrerpolicy="no-referrer" loading="lazy" onerror="this.onerror=null;this.parentElement.innerHTML='${esc(p.name.slice(0,1))}';">` : esc(p.name.slice(0,1))}</span><span><b>${esc(p.name)}</b><small>${esc(p.role||p.org||'공개 기록')}</small><em>${p.events||0}개 이력 · 상세 보기 →</em></span></a>`
   }).join('')||'<p class="empty">검색 결과가 없습니다.</p>';
-}Promise.all([fetch('../../data/v2_people.json').then(r=>r.json()),fetch('../../data/today.json').then(r=>r.json()),fetch('../../data/v2_person_ids.json').then(r=>r.ok?r.json():{}).catch(()=>({})),fetch('../../data/v2_person_photos.json').then(r=>r.ok?r.json():{}).catch(()=>({})),fetch('https://newsboard-sync.pyw213.workers.dev/archive/people?limit=10000').then(r=>r.ok?r.json():[]).catch(()=>[])]).then(([bio,today,index,portraitIndex,archive])=>{entities=today.entities||[];Object.entries(index||{}).forEach(([name,id])=>ids.set(name,id));Object.entries(portraitIndex||{}).forEach(([id,path])=>portraits.set(id,path));(archive||[]).forEach(x=>{if(x.name&&x.id){if(!ids.has(x.name))ids.set(x.name,'pol:'+x.id);if(x.photo)photos.set(x.name,x.photo)}});Object.entries(bio).forEach(([name,v])=>{if(!name)return;people.push({name,kind:v.k==='politician'?'politician':v.k==='legal'?'legal':'corporate',role:v.r,org:v.o,events:v.e||0})});render()}).catch(()=>$('#people').innerHTML='<p class="empty">인물 데이터를 불러오지 못했습니다.</p>');$('#q').addEventListener('input',render);document.querySelectorAll('[data-kind]').forEach(b=>b.addEventListener('click',()=>{kind=b.dataset.kind;document.querySelectorAll('[data-kind]').forEach(x=>x.classList.toggle('is-on',x===b));render()}))})();
+}Promise.all([fetch('../../data/v2_people.json').then(r=>r.json()),fetch('../../data/today.json').then(r=>r.json()),fetch('../../data/v2_person_ids.json').then(r=>r.ok?r.json():{}).catch(()=>({})),fetch('../../data/v2_person_photos.json').then(r=>r.ok?r.json():{}).catch(()=>({})),fetch('https://newsboard-sync.pyw213.workers.dev/archive/people?limit=10000').then(r=>r.ok?r.json():[]).catch(()=>[]),fetch('../../data/pol/index.json').then(r=>r.ok?r.json():{}).catch(()=>({}))]).then(([bio,today,index,portraitIndex,archive,polIndex])=>{entities=today.entities||[];Object.entries(index||{}).forEach(([name,id])=>ids.set(name,id));Object.entries(portraitIndex||{}).forEach(([id,path])=>portraits.set(id,path));((polIndex||{}).people||[]).forEach(x=>{if(x.name&&/^data\/pol\/photos\/[A-Za-z0-9_-]+\.webp$/.test(x.photo_local||''))polPhotos.set(x.name,x.photo_local)});(archive||[]).forEach(x=>{if(x.name&&x.id){if(!ids.has(x.name))ids.set(x.name,'pol:'+x.id);if(x.photo)photos.set(x.name,x.photo)}});Object.entries(bio).forEach(([name,v])=>{if(!name)return;people.push({name,kind:v.k==='politician'?'politician':v.k==='legal'?'legal':'corporate',role:v.r,org:v.o,events:v.e||0})});render()}).catch(()=>$('#people').innerHTML='<p class="empty">인물 데이터를 불러오지 못했습니다.</p>');$('#q').addEventListener('input',render);document.querySelectorAll('[data-kind]').forEach(b=>b.addEventListener('click',()=>{kind=b.dataset.kind;document.querySelectorAll('[data-kind]').forEach(x=>x.classList.toggle('is-on',x===b));render()}))})();
