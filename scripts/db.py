@@ -155,6 +155,13 @@ if Image and os.path.isdir(MEDIA):
         for x in i.get('sources') or []:
             if isinstance(x, dict): x.setdefault('img', ''); kid(x)
         if i.get('url'): PAGE.setdefault(i.get('image_src') or i.get('image') or '', i['url'])
+    # 라이브 분야별 RSS 기사도 대표 사진 보강 대상이다. Google News RSS는
+    # 기사 사진을 포함하지 않으므로 원문 링크를 풀어 OG 이미지를 찾아 WebP로 저장한다.
+    for rows in (D.get('sections') or {}).values():
+        for row in rows or []:
+            if isinstance(row, dict):
+                row.setdefault('img', '')
+                kid(row)
     for e in D.get('entities', []):
         if isinstance(e.get('wiki'), dict): refs.append((e['wiki'], 'thumb'))
     for t in D.get('trends', []) + G.get('issues', []) + G.get('trends', []):
@@ -177,7 +184,11 @@ if Image and os.path.isdir(MEDIA):
         if isinstance(o, dict) and o.get(k) == '' and not o.get(k + '_src') and str(o.get('url', '')).startswith('http'):
             NOIMG.setdefault('page:' + o['url'], []).append((o, k))
     OURL = {}; PDL = time.time() + int(os.environ.get('PAGE_SEC', '240'))
-    ptodo = [u for u in NOIMG if u not in M][:int(os.environ.get('PAGE_MAX', '300'))]
+    retry_before = (NOW - dt.timedelta(days=14)).strftime('%Y-%m-%d')
+    # 실패한 조회는 14일 뒤 다시 시도한다. 이전에는 M에 실패 기록이 생긴 순간
+    # u not in M 조건을 영구히 만족하지 못해 같은 URL을 다시 조회하지 않았다.
+    ptodo = [u for u in NOIMG if u not in M or
+             (not M[u].get('f') and not M[u].get('small') and M[u].get('used', '') < retry_before)][:int(os.environ.get('PAGE_MAX', '300'))]
     # 새 주소 + 예전 방식(640px 축소·크기 미기록) 백필
     todo = [u for u in urls if u not in M or (M[u].get('v') != MV and (M[u].get('f') or M[u].get('used', '') < DAY))][:int(os.environ.get('MEDIA_NEW_MAX', '100'))]
     def best(cands):
