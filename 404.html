@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="referrer" content="no-referrer">
+<title>NewsBoard</title>
+<script>
+  (() => {
+    const path = location.pathname;
+    const matchIssue = path.match(/\/issue\/([a-zA-Z0-9_\-]+)/);
+    if (matchIssue && matchIssue[1]) {
+      location.replace('/news/?issue=' + encodeURIComponent(matchIssue[1]));
+      return;
+    }
+    const matchPerson = path.match(/\/person\/([a-zA-Z0-9_\-]+)/);
+    if (matchPerson && matchPerson[1]) {
+      location.replace('/news/e/?k=' + encodeURIComponent(matchPerson[1]));
+      return;
+    }
+    location.replace('/news/');
+  })();
+</script>
+<meta http-equiv="refresh" content="1;url=/news/">
+</head>
+<body>
+<p style="font-family:sans-serif; padding:24px; color:#555;">페이지를 찾는 중입니다... <a href="/news/">홈으로 이동</a></p>
+</body>
+</html>

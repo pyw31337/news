@@ -449,3 +449,286 @@
     right: -23px; /* 16px gap + 7px next dot center */
   }
 }
+
+/* 4. Agenda Deck: Multi-Photo Mosaic Grid */
+.agenda-card-mosaic {
+  position: relative;
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 4px;
+  width: 100%;
+  aspect-ratio: 16/10;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--sunken);
+  margin-bottom: 12px;
+  border: 1px solid var(--line);
+  text-decoration: none;
+}
+.agenda-card-mosaic.count-1 {
+  grid-template-columns: 1fr;
+}
+.mosaic-main {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+.mosaic-main img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .25s ease;
+}
+.mosaic-sub {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  height: 100%;
+}
+.mosaic-sub-item {
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+  background: var(--sunken);
+}
+.mosaic-sub-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .25s ease;
+}
+.agenda-card:hover .mosaic-main img,
+.agenda-card:hover .mosaic-sub-item img {
+  transform: scale(1.04);
+}
+.mosaic-press-tag {
+  position: absolute;
+  bottom: 4px;
+  left: 4px;
+  font-size: 10px;
+  font-weight: 700;
+  color: #fff;
+  background: rgba(15, 23, 42, .75);
+  padding: 1px 5px;
+  border-radius: 3px;
+  backdrop-filter: blur(2px);
+  pointer-events: none;
+  max-width: 90%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.agenda-photo-badge {
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  font-size: 10px;
+  font-weight: 800;
+  color: #fff;
+  background: rgba(15, 23, 42, .85);
+  padding: 2px 7px;
+  border-radius: 10px;
+  backdrop-filter: blur(4px);
+  border: 1px solid rgba(255, 255, 255, .2);
+}
+
+/* 5. Lead Issue Photo Showcase Ribbon */
+.lead-photo-ribbon {
+  margin: 16px 0 22px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 14px 18px 18px;
+}
+.lead-photo-ribbon-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  font-size: 13px;
+  color: var(--ink);
+}
+.lead-photo-ribbon-head small {
+  font-size: 11px;
+  color: var(--muted);
+  font-weight: 600;
+}
+.lead-photo-scroll {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 12px;
+}
+@media(max-width:768px){
+  .lead-photo-scroll {
+    display: flex;
+    overflow-x: auto;
+    padding-bottom: 8px;
+    gap: 10px;
+    scroll-snap-type: x mandatory;
+  }
+  .lead-photo-card {
+    flex: 0 0 220px;
+    scroll-snap-align: start;
+  }
+}
+.lead-photo-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--sunken);
+  text-decoration: none;
+  transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+.lead-photo-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+  box-shadow: 0 6px 16px rgba(0,0,0,.06);
+}
+.lead-photo-card img {
+  width: 100%;
+  aspect-ratio: 16/10;
+  object-fit: cover;
+  transition: transform .25s ease;
+}
+.lead-photo-card:hover img {
+  transform: scale(1.03);
+}
+.lead-photo-caption {
+  padding: 8px 10px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink2);
+  line-height: 1.35;
+  background: var(--surface);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 6. Active Issue Selection Breadcrumb */
+.active-issue-banner {
+  background: #ebf5ff;
+  border: 1px solid #b9dcfe;
+  color: #175499;
+  border-radius: 10px;
+  padding: 10px 16px;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 600;
+}
+.active-issue-banner a {
+  background: #175499;
+  color: #fff;
+  padding: 4px 10px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-size: 11px;
+  font-weight: 700;
+  transition: background .15s ease;
+}
+.active-issue-banner a:hover {
+  background: #0f3c70;
+}
+
+/* 7. LETS Big Data Vault Telemetry Banner */
+.vault-telemetry-banner {
+  background: linear-gradient(135deg, #182236 0%, #0d1424 100%);
+  color: #f1f5f9;
+  border-radius: 12px;
+  padding: 14px 20px;
+  margin: 16px 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  box-shadow: 0 8px 24px rgba(10, 15, 30, .12);
+  border: 1px solid rgba(255, 255, 255, .08);
+}
+.vault-telemetry-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.vault-telemetry-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: rgba(56, 189, 248, .15);
+  color: #38bdf8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+}
+.vault-telemetry-title {
+  font-size: 13px;
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: -.02em;
+}
+.vault-telemetry-sub {
+  font-size: 11px;
+  color: #94a3b8;
+  margin-top: 2px;
+}
+.vault-telemetry-stats {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+.vault-stat-item {
+  display: flex;
+  flex-direction: column;
+  text-align: right;
+}
+.vault-stat-item b {
+  font-size: 14px;
+  color: #38bdf8;
+  font-weight: 850;
+  font-feature-settings: "tnum";
+}
+.vault-stat-item small {
+  font-size: 10px;
+  color: #cbd5e1;
+}
+.vault-telemetry-actions {
+  display: flex;
+  gap: 8px;
+}
+.vault-telemetry-actions a {
+  background: rgba(255, 255, 255, .12);
+  color: #fff;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: all .15s ease;
+}
+.vault-telemetry-actions a:hover {
+  background: #38bdf8;
+  color: #0d1424;
+}
+@media(max-width:768px){
+  .vault-telemetry-stats {
+    width: 100%;
+    justify-content: space-between;
+    border-top: 1px solid rgba(255, 255, 255, .1);
+    padding-top: 10px;
+  }
+  .vault-stat-item {
+    text-align: left;
+  }
+  .vault-telemetry-actions {
+    width: 100%;
+  }
+}
+

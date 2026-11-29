@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="referrer" content="no-referrer">
+<title>NewsBoard · 이슈 심층 분석</title>
+<script>
+  (() => {
+    const params = new URLSearchParams(location.search);
+    const id = params.get('id') || params.get('issue');
+    const pathParts = location.pathname.split('/').filter(Boolean);
+    const lastPart = pathParts[pathParts.length - 1];
+    const targetId = id || (lastPart && lastPart !== 'issue' && lastPart !== 'index.html' ? lastPart : '');
+    const dest = targetId ? ('../?issue=' + encodeURIComponent(targetId)) : '../';
+    location.replace(dest);
+  })();
+</script>
+<meta http-equiv="refresh" content="0;url=../">
+</head>
+<body>
+<p style="font-family:sans-serif; padding:24px; color:#555;">이슈 페이지로 연결 중입니다... <a href="../">이동하지 않으면 여기를 누르세요.</a></p>
+</body>
+</html>
