@@ -53,8 +53,30 @@ fi
 queue_status(){
   { printf 'checked_at=%s\n' "$(date '+%Y-%m-%dT%H:%M:%S%z')"; printf 'head=%s\n' "$(git -C data rev-parse --short HEAD 2>/dev/null || true)"; printf 'pending_commits:\n'; git -C data log --oneline origin/data..HEAD 2>/dev/null || true; } > "$B/upload-queue/data.status"
 }
+# elite_network.json의 비공개 등급(의원 가족 재산·고지거부, 사건·조직, 큐레이션 가족)은
+# 렛츠피플 비공개 API로만 보낸다. 업로드가 확인되면 로컬 파일을 공개본으로 바꾸고,
+# 실패하면 이번 업로드에서 이 파일만 빼서 원본이 공개 data 브랜치로 나가지 않게 한다.
+export PEOPLE_PRIVATE_API="${PEOPLE_PRIVATE_API:-https://lets-people-private.pyw31337.workers.dev}"
+if [ -z "${PEOPLE_INGEST_KEY:-}" ] && [ -r "$HOME/.lets-people-ingest-key" ]; then
+  PEOPLE_INGEST_KEY="$(tr -d '[:space:]' < "$HOME/.lets-people-ingest-key")"; export PEOPLE_INGEST_KEY
+fi
+private_split(){
+  [ -f data/elite_network.json ] || return 0
+  PYS="${PY:-$B/venv/bin/python}"; [ -x "$PYS" ] || PYS=python3
+  if [ -n "${PEOPLE_INGEST_KEY:-}" ] && run_bounded 180 "$PYS" scripts/people/elite_split.py split data/elite_network.json; then
+    "$PYS" -c "import json,sys;d=json.load(open('data/elite_network.json'));sys.exit(1 if d.get('crime_underworld') or d.get('curated_families') or any(isinstance(v,dict) and v.get('families') for v in (d.get('assembly_families') or {}).values()) else 0)" && return 0
+  fi
+  echo "elite_network 비공개 등급 분리 실패: 이번 업로드에서 제외(로컬 원본은 보존)"
+  return 1
+}
 sync_data(){
+  private_split; split_ok=$?
   git -C data add -A
+  if [ "$split_ok" -ne 0 ]; then
+    git -C data reset -q -- elite_network.json 2>/dev/null || true
+    # 이전 로컬 커밋에 원본이 들어 있어도 올라가는 트리에는 원격(공개본)을 쓴다.
+    git -C data cat-file -e origin/data:elite_network.json 2>/dev/null && git -C data update-index --add --cacheinfo "100644,$(git -C data rev-parse origin/data:elite_network.json),elite_network.json"
+  fi
   git -C data diff --cached --quiet || git -C data -c user.name="newsboard-$(hostname -s)" -c user.email=local@users.noreply.github.com commit -qm "local data: $(date '+%Y-%m-%d %H:%M') KST"
   bounded_fetch origin data data || { echo "원격 확인 실패: 로컬 큐에 보존"; queue_status; return 1; }
   if ! git -C data merge-base --is-ancestor origin/data HEAD; then
