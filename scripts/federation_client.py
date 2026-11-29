@@ -29,9 +29,10 @@ ENDPOINTS = {
         "remote": "https://pyw31337.github.io/asset/data/all_dimensions_dossier.json",
         "local": os.path.join(DEVELOPER_ROOT, "asset", "data", "all_dimensions_dossier.json")
     },
+    # 렛츠피플 공개 등급 피드(계약 people.public.v1). 비공개 등급은 들어 있지 않다.
     "people": {
-        "remote": "https://pyw31337.github.io/people/data/aging_photos_index.json",
-        "local": os.path.join(DEVELOPER_ROOT, "people", "data", "aging_photos_index.json")
+        "remote": "https://pyw31337.github.io/people/data/feed/people.public.v1.json",
+        "local": os.path.join(DEVELOPER_ROOT, "people", "_site", "data", "feed", "people.public.v1.json")
     }
 }
 
@@ -90,6 +91,18 @@ class FederatedDataMeshClient:
             return None
         return data.get("companies", {}).get(stock_code)
 
+    @classmethod
+    def get_people_person(cls, qid):
+        """렛츠피플 공개 프로필 조회 (URN: urn:people:wd:{qid}, 계약 people.public.v1)"""
+        data = cls._fetch_ledger("people")
+        if not data or data.get("contract") != "people.public.v1":
+            return None
+        key = str(qid or "").replace("wd:", "").replace("wd-", "")
+        for p in data.get("people", []):
+            if p.get("qid") == key:
+                return p
+        return None
+
 def main():
     print("=== 뉴스보드 마이크로서비스 연합 데이터 브리지 테스트 ===")
     client = FederatedDataMeshClient()
@@ -114,6 +127,13 @@ def main():
         print(f"✔ [렛츠에셋 연동 성공] {corp.get('corp_name')} -> 감사의견 {corp.get('audit_opinion', {}).get('opinion')} / 회장 {corp.get('executives', {}).get('key_leaders', [{}])[0].get('name')}")
     else:
         print("✘ [렛츠에셋 연동 실패]")
+
+    # 4. 렛츠피플 연동 테스트
+    person = client.get_people_person("Q7186")
+    if person:
+        print(f"✔ [렛츠피플 연동 성공] {person.get('name')} -> {person.get('description', '')[:40]}")
+    else:
+        print("✘ [렛츠피플 연동 실패]")
 
 if __name__ == '__main__':
     main()
