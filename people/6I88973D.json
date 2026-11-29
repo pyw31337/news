@@ -50,12 +50,12 @@
   {
    "name": "열린국회정보 국회의원 정보통합 API(ALLNAMEMBER)",
    "url": "https://open.assembly.go.kr/portal/data/service/selectAPIServicePage.do/OOWY4R001216HX11439",
-   "fetched": "2026-11-29"
+   "fetched": "2026-11-30"
   },
   {
    "name": "열린국회정보 국회의원 인적사항(nwvrqwxyaytdsfvhu)",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-11-29"
+   "fetched": "2026-11-30"
   }
  ],
  "bills": {
@@ -455,7 +455,7 @@
   "source": {
    "name": "열린국회정보 국회의원 발의법률안 API",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-11-29"
+   "fetched": "2026-11-30"
   }
  },
  "news": [
@@ -521,6 +521,15 @@
    "img": "",
    "via": "구글 뉴스 검색",
    "linked": "2026-11-11"
+  },
+  {
+   "date": "2026-10-22",
+   "title": "'소방 쭉쭉 발언' 민주 부승찬, 국회 운영위원 사임",
+   "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9ISU9zMFBhcU9DWS1fT3ZSUG9QWjRUVDNEajhmRFNiUU5WNEN5VXJTX1hhcHJBXzVTZzM2OUVOcUlSWFRpX0tSVXh3VzFvYVlXcWNEZjlHWEwtTjhyMmc?oc=5",
+   "press": "YTN",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2026-11-30"
   },
   {
    "date": "2026-10-21",
@@ -957,7 +966,7 @@
  ],
  "incidents": {
   "method": "자동 분류(기사 제목 키워드) — 사실 확인 전 단계 포함, 유무죄를 뜻하지 않음",
-  "updated": "2026-11-27",
+  "updated": "2026-11-30",
   "items": [
    {
     "date": "2025-09-22",
@@ -977,11 +986,11 @@
  },
  "media": {
   "method": "통계(연결된 기사 헤드라인 단어 빈도)",
-  "updated": "2026-11-27",
+  "updated": "2026-11-30",
   "top_words": [
    [
     "민주",
-    38
+    39
    ],
    [
     "추미애",
@@ -989,7 +998,7 @@
    ],
    [
     "소방",
-    16
+    17
    ],
    [
     "경고",
@@ -997,15 +1006,15 @@
    ],
    [
     "발언",
-    10
+    11
+   ],
+   [
+    "쭉쭉",
+    9
    ],
    [
     "재정",
     9
-   ],
-   [
-    "쭉쭉",
-    8
    ],
    [
     "논란",
@@ -1020,6 +1029,10 @@
     6
    ],
    [
+    "사임",
+    5
+   ],
+   [
     "소방재정",
     5
    ],
@@ -1032,7 +1045,7 @@
     5
    ],
    [
-    "사임",
+    "운영위원",
     4
    ],
    [
@@ -1045,10 +1058,6 @@
    ],
    [
     "용인병",
-    3
-   ],
-   [
-    "운영위원",
     3
    ],
    [
@@ -1236,7 +1245,7 @@
    "2026-04": 1,
    "2026-05": 1,
    "2026-06": 1,
-   "2026-10": 35
+   "2026-10": 36
   },
   "presses": [
    [
@@ -1245,7 +1254,7 @@
    ],
    [
     "YTN",
-    4
+    5
    ],
    [
     "연합뉴스TV",

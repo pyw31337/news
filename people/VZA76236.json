@@ -56,12 +56,12 @@
   {
    "name": "열린국회정보 국회의원 정보통합 API(ALLNAMEMBER)",
    "url": "https://open.assembly.go.kr/portal/data/service/selectAPIServicePage.do/OOWY4R001216HX11439",
-   "fetched": "2026-11-29"
+   "fetched": "2026-11-30"
   },
   {
    "name": "열린국회정보 국회의원 인적사항(nwvrqwxyaytdsfvhu)",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-11-29"
+   "fetched": "2026-11-30"
   }
  ],
  "bills": {
@@ -449,7 +449,7 @@
   "source": {
    "name": "열린국회정보 국회의원 발의법률안 API",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-11-29"
+   "fetched": "2026-11-30"
   }
  },
  "news": [
@@ -851,6 +851,15 @@
    "linked": "2026-11-27"
   },
   {
+   "date": "2025-02-03",
+   "title": "민주 박선원, 트럼프 미 대통령 노벨평화상 후보 추천",
+   "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBiODlHalZaY0RoOTlCNjZpTlpSOUt5RFF2VGJnMVpBLTBPaHNzZy1Gb2xzXzRPaE1sYTlIWlZiNW9sc0xldHFwZ3I1ZVR3eGpydnVNbDVWTkxnYkh2LWExeGh3Y1pMZThxT0E?oc=5",
+   "press": "news.sbs.co.kr",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2026-11-30"
+  },
+  {
    "date": "2025-01-22",
    "title": "민주당 박선원 의원이 매일 방검복을 입는 이유",
    "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5NTnd3RHlOSExoRmxyYVF0cWpyeGF1Y21mc0ltaGxjakdXVmRGSVkzYm9QSWhieU53MHZ4b2MxSmlFZldyUHhBZkxOS3k1VmpROGdUX3hCQWtINmcyMWV4MjRRNnRDZEY1TmtnQy1jYUk?oc=5",
@@ -1033,7 +1042,7 @@
  ],
  "incidents": {
   "method": "자동 분류(기사 제목 키워드) — 사실 확인 전 단계 포함, 유무죄를 뜻하지 않음",
-  "updated": "2026-11-29",
+  "updated": "2026-11-30",
   "items": [
    {
     "date": "2026-10-09",
@@ -1088,11 +1097,11 @@
  },
  "media": {
   "method": "통계(연결된 기사 헤드라인 단어 빈도)",
-  "updated": "2026-11-29",
+  "updated": "2026-11-30",
   "top_words": [
    [
     "민주",
-    42
+    43
    ],
    [
     "최고위원",
@@ -1100,10 +1109,14 @@
    ],
    [
     "트럼프",
-    8
+    9
    ],
    [
     "출마",
+    7
+   ],
+   [
+    "추천",
     7
    ],
    [
@@ -1111,7 +1124,7 @@
     6
    ],
    [
-    "추천",
+    "노벨평화상",
     6
    ],
    [
@@ -1132,10 +1145,6 @@
    ],
    [
     "총선",
-    5
-   ],
-   [
-    "노벨평화상",
     5
    ],
    [
@@ -1454,7 +1463,7 @@
    "2024-07": 1,
    "2024-12": 9,
    "2025-01": 3,
-   "2025-02": 10,
+   "2025-02": 11,
    "2025-03": 1,
    "2025-04": 2,
    "2025-07": 1,

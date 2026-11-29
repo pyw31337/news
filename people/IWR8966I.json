@@ -62,12 +62,12 @@
   {
    "name": "열린국회정보 국회의원 정보통합 API(ALLNAMEMBER)",
    "url": "https://open.assembly.go.kr/portal/data/service/selectAPIServicePage.do/OOWY4R001216HX11439",
-   "fetched": "2026-11-29"
+   "fetched": "2026-11-30"
   },
   {
    "name": "열린국회정보 국회의원 인적사항(nwvrqwxyaytdsfvhu)",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-11-29"
+   "fetched": "2026-11-30"
   }
  ],
  "bills": {
@@ -477,7 +477,7 @@
   "source": {
    "name": "열린국회정보 국회의원 발의법률안 API",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-11-29"
+   "fetched": "2026-11-30"
   }
  },
  "news": [
@@ -810,6 +810,15 @@
    "linked": "2026-11-04"
   },
   {
+   "date": "2026-05-10",
+   "title": "박균택 \"국힘, 5·18 헌법 명시 '화들짝'...'전두환·尹 내란 독재 DNA' 어디 안 가, 이해불가\"[여의도 진검승부]",
+   "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE1JR040SzF4TVhpcVlZN2VKUHpCTzd4R0xzbXE4clJ1akV0Wi14X2c4VlpYcXFOWFN5LXI4UW5tM251S0ZGTnFDZFdQTzlKQ2Y0eHVWTXdhMTVnUW9oMmRLN24xTEprdjdPOGk4eVNCYVd4a0ExZW93WFBn?oc=5",
+   "press": "KBC광주방송",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2026-11-30"
+  },
+  {
    "date": "2026-05-08",
    "title": "박균택 의원, 지선 선대위 2상황실장 맡아...민주 원내부대표 재임명도",
    "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5Yc2NLb2l6cTVkWVpmZDJTWEhsS0lQWGpJQUZzS3hET2w0MU9IUlFRZWFqdm03UW1MR0RpZVhtSHNsM0RndnFKYlZxRlYtZWNPel9QV0NnV1JtWDVu?oc=5",
@@ -1037,7 +1046,7 @@
  ],
  "incidents": {
   "method": "자동 분류(기사 제목 키워드) — 사실 확인 전 단계 포함, 유무죄를 뜻하지 않음",
-  "updated": "2026-11-29",
+  "updated": "2026-11-30",
   "items": [
    {
     "date": "2026-10-23",
@@ -1071,7 +1080,7 @@
  },
  "media": {
   "method": "통계(연결된 기사 헤드라인 단어 빈도)",
-  "updated": "2026-11-29",
+  "updated": "2026-11-30",
   "top_words": [
    [
     "민주",
@@ -1280,6 +1289,12 @@
     "press": "Daum"
    },
    {
+    "date": "2026-05-10",
+    "quote": "국힘, 5·18 헌법 명시 '화들짝'...'전두환·尹 내란 독재 DNA' 어디 안 가, 이해불가",
+    "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE1JR040SzF4TVhpcVlZN2VKUHpCTzd4R0xzbXE4clJ1akV0Wi14X2c4VlpYcXFOWFN5LXI4UW5tM251S0ZGTnFDZFdQTzlKQ2Y0eHVWTXdhMTVnUW9oMmRLN24xTEprdjdPOGk4eVNCYVd4a0ExZW93WFBn?oc=5",
+    "press": "KBC광주방송"
+   },
+   {
     "date": "2026-03-12",
     "quote": "공취거래설 황당하고 어림도 없는 소리…근거 밝혀야",
     "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9wMmxTbEhRN3ZFWklhU2QzWC00dTFMSTdvRnN0TzFFRVJpSmRRZzNxSHhMWi1HV3RVYmY5eFpia0cza3VCMW44RC1ZLWxzYXFxZ3h3emY1SVYxdw?oc=5",
@@ -1408,7 +1423,7 @@
    "2026-01": 1,
    "2026-02": 1,
    "2026-03": 1,
-   "2026-05": 5,
+   "2026-05": 6,
    "2026-06": 1,
    "2026-07": 3,
    "2026-08": 1,
@@ -1442,6 +1457,10 @@
     2
    ],
    [
+    "KBC광주방송",
+    2
+   ],
+   [
     "YTN",
     2
    ],
@@ -1451,10 +1470,6 @@
    ],
    [
     "뉴스핌",
-    2
-   ],
-   [
-    "뉴시스",
     2
    ]
   ]

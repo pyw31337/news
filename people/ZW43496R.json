@@ -56,12 +56,12 @@
   {
    "name": "열린국회정보 국회의원 정보통합 API(ALLNAMEMBER)",
    "url": "https://open.assembly.go.kr/portal/data/service/selectAPIServicePage.do/OOWY4R001216HX11439",
-   "fetched": "2026-11-29"
+   "fetched": "2026-11-30"
   },
   {
    "name": "열린국회정보 국회의원 인적사항(nwvrqwxyaytdsfvhu)",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-11-29"
+   "fetched": "2026-11-30"
   }
  ],
  "bills": {
@@ -472,7 +472,7 @@
   "source": {
    "name": "열린국회정보 국회의원 발의법률안 API",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-11-29"
+   "fetched": "2026-11-30"
   }
  },
  "news": [
@@ -648,6 +648,24 @@
    "linked": "2026-10-31"
   },
   {
+   "date": "2026-01-30",
+   "title": "민주 박홍배, 한국열에너지공사 설립 법안 발의",
+   "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1wWHEya0hEMmV5bmx1dnpKQlRlMEs0bFF6b1NEcUxSbVF0VVJuLS1tZktDSzkwWXozdWo0RUxyX2F6Vnl1Mk1iUlhwRkV3UkdhRGNKWWdVekzSAVRBVV95cUxQcEhlNTBkUGE1RnJrdW9YZ0ZFZTluZVp0d01aemRFWEt6MGxHVEhXdlZCSXJzUnZVUFBKMG5XVFg5cFc3aXdmUUM4dHl1UnpTZWMzX0o?oc=5",
+   "press": "세계일보",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2026-11-30"
+  },
+  {
+   "date": "2026-01-26",
+   "title": "민주 박홍배, ‘산업안전R&D법’ 발의…“노동부 소속 산업안전과학원 설치”",
+   "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1INWdtRVgyWHhrNHh5TnIzMEZGNk1Ycjl0UjRTR2RiTU1sMTVLNjVHaEFFUGhFamF5amszNWpwbkFHLU82OGc3cWxUdENZN0hkanRVRktVclrSAVRBVV95cUxQRHRnaU9hSmhiY250NHFDelZYOXlUWlJwODhnYnBNMVcwM3ZvZzZlZGxiNEtkQTRrcnpESVNrVUZnYVNrYzZELUc2M1hUWEY1a0k4djE?oc=5",
+   "press": "세계일보",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2026-11-30"
+  },
+  {
    "date": "2025-12-25",
    "title": "박홍배 의원, 미래 노동의 길을 묻다 ‘노동교육 필요성 진단과 실효 방안 논의’ 국회 토론회 개최",
    "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE4wZ2pyel9IYzR1OHVaTnhHMGhCeEpicWRVY1JvN3B4WXdQY3haNWN0NGlhMDBPUi1WRlR0WDVvXzd5dmItR3hobGtmdDBiUzJ5Vm1EbEdFMm1HenM3Q2c?oc=5",
@@ -664,6 +682,15 @@
    "img": "",
    "via": "구글 뉴스 검색",
    "linked": "2026-10-31"
+  },
+  {
+   "date": "2024-12-06",
+   "title": "민주 박홍배 “국민의힘, 탄핵 가결 위해 양심에 따라 표결해야”",
+   "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5lWnh0Yk9wWk85c0M4YkhDWkwxdmMxaGgzZW5mdkltSTNjWmljWERxLVBGeUtMM3FSNFVkZVdHbVBIWnRGS0VOMmlNRE42TGtfcjI1VE00YmPSAVRBVV95cUxPdE9tMkVOTnNhZVBsbHZUQ2JHdmFuRW9PbGJrN3ZmS2QtZVUtLXFDdGRTbkh2S2xIUVNyNDhGU2NWeDUzNzVoYVRodnRSWm0tUnk2bDM?oc=5",
+   "press": "세계일보",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2026-11-30"
   },
   {
    "date": "2024-11-06",
@@ -731,16 +758,16 @@
  ],
  "incidents": {
   "method": "자동 분류(기사 제목 키워드) — 사실 확인 전 단계 포함, 유무죄를 뜻하지 않음",
-  "updated": "2026-11-27",
+  "updated": "2026-11-30",
   "items": []
  },
  "media": {
   "method": "통계(연결된 기사 헤드라인 단어 빈도)",
-  "updated": "2026-11-27",
+  "updated": "2026-11-30",
   "top_words": [
    [
     "민주",
-    10
+    13
    ],
    [
     "부산",
@@ -777,6 +804,14 @@
    [
     "규제",
     3
+   ],
+   [
+    "발의",
+    3
+   ],
+   [
+    "설립",
+    2
    ],
    [
     "후보",
@@ -839,23 +874,15 @@
     2
    ],
    [
+    "법안",
+    2
+   ],
+   [
     "동남권투자공사",
     1
    ],
    [
-    "설립",
-    1
-   ],
-   [
     "입법",
-    1
-   ],
-   [
-    "금융지주",
-    1
-   ],
-   [
-    "지배구조",
     1
    ]
   ],
@@ -933,10 +960,22 @@
     "press": "문화일보"
    },
    {
+    "date": "2026-01-26",
+    "quote": "노동부 소속 산업안전과학원 설치",
+    "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1INWdtRVgyWHhrNHh5TnIzMEZGNk1Ycjl0UjRTR2RiTU1sMTVLNjVHaEFFUGhFamF5amszNWpwbkFHLU82OGc3cWxUdENZN0hkanRVRktVclrSAVRBVV95cUxQRHRnaU9hSmhiY250NHFDelZYOXlUWlJwODhnYnBNMVcwM3ZvZzZlZGxiNEtkQTRrcnpESVNrVUZnYVNrYzZELUc2M1hUWEY1a0k4djE?oc=5",
+    "press": "세계일보"
+   },
+   {
     "date": "2025-09-21",
     "quote": "공기업 알박기 논란 피하려면 전문성 최우선해야",
     "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBRZW1VbXlWQ2ZGZmttYTYyUTBrQUdhUzVyalRBQ0RxS2M4UDdWTEFlNGdyMklIYWZLVW01RDF0LTM2cDl1ekd5eU1rTjBIS1QzXzhoVmx5dGNhM0FqNzB4aXZxNTdZUVgzVmc?oc=5",
     "press": "주간조선"
+   },
+   {
+    "date": "2024-12-06",
+    "quote": "국민의힘, 탄핵 가결 위해 양심에 따라 표결해야",
+    "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5lWnh0Yk9wWk85c0M4YkhDWkwxdmMxaGgzZW5mdkltSTNjWmljWERxLVBGeUtMM3FSNFVkZVdHbVBIWnRGS0VOMmlNRE42TGtfcjI1VE00YmPSAVRBVV95cUxPdE9tMkVOTnNhZVBsbHZUQ2JHdmFuRW9PbGJrN3ZmS2QtZVUtLXFDdGRTbkh2S2xIUVNyNDhGU2NWeDUzNzVoYVRodnRSWm0tUnk2bDM?oc=5",
+    "press": "세계일보"
    },
    {
     "date": "2024-11-06",
@@ -970,8 +1009,10 @@
    "2024-06": 2,
    "2024-08": 1,
    "2024-11": 1,
+   "2024-12": 1,
    "2025-09": 1,
    "2025-12": 1,
+   "2026-01": 2,
    "2026-05": 2,
    "2026-06": 5,
    "2026-07": 2,
@@ -986,6 +1027,10 @@
    ],
    [
     "문화일보",
+    3
+   ],
+   [
+    "세계일보",
     3
    ],
    [
@@ -1014,10 +1059,6 @@
    ],
    [
     "안전정보",
-    1
-   ],
-   [
-    "네이트",
     1
    ]
   ]

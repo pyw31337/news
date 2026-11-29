@@ -68,12 +68,12 @@
   {
    "name": "열린국회정보 국회의원 정보통합 API(ALLNAMEMBER)",
    "url": "https://open.assembly.go.kr/portal/data/service/selectAPIServicePage.do/OOWY4R001216HX11439",
-   "fetched": "2026-11-29"
+   "fetched": "2026-11-30"
   },
   {
    "name": "열린국회정보 국회의원 인적사항(nwvrqwxyaytdsfvhu)",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-11-29"
+   "fetched": "2026-11-30"
   }
  ],
  "bills": {
@@ -482,7 +482,7 @@
   "source": {
    "name": "열린국회정보 국회의원 발의법률안 API",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-11-29"
+   "fetched": "2026-11-30"
   }
  },
  "news": [
@@ -658,6 +658,24 @@
    "linked": "2026-11-04"
   },
   {
+   "date": "2026-01-23",
+   "title": "민주 복기왕 의원 \"모범운전자 국가 보상 책임 강화\"",
+   "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9rRFpLTWZIZmhYeTNvOVljTFcyVzc3Q0xtVjV4emJHVFc2SzBtRVI5N3AweU8tUVpNdUx2NHpnc0dvR2JZeVE5TEctWmZkZ0U3cWJqWW9pV3lndUt5a1lSZ0RMMGVTS256aUJYYg?oc=5",
+   "press": "충청뉴스",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2026-11-30"
+  },
+  {
+   "date": "2025-12-03",
+   "title": "\"마음 든든하게 먹어라\"…복기왕 \"지금도 울컥\"",
+   "url": "https://news.google.com/rss/articles/CBMickFVX3lxTFBkYnV3cmtzNGJyU3AwVElYcUw2XzJlc1ZYeDkxdjV4T1F3emVlR0pvNGFCaG9nWVhDLU5yTkJEdDZzQ1NMQW5GVzF1Mkp5UU5uQkQ3dmVUbldiWFRsU0RnSWM4VXo4Y0U5WTNGeVg5eS1aUQ?oc=5",
+   "press": "굿모닝충청",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2026-11-30"
+  },
+  {
    "date": "2025-11-21",
    "title": "민주 복기왕 의원 \"GTX-C 온양온천역 연장\" 추진",
    "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE4teHRDeUhVSXJzLWpkRlh0aExVeHBsSXBTbXN4bEhPanJPWllUaG0xbkg2SVFoLVA5MDNHNU9zdFBQNWoxelg3WVU1OUJBQUs2aHhybFQxZ1JQOXRyMWpjTzJQR1pmTU53UmpTVQ?oc=5",
@@ -822,7 +840,7 @@
  ],
  "incidents": {
   "method": "자동 분류(기사 제목 키워드) — 사실 확인 전 단계 포함, 유무죄를 뜻하지 않음",
-  "updated": "2026-11-27",
+  "updated": "2026-11-30",
   "items": [
    {
     "date": "2026-10-28",
@@ -835,11 +853,11 @@
  },
  "media": {
   "method": "통계(연결된 기사 헤드라인 단어 빈도)",
-  "updated": "2026-11-27",
+  "updated": "2026-11-30",
   "top_words": [
    [
     "민주",
-    13
+    14
    ],
    [
     "논란",
@@ -1002,6 +1020,18 @@
     "press": "굿모닝충청"
    },
    {
+    "date": "2026-01-23",
+    "quote": "모범운전자 국가 보상 책임 강화",
+    "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9rRFpLTWZIZmhYeTNvOVljTFcyVzc3Q0xtVjV4emJHVFc2SzBtRVI5N3AweU8tUVpNdUx2NHpnc0dvR2JZeVE5TEctWmZkZ0U3cWJqWW9pV3lndUt5a1lSZ0RMMGVTS256aUJYYg?oc=5",
+    "press": "충청뉴스"
+   },
+   {
+    "date": "2025-12-03",
+    "quote": "지금도 울컥",
+    "url": "https://news.google.com/rss/articles/CBMickFVX3lxTFBkYnV3cmtzNGJyU3AwVElYcUw2XzJlc1ZYeDkxdjV4T1F3emVlR0pvNGFCaG9nWVhDLU5yTkJEdDZzQ1NMQW5GVzF1Mkp5UU5uQkQ3dmVUbldiWFRsU0RnSWM4VXo4Y0U5WTNGeVg5eS1aUQ?oc=5",
+    "press": "굿모닝충청"
+   },
+   {
     "date": "2025-11-21",
     "quote": "GTX-C 온양온천역 연장",
     "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE4teHRDeUhVSXJzLWpkRlh0aExVeHBsSXBTbXN4bEhPanJPWllUaG0xbkg2SVFoLVA5MDNHNU9zdFBQNWoxelg3WVU1OUJBQUs2aHhybFQxZ1JQOXRyMWpjTzJQR1pmTU53UmpTVQ?oc=5",
@@ -1078,6 +1108,8 @@
    "2025-09": 1,
    "2025-10": 8,
    "2025-11": 1,
+   "2025-12": 1,
+   "2026-01": 1,
    "2026-02": 1,
    "2026-03": 4,
    "2026-04": 1,
@@ -1089,11 +1121,11 @@
   "presses": [
    [
     "충청뉴스",
-    9
+    10
    ],
    [
     "굿모닝충청",
-    6
+    7
    ],
    [
     "뉴스핌",

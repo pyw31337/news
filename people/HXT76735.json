@@ -67,12 +67,12 @@
   {
    "name": "열린국회정보 국회의원 정보통합 API(ALLNAMEMBER)",
    "url": "https://open.assembly.go.kr/portal/data/service/selectAPIServicePage.do/OOWY4R001216HX11439",
-   "fetched": "2026-11-29"
+   "fetched": "2026-11-30"
   },
   {
    "name": "열린국회정보 국회의원 인적사항(nwvrqwxyaytdsfvhu)",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-11-29"
+   "fetched": "2026-11-30"
   }
  ],
  "bills": {
@@ -482,10 +482,19 @@
   "source": {
    "name": "열린국회정보 국회의원 발의법률안 API",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-11-29"
+   "fetched": "2026-11-30"
   }
  },
  "news": [
+  {
+   "date": "2026-11-27",
+   "title": "박상혁 의원, ‘한국형 베어허그법’ 발의…공개매수 투명성 강화",
+   "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPR2I5TU4xd3pWM2pVQk5oVzY3U2NvclR3SUI5T3Y5VS1ueV9hOU80bEdNSU9jcFg4NWlqb24tTkxGei1Ycm1xcUFZM1FqcjJTSkNabjRkTnRGcXZkN1h1aF9IZmFsYndaNVhxM1VQSktGamoxd0RKUmNXSkxMMTVqQ0ZGV3pCV0lYejlzYU1R?oc=5",
+   "press": "NKBS뉴스통신사",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2026-11-30"
+  },
   {
    "date": "2026-10-29",
    "title": "윤석열 ‘주 69시간’ 추진 때 “재벌 퍼주기” 비판했던 이재명·박상혁 말말말",
@@ -775,11 +784,20 @@
    "img": "",
    "via": "구글 뉴스 검색",
    "linked": "2026-10-29"
+  },
+  {
+   "date": "2020-12-03",
+   "title": "김주영·박상혁 의원, 김포시 철책제거 및 군사보호구역 해제요청",
+   "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1ud3oyeGZCRTYxaTNvX3dJM0JPNUNiSmVXczNzTVhKb0NES2NmQUd0Sy1USzhyWHc2Z0J5cU9LRDBvZVlIdXRad01mNlAtZDB1cTJNeEI4RUMxVkRWTGxhTWRCckZfdw?oc=5",
+   "press": "씨티 21",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2026-11-30"
   }
  ],
  "incidents": {
   "method": "자동 분류(기사 제목 키워드) — 사실 확인 전 단계 포함, 유무죄를 뜻하지 않음",
-  "updated": "2026-11-27",
+  "updated": "2026-11-30",
   "items": [
    {
     "date": "2022-06-14",
@@ -792,7 +810,7 @@
  },
  "media": {
   "method": "통계(연결된 기사 헤드라인 단어 빈도)",
-  "updated": "2026-11-27",
+  "updated": "2026-11-30",
   "top_words": [
    [
     "민주",
@@ -800,7 +818,7 @@
    ],
    [
     "발의",
-    7
+    8
    ],
    [
     "민주당",
@@ -895,6 +913,10 @@
     2
    ],
    [
+    "김주영",
+    2
+   ],
+   [
     "김포을",
     2
    ],
@@ -908,10 +930,6 @@
    ],
    [
     "종로",
-    2
-   ],
-   [
-    "김도균",
     2
    ]
   ],
@@ -972,6 +990,7 @@
    }
   ],
   "by_month": {
+   "2020-12": 1,
    "2022-06": 1,
    "2023-05": 1,
    "2024-02": 3,
@@ -985,7 +1004,8 @@
    "2026-04": 1,
    "2026-05": 2,
    "2026-07": 4,
-   "2026-10": 11
+   "2026-10": 11,
+   "2026-11": 1
   },
   "presses": [
    [
@@ -999,6 +1019,10 @@
    [
     "조선일보",
     2
+   ],
+   [
+    "NKBS뉴스통신사",
+    1
    ],
    [
     "한겨레",
@@ -1022,10 +1046,6 @@
    ],
    [
     "노동과세계",
-    1
-   ],
-   [
-    "KBC광주방송",
     1
    ]
   ]

@@ -33,7 +33,7 @@
   {
    "name": "열린국회정보 국회의원 정보통합 API(ALLNAMEMBER)",
    "url": "https://open.assembly.go.kr/portal/data/service/selectAPIServicePage.do/OOWY4R001216HX11439",
-   "fetched": "2026-11-29"
+   "fetched": "2026-11-30"
   }
  ],
  "bills": {
@@ -360,6 +360,16 @@
  },
  "news": [
   {
+   "date": "2026-11-30",
+   "title": "이 대통령 \"김정은 방중 가능성 있지만 확정 아냐...전월세 대책 준비 중\"",
+   "url": "https://n.news.naver.com/article/052/0002439740",
+   "press": "YTN",
+   "img": "https://imgnews.pstatic.net/image/052/2026/11/29/202611292156314486_t_20261129215827925.jpg?type=w800",
+   "via": "NewsBoard 수집",
+   "issue": "ide25b41a",
+   "linked": "2026-11-30"
+  },
+  {
    "date": "2026-10-23",
    "title": "국정원, SNS 확산 ‘김정은 사망설‘ 일축…국회 정보위에 “허위 정보“ 보고",
    "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5ycHkzSFBJT29Bc3RBX0pFTTZRR0kzYjRJakNwNkJZUUhoSnozU1RTcU5SZ1NCdzVJTjhSelptTWU4OV9XY1huc1MzRU4wRDBOblJOYTJrbGNMcDg?oc=5",
@@ -442,12 +452,12 @@
  ],
  "incidents": {
   "method": "자동 분류(기사 제목 키워드) — 사실 확인 전 단계 포함, 유무죄를 뜻하지 않음",
-  "updated": "2026-11-29",
+  "updated": "2026-11-30",
   "items": []
  },
  "media": {
   "method": "통계(연결된 기사 헤드라인 단어 빈도)",
-  "updated": "2026-11-29",
+  "updated": "2026-11-30",
   "top_words": [
    [
     "보고",
@@ -470,8 +480,44 @@
     4
    ],
    [
+    "대통령",
+    2
+   ],
+   [
     "사망설은",
     2
+   ],
+   [
+    "방중",
+    1
+   ],
+   [
+    "가능성",
+    1
+   ],
+   [
+    "있지만",
+    1
+   ],
+   [
+    "확정",
+    1
+   ],
+   [
+    "아냐",
+    1
+   ],
+   [
+    "전월세",
+    1
+   ],
+   [
+    "대책",
+    1
+   ],
+   [
+    "준비",
+    1
    ],
    [
     "SNS",
@@ -518,10 +564,6 @@
     1
    ],
    [
-    "대통령",
-    1
-   ],
-   [
     "눈치보기",
     1
    ],
@@ -536,14 +578,6 @@
    [
     "프로젝트",
     1
-   ],
-   [
-    "결정",
-    1
-   ],
-   [
-    "추진계획",
-    1
    ]
   ],
   "quotes": [
@@ -556,12 +590,17 @@
   ],
   "by_month": {
    "2026-09": 2,
-   "2026-10": 6
+   "2026-10": 6,
+   "2026-11": 1
   },
   "presses": [
    [
     "연합뉴스TV",
     2
+   ],
+   [
+    "YTN",
+    1
    ],
    [
     "강원일보",
