@@ -326,6 +326,7 @@ jobs:
           fi
       - name: 데이터 브랜치 용량 관리(.git 400MB 넘으면 최신 상태 1개 커밋으로 압축)
         continue-on-error: true
+        timeout-minutes: 12
         working-directory: data
         run: |
           git fetch -q --unshallow 2>/dev/null || true
@@ -334,9 +335,12 @@ jobs:
           if [ "$KB" -gt 409600 ]; then
             for attempt in 1 2 3; do
               git fetch -q origin data || true
-              git checkout -q -B squash origin/data && git add -A
-              git commit -qm "data: squashed $(TZ=Asia/Seoul date '+%Y-%m-%d') KST" || true
-              if git push -q -f origin squash:data; then
+              expected=$(git rev-parse origin/data)
+              git checkout -q --detach "$expected"
+              git branch -D squash 2>/dev/null || true
+              git checkout -q --orphan squash "$expected" && git add -A
+              git commit -qm "data: squashed $(TZ=Asia/Seoul date '+%Y-%m-%d') KST"
+              if git push -q --force-with-lease="refs/heads/data:$expected" origin HEAD:data; then
                 echo "squash push succeeded on attempt $attempt"
                 break
               fi
