@@ -32,3 +32,25 @@ powershell -ExecutionPolicy Bypass -File local\install-windows.ps1
 
 ## 기존 맥미니 정리(옮긴 뒤)
 `launchctl unload ~/Library/LaunchAgents/com.pyw31337.newsboard-ai.plist` 후 GitHub Deploy keys에서 예전 키를 삭제.
+
+## 회사 맥미니 → 집 아이맥 통째로 옮기기 (외장하드 볼트, RULE #78)
+
+뉴스보드 새벽 분석뿐 아니라 맥미니의 `~/Developer` 전체를 옮깁니다. 렛츠피플·뉴스보드·정치·공공기관·기자 수집과 로컬 전용 데이터, 예약 작업, 키가 모두 대상입니다.
+
+### 1단계 — 맥미니에서 외장하드로 내보내기
+맥미니 디스크가 꽉 차 있어도 되도록, 스크립트를 외장하드에 내려받아 실행합니다. 맥미니 디스크에는 아무것도 쓰지 않습니다.
+```bash
+V="/Volumes/My Passport for Mac/LETS_DATA_VAULT"
+curl -fsSL https://raw.githubusercontent.com/pyw31337/news/main/scripts/migration/sync_to_external_vault.py -o "$V/sync_to_external_vault.py"
+python3 "$V/sync_to_external_vault.py" --dry-run   # 무엇을 할지 확인
+python3 "$V/sync_to_external_vault.py"             # 실제 실행(다시 실행하면 바뀐 것만 이어서 복사)
+```
+- `com.pyw31337.*` 예약 작업을 먼저 멈춥니다. 두 컴퓨터가 동시에 data 브랜치에 올리지 않게 하기 위해서이며, 아이맥에서 다시 켭니다.
+- `~/Developer`를 `.git`째로 `LETS_DATA_VAULT/machines/macmini-m2/Developer`에 복사합니다. venv·node_modules·캐시처럼 다시 만들 수 있는 것은 뺍니다.
+- `~/.ssh`(배포 키), `~/.lets-people-*`(비공개 API 키), `~/.config/gh`는 암호화 DMG(AES-256)로 보관합니다. 실행 중에 DMG 암호를 묻습니다.
+- 다음도 `environment/`에 기록합니다: LaunchAgents, crontab, Homebrew 목록(Brewfile), Ollama 모델 목록, venv 패키지 목록
+- 끝나면 원본과 사본의 폴더별 파일 수·용량을 비교하고, `LETS_DATA_VAULT/manifests/`에 매니페스트를 남깁니다.
+- 맥미니의 파일은 지우지 않습니다. 정리는 아이맥 복원이 확인된 뒤에 합니다.
+
+### 2단계 — 아이맥에서 복원
+`scripts/migration/import_ecosystem_backup.py` (다음 단계에서 추가)
