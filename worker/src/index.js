@@ -366,9 +366,14 @@ async function archive(env, req, url, p) {
   if (p === '/archive/done') return AJ(env, req, (await A.prepare('SELECT id,updated FROM persons').all()).results, 200, 0);
   if (p === '/archive/people') {
     const q = (url.searchParams.get('q') || '').trim(), lim = Math.min(+url.searchParams.get('n') || 60, 200);
-    const r = q ? await A.prepare("SELECT id,name,kind,party,birth,score,ev,ed,json_extract(data,'$.photo') photo,json_extract(data,'$.summary') summary FROM persons WHERE name LIKE ? ORDER BY score DESC LIMIT ?").bind('%' + q + '%', lim).all()
-      : await A.prepare("SELECT id,name,kind,party,birth,score,ev,ed,json_extract(data,'$.photo') photo,json_extract(data,'$.summary') summary FROM persons ORDER BY score DESC LIMIT ?").bind(lim).all();
-    return AJ(env, req, r.results);
+    const COLS = "SELECT id,name,kind,party,birth,score,ev,ed,json_extract(data,'$.photo') photo,json_extract(data,'$.summary') summary FROM persons ";
+    if (!q) return AJ(env, req, (await A.prepare(COLS + 'ORDER BY score DESC LIMIT ?').bind(lim).all()).results);
+    // D1 무료 한도(하루 읽기 500만 줄): 'LIKE %q%'는 인물 전체(약 3천 줄)를 매번 훑는다.
+    // 이름 색인(persons_name)으로 정확히 같은 이름 → 앞부분이 같은 이름만 찾는다. 뉴스 화면은 정확히 같은 이름만 쓰고,
+    // 아카이브에 없는 이름이 대부분이라 '없음'도 색인 몇 줄로 끝나야 한다(중간 일치 검색은 하지 않음).
+    let r = (await A.prepare(COLS + 'WHERE name = ? ORDER BY score DESC LIMIT ?').bind(q, lim).all()).results;
+    if (!r.length) r = (await A.prepare(COLS + 'WHERE name >= ? AND name < ? ORDER BY score DESC LIMIT ?').bind(q, q + '\uffff', lim).all()).results;
+    return AJ(env, req, r);
   }
   let m = p.match(/^\/archive\/person\/([\w-]+)$/);
   if (m) {
