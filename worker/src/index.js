@@ -196,11 +196,14 @@ async function backup(env) {
   return d;
 }
 // 인물 아카이브도 30일 보관: 표마다 3000줄씩 나눠 저장(무료 한도 안에서)
+// D1은 OFFSET으로 건너뛴 줄도 읽은 줄로 센다(4만 줄 표 = 하루 약 36만 줄). rowid 기준으로 이어 읽어 표 크기만큼만 읽는다.
 async function backupArchive(env, d) {
   for (const t of ['persons', 'events', 'edges', 'nodes', 'runs']) {
-    for (let o = 0, i = 0; ; o += 3000, i++) {
-      const r = (await env.AR.prepare('SELECT * FROM ' + t + ' LIMIT 3000 OFFSET ' + o).all()).results;
-      if (!r.length) break;
+    for (let last = -1, i = 0; ; i++) {
+      const rows = (await env.AR.prepare('SELECT rowid AS _rowid_, * FROM ' + t + ' WHERE rowid > ? ORDER BY rowid LIMIT 3000').bind(last).all()).results;
+      if (!rows.length) break;
+      last = rows[rows.length - 1]._rowid_;
+      const r = rows.map(({ _rowid_, ...row }) => row);
       const body = new Blob([JSON.stringify(r)]).stream().pipeThrough(new CompressionStream('gzip')); const buf = await new Response(body).arrayBuffer();
       await env.BK.put('archive/' + d + '/' + t + '-' + i + '.json.gz', buf, { httpMetadata: { contentType: 'application/gzip' } });
       if (r.length < 3000) break;
@@ -301,6 +304,18 @@ async function usage(env, req) {
 }
 // ── 인물 아카이브(공개 읽기, 수집기만 쓰기) ──
 const AJ = (env, req, o, s = 200, age = 600) => new Response(JSON.stringify(o), { status: s, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'public, max-age=' + age, ...cors(env, req) } });
+// 공개 아카이브 읽기는 엣지 캐시에 담는다(AJ의 max-age만큼, 기본 10분). 같은 인물을 여러 사람이 봐도
+// D1은 한 번만 읽는다. 수집기가 쓰는 /archive/ingest·/archive/done은 캐시하지 않는다.
+const ARCHIVE_NOCACHE = new Set(['/archive/ingest', '/archive/done']);
+async function cachedArchive(env, req, url, p, ctx) {
+  if (req.method !== 'GET' || ARCHIVE_NOCACHE.has(p) || typeof caches === 'undefined') return archive(env, req, url, p);
+  const key = new URL(url); key.searchParams.set('__o', req.headers.get('Origin') || '');   // CORS 헤더가 Origin마다 다르다
+  const cache = caches.default, hit = await cache.match(key.toString());
+  if (hit) return hit;
+  const res = await archive(env, req, url, p);
+  if (res.status === 200 && /max-age=[1-9]/.test(res.headers.get('Cache-Control') || '')) ctx.waitUntil(cache.put(key.toString(), res.clone()));
+  return res;
+}
 async function archive(env, req, url, p) {
   const A = env.AR;
   if (p === '/archive/ingest' && req.method === 'POST') {
@@ -480,7 +495,7 @@ export default {
       if (p === '/ledger/put' && req.method === 'PUT') return await ledgerPut(env, req, url);
       if (p === '/ledger/list' && req.method === 'GET') return await ledgerList(env, req, url);
       if (p === '/usage' && req.method === 'GET') return usage(env, req);
-      if (p.startsWith('/archive/') && env.AR) return archive(env, req, url, p);
+      if (p.startsWith('/archive/') && env.AR) return await cachedArchive(env, req, url, p, ctx);
       if (p === '/lb') return await leaderboard(env, req, url);
       if (p === '/ev' && req.method === 'POST' || p === '/ev/stats' && req.method === 'GET') return await events(env, req, url);
       if (p === '/auth/link' && req.method === 'POST') return await oauthLinkStart(env, req, url);
