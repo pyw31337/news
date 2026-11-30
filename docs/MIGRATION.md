@@ -53,4 +53,22 @@ python3 "$V/sync_to_external_vault.py"             # 실제 실행(다시 실행
 - 맥미니의 파일은 지우지 않습니다. 정리는 아이맥 복원이 확인된 뒤에 합니다.
 
 ### 2단계 — 아이맥에서 복원
-`scripts/migration/import_ecosystem_backup.py` (다음 단계에서 추가)
+아이맥에 외장하드를 연결하고 실행합니다. 아이맥도 같은 사용자 이름(`pyw31337`)과 `~/Developer` 경로를 씁니다.
+```bash
+V="/Volumes/My Passport for Mac/LETS_DATA_VAULT"
+curl -fsSL https://raw.githubusercontent.com/pyw31337/news/main/scripts/migration/import_ecosystem_backup.py -o "$V/import_ecosystem_backup.py"
+python3 "$V/import_ecosystem_backup.py" --dry-run    # 무엇을 할지 확인
+python3 "$V/import_ecosystem_backup.py" --brew       # 실제 복원(Homebrew 패키지 포함)
+```
+- 최신 내보내기 매니페스트를 읽습니다. 검증에서 차이가 남아 있으면 멈추고, 맥미니에서 1단계를 다시 실행하라고 안내합니다.
+- 작업 폴더: `~/Developer`에 최상위 폴더 단위로 복원합니다. **이미 있는 폴더는 덮어쓰지 않고** 목록으로 알려 줍니다.
+  - 맥미니 사본으로 바꾸려면 `--replace 이름`을 씁니다. 기존 폴더는 지우지 않고 `이름.before-import-시각`으로 옮겨 둡니다.
+- 비밀값: DMG 암호를 묻고 엽니다.
+  - `~/.ssh`, `~/.lets-people-*`, `~/.config/gh` 중 없는 파일만 추가합니다.
+  - `~/.ssh/config`는 빠진 Host 블록만 덧붙이고, 권한을 600/700으로 맞춥니다.
+- 개발 환경: venv를 다시 만들고 패키지를 설치하며, Apple 온디바이스 AI(nbai)를 다시 빌드합니다. Ollama 모델은 `--ollama`를 붙이면 다시 받습니다.
+- 예약 작업: LaunchAgents를 복사해 등록합니다. 실행 파일이 없으면 등록을 보류합니다. `--no-agents`로 등록만 미룰 수 있습니다.
+- 점검: 저장소마다 `git fetch`, 뉴스보드 배포 키 접속을 확인하고, 결과를 `manifests/import-…json`에 남깁니다.
+
+### 3단계 — 확인 후 맥미니 정리
+아이맥에서 하루 정상 동작(새벽 분석, 정치·공공기관·기자 수집)을 확인한 뒤 맥미니를 정리합니다. 1단계가 예약 작업을 이미 멈췄으므로 두 컴퓨터가 겹쳐 돌지는 않습니다.
