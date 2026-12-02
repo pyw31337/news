@@ -86,43 +86,18 @@
  ],
  "bills": {
   "ages": [
-   "17",
-   "18",
-   "19",
-   "20",
-   "21",
    "22"
   ],
-  "lead_count": 102,
-  "co_count": 768,
-  "passed": 33,
+  "lead_count": 65,
+  "co_count": 443,
+  "passed": 20,
   "by_result": {
-   "대안반영폐기": 32,
-   "임기만료폐기": 25,
-   "계류": 42,
+   "계류": 43,
+   "대안반영폐기": 19,
    "수정가결": 1,
    "철회": 2
   },
   "by_month": {
-   "2020-07": 5,
-   "2020-08": 1,
-   "2020-09": 1,
-   "2020-11": 3,
-   "2021-01": 1,
-   "2021-02": 2,
-   "2021-03": 1,
-   "2021-04": 2,
-   "2021-05": 2,
-   "2021-06": 1,
-   "2021-09": 2,
-   "2022-05": 4,
-   "2022-08": 1,
-   "2022-11": 1,
-   "2023-02": 1,
-   "2023-04": 4,
-   "2023-05": 4,
-   "2023-06": 1,
-   "2023-08": 1,
    "2024-06": 3,
    "2024-07": 4,
    "2024-08": 1,
@@ -144,9 +119,22 @@
    "2026-07": 1,
    "2026-08": 5,
    "2026-09": 3,
-   "2026-11": 2
+   "2026-11": 2,
+   "2026-12": 1
   },
   "recent": [
+   {
+    "id": "PRC_5D844B04B6AA4A34B79CA38C1B7F28",
+    "no": "2223443",
+    "name": "관세법 일부개정법률안",
+    "date": "2026-12-01",
+    "age": 22,
+    "committee": null,
+    "result": "계류",
+    "proc_date": null,
+    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_5D844B04B6AA4A34B79CA38C1B7F28&ageFrom=22&ageTo=22",
+    "proposer": "박수영의원 등 10인"
+   },
    {
     "id": "PRC_FC79D898E5D8439EA5FB1D92AAC1B1",
     "no": "2222729",
@@ -494,18 +482,6 @@
     "proc_date": "2026-03-31",
     "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_D2B5C1A0B1Z7H1I0G1G9F1G9E3E5M3&ageFrom=22&ageTo=22",
     "proposer": "박수영의원 등 10인"
-   },
-   {
-    "id": "PRC_U2V5T0U9B1A8A1Z4Z3Y8Y0G6H0F9E4",
-    "no": "2213705",
-    "name": "감사원법 일부개정법률안",
-    "date": "2025-10-27",
-    "age": 22,
-    "committee": "법제사법위원회",
-    "result": "계류",
-    "proc_date": null,
-    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_U2V5T0U9B1A8A1Z4Z3Y8Y0G6H0F9E4&ageFrom=22&ageTo=22",
-    "proposer": "박수영의원 등 12인"
    }
   ],
   "source": {
