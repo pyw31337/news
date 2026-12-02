@@ -634,11 +634,28 @@ for f in sorted(os.listdir(AD)):
         for k in i.get('keywords', [])[:4]: kw_ix[k].append(ref)
 for i in D['issues']:
     sc = collections.Counter(); refs = {}
-    for e in i['entities']:
-        for r in ent_ix.get(e, []): sc[r['url']] += 3; refs[r['url']] = r
-    for k in i['keywords'][:4]:
-        for r in kw_ix.get(k, []): sc[r['url']] += 1; refs[r['url']] = r
-    i['past'] = [dict(refs[u], score=v, shared=[x for x in i['entities'] + i['keywords'] if x in refs[u]['entities'] + refs[u]['keywords']][:4]) for u, v in sc.most_common(6) if v >= 2]
+    issue_entities = set(i.get('entities', []))
+    issue_keywords = set(i.get('keywords', [])[:6])
+    for e in issue_entities:
+        for r in ent_ix.get(e, []): sc[r['url']] += 2; refs[r['url']] = r
+    for k in issue_keywords:
+        for r in kw_ix.get(k, []): sc[r['url']] += 3; refs[r['url']] = r
+
+    valid_past = []
+    for u, v in sc.most_common(12):
+        r = refs[u]
+        past_entities = set(r.get('entities', []))
+        past_keywords = set(r.get('keywords', []))
+        shared_kw = [k for k in issue_keywords if k in past_keywords]
+        shared_ent = [e for e in issue_entities if e in past_entities]
+        # 인물 단독 매칭 원천 차단: 공통 아젠다/사건 키워드가 최소 1개 이상 존재해야만 과거 기록으로 채택
+        if not shared_kw:
+            continue
+        if v >= 4:
+            valid_past.append(dict(r, score=v, shared=(shared_ent + shared_kw)[:4]))
+            if len(valid_past) >= 6:
+                break
+    i['past'] = valid_past
 for i in D['issues']:
     ref = dict(date=D['date'], rank=i['rank'], title=i['title'], url=i['url'], image=i.get('image', ''), entities=i['entities'], keywords=i['keywords'])
     for e in i['entities']: ent_ix[e].append(ref)

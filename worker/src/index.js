@@ -242,6 +242,20 @@ async function branchBackup(env, req, url) {
   }
   return J(env, req, { ok: true, k, bytes: n, pruned });
 }
+async function pruneBranchBackups(env, req) {
+  if (!await ghActions((req.headers.get('Authorization') || '').replace(/^Bearer\s+/i, ''))) return J(env, req, { error: 'auth' }, 401);
+  let deleted = 0, cur;
+  do {
+    const l = await env.BK.list({ prefix: 'branches/20', cursor: cur, limit: 1000 });
+    const keys = (l.objects || []).map(o => o.key);
+    if (keys.length) {
+      await env.BK.delete(keys);
+      deleted += keys.length;
+    }
+    cur = l.truncated ? l.cursor : null;
+  } while (cur);
+  return J(env, req, { ok: true, deleted });
+}
 // ── R2 공개 파일(사진·큰 데이터): GET /m/<경로> = R2 pub/<경로>. 쓰기는 GitHub Actions(OIDC)만 PUT /pub/put?k=<경로> ──
 // 사진(img/·ent/·pol/)은 이름에 내용 해시가 있어 1년 캐시(immutable), data/는 1시간. Cloudflare CDN 캐시(caches.default)를 먼저 봄.
 const PUB_KEY = k => typeof k === 'string' && k.length <= 300 && /^(img|ent|pol|people|data)\/[^\\]+$/.test(k) && !k.includes('..') && !k.includes('//');
@@ -495,6 +509,7 @@ export default {
     try {
       if (p === '/' || p === '/health') return J(env, req, { ok: true, login: providers(env), keys: { id_salt: env.ID_SALT ? 'secret' : 'auto', archive: env.ARCHIVE_KEY ? 'key+github' : 'github' }, media: true, ledger: true });   // 값은 절대 내보내지 않음
       if (p === '/backup/put' && req.method === 'PUT') return branchBackup(env, req, url);
+      if (p === '/backup/prune' && req.method === 'POST') return pruneBranchBackups(env, req);
       if (p.startsWith('/m/') && (req.method === 'GET' || req.method === 'HEAD')) return await pubGet(env, req, ctx, decodeURIComponent(p.slice(3)));
       if (p === '/pub/put' && req.method === 'PUT') return await pubPut(env, req, url);
       if (p === '/ledger/put' && req.method === 'PUT') return await ledgerPut(env, req, url);

@@ -1,6 +1,6 @@
 (()=>{document.head.insertAdjacentHTML('beforeend','<link rel="stylesheet" href="../title.css?v=1">');
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),people=[];
-let kind='all',entities=[],ids=new Map(),photos=new Map(),portraits=new Map(),polPhotos=new Map();
+let kind='all',limit=120,entities=[],ids=new Map(),photos=new Map(),portraits=new Map(),polPhotos=new Map();
 
 const KNOWN_PORTRAITS = {
   '이재명': '../../data/pol/photos/IUD9392R.webp',
@@ -37,7 +37,6 @@ const KNOWN_PORTRAITS = {
   '김건희': 'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Kim_Keon-hee_2023.jpg/330px-Kim_Keon-hee_2023.jpg',
   '노무현': 'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Roh_Moo-hyun_presidential_portrait.jpg/330px-Roh_Moo-hyun_presidential_portrait.jpg',
   '권양숙': 'https://upload.wikimedia.org/wikipedia/commons/5/58/Kwon_Yang-sook.jpg',
-  '이재용': 'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Lee_Jae-yong_in_2023.jpg/330px-Lee_Jae-yong_in_2023.jpg',
   '일론 머스크': 'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Elon_Musk_Colorado_2022_%28cropped2%29.jpg/330px-Elon_Musk_Colorado_2022_%28cropped2%29.jpg'
 };
 
@@ -58,10 +57,13 @@ const image = n => {
 };
 
 function render(){
-  const q=($('#q').value||'').toLowerCase(),list=people.filter(p=>(kind==='all'||p.kind===kind)&&(!q||p.name.toLowerCase().includes(q)||(p.role||'').toLowerCase().includes(q))).slice(0,120);
+  const q=($('#q').value||'').toLowerCase(),filtered=people.filter(p=>(kind==='all'||p.kind===kind)&&(!q||p.name.toLowerCase().includes(q)||(p.role||'').toLowerCase().includes(q))),list=filtered.slice(0,limit);
   $('#stats').innerHTML=`<div class="stat"><small>공개 프로필</small><b>${people.length.toLocaleString()}</b></div><div class="stat"><small>오늘 연결된 인물</small><b>${entities.length.toLocaleString()}</b></div><div class="stat"><small>사진 연결</small><b>${portraits.size.toLocaleString()}</b></div>`;
-  $('#people').innerHTML=list.map(p=>{
+  const cards=list.map(p=>{
     const photo=image(p.name),href=ids.get(p.name)?`../../person/?id=${encodeURIComponent(ids.get(p.name))}`:'../../persons/';
     return `<a class="person" href="${href}"><span class="avatar">${photo ? `<img class="avatar-img" src="${esc(photo)}" alt="${esc(p.name)}" referrerpolicy="no-referrer" loading="lazy" onerror="this.onerror=null;this.parentElement.innerHTML='${esc(p.name.slice(0,1))}';">` : esc(p.name.slice(0,1))}</span><span><b>${esc(p.name)}</b><small>${esc(p.role||p.org||'공개 기록')}</small><em>${p.events||0}개 이력 · 상세 보기 →</em></span></a>`
   }).join('')||'<p class="empty">검색 결과가 없습니다.</p>';
-}Promise.all([fetch('../../data/v2_people.json').then(r=>r.json()),fetch('../../data/today.json').then(r=>r.json()),fetch('../../data/v2_person_ids.json').then(r=>r.ok?r.json():{}).catch(()=>({})),fetch('../../data/v2_person_photos.json').then(r=>r.ok?r.json():{}).catch(()=>({})),fetch('https://newsboard-sync.pyw213.workers.dev/archive/people?limit=10000').then(r=>r.ok?r.json():[]).catch(()=>[]),fetch('../../data/pol/index.json').then(r=>r.ok?r.json():{}).catch(()=>({}))]).then(([bio,today,index,portraitIndex,archive,polIndex])=>{entities=today.entities||[];Object.entries(index||{}).forEach(([name,id])=>ids.set(name,id));Object.entries(portraitIndex||{}).forEach(([id,path])=>portraits.set(id,path));((polIndex||{}).people||[]).forEach(x=>{if(x.name&&/^data\/pol\/photos\/[A-Za-z0-9_-]+\.webp$/.test(x.photo_local||''))polPhotos.set(x.name,x.photo_local)});(archive||[]).forEach(x=>{if(x.name&&x.id){if(!ids.has(x.name))ids.set(x.name,'pol:'+x.id);if(x.photo)photos.set(x.name,x.photo)}});Object.entries(bio).forEach(([name,v])=>{if(!name)return;people.push({name,kind:v.k==='politician'?'politician':v.k==='legal'?'legal':'corporate',role:v.r,org:v.o,events:v.e||0})});render()}).catch(()=>$('#people').innerHTML='<p class="empty">인물 데이터를 불러오지 못했습니다.</p>');$('#q').addEventListener('input',render);document.querySelectorAll('[data-kind]').forEach(b=>b.addEventListener('click',()=>{kind=b.dataset.kind;document.querySelectorAll('[data-kind]').forEach(x=>x.classList.toggle('is-on',x===b));render()}))})();
+  const moreBtn=filtered.length>list.length?`<div style="grid-column:1/-1;display:flex;justify-content:center;padding:16px 0"><button id="morePeopleBtn" style="padding:10px 20px;border-radius:999px;border:1px solid var(--line,#cbd5e1);background:#fff;font-weight:700;cursor:pointer">더 보기 (${list.length.toLocaleString()} / ${filtered.length.toLocaleString()}명)</button></div>`:'';
+  $('#people').innerHTML=cards+moreBtn;
+  const mb=$('#morePeopleBtn'); if(mb) mb.addEventListener('click',()=>{limit+=120;render()});
+}Promise.all([fetch('../../data/v2_people.json').then(r=>r.json()),fetch('../../data/today.json').then(r=>r.json()),fetch('../../data/v2_person_ids.json').then(r=>r.ok?r.json():{}).catch(()=>({})),fetch('../../data/v2_person_photos.json').then(r=>r.ok?r.json():{}).catch(()=>({})),fetch('https://newsboard-sync.pyw213.workers.dev/archive/people?limit=10000').then(r=>r.ok?r.json():[]).catch(()=>[]),fetch('../../data/pol/index.json').then(r=>r.ok?r.json():{}).catch(()=>({}))]).then(([bio,today,index,portraitIndex,archive,polIndex])=>{entities=today.entities||[];Object.entries(index||{}).forEach(([name,id])=>ids.set(name,id));Object.entries(portraitIndex||{}).forEach(([id,path])=>portraits.set(id,path));((polIndex||{}).people||[]).forEach(x=>{if(x.name&&/^data\/pol\/photos\/[A-Za-z0-9_-]+\.webp$/.test(x.photo_local||''))polPhotos.set(x.name,x.photo_local)});(archive||[]).forEach(x=>{if(x.name&&x.id){if(!ids.has(x.name))ids.set(x.name,'pol:'+x.id);if(x.photo)photos.set(x.name,x.photo)}});Object.entries(bio).forEach(([name,v])=>{if(!name)return;people.push({name,kind:v.k==='politician'?'politician':v.k==='legal'?'legal':'corporate',role:v.r,org:v.o,events:v.e||0})});render()}).catch(()=>$('#people').innerHTML='<p class="empty">인물 데이터를 불러오지 못했습니다.</p>');$('#q').addEventListener('input',()=>{limit=120;render()});document.querySelectorAll('[data-kind]').forEach(b=>b.addEventListener('click',()=>{kind=b.dataset.kind;limit=120;document.querySelectorAll('[data-kind]').forEach(x=>x.classList.toggle('is-on',x===b));render()}))})();

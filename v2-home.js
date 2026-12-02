@@ -527,7 +527,7 @@
 
   /* Layer 5: Serendipity & Interactive Quiz Lab (Fused from v3) */
   function labAndQuizView(serendipity, quiz) {
-    const insights = (serendipity?.insights || serendipity?.items || []).slice(0, 2);
+    const insights = (serendipity?.top_insights || serendipity?.insights || serendipity?.items || []).slice(0, 3);
     const questions = quiz?.questions || [];
 
     if (!insights.length && !questions.length) return '';
@@ -541,8 +541,8 @@
           ${insights.map(item => `
             <div class="serendipity-card">
               <b>✦ ${esc(item.title || item.headline || '분야 간 숨은 상관관계')}</b>
-              <p>${esc(short(item.summary || item.description || '', 120))}</p>
-              <span class="path">${esc((item.path || item.entities || []).join?.(' → ') || '')}</span>
+              <p>${esc(short(item.story || item.summary || item.description || '', 150))}</p>
+              <span class="path">${esc(((item.hops || []).map(h => h.name).join(' → ')) || (item.path || item.entities || []).join?.(' → ') || '')}</span>
             </div>
           `).join('')}
         </div>
@@ -597,6 +597,59 @@
   }
 
   /* Full Render Pipeline */
+  function collectedVaultView(V) {
+    const fun = V.fun || {};
+    const briefs = (V.briefs?.items || []).slice(0, 4);
+    const dart = (V.official?.dart || []).slice(0, 4);
+    const comics = (fun.comics || []).slice(0, 3);
+    const decks = (fun.decks || []).slice(0, 3);
+    const alerts = V.alerts || {};
+    const warnCount = Array.isArray(alerts.warnings) ? alerts.warnings.length : (alerts.warnings || 0);
+    const quakeCount = Array.isArray(alerts.quakes) ? alerts.quakes.length : (alerts.quakes || 0);
+    if (!briefs.length && !dart.length && !comics.length && !decks.length && !warnCount) return '';
+
+    return `
+      <section class="section" id="collectedHub">
+        <div class="section-head">
+          <div><div class="eyebrow">COLLECTED INTELLIGENCE</div><h2>수집 원장 · 시사만화 · 보도자료 · 공시·특보</h2></div>
+          <p>백그라운드에서 자동 수집·검증되는 공공·공시·학습 데이터를 바로 탐색합니다.</p>
+        </div>
+        <div class="sector-grid">
+          ${(comics.length || decks.length) ? `
+            <article class="sector">
+              <h3>🎨 4컷 만화 · 카드뉴스 <small>${(fun.comics || []).length + (fun.decks || []).length}건</small></h3>
+              <p class="sector-note">오늘 이슈를 쉽게 풀어낸 학습 콘텐츠</p>
+              ${comics.map(c => `<a href="${root}comic/${esc(c.id)}">${esc(c.title)}<small>4컷 만화 · ${esc(short(c.headline || '', 36))}</small></a>`).join('')}
+              ${decks.map(d => `<a href="${root}cards/${esc(d.id)}">${esc(d.title)}<small>카드뉴스 · ${(d.cards || []).length}장</small></a>`).join('')}
+            </article>
+          ` : ''}
+          ${briefs.length ? `
+            <article class="sector">
+              <h3>🏛️ 정부 보도자료 <small>${V.briefs.items.length}건</small></h3>
+              <p class="sector-note">${esc(V.briefs.source || '재정경제부 등 공식 배포')}</p>
+              ${briefs.map(b => `<a href="${esc(b.url || '#')}" target="_blank" rel="noopener">${esc(short(b.title, 48))}<small>${esc(b.dept || '정부 부처')} · ${esc(b.date || '')}</small></a>`).join('')}
+            </article>
+          ` : ''}
+          ${dart.length ? `
+            <article class="sector">
+              <h3>📑 DART·ECOS 공식 공시 <small>${(V.official?.dart || []).length}건</small></h3>
+              <p class="sector-note">상장사 전자공시 · 한국은행 경제통계</p>
+              ${dart.map(x => `<a href="${esc(x.url || '#')}" target="_blank" rel="noopener">${esc(short((x.corp || x.corp_name || '') + ' ' + (x.report || x.title || ''), 48))}<small>${esc(x.date || x.rcept_dt || '')}</small></a>`).join('')}
+            </article>
+          ` : ''}
+          ${(warnCount || quakeCount) ? `
+            <article class="sector">
+              <h3>🌦️ 기상특보·지진 <small>특보 ${warnCount} · 지진 ${quakeCount}</small></h3>
+              <p class="sector-note">기상청·공공데이터포털 실시간 특보</p>
+              ${(Array.isArray(alerts.warnings) ? alerts.warnings.slice(0, 3) : []).map(w => `<a href="${root}weather/">${esc(short(w.title || w.area || w.msg || '기상 특보', 46))}<small>${esc(w.t || w.time || w.tm || '')}${w.areas ? ' · ' + esc(short(w.areas, 20)) : ''}</small></a>`).join('')}
+              <a href="${root}weather/">전국 기상특보·지진 전체 보기 →</a>
+            </article>
+          ` : ''}
+        </div>
+      </section>
+    `;
+  }
+
   function render(V) {
     const vm = V.v2, full = V.full, issues = vm.issues || [];
     if (!issues.length) {
@@ -751,7 +804,7 @@
                     ${thumb ? `
                       <a class="timeline-thumb-link" href="${esc(e.url || '#')}" target="_blank" rel="noopener">
                         <div class="timeline-thumb">
-                          <img src="${esc(thumb)}" alt="${esc(e.title || '')}" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='${esc(i.image || '')}'">
+                          <img src="${esc(thumb)}" alt="${esc(e.title || '')}" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;${i.image ? `this.src='${esc(i.image)}'` : "this.closest('.timeline-thumb-link')?.remove()"}">
                           ${e.press ? `<span class="timeline-press-tag">${esc(e.press)}</span>` : ''}
                         </div>
                       </a>
@@ -898,6 +951,9 @@
 
         <!-- Fused: Intelligence Lab & Daily Quiz -->
         ${labAndQuizView(V.serendipity, V.quiz)}
+
+        <!-- Collected Domain Ledgers (Comics, Briefs, DART, Weather Alerts) -->
+        ${collectedVaultView(V)}
 
         <!-- Sector Headlines -->
         <section class="section" id="data">
@@ -1142,9 +1198,12 @@
     optional('market_detail.json'),
     optional('global.json'),
     optional('quiz.json'),
-    optional('briefs.json')
-  ]).then(([v2, full, social, ontology, serendipity, market, globalData, quiz, briefs]) => {
-    V = { v2, full, social, ontology, serendipity, market, globalData, quiz, briefs };
+    optional('briefs.json'),
+    optional('fun.json'),
+    optional('official.json'),
+    optional('gov/alerts.json')
+  ]).then(([v2, full, social, ontology, serendipity, market, globalData, quiz, briefs, fun, official, alerts]) => {
+    V = { v2, full, social, ontology, serendipity, market, globalData, quiz, briefs, fun, official, alerts };
     render(V);
     bind();
     setupSearchModal(full);

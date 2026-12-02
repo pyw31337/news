@@ -35,4 +35,7 @@ jobs:
               rm "$f"
             done
           done
+          echo "Pruning historical monthly tarballs from R2 to maintain free tier..."
+          T=$(curl -fsS -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=newsboard-sync" | python3 -c 'import json,sys;print(json.load(sys.stdin)["value"])')
+          curl -fsS -X POST -H "Authorization: Bearer $T" "$W/backup/prune" || true
           exit $fail

@@ -49,7 +49,8 @@ jobs:
         run: |
           git config user.name "newsboard-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add -f ontology_graph.json serendipity_insights.json extracted_relations.json lawtech/precedents_db.json insu/policy_terms_db.json insu/provider_catalog.json insu/source_manifest.json insu/product_candidates.json insu/policy_version_index.json insu/policy_change_log.json insu/bootstrap_checkpoint.json insu/bootstrap_fetch_log.json insu/document_index.json insu/coverage_target.json insu/document_text insu/raw_documents insu/raw_sources insu/source_fetch_log.json db/system/global_expansion_radar.json db/system/collection_inventory.json 2>/dev/null || true
+          # raw_documents·raw_sources 대용량 바이너리(129MB+)는 Git data 브랜치 대신 외장하드 볼트로 분리 보관한다
+          git add -f ontology_graph.json serendipity_insights.json extracted_relations.json lawtech/precedents_db.json insu/policy_terms_db.json insu/provider_catalog.json insu/source_manifest.json insu/product_candidates.json insu/policy_version_index.json insu/policy_change_log.json insu/bootstrap_checkpoint.json insu/bootstrap_fetch_log.json insu/document_index.json insu/coverage_target.json insu/document_text insu/source_fetch_log.json db/system/global_expansion_radar.json db/system/collection_inventory.json 2>/dev/null || true
           git diff --cached --quiet || git commit -qm "data: ontology graph"
           for n in 1 2 3; do
             git push -q origin HEAD:data && exit 0

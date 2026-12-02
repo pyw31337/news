@@ -9,13 +9,13 @@ PAPAGO_ID = os.environ.get('NAVER_CLIENT_ID', '')
 PAPAGO_SECRET = os.environ.get('NAVER_CLIENT_SECRET', '')
 
 import atexit as _ax, collections as _co, urllib.parse as _up
-DIAG = {'ok': _co.Counter(), 'fail': _co.Counter(), 'errors': []}
+DIAG = {'ok': _co.Counter(), 'retry': _co.Counter(), 'fail': _co.Counter(), 'errors': []}
 def _dhost(u): return _up.urlsplit(u).netloc
 _DDIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data')
 def _dsave():
     try:
         os.makedirs(_DDIR, exist_ok=True)
-        json.dump(dict(step='global', at=dt.datetime.now(dt.timezone(dt.timedelta(hours=9))).isoformat(), ok=DIAG['ok'], fail=DIAG['fail'], errors=DIAG['errors'][-40:]),
+        json.dump(dict(step='global', at=dt.datetime.now(dt.timezone(dt.timedelta(hours=9))).isoformat(), ok=DIAG['ok'], retry=DIAG['retry'], fail=DIAG['fail'], errors=DIAG['errors'][-40:]),
                   open(os.path.join(_DDIR, 'diag_global.json'), 'w'), ensure_ascii=False)
     except Exception as e: print('diag', e)
 _ax.register(_dsave)
