@@ -3,6 +3,7 @@
 네이버 댓글 여론, 증시·환율, 오늘의 단어, GitHub Models(LLM) 해석 요약(AI 표시)."""
 import re, json, html, os, datetime as dt, urllib.request, urllib.parse, collections, hashlib, time
 from concurrent.futures import ThreadPoolExecutor
+from email.utils import parsedate_to_datetime
 from kiwipiepy import Kiwi
 KST = dt.timezone(dt.timedelta(hours=9)); NOW = dt.datetime.now(KST)
 ROOT = os.path.join(os.path.dirname(__file__), '..', 'data')
@@ -12,24 +13,48 @@ D = json.load(open(os.path.join(ROOT, 'today.json')))
 
 
 import atexit as _ax, collections as _co, urllib.parse as _up
-DIAG = {'ok': _co.Counter(), 'fail': _co.Counter(), 'errors': []}
+DIAG = {'ok': _co.Counter(), 'fail': _co.Counter(), 'deferred': _co.Counter(), 'errors': []}
+WIKI_HOST = 'ko.wikipedia.org'
+WIKI_RETRY_AT = 0.0
 def _dhost(u): return _up.urlsplit(u).netloc
 _DDIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data')
 def _dsave():
     try:
         os.makedirs(_DDIR, exist_ok=True)
-        json.dump(dict(step='enrich', at=dt.datetime.now(dt.timezone(dt.timedelta(hours=9))).isoformat(), ok=DIAG['ok'], fail=DIAG['fail'], errors=DIAG['errors'][-40:]),
+        json.dump(dict(step='enrich', at=dt.datetime.now(dt.timezone(dt.timedelta(hours=9))).isoformat(), ok=DIAG['ok'], fail=DIAG['fail'], deferred=DIAG['deferred'], errors=DIAG['errors'][-40:]),
                   open(os.path.join(_DDIR, 'diag_enrich.json'), 'w'), ensure_ascii=False)
     except Exception as e: print('diag', e)
 _ax.register(_dsave)
 
+def _wiki_backoff(header):
+    if header:
+        try:
+            return max(5, int(header))
+        except ValueError:
+            try:
+                return max(5, parsedate_to_datetime(header).timestamp() - time.time())
+            except (ValueError, TypeError, OverflowError):
+                pass
+    return 300
+
+
 def get(url, headers=None, enc='utf-8', timeout=15):
+    global WIKI_RETRY_AT
+    host = _dhost(url)
+    if host == WIKI_HOST and time.monotonic() < WIKI_RETRY_AT:
+        DIAG['deferred'][host] += 1
+        return ''
     h = {'User-Agent': UA, 'Accept-Language': 'ko-KR,ko;q=0.9,en;q=0.6', 'Accept': 'text/html,application/json,*/*;q=0.8'}; h.update(headers or {})
     for n in range(3):
         try:
             _r = urllib.request.urlopen(urllib.request.Request(url, headers=h), timeout=timeout).read().decode(enc, 'replace'); DIAG['ok'][_dhost(url)] += 1; return _r
         except urllib.error.HTTPError as e:
             err = e
+            if host == WIKI_HOST and e.code in (403, 429, 503):
+                WIKI_RETRY_AT = time.monotonic() + _wiki_backoff(
+                    e.headers.get('Retry-After') if e.headers else None
+                )
+                break
             if e.code in (403, 404): break
             time.sleep(3 * (n + 1) if e.code == 429 else 1)
         except Exception as e: err = e; time.sleep(1)
@@ -482,7 +507,9 @@ def wiki(name):
     if r is False: return None   # 일시 오류는 캐시하지 않음
     WCACHE[name] = r; return r
 def wiki_(name):
-    t = get('https://ko.wikipedia.org/api/rest_v1/page/summary/' + urllib.parse.quote(name), timeout=10)
+    ua = 'NewsBoard/1.0 (https://github.com/pyw31337/news)'
+    t = get('https://ko.wikipedia.org/api/rest_v1/page/summary/' + urllib.parse.quote(name),
+            headers={'User-Agent': ua}, timeout=10)
     if not t: return False
     try: j = json.loads(t)
     except Exception: return None
