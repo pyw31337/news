@@ -300,12 +300,23 @@ jobs:
           python scripts/observability.py data --publish-complete
           cp data/observability/latest.json /tmp/observability-latest.json
           cd data
-          git fetch -q origin data || true
-          git reset --hard -q origin/data || true
-          cp /tmp/observability-latest.json observability/latest.json
-          git add -f observability/latest.json
-          git diff --cached --quiet || git commit -qm "observability: confirm data publish"
-          git push -q origin HEAD:data || true
+          for n in 1 2 3 4 5; do
+            git fetch -q origin data || true
+            git reset --hard -q origin/data || true
+            cp /tmp/observability-latest.json observability/latest.json
+            git add -f observability/latest.json
+            if git diff --cached --quiet; then
+              echo "observability/latest.json already current"
+              break
+            fi
+            git commit -qm "observability: confirm data publish"
+            if git push -q origin HEAD:data; then
+              echo "observability/latest.json pushed (attempt $n)"
+              break
+            fi
+            echo "observability push retry $n/5" >&2
+            sleep $((n * 3))
+          done
       - name: 사진 → Cloudflare R2(새 파일만, 올린 것은 media 브랜치에서 뺌)
         continue-on-error: true
         timeout-minutes: 9
