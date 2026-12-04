@@ -385,6 +385,7 @@ jobs:
           # A partial person index is worse than a failed run: it produces a
           # misleading site and can leave Pages without a valid artifact.
           python scripts/people/person_pages.py data pol_db _site
+          python scripts/people/verify_person_identity.py _site/data/p
           test -f _site/index.html
       - uses: actions/upload-pages-artifact@v3
         with: { path: _site }

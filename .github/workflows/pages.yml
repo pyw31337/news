@@ -81,7 +81,8 @@ jobs:
           fi
           # 공통 인물·분류 페이지(person/·e/): scripts/people/person_pages.py → _site/data/p (docs/design-system.md 「인물 페이지 v2」)
           cp -r person e _site/
-          python scripts/people/person_pages.py data pol_db _site || echo "::warning::person pages build failed"
+          python scripts/people/person_pages.py data pol_db _site
+          python scripts/people/verify_person_identity.py _site/data/p
           test -f _site/404.html
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

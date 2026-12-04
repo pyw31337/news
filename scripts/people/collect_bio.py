@@ -22,6 +22,8 @@ import tarfile
 from collections import Counter
 from datetime import datetime
 
+from reviewed_bio import REVIEWED_EVENTS
+
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 DATA_DIR = os.path.join(ROOT, "data")
 OUT_FILE = os.path.join(DATA_DIR, "people_bio.json")
@@ -32,46 +34,6 @@ OUT_GZ = os.path.join(DATA_DIR, "people_bio.json.gz")
 # -------------------------------------------------------------
 VERIFIED_PROFILES = {
     # --- [정치인 / 국가수반] ---
-    "이재명": {
-        "kind": "politician",
-        "role_title": "대한민국 제21대 대통령 (국가원수 및 행정부 수반)",
-        "org": "대한민국 정부",
-        "military": "제5국민역(전시근로역 · 산재 골절 후유장애 면제)",
-        "birth_desc": "경상북도 안동군 예안면 도촌리 지통마을 출생",
-        "edu": [
-            {"d": "1971~1976", "title": "삼계국민학교 졸업 (초등 학력)", "desc": "경상북도 안동군 예안면 삼계국민학교(현 삼계초등학교) 입학 및 제19회 졸업"},
-            {"d": "1978", "title": "중학교 졸업학력 검정고시 합격", "desc": "공장 소년공 근무 중 야간에 독학하여 중학교 졸업학력 검정고시 합격"},
-            {"d": "1980", "title": "고등학교 졸업학력 검정고시 합격", "desc": "오리엔트시계공장 야간 근무 중 주경야독으로 고등학교 졸업학력 검정고시 합격"},
-            {"d": "1982~1986", "title": "중앙대학교 법과대학 법학과 졸업 (법학사)", "desc": "중앙대학교 법과대학 법학과 4년 전액장학생 입학 및 법학사(LL.B.) 학위 취득"}
-        ],
-        "mil_event": {
-            "d": "1980.12",
-            "title": "병역 판정: 제5국민역(전시근로역) 면제",
-            "desc": "【병역 사항】 만기전역 아님 (병역 면제)\n• 사유: 소년공 시절 오리엔트시계공장 프레스기 협착 사고로 인한 좌측 완관절(손목관절) 골절 후유장애(관절 가동 불가 및 지체장애 6급)로 병역 신체검사 5급(제5국민역, 현 전시근로역) 판정"
-        },
-        "careers": [
-            {"d": "1976~1977", "stage": "출생·성장", "title": "성남 상대원공단 동마고무 취업 (소년공 이력)", "desc": "가족과 함께 경기도 성남시(상대원동 산동네)로 이주 후 가계 부양을 위해 중학교 진학 대신 성남상대원공단 동마고무 소년공 취업"},
-            {"d": "1977~1979", "stage": "출생·성장", "title": "대양실업(도금공장) 소년공 근무", "desc": "함석 및 도금 작업장인 대양실업에서 근무 중 아세톤·황산 등 유독가스에 지속 노출되어 후각 기능 일부 상실 후유증"},
-            {"d": "1979~1981", "stage": "출생·성장", "title": "오리엔트시계공장 야간 소년공 근무 및 프레스기 산업재해", "desc": "성남 상대원공단 오리엔트시계공장 근무 중 프레스 기계에 왼팔 손목관절이 협착되는 중대 산업재해 사고 발생 (골절 및 관절 변형 장애, 지체장애 6급 판정)"},
-            {"d": "1986.10", "stage": "사회 경력", "title": "제28회 사법시험 합격", "desc": "대학 재학 중 제28회 사법시험 합격 (노무현 변호사의 강연을 듣고 노동·인권 변호사의 길 결심)"},
-            {"d": "1987~1989", "stage": "사회 경력", "title": "사법연수원 제18기 수료", "desc": "사법연수원 제18기 수료 (노동법학회 활동, 문병호·최원식 등과 동기)"},
-            {"d": "1989", "stage": "사회 경력", "title": "민주사회를위한변호사모임 국제연대위원", "desc": "민주사회를위한변호사모임 국제연대위원으로 활동", "src": "경향신문 인물 이력 (2017.03.15)", "url": "https://www.khan.co.kr/article/201703152215005/amp"},
-            {"d": "1989.03", "stage": "사회 경력", "title": "변호사이재명법률사무소 개업 (성남 노동·인권 변호사)", "desc": "경기도 성남시에서 변호사 사무소를 개업하여 노동자 무료 변론 및 시국사건 인권 변호 활동 전개"},
-            {"d": "1995.03", "stage": "사회 경력", "title": "성남시민모임 창립 및 집행위원장", "desc": "시민운동단체 성남시민모임 창립 주도 및 분당 백궁·정자지구 용도변경 특혜 비리 의혹 고발 등 시민권익 보호 활동 주도"},
-            {"d": "2003", "stage": "사회 경력", "title": "성남참여자치연대 집행위원장", "desc": "성남참여자치연대 집행위원장으로 활동", "src": "경향신문 인물 이력 (2017.03.15)", "url": "https://www.khan.co.kr/article/201703152215005/amp"},
-            {"d": "2004.03", "stage": "사회 경력", "title": "성남시립병원설립추진위원회 공동대표", "desc": "성남 인하병원·신흥병원 폐업에 맞서 성남시민 20만 명 서명운동을 통한 지방자치 최초 주민발의 시립의료원 설립 조례안 발의 주도"},
-            {"d": "2006.05", "stage": "정치 활동", "title": "제4회 지방선거 성남시장 후보 출마", "desc": "열린우리당 후보로 경기도 성남시장 선거 출마"},
-            {"d": "2010~2014", "stage": "정치 활동", "title": "민선 5기 경기도 성남시장 취임 (초선)", "desc": "지방재정 모라토리엄 선언 및 재정건전화 달성, 3대 무상복지(청년배당, 무상교복, 공공산후조리) 추진"},
-            {"d": "2012", "stage": "정치 활동", "title": "민주통합당 기초자치단체장 협의회 의장", "desc": "민주통합당 기초자치단체장 협의회 의장으로 활동", "src": "경향신문 인물 이력 (2017.03.15)", "url": "https://www.khan.co.kr/article/201703152215005/amp"},
-            {"d": "2014~2018", "stage": "정치 활동", "title": "민선 6기 경기도 성남시장 역임 (재선)", "desc": "성남FC 시민구단 창단, 성남시립의료원 착공 등 전국 기초지자체 평가 최상위권 달성"},
-            {"d": "2018~2021", "stage": "정치 활동", "title": "제35대 경기도지사 역임 (민선 7기)", "desc": "경기도 청년기본소득, 전 도민 재난기본소득, 닥터헬기 도입, 계곡·하천 불법시설물 정비 및 공공환원 추진"},
-            {"d": "2021.10~2022.03", "stage": "정치 활동", "title": "제20대 대통령선거 더불어민주당 대통령 후보", "desc": "더불어민주당 경선에서 제20대 대통령선거 후보로 선출되어 2022년 3월 대선에 출마", "src": "MBC 뉴스데스크 (2021.10.10)", "url": "https://imnews.imbc.com/replay/2021/nwdesk/article/6306271_34936.html"},
-            {"d": "2022.06.02~2024.05.29", "stage": "정치 활동", "title": "제21대 국회의원 (더불어민주당 · 인천 계양구을)", "desc": "국회의원 보궐선거 당선 및 외교통일위원회 위원 활동", "src": "BIG KINDS 국회의원 뉴스", "url": "https://www.bigkinds.or.kr/v2/depthAnalysis/assembly/14529/detail.do"},
-            {"d": "2022.08~2025.06", "stage": "정치 활동", "title": "더불어민주당 제6대 당대표 (연임)", "desc": "더불어민주당 전당대회 당선 및 당대표 역임"},
-            {"d": "2024.05.30~2025.06", "stage": "정치 활동", "title": "제22대 국회의원 (더불어민주당 · 인천 계양구을)", "desc": "인천 계양구을 국회의원 재선 당선", "src": "BIG KINDS 국회의원 뉴스", "url": "https://www.bigkinds.or.kr/v2/depthAnalysis/assembly/14529/detail.do"},
-            {"d": "2025.06.04", "stage": "정치 활동", "title": "대한민국 제21대 대통령 취임", "desc": "대한민국 제21대 대통령 당선 및 공식 취임 (국가원수 및 행정부 수반)"}
-        ]
-    },
     "윤석열": {
         "kind": "politician",
         "role_title": "대한민국 제20대 대통령",
@@ -508,12 +470,6 @@ def load_politicians_archive(result):
             if not name:
                 continue
 
-            # 이미 정밀 검증 프로필이 등록되어 있으면 병역/기본정보만 보강하고 건너뜀
-            if name in result and result[name].get("kind") == "politician" and len(result[name].get("events", [])) > 5:
-                # 보강
-                result[pid] = result[name]
-                continue
-
             p_events = []
             mil_str = ""
 
@@ -570,9 +526,9 @@ def load_politicians_archive(result):
                 "birth_desc": birth_dt,
                 "events": p_events
             }
-            result[name] = person_obj
+            result.setdefault(name, person_obj)
             if pid:
-                result[pid] = person_obj
+                result[f"pol:{pid}"] = person_obj
 
 
 def load_legal_people(result):
@@ -887,10 +843,7 @@ def load_registry_index(result):
             qid = item.get("id")
             sitelinks = item.get("sl", 0)
 
-            # 이미 정밀 프로필이 있으면 위키데이터 id만 링크 추가
-            if name in result:
-                if qid:
-                    result[qid] = result[name]
+            if qid and qid in result:
                 continue
 
             # 인물사전 핵심 공인 (경제·법조·언론·정치·학계 전수 및 글로벌 중요 공인)
@@ -915,7 +868,7 @@ def load_registry_index(result):
                         }
                     ]
                 }
-                result[name] = person_obj
+                result.setdefault(name, person_obj)
                 if qid:
                     result[qid] = person_obj
                 indexed += 1
@@ -1153,6 +1106,9 @@ def main():
     # 7. 뉴스 기사 자동 발견 신규 인물 및 오늘 이슈 라이브 누적 (풀/증분 공통 실행)
     load_discovered_figures(result)
     enrich_recent_events_from_today(result)
+
+    for person_id, events in REVIEWED_EVENTS.items():
+        result[person_id] = {"kind": "politician", "events": events}
 
     # 직군별 통계 집계
     stats = Counter(p.get("kind", "unknown") for p in result.values() if isinstance(p, dict))

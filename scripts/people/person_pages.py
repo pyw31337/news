@@ -13,7 +13,9 @@
 """
 import collections, glob, gzip, hashlib, json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from collect_bio import parse_history_line  # noqa: E402
 from pcommon import load, norm_name, now_iso  # noqa: E402
+from reviewed_bio import ARTICLE_ROLES, ASSEMBLY_LINKS, REVIEWED_EVENTS  # noqa: E402
 
 DATA, POL, SITE = (sys.argv[1:4] + ['data', 'pol_db', '_site'][len(sys.argv[1:4]):])[:3]
 PD = os.path.join(DATA, 'db', 'people')
@@ -53,12 +55,27 @@ by_name = collections.defaultdict(list)
 for pid, r in pub.items():
     by_name[norm_name(r.get('n', ''))].append(pid)
 canon = {}
-for pid in pub:
-    if pid.startswith('pol:') and birth(pid):
-        c = [q for q in by_name[norm_name(pub[pid].get('n', ''))] if q.startswith('wd:Q') and pub[q].get('k') == '정치' and birth(q) and abs(birth(q) - birth(pid)) <= 1]
-        if len(c) == 1:
-            canon[pid] = c[0]
+for ids in by_name.values():
+    pols = [p for p in ids if p.startswith('pol:')]
+    wikis = [q for q in ids if q.startswith('wd:Q') and pub[q].get('k') == '정치']
+    for pid in pols:
+        reviewed = ASSEMBLY_LINKS.get(pid)
+        if reviewed in wikis:
+            canon[pid] = reviewed
+        elif len(ids) == 2 and len(wikis) == 1 and birth(pid) and birth(pid) == birth(wikis[0]):
+            canon[pid] = wikis[0]
 C = lambda x: canon.get(x, x)
+name_owners = collections.defaultdict(set)
+for pid, row in pub.items():
+    for name in [row.get('n'), *(reg.get(pid, {}).get('al') or [])]:
+        if norm_name(name):
+            name_owners[norm_name(name)].add(C(pid))
+
+
+def namesake(cid, name):
+    return bool(name_owners[norm_name(name)] - {cid})
+
+
 alias = collections.defaultdict(set)
 for a, b in canon.items():
     alias[b].add(a)
@@ -201,30 +218,59 @@ for i in TD.get('issues', []):
         if s.get('img') and s.get('title') and s.get('url'):
             img_arts.append([s.get('t') or TD.get('date', ''), s['title'], s['url'], s.get('press', ''), s['img']])
 
-# 6) 인물사전(제미나이) 사건: id 키 우선. 이름 키는 동명이인이 없을 때만 전부, 있으면 손으로 정리된 사건(선거·위키데이터 자동분 제외)만
-AUTO = re.compile(r'선거|Wikidata|공공 인물 레지스트리|열린국회정보')
-def bio_events(cid, nm):
-    b = None
-    for a in sorted(alias[cid]):
-        if a in BIO:
-            b, trust = BIO[a], True; break
-    if b is None and nm in BIO:
-        b, trust = BIO[nm], len(by_name[norm_name(nm)]) == 1
-    if not b:
-        return [], {}
+# 6) 과거 BIO의 ID 키에도 이름으로 복제된 전기가 남아 있을 수 있다.
+# 동명이인의 기존 전기는 확인된 ID·원문이 있는 별도 검수 기록에서 다시 구축한다.
+biography_audit = collections.Counter()
+
+
+def assembly_events(pp, pj):
+    if not pp or pj.get('id') != pp:
+        return []
+    url = f'https://raw.githubusercontent.com/pyw31337/news/politicians/people/{pp}.json'
+    events = []
+    for term in pj.get('terms') or []:
+        age = term.get('age')
+        if not age:
+            continue
+        label = ' · '.join(filter(None, (f'제{age}대 국회의원', term.get('party'),
+                                         '전국구' if term.get('kind') == '전국구' else term.get('district'))))
+        events.append({'d': '', 'title': label, 'typ': 'office', 'stage': '공직',
+                       'src': '대한민국 국회 인물 기록', 'url': url})
+    for line in pj.get('history') or []:
+        if not isinstance(line, str):
+            continue
+        e = parse_history_line(line.lstrip('▶ ').strip())
+        if e and e['typ'] != 'military':
+            events.append({**e, 'url': url})
+    return events
+
+
+def bio_events(cid, ambiguous, pp, pj):
+    events = list(REVIEWED_EVENTS.get(cid, []))
+    legacy = next((BIO[a] for a in [cid, *sorted(alias[cid] - {cid})] if a in BIO), {})
+    if ambiguous:
+        biography_audit['ambiguous_profiles'] += 1
+        biography_audit['withheld_legacy_events'] += sum(e.get('typ') != 'article' for e in legacy.get('events', []))
+        if not events:
+            events = assembly_events(pp, pj)
+            biography_audit['assembly_candidates'] += len(events)
+    elif not events:
+        events = legacy.get('events') or []
     out, seen = [], set()
-    for e in b.get('events') or []:
+    for e in events:
         if e.get('typ') == 'article' or e.get('status') not in (None, 'fact'):
             continue
-        if not trust and AUTO.search(e.get('src') or ''):
+        if not str(e.get('url') or '').startswith('https://'):
+            biography_audit['withheld_unsourced_events'] += 1
             continue
-        k = (e.get('d'), e.get('title'))
-        if k in seen:
+        key = (e.get('d'), e.get('title'))
+        if key in seen:
             continue
-        seen.add(k)
-        out.append([e.get('d') or '', e.get('title', ''), e.get('typ', ''), e.get('stage', ''), (e.get('desc') or '')[:240], e.get('src') or '', e.get('url') or ''])
-    extra = {k: b.get(k) for k in ('military', 'birth_desc', 'role_title') if b.get(k) and trust}
-    return out, extra
+        seen.add(key)
+        out.append([e.get('d') or '', e.get('title', ''), e.get('typ', ''), e.get('stage', ''), (e.get('desc') or '')[:240], e.get('src') or '', e['url']])
+    biography_audit['published_events'] += len(out)
+    biography_audit['reviewed_events'] += len(out) if cid in REVIEWED_EVENTS else 0
+    return out
 
 
 # 7) 인물 묶음
@@ -237,7 +283,8 @@ for e in edges:
 def bundle(cid):
     r = T1[cid]; rg = reg.get(cid) or {}; w = WD.get(cid) or {}; pp = polid(cid); pj = pol_json(pp)
     nm = r.get('n') or w.get('l') or rg.get('n', '')
-    ev, extra = bio_events(cid, nm)
+    ambiguous = namesake(cid, nm)
+    ev = bio_events(cid, ambiguous, pp, pj)
     rel, L, gp = [], {}, {}
     seen = set()
     for e in ADJ.get(cid, []):
@@ -265,7 +312,7 @@ def bundle(cid):
                     L[p] = card(p)
         else:
             L[o] = card(o)
-    for f in FAMILIES.get(nm, []):
+    for f in FAMILIES.get(cid, FAMILIES.get(nm, []) if not ambiguous else []):
         fid = f['id']
         k = (fid, 'family', f['sub'])
         if k not in seen:
@@ -306,10 +353,10 @@ def bundle(cid):
         src['site'] = w['site']
     hist = rg.get('hist') or next((('a' + a[4:]) for a in alias[cid] if a.startswith('pol:')), None)
     iss = []
-    for d, t, i in issues_by.get(nm, [])[-12:]:
+    for d, t, i in ([] if ambiguous else issues_by.get(nm, [])[-12:]):
         iss.append([d, t, i])
-    pa = [a for a in img_arts if nm and len(nm) >= 2 and nm in a[1]][:4]
-    ar = articles(cid)
+    pa = [a for a in img_arts if nm and len(nm) >= 2 and not ambiguous and nm in a[1]][:4]
+    ar = None if ambiguous else articles(cid)
     if ar and len(pa) < 4:   # 보강된 대표 이미지가 있는 최근 기사로 채움
         have = {a[2] for a in pa}
         for row in ar.get('last', []):
@@ -319,8 +366,8 @@ def bundle(cid):
                 pa.append([row[0], row[1], row[2], row[3] if len(row) > 3 else '', R2 + OGM[row[2]][0]])
     out = {'id': cid, 'n': nm, 'k': r.get('k', ''), 't': 1, 'o': r.get('o', ''), 'd': w.get('d') or rg.get('d', ''),
            'b': w.get('b') or birth(cid), 'dd': w.get('dd'), 'bp': (w.get('bp') or [None, None])[1],
-           'ph': PHOTO.get(cid), 'src': src, 'pol': pp if pj else None, 'h': hist, 'ev': ev, 'x': extra, 'car': car,
-           'ea': ehash(nm) if names.get(nm) == cid and ehash(nm) in ENT else None,
+           'ph': PHOTO.get(cid), 'src': src, 'pol': pp if pj else None, 'h': hist, 'ev': ev, 'car': car, 'ns': ambiguous, 'hr': ARTICLE_ROLES.get(cid) if ambiguous else None,
+           'ea': ehash(nm) if not ambiguous and names.get(nm) == cid and ehash(nm) in ENT else None,
            'rel': rel, 'L': L, 'gp': gp, 'ar': ar, 'pa': pa, 'iss': iss, 'al': sorted(alias[cid])}
     gks = {x[3] for v in car.values() for x in v} | {x[0] for x in rel if x[0].startswith('g:')}
     if pj and pj.get('party'):
@@ -388,7 +435,8 @@ for cid, r in T1.items():
     kinds.setdefault(r.get('k') or '기타', []).append(cid)
 jw(os.path.join(OUT, 'kinds.json'), {k: {'c': len(v), 'm': [[p] + card(p) + [(T1[p].get('o') or (reg.get(p) or {}).get('d') or '')[:30]] for p in sorted(v, key=score, reverse=True)[:240]]}
                                      for k, v in sorted(kinds.items(), key=lambda kv: KIND_ORDER.index(kv[0]) if kv[0] in KIND_ORDER else 99)})
-meta = {'updated': now_iso(), 'people': len(T1), 'groups': sum(len(d) for d in GB), 'names': len(names), 'by_kind': {k: dict(v) for k, v in stats.items()}}
+meta = {'updated': now_iso(), 'people': len(T1), 'groups': sum(len(d) for d in GB), 'names': len(names), 'by_kind': {k: dict(v) for k, v in stats.items()},
+        'biography': dict(biography_audit), 'identity_schema': 1}
 jw(os.path.join(OUT, 'meta.json'), meta)
 print(json.dumps({k: v for k, v in meta.items() if k != 'by_kind'}, ensure_ascii=False))
 for k, v in sorted(stats.items(), key=lambda kv: -kv[1]['people']):

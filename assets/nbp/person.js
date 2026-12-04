@@ -13,10 +13,19 @@
   } catch (e) { return fail(); }
   if (!B) return fail();
   const nm = B.n, car = B.car || {}, L = B.L || {};
+  const roles = B.hr || [];
+  const historySubject = (day, title) => {
+    if (B.ns === false) return true;
+    return roles.some(([role, start, end]) => {
+      const subject = `${nm} ${role}`;
+      return day >= start && (!end || day <= end) && title.startsWith(subject)
+        && /^(?:[이가은는]\s|[\s,，:：·“"])/.test(title.slice(subject.length));
+    });
+  };
   document.title = `${nm} · NewsBoard`;
   const [Pj, H, Voice] = await Promise.all([
     B.pol ? NB.load(`${B0}data/pol/people/${B.pol}.json`).catch(() => null) : null,
-    B.h ? gz(`${RAW}history/h/p/${B.h}.json.gz`).catch(() => null) : null,
+    B.h && (B.ns === false || roles.length) ? gz(`${RAW}history/h/p/${B.h}.json.gz`).catch(() => null) : null,
     NB.load(B0 + 'data/voice.json').catch(() => null),
   ]);
     const EXTRA_LOGOS = {
@@ -125,7 +134,7 @@
 
   /* 가족 관계 보강 (직계존비속, 형제자매, 처가 등 공적 인적사항 기반) */
   B.rel = B.rel || [];
-  if (FAMILY_REGISTRY[nm]) {
+  if (B.ns === false && FAMILY_REGISTRY[nm]) {
     const existingIds = new Set(B.rel.map(r => r[0]));
     const existingNames = new Set(B.rel.map(r => (L[r[0]] || [])[0]).filter(Boolean));
     for (const f of FAMILY_REGISTRY[nm]) {
@@ -616,7 +625,7 @@
   };
   const eras = pos.slice(-7).map((x, i, a) => ({ y: yr(x[1], x[2]), name: positionLabel(x[0], x[1]), href: href.g(x[3]), now: !x[2] && i === a.length - 1 }));
   /* 장기 기록 */
-  const HP = H?.o || [], HI = (H?.it || []).map(x => ({ d: x[0], title: x[1], press: HP[x[2]] || '', cat: x[3], quote: x[4], url: x[5] || '', desc: x[6] || '' })).sort((a, b) => b.d.localeCompare(a.d));
+  const HP = H?.o || [], HI = (H?.it || []).filter(x => typeof x[0] === 'string' && typeof x[1] === 'string' && historySubject(x[0], x[1])).map(x => ({ d: x[0], title: x[1], press: HP[x[2]] || '', cat: x[3], quote: x[4], url: x[5] || '', desc: x[6] || '' })).sort((a, b) => b.d.localeCompare(a.d));
   const own = x => { const i = x.title.indexOf(nm), q = x.title.search(/["“'‘]/); return i >= 0 && (q < 0 || i < q); };
   const Q = HI.filter(x => x.cat === '발언' && x.quote && own(x));
   /* 발언은 채팅 로그가 아니다. 같은 핵심어가 서로 다른 시점의 인용에
