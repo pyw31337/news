@@ -26,10 +26,13 @@
     });
   };
   document.title = `${nm} · NewsBoard`;
-  const [Pj, H, Voice] = await Promise.all([
+  const officialSpeechId = 'wd-Q12612463';
+  const [Pj, H, Voice, SpeechBoard] = await Promise.all([
     B.pol ? NB.load(`${B0}data/pol/people/${B.pol}.json`).catch(() => null) : null,
     B.h && (B.ns === false || roles.length) ? gz(`${RAW}history/h/p/${B.h}.json.gz`).catch(() => null) : null,
     NB.load(B0 + 'data/voice.json').catch(() => null),
+    id === 'wd:Q12612463'
+      ? NB.load(`/people/data/history/${officialSpeechId}.json`).catch(() => null) : null,
   ]);
     const EXTRA_LOGOS = {
     '중앙대학교': `<svg class="lg lg--svg" viewBox="0 0 24 24" width="18" height="18"><circle cx="12" cy="12" r="10" fill="#00356b"/><path d="M7 12h10M12 7v10" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="12" r="5" fill="none" stroke="#22d3ee" stroke-width="1.5"/></svg>`,
@@ -1077,11 +1080,30 @@
     ...speechAgendas.map(ag => [ag.term, ag.items.length]),
   ];
 
+  // The shared LetsPeople timeline links to signed presidential originals.
+  const officialSpeeches = SpeechBoard?.id === officialSpeechId && Array.isArray(SpeechBoard.records)
+    ? SpeechBoard.records.flatMap(row => {
+      if (row?.kind !== 'speech' || typeof row.title !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(row.date)) return [];
+      const source = row.sources?.find(s => s.kind === 'institution'
+        && /^https:\/\/www\.president\.go\.kr\/speeches\/[A-Za-z0-9]+$/.test(s.url));
+      return source ? [{ title: row.title, date: row.date, url: source.url }] : [];
+    }) : [];
+  const originalSpeechList = entries => `<ul class="reg-l">${entries.map(row =>
+    `<li class="reg-i"><span class="reg-d">${esc(NB.ymd(row.date))}</span><a class="lk" href="${esc(row.url)}" target="_blank" rel="noopener"><b>${esc(row.title)}</b></a></li>`
+  ).join('')}</ul>`;
+  const originalSpeeches = officialSpeeches.length
+    ? `${originalSpeechList(officialSpeeches.slice(0, 10))}
+       ${officialSpeeches.length > 10 ? NB.exp('이전 연설문 더 보기', (officialSpeeches.length - 10) + '건', originalSpeechList(officialSpeeches.slice(10))) : ''}`
+    : '';
+
   if (Q.length) {
     add('s-q', '발언 비교', 'messages', Q.length + '건', `<p class="compare-note">동일한 핵심 아젠다에 대해 과거 시점의 입장과 현재의 입장이 어떻게 변화했거나 일관되는지 시점별 타임라인으로 직접 비교·검증할 수 있습니다.</p>
       ${speechTabs.length ? `<div class="speech-f">${NB.seg('sq', speechTabs)}</div>` : ''}
       <div id="quote-list" class="quotes-agendas">${renderAgendaCards()}</div>
-      <div id="quote-more" hidden></div>`);
+      <div id="quote-more" hidden></div>
+      ${originalSpeeches ? `<h3 class="sub-t">공식 연설문</h3>${originalSpeeches}` : ''}`);
+  } else if (originalSpeeches) {
+    add('s-q', '공식 연설문', 'messages', officialSpeeches.length + '건', originalSpeeches);
   }
 
   /* ── 연결된 영상·공개 반응 ──
