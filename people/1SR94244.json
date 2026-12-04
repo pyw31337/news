@@ -64,18 +64,13 @@
  ],
  "bills": {
   "ages": [
-   "17",
-   "18",
-   "19",
-   "20",
-   "21",
    "22"
   ],
-  "lead_count": 122,
+  "lead_count": 123,
   "co_count": 1272,
   "passed": 29,
   "by_result": {
-   "계류": 90,
+   "계류": 91,
    "철회": 3,
    "대안반영폐기": 26,
    "수정가결": 2,
@@ -108,9 +103,22 @@
    "2026-06": 2,
    "2026-07": 1,
    "2026-08": 2,
-   "2026-11": 4
+   "2026-11": 4,
+   "2026-12": 1
   },
   "recent": [
+   {
+    "id": "PRC_2CC7EDDBE04F4691920A78B72A35A5",
+    "no": "2223591",
+    "name": "청년고용촉진 특별법 일부개정법률안",
+    "date": "2026-12-04",
+    "age": 22,
+    "committee": null,
+    "result": "계류",
+    "proc_date": null,
+    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_2CC7EDDBE04F4691920A78B72A35A5&ageFrom=22&ageTo=22",
+    "proposer": "김소희의원 등 11인"
+   },
    {
     "id": "PRC_AA9C9456B33647F29DA65042D22594",
     "no": "2223333",
@@ -458,18 +466,6 @@
     "proc_date": null,
     "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_M2N5L1M2H1I9G0H9F2E6E4M2M4L2M1&ageFrom=22&ageTo=22",
     "proposer": "김소희의원 등 13인"
-   },
-   {
-    "id": "PRC_N2V5V1T2U1S9T0R9S2A7A1Y4Z5Y7W4",
-    "no": "2215467",
-    "name": "민법 일부개정법률안",
-    "date": "2025-12-22",
-    "age": 22,
-    "committee": "법제사법위원회",
-    "result": "계류",
-    "proc_date": null,
-    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_N2V5V1T2U1S9T0R9S2A7A1Y4Z5Y7W4&ageFrom=22&ageTo=22",
-    "proposer": "김소희의원 등 11인"
    }
   ],
   "source": {
