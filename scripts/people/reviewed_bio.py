@@ -6,7 +6,7 @@ ASSEMBLY_LINKS = {
 }
 
 PRESIDENT = "https://president21.go.kr/api/files/pdfs/202603kor.pdf#page=5"
-GONGGAM = "https://gonggam.korea.kr/newsContentView.es?mid=a12505000000&news_id=d80764a7-89e9-4c8c-9ea3-a83f27b4e8ee"
+GONGGAM = "https://gonggam.korea.kr/newsContentView.es?mid=a12505000000&nPage=1&news_id=d80764a7-89e9-4c8c-9ea3-a83f27b4e8ee&section_id=NCCD_SPECIAL"
 ASSEMBLY = "https://raw.githubusercontent.com/pyw31337/news/politicians/people/MB17923Y.json"
 
 
@@ -17,12 +17,13 @@ def event(period, title, kind, stage, publisher, url):
 
 REVIEWED_EVENTS = {
     "wd:Q12612463": [
-        event("1976", "삼계국민학교 졸업", "edu", "학업", "대한민국 대통령 공식 약력", PRESIDENT),
+        event("1976", "삼계국민학교 졸업", "edu", "학업", "정부 정책주간지 K-공감", GONGGAM),
         event("1976", "성남으로 이주해 소년공으로 일하기 시작", "career", "출생·성장", "정부 정책주간지 K-공감", GONGGAM),
         event("", "대양실업 재직 중 프레스 사고", "career", "출생·성장", "정부 정책주간지 K-공감", GONGGAM),
         event("1978", "중학교 졸업학력 검정고시 합격", "edu", "학업", "정부 정책주간지 K-공감", GONGGAM),
         event("1980", "오리엔트시계공장 소년공 근무", "career", "출생·성장", "정부 정책주간지 K-공감", GONGGAM),
         event("1980", "고등학교 졸업학력 검정고시 합격", "edu", "학업", "정부 정책주간지 K-공감", GONGGAM),
+        event("1986", "중앙대학교 법학 학사", "edu", "학업", "대한민국 대통령 공식 약력", PRESIDENT),
         event("1986", "제28회 사법시험 합격", "career", "사회 경력", "대한민국 대통령 공식 약력", PRESIDENT),
         event("1989", "사법연수원 제18기 수료", "edu", "학업", "대한민국 대통령 공식 약력", PRESIDENT),
         event("2010~2018", "성남시장", "office", "공직", "대한민국 대통령 공식 약력", PRESIDENT),
