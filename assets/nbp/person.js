@@ -14,12 +14,15 @@
   if (!B) return fail();
   const nm = B.n, car = B.car || {}, L = B.L || {};
   const roles = B.hr || [];
-  const historySubject = (day, title) => {
+  const historySubject = (day, title, link) => {
     if (B.ns === false) return true;
+    let original;
+    try { original = new URL(link); } catch { return false; }
+    if (original.protocol !== 'https:' || ['news.google.com', 'search.naver.com'].includes(original.hostname)) return false;
     return roles.some(([role, start, end]) => {
       const subject = `${nm} ${role}`;
       return day >= start && (!end || day <= end) && title.startsWith(subject)
-        && /^(?:[이가은는]\s|[\s,，:：·“"])/.test(title.slice(subject.length));
+        && /^(?:[이가은는]\s|\s*[,，:：·“"])/.test(title.slice(subject.length));
     });
   };
   document.title = `${nm} · NewsBoard`;
@@ -625,7 +628,7 @@
   };
   const eras = pos.slice(-7).map((x, i, a) => ({ y: yr(x[1], x[2]), name: positionLabel(x[0], x[1]), href: href.g(x[3]), now: !x[2] && i === a.length - 1 }));
   /* 장기 기록 */
-  const HP = H?.o || [], HI = (H?.it || []).filter(x => typeof x[0] === 'string' && typeof x[1] === 'string' && historySubject(x[0], x[1])).map(x => ({ d: x[0], title: x[1], press: HP[x[2]] || '', cat: x[3], quote: x[4], url: x[5] || '', desc: x[6] || '' })).sort((a, b) => b.d.localeCompare(a.d));
+  const HP = H?.o || [], HI = (H?.it || []).filter(x => typeof x[0] === 'string' && typeof x[1] === 'string' && historySubject(x[0], x[1], x[5])).map(x => ({ d: x[0], title: x[1], press: HP[x[2]] || '', cat: x[3], quote: x[4], url: x[5] || '', desc: x[6] || '' })).sort((a, b) => b.d.localeCompare(a.d));
   const own = x => { const i = x.title.indexOf(nm), q = x.title.search(/["“'‘]/); return i >= 0 && (q < 0 || i < q); };
   const Q = HI.filter(x => x.cat === '발언' && x.quote && own(x));
   /* 발언은 채팅 로그가 아니다. 같은 핵심어가 서로 다른 시점의 인용에
