@@ -8,9 +8,12 @@ import datetime as dt
 import gzip
 import json
 import os
-import sys
+import argparse
 
-ROOT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(__file__), '..', '..', 'data')
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument('root', nargs='?', default=os.path.join(os.path.dirname(__file__), '..', '..', 'data'))
+args = parser.parse_args()
+ROOT = args.root
 BASE = os.path.join(ROOT, 'legal', 'v1')
 NOW = dt.datetime.now(dt.timezone(dt.timedelta(hours=9))).isoformat(timespec='minutes')
 
@@ -33,7 +36,8 @@ def count_dir(path):
     return total
 
 idx = load(os.path.join(BASE, 'index.json'), {})
-lawgo = idx.get('lawgo', {})
+official = load(os.path.join(BASE, 'official_source.json'), {})
+lawgo = official.get('counts', idx.get('lawgo', {}))
 categories = {
     'court_precedent': {'label': '법원 판례', 'current': int(lawgo.get('prec', 0)), 'official_catalog': 90000, 'status': 'collecting'},
     'constitutional': {'label': '헌재 결정례', 'current': int(lawgo.get('detc', 0)), 'official_catalog': 34000, 'status': 'collecting'},
@@ -60,6 +64,7 @@ out = {
     'updated': NOW,
     'purpose': '개인 학습·검토용 법률정보 아카이브',
     'categories': categories,
+    'official_source': official or {'status': 'legacy_local_snapshot'},
     'planned_sources': planned,
     'local_counts': {
         'lawgo_files': count_dir(os.path.join(BASE, 'lawgo')),
