@@ -1,43 +1,43 @@
 {
   "schema": 1,
-  "updated": "2026-11-20T16:14+09:00",
+  "updated": "2026-12-06T06:38+09:00",
   "purpose": "개인 학습·검토용 법률정보 아카이브",
   "categories": {
     "court_precedent": {
       "label": "법원 판례",
-      "current": 9246,
+      "current": 14807,
       "official_catalog": 90000,
       "status": "collecting",
-      "coverage_pct": 10.27,
-      "remaining": 80754
+      "coverage_pct": 16.45,
+      "remaining": 75193
     },
     "constitutional": {
       "label": "헌재 결정례",
-      "current": 22151,
+      "current": 34131,
       "official_catalog": 34000,
       "status": "collecting",
-      "coverage_pct": 65.15,
-      "remaining": 11849
+      "coverage_pct": 100.39,
+      "remaining": 0
     },
     "interpretation": {
       "label": "법령해석례",
-      "current": 8935,
+      "current": 8980,
       "official_catalog": 8300,
       "status": "collecting",
-      "coverage_pct": 107.65,
+      "coverage_pct": 108.19,
       "remaining": 0
     },
     "administrative_appeal": {
       "label": "행정심판례",
-      "current": 1239,
+      "current": 5961,
       "official_catalog": 550000,
       "status": "new_target",
-      "coverage_pct": 0.23,
-      "remaining": 548761
+      "coverage_pct": 1.08,
+      "remaining": 544039
     },
     "news_cases": {
       "label": "판결 보도 구조화",
-      "current": 2213,
+      "current": 3556,
       "official_catalog": null,
       "status": "supplemental",
       "coverage_pct": null,
@@ -45,11 +45,23 @@
     },
     "judges_from_news": {
       "label": "판사·재판관 색인",
-      "current": 227,
+      "current": 354,
       "official_catalog": null,
       "status": "supplemental",
       "coverage_pct": null,
       "remaining": null
+    }
+  },
+  "official_source": {
+    "owner": "pyw31337/law",
+    "branch": "legal",
+    "revision": "27c39d9879387665cd6390c2b3d9bab1d0b8053b",
+    "updated": "2026-12-06T05:57:00+09:00",
+    "counts": {
+      "prec": 14807,
+      "detc": 34131,
+      "expc": 8980,
+      "decc": 5961
     }
   },
   "planned_sources": [
@@ -91,9 +103,9 @@
     }
   ],
   "local_counts": {
-    "lawgo_files": 41571,
-    "news_case_files": 2213,
-    "press_items": 51
+    "lawgo_files": 62788,
+    "news_case_files": 3556,
+    "press_items": 68
   },
   "quality_rules": [
     "공식 원문 URL·조회 시각·시행일을 보존",
