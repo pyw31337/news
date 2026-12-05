@@ -10,6 +10,25 @@
     if (!id && qs.get('n')) id = (await NB.load(B0 + 'data/p/names.json'))[qs.get('n')];
     if (!id) return fail();
     var B = (await NB.load(`${B0}data/p/x/${String(await shard(id, 256)).padStart(3, '0')}.json`))[id];
+    /* 인물 원장은 렛츠피플이 관리한다: 렛츠피플 공개 묶음(people/data/p/x)의 값이 우선하고, 모임 링크 키·사진 규격처럼 뉴스보드가 가진 부가 정보는 보존한다. */
+    if (!window.NB_BUNDLE) try {
+      const PL = (await NB.load(`https://pyw31337.github.io/people/data/p/x/${String(await shard(id, 256)).padStart(3, '0')}.json`))[id];
+      if (B && PL) {
+        for (const [k, v] of Object.entries(PL)) {
+          if (k === 'id') continue;
+          if (k === 'src') B.src = { ...(B.src || {}), ...v };
+          else if (k === 'ph') { if (!B.ph) B.ph = v; }
+          else if (k === 'car') {
+            const old = B.car || {};
+            B.car = Object.fromEntries(Object.entries(v).map(([t, rows]) => {
+              const keys = new Map((old[t] || []).map(r => [r[0], r[3]]));
+              return [t, rows.map(r => [r[0], r[1], r[2], keys.get(r[0]) || ''])];
+            }));
+            for (const [t, rows] of Object.entries(old)) if (!B.car[t]) B.car[t] = rows;
+          } else B[k] = v;
+        }
+      }
+    } catch (e) { /* 렛츠피플 묶음이 없으면 뉴스보드 값을 그대로 쓴다 */ }
   } catch (e) { return fail(); }
   if (!B) return fail();
   const nm = B.n, car = B.car || {}, L = B.L || {};
