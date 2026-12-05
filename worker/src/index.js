@@ -311,12 +311,14 @@ async function ledgerList(env, req, url) {
 async function usage(env, req) {
   if (!await ghActions((req.headers.get('Authorization') || '').replace(/^Bearer\s+/i, ''))) return J(env, req, { error: 'auth' }, 401);
   const size = async d => { try { return (await d.prepare('SELECT 1').run()).meta.size_after || 0 } catch (e) { return -1 } };
-  const measured = await r2Footprint(env.BK);
+  const cursor = new URL(req.url).searchParams.get('cursor') || undefined;
+  const measured = await r2Footprint(env.BK, cursor);
+  if (cursor) return J(env, req, { r2: measured });
   let rows = 0; try { rows = (await env.AR.prepare('SELECT rows FROM budget WHERE day=?').bind(new Date(now()).toISOString().slice(0, 10)).first())?.rows || 0 } catch (e) {}
   return J(env, req, { d1: { sync: await size(env.DB), archive: env.AR ? await size(env.AR) : 0 }, r2: measured, archive_rows_today: rows });
 }
 
-async function r2Footprint(bucket) {
+async function r2Footprint(bucket, cursor) {
   const prefixes = {
     branches: ['branches/latest', 'branches/monthly'],
     ledger: ['ledger/raw', 'ledger/ana', 'ledger/manifest'],
@@ -324,7 +326,7 @@ async function r2Footprint(bucket) {
     archive: [],
   };
   const prefixesBytes = new Map();
-  let bytes = 0, objects = 0, cursor;
+  let bytes = 0, objects = 0, pages = 0;
   do {
     const page = await bucket.list({ cursor, limit: 1000 });
     for (const object of page.objects) {
@@ -342,8 +344,9 @@ async function r2Footprint(bucket) {
       objects++;
     }
     cursor = page.truncated ? page.cursor : null;
-  } while (cursor);
-  return { bytes, objects, by_prefix: Object.fromEntries(prefixesBytes) };
+    pages++;
+  } while (cursor && pages < 3);
+  return { bytes, objects, by_prefix: Object.fromEntries(prefixesBytes), next_cursor: cursor };
 }
 // ── 인물 아카이브(공개 읽기, 수집기만 쓰기) ──
 const AJ = (env, req, o, s = 200, age = 600) => new Response(JSON.stringify(o), { status: s, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'public, max-age=' + age, ...cors(env, req) } });
