@@ -4,18 +4,26 @@
   const { esc, cleanText, ic, num, href, gz, shard, RAW } = NB, app = document.getElementById('app');
   const qs = new URLSearchParams(location.search);
   const B0 = NB.BASE;
-  let id = qs.get('id');
+  let id = qs.get('id'), peopleSource = '';
+  const loadOwner = async url => {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 2000);
+    try { return await NB.load(url, { signal: controller.signal }); }
+    finally { clearTimeout(timeout); }
+  };
   const fail = () => { app.innerHTML = `<section class="hero hero--empty"><div><h1>인물을 찾지 못했어요</h1><p class="hero-line"><a class="lnk" href="${B0}people">화제 인물 보기${ic('arrow-right')}</a></p></div></section>`; document.body.dataset.ready = '1'; };
   try {
     if (!id && qs.get('n')) id = (await NB.load(B0 + 'data/p/names.json'))[qs.get('n')];
     if (!id) return fail();
     var B = (await NB.load(`${B0}data/p/x/${String(await shard(id, 256)).padStart(3, '0')}.json`))[id];
     /* 인물 원장은 렛츠피플이 관리한다: 렛츠피플 공개 묶음(people/data/p/x)의 값이 우선하고, 모임 링크 키·사진 규격처럼 뉴스보드가 가진 부가 정보는 보존한다. */
-    if (!window.NB_BUNDLE) try {
-      const PL = (await NB.load(`https://pyw31337.github.io/people/data/p/x/${String(await shard(id, 256)).padStart(3, '0')}.json`))[id];
-      if (B && PL) {
-        for (const [k, v] of Object.entries(PL)) {
-          if (k === 'id') continue;
+    const canonicalPeopleId = /^wd:Q[1-9]\d*$/.test(id || '') ? id.replace(':', '-') : '';
+    if (!window.NB_BUNDLE && canonicalPeopleId && B?.id === id) try {
+      const PL = (await loadOwner(`https://pyw31337.github.io/people/data/p/x/${String(await shard(id, 256)).padStart(3, '0')}.json`))[id];
+      if (PL?.id === canonicalPeopleId) {
+        for (const k of ['n', 'k', 'o', 'd', 'b', 'dd', 'bp', 'src', 'ph', 'car', 'wk']) {
+          const v = PL[k];
+          if (v == null || v === '') continue;
           if (k === 'src') B.src = { ...(B.src || {}), ...v };
           else if (k === 'ph') { if (!B.ph) B.ph = v; }
           else if (k === 'car') {
@@ -27,6 +35,7 @@
             for (const [t, rows] of Object.entries(old)) if (!B.car[t]) B.car[t] = rows;
           } else B[k] = v;
         }
+        peopleSource = `https://pyw31337.github.io/people/person.html?id=${canonicalPeopleId}`;
       }
     } catch (e) { /* 렛츠피플 묶음이 없으면 뉴스보드 값을 그대로 쓴다 */ }
   } catch (e) { return fail(); }
@@ -623,7 +632,7 @@
     Pj && ['국회', `제${Pj.ages.join('·')}대 · ${gl('g:region:' + Pj.district, Pj.district)}`, 'building-bank'],
   ].filter(Boolean);
   const S = B.src || {};
-  const chips = [S.wiki && [S.wiki, 'brand-wikipedia', '위키백과'], S.wd && [S.wd, 'world', '위키데이터'], S.pol && [S.pol, 'building-bank', '열린국회정보'], S.site && [S.site, 'link', '공식 사이트']].filter(Boolean);
+  const chips = [peopleSource && [peopleSource, 'user', '렛츠피플'], S.wiki && [S.wiki, 'brand-wikipedia', '위키백과'], S.wd && [S.wd, 'world', '위키데이터'], S.pol && [S.pol, 'building-bank', '열린국회정보'], S.site && [S.site, 'link', '공식 사이트']].filter(Boolean);
   const phW = ph ? Math.min(300, Math.round((ph.w || 300) / 2)) : 0;
   const head = `<section class="hero">
     <div>
@@ -1328,35 +1337,35 @@
       <div id="hist"></div>
     </div>`,
   ].filter(Boolean);
-  /* 작품·크레딧: 작품·포스터 원장은 컬처플로우가 소유한다(works.json). 인물 원장(렛츠피플)의 B.wk 행에 포스터를 붙이고, 현재 상영·공연 중 출연·연출작을 더한다. */
-  {
-    const wn = t => String(t || '').normalize('NFKC').toLowerCase().replace(/[\s\-_:·.,!?'"“”‘’()\[\]<>《》〈〉/]+/g, '');
-    let reg = null;
-    try { reg = await NB.load('https://pyw31337.github.io/culture/data/works.json'); } catch (e) { /* 원장에 닿지 못하면 글자 카드만 */ }
-    const posters = new Map(), byTitle = new Map();
-    for (const w of (reg && reg.works) || []) {
-      if (!(w.poster || w.poster_remote)) continue;
-      posters.set(wn(w.title) + ':' + (w.year || ''), w);
-      if (!byTitle.has(wn(w.title))) byTitle.set(wn(w.title), w);
-    }
-    const rows = (B.wk || []).map(([y, t, r, u]) => ({ y, t, r, u: u || '' }));
-    const seen = new Set(rows.map(r => wn(r.t)));
-    for (const r of rows) { const h = posters.get(wn(r.t) + ':' + (r.y || '')) || byTitle.get(wn(r.t)); if (h) { r.p = h.poster || h.poster_remote; r.q = h.poster_remote; r.x = h.link; } }
-    for (const w of (reg && reg.works) || []) {
-      if (seen.has(wn(w.title))) continue;
-      if (w.director === nm || (w.cast || []).includes(nm)) { rows.push({ y: w.year, t: w.title, r: (w.director === nm ? '연출' : '출연') + ' · 현재 상영·공연', u: '', p: w.poster || w.poster_remote, q: w.poster_remote, x: w.link }); seen.add(wn(w.title)); }
-    }
-    rows.sort((a, b) => (Number(b.y) || 0) - (Number(a.y) || 0));
-    if (rows.length) {
-      const sf = u => { try { const x = new URL(u, location.href); return /^https?:$/.test(x.protocol) ? x.href : ''; } catch (e) { return ''; } };
-      const cards = rows.map(r => {
-        const link = sf(r.u) || sf(r.x);
-        const art = r.p ? `<img src="${esc(sf(r.p))}" ${r.q ? `data-alt="${esc(sf(r.q))}" ` : ''}alt="${esc(r.t)} 포스터" loading="lazy" decoding="async" onerror="if(this.dataset.alt&&this.src!==this.dataset.alt){this.src=this.dataset.alt}else{this.replaceWith(Object.assign(document.createElement('span'),{className:'wk-ph',textContent:this.alt.slice(0,2)}))}">` : `<span class="wk-ph">${esc(String(r.t).slice(0, 2))}</span>`;
-        const body = `<div class="wk-art">${art}</div><div class="wk-t">${esc(r.t)}</div><div class="wk-m">${esc([r.y, r.r].filter(Boolean).join(' · '))}</div>`;
-        return link ? `<a class="wk-card" href="${esc(link)}"${new URL(link).host === location.host ? '' : ' target="_blank" rel="noopener"'}>${body}</a>` : `<div class="wk-card">${body}</div>`;
-      }).join('');
-      add('s-works', '작품·크레딧', 'movie', rows.length + '건', `<div class="wk-grid">${cards}</div><p class="wk-src">작품·포스터 원장: 컬처플로우 · 인물 원장: 렛츠피플</p>`);
-    }
+  /* 확인된 인물 크레딧을 먼저 그린 뒤 컬처플로우 작품 원장의 포스터를 연결한다. */
+  const works = (B.wk || []).map(([y, t, r, u]) => ({ y, t, r, u: u || '' }))
+    .sort((a, b) => (Number(b.y) || 0) - (Number(a.y) || 0));
+  const workKey = (title, year) => {
+    if (!title || !year) return '';
+    const normalized = String(title).normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '');
+    return normalized ? normalized + ':' + year : '';
+  };
+  const cultureBase = 'https://pyw31337.github.io/culture/';
+  const workURL = (u, base = location.href) => {
+    if (!u) return '';
+    try {
+      const link = new URL(u, base);
+      return /^https?:$/.test(link.protocol) ? link.href : '';
+    } catch (e) { return ''; }
+  };
+  const renderWorks = posters => works.map(work => {
+    const match = posters.get(workKey(work.t, work.y));
+    const link = workURL(work.u) || workURL(match?.link, cultureBase);
+    const poster = workURL(match?.poster, cultureBase) || workURL(match?.poster_remote, cultureBase);
+    const fallback = workURL(match?.poster_remote, cultureBase);
+    const art = poster
+      ? `<img src="${esc(poster)}" ${fallback ? `data-alt="${esc(fallback)}" ` : ''}alt="${esc(work.t)} 포스터" loading="lazy" decoding="async" onerror="if(this.dataset.alt&&this.src!==this.dataset.alt){this.src=this.dataset.alt}else{this.replaceWith(Object.assign(document.createElement('span'),{className:'wk-ph',textContent:this.alt.slice(0,2)}))}">`
+      : `<span class="wk-ph">${esc(String(work.t).slice(0, 2))}</span>`;
+    const body = `<div class="wk-art">${art}</div><div class="wk-t">${esc(work.t)}</div><div class="wk-m">${esc([work.y, work.r].filter(Boolean).join(' · '))}</div>`;
+    return link ? `<a class="wk-card" href="${esc(link)}"${new URL(link).host === location.host ? '' : ' target="_blank" rel="noopener"'}>${body}</a>` : `<div class="wk-card">${body}</div>`;
+  }).join('');
+  if (works.length) {
+    add('s-works', '작품·크레딧', 'movie', works.length + '건', `<div class="wk-grid" id="work-credits">${renderWorks(new Map())}</div><p class="wk-src">인물 원장 렛츠피플 · 포스터 컬처플로우</p>`);
   }
   if (news.length) add('s-news', '보도·사건사고', 'file-text', num(totalNewsCount) + '건', news.join(''));
 
@@ -1464,6 +1473,19 @@
 
   if (SEC.length) NB.spy(SEC.map(x => x.id));
   NB.openAll();
+  const workCards = document.getElementById('work-credits');
+  const workKeys = new Set(works.map(work => workKey(work.t, work.y)).filter(Boolean));
+  if (workCards && workKeys.size) {
+    loadOwner(cultureBase + 'data/works.json').then(reg => {
+      const posters = new Map();
+      for (const work of reg?.works || []) {
+        const key = workKey(work.title, work.year);
+        if (!workKeys.has(key) || !(work.poster || work.poster_remote)) continue;
+        posters.set(key, posters.has(key) ? null : work);
+      }
+      if ([...posters.values()].some(Boolean)) workCards.innerHTML = renderWorks(posters);
+    }).catch(() => { /* 확인된 인물 크레딧은 포스터 없이 유지한다. */ });
+  }
   if (/[?&]open=1/.test(location.search)) await arts();
   document.body.dataset.ready = '1';
 })();
