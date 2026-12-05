@@ -1,194 +1,195 @@
 {
   "schema": "newsboard.event-quality.v2",
-  "updated_at": "2026-12-05 21:24:02",
-  "date": "2026-12-06",
+  "updated_at": "2026-11-19 07:54:45",
+  "date": "2026-11-19",
   "total_issues": 10,
-  "average_quality": 0.91,
+  "average_quality": 0.89,
   "issues": [
     {
-      "id": "icb871bb3",
-      "title": "李대통령 \"사욕을 가치로 포장, 극좌·극우선동 사익 연합 심각\"",
-      "episode": "episode:b11d53a9c07df6",
+      "id": "ib0b88852",
+      "title": "[속보] '리트 만점자' 이진우 씨, 서울 천호동서 심정지 상태 발견",
+      "episode": "episode:6240c7cf2c14d8",
       "quality": 1.0,
       "stages": [
         "일반 보도",
-        "입장·공방",
-        "수사·대응",
         "파장·후속",
-        "사법·처분",
-        "발단·의혹"
-      ],
-      "gaps": [],
-      "duplicate_candidates": 69,
-      "event_count": 145,
-      "evidence_rate": 1.0
-    },
-    {
-      "id": "iadd53994",
-      "title": "트럼프, 한국 콕 집어 경고…“美에 공장 안 지으면 300% 관세”",
-      "episode": "episode:ce0ac0341bb35f",
-      "quality": 1.0,
-      "stages": [
-        "일반 보도",
-        "사법·처분",
-        "입장·공방",
         "발단·의혹",
-        "파장·후속",
+        "입장·공방",
         "수사·대응"
       ],
-      "gaps": [],
-      "duplicate_candidates": 48,
-      "event_count": 94,
+      "gaps": [
+        "사법·처분"
+      ],
+      "duplicate_candidates": 24,
+      "event_count": 7,
       "evidence_rate": 1.0
     },
     {
-      "id": "i3b5aac75",
-      "title": "'학력 누락 논란' 한준호 행안부 장관 후보, 중수청에 고발돼",
-      "episode": "episode:a3d40bee083b06",
-      "quality": 0.92,
+      "id": "i52002ca2",
+      "title": "[속보] “용인 수능장서 발견된 초소형카메라·이어폰, 재수생이 사용”",
+      "episode": "episode:42a56cd22c055b",
+      "quality": 0.76,
       "stages": [
-        "수사·대응",
+        "일반 보도",
+        "파장·후속"
+      ],
+      "gaps": [
         "발단·의혹",
         "입장·공방",
+        "수사·대응"
+      ],
+      "duplicate_candidates": 26,
+      "event_count": 7,
+      "evidence_rate": 1.0
+    },
+    {
+      "id": "i7472fb4e",
+      "title": "‘리트 만점자’ 숨진채 발견... 메모엔 “몸과 마음 지쳤다”",
+      "episode": "episode:43f66ea4b003f7",
+      "quality": 1.0,
+      "stages": [
+        "일반 보도",
+        "사법·처분",
+        "발단·의혹",
+        "입장·공방",
+        "수사·대응"
+      ],
+      "gaps": [
+        "파장·후속"
+      ],
+      "duplicate_candidates": 27,
+      "event_count": 8,
+      "evidence_rate": 1.0
+    },
+    {
+      "id": "icc7073be",
+      "title": "[수능] 교육부 \"2차 위급재난문자, 오후 2시 21분 발송\"",
+      "episode": "episode:b4571ab00be66b",
+      "quality": 0.66,
+      "stages": [
+        "일반 보도",
+        "수사·대응"
+      ],
+      "gaps": [
+        "발단·의혹",
+        "입장·공방",
+        "사법·처분"
+      ],
+      "duplicate_candidates": 30,
+      "event_count": 3,
+      "evidence_rate": 1.0
+    },
+    {
+      "id": "ibfb65b25",
+      "title": "한 총리 \"작년 수능 시험지 보관하라\" 긴급 지시",
+      "episode": "episode:70917d4ab49bf4",
+      "quality": 0.84,
+      "stages": [
+        "수사·대응",
+        "파장·후속",
         "일반 보도"
       ],
       "gaps": [
-        "사법·처분",
-        "파장·후속"
-      ],
-      "duplicate_candidates": 27,
-      "event_count": 6,
-      "evidence_rate": 1.0
-    },
-    {
-      "id": "i348d4830",
-      "title": "캠핑장 덮친 SUV에 6살 숨져…\"바닥에 앉아 못 봤다\"",
-      "episode": "episode:6c7a9dd4347298",
-      "quality": 0.84,
-      "stages": [
-        "일반 보도",
         "발단·의혹",
+        "입장·공방",
         "사법·처분"
       ],
-      "gaps": [
-        "입장·공방",
-        "수사·대응",
-        "파장·후속"
-      ],
-      "duplicate_candidates": 27,
-      "event_count": 6,
+      "duplicate_candidates": 38,
+      "event_count": 12,
       "evidence_rate": 1.0
     },
     {
-      "id": "i44d33d52",
-      "title": "비트코인, 5만달러도 깨졌다…2년 4개월 만에 처음 [투자360]",
-      "episode": "episode:eb6b3f3d8296df",
+      "id": "if68e1f2d",
+      "title": "'리트 만점' 이진우, 경찰 폭행하고 고의 교통사고로 수차례 돈 뜯어",
+      "episode": "episode:87c2b2d986a387",
       "quality": 1.0,
       "stages": [
-        "수사·대응",
         "일반 보도",
+        "사법·처분",
+        "수사·대응",
         "파장·후속",
         "발단·의혹",
-        "사법·처분",
         "입장·공방"
       ],
       "gaps": [],
-      "duplicate_candidates": 38,
-      "event_count": 14,
+      "duplicate_candidates": 29,
+      "event_count": 20,
       "evidence_rate": 1.0
     },
     {
-      "id": "i252f35c9",
-      "title": "\"10대들에 맞아 숨진 中남성\"...'뉴욕 지하철 참변'에 21억 모여",
-      "episode": "episode:fe4b6603247617",
+      "id": "i32f6a682",
+      "title": "리트 만점자 결국 사망…잠적 이후 천호동 모텔서 발견",
+      "episode": "episode:bb1f3458304a26",
+      "quality": 0.92,
+      "stages": [
+        "일반 보도",
+        "발단·의혹",
+        "입장·공방",
+        "수사·대응"
+      ],
+      "gaps": [
+        "사법·처분",
+        "파장·후속"
+      ],
+      "duplicate_candidates": 27,
+      "event_count": 8,
+      "evidence_rate": 1.0
+    },
+    {
+      "id": "i3cea7471",
+      "title": "한국 수출 1조달러 돌파…일본 넘어 세계 4대 수출 강국(종합)",
+      "episode": "episode:28b5802722ebe0",
       "quality": 0.84,
       "stages": [
-        "일반 보도",
-        "수사·대응",
-        "사법·처분"
-      ],
-      "gaps": [
-        "발단·의혹",
-        "입장·공방",
-        "파장·후속"
-      ],
-      "duplicate_candidates": 28,
-      "event_count": 9,
-      "evidence_rate": 1.0
-    },
-    {
-      "id": "i701a7db1",
-      "title": "30대女, 결혼 약속한 남친을 흉기 살해…범행 뒤 음주운전 도주",
-      "episode": "episode:54d38263ffb885",
-      "quality": 0.92,
-      "stages": [
-        "사법·처분",
-        "일반 보도",
-        "수사·대응",
-        "발단·의혹"
-      ],
-      "gaps": [
-        "입장·공방",
-        "파장·후속"
-      ],
-      "duplicate_candidates": 22,
-      "event_count": 15,
-      "evidence_rate": 1.0
-    },
-    {
-      "id": "i2af186f4",
-      "title": "삼성전자, 역대 최대 '빅딜' 임박…데이터센터 냉각업체 현금 인수",
-      "episode": "episode:1fb0a981d205b7",
-      "quality": 0.92,
-      "stages": [
         "발단·의혹",
         "일반 보도",
-        "수사·대응",
         "파장·후속"
       ],
       "gaps": [
         "입장·공방",
+        "수사·대응",
         "사법·처분"
       ],
       "duplicate_candidates": 33,
-      "event_count": 22,
+      "event_count": 17,
       "evidence_rate": 1.0
     },
     {
-      "id": "i95a2c74b",
-      "title": "\"대한민국 안위 위태롭게 한\" 윤석열이 나라 걱정",
-      "episode": "episode:5b1c9cd9c8ca77",
+      "id": "i14bfd775",
+      "title": "제미나이 20~30초 만에… 수능 국어·수학 만점",
+      "episode": "episode:332016de20ed99",
       "quality": 0.92,
       "stages": [
         "일반 보도",
-        "입장·공방",
+        "수사·대응",
         "파장·후속",
-        "사법·처분"
+        "입장·공방"
       ],
       "gaps": [
         "발단·의혹",
-        "수사·대응"
+        "사법·처분"
       ],
-      "duplicate_candidates": 6,
+      "duplicate_candidates": 31,
       "event_count": 10,
       "evidence_rate": 1.0
     },
     {
-      "id": "i171037ec",
-      "title": "천둥번개까지 동반한 '겨울 장마'‥내일까지 남부지방 최대 100mm",
-      "episode": "episode:3ec3d359504727",
-      "quality": 0.76,
+      "id": "id0d27ff9",
+      "title": "장애 아들 앞 폭행… ‘김창민 감독 살해’ 피의자들 징역 12년·3년",
+      "episode": "episode:f616ea440abebf",
+      "quality": 0.92,
       "stages": [
-        "일반 보도",
-        "발단·의혹"
+        "수사·대응",
+        "사법·처분",
+        "입장·공방",
+        "일반 보도"
       ],
       "gaps": [
-        "입장·공방",
-        "수사·대응",
-        "사법·처분"
+        "발단·의혹",
+        "파장·후속"
       ],
-      "duplicate_candidates": 12,
-      "event_count": 15,
+      "duplicate_candidates": 31,
+      "event_count": 39,
       "evidence_rate": 1.0
     }
   ]
