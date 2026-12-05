@@ -1,6 +1,6 @@
 name: backup
 # 모든 데이터 브랜치를 통째로 Cloudflare R2(newsboard-backup)에 보관: GitHub에 문제가 생겨도 잃지 않도록.
-# 매주 latest/를 덮어쓰고, 매달 첫 주에는 YYYY-MM/에 따로 남김(썸네일 media는 용량이 커서 latest만). 인증은 GitHub OIDC(따로 넣을 비밀번호 없음)
+# 매주 latest/를 갱신한다. R2 여유분이 부족하면 예약 복제를 보류하며 수집·원장은 별도로 진행한다.
 on:
   schedule:
     - cron: '41 19 * * 0'   # 월요일 04:41 KST
@@ -17,9 +17,21 @@ jobs:
           set -e
           repo="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
           W=https://newsboard-sync.pyw213.workers.dev
-          M=$(TZ=Asia/Seoul date +%Y-%m); D=$(TZ=Asia/Seoul date +%d)
+          token() {
+            curl -fsS --max-time 15 -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=newsboard-sync" | python3 -c 'import json,sys;print(json.load(sys.stdin)["value"])'
+          }
+          if [ "$GITHUB_EVENT_NAME" = schedule ]; then
+            if ! T=$(token) || ! usage=$(curl -fsS --max-time 120 -H "Authorization: Bearer $T" "$W/usage"); then
+              echo "::warning::R2 사용량을 확인하지 못해 예약된 전체 복제를 보류했습니다."
+              exit 0
+            fi
+            if ! printf '%s' "$usage" | python3 -c 'import json,sys; n=json.load(sys.stdin)["r2"]["bytes"]; sys.exit(0 if type(n) is int and 0 <= n < 8_000_000_000 else 1)'; then
+              echo "::warning::R2 뉴스보드 사용량이 운영 목표인 8 GB 이상이거나 측정값이 유효하지 않아 전체 복제를 보류했습니다."
+              exit 0
+            fi
+          fi
           put() {  # $1 파일, $2 키
-            T=$(curl -fsS -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=newsboard-sync" | python3 -c 'import json,sys;print(json.load(sys.stdin)["value"])')
+            T=$(token)
             for n in 1 2 3; do curl -fsS -X PUT -H "Authorization: Bearer $T" -H 'Content-Type: application/octet-stream' --data-binary @"$1" "$W/backup/put?k=$2" && echo && return 0; sleep $((n * 20)); done
             return 1
           }
@@ -35,7 +47,4 @@ jobs:
               rm "$f"
             done
           done
-          echo "Pruning historical monthly tarballs from R2 to maintain free tier..."
-          T=$(curl -fsS -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=newsboard-sync" | python3 -c 'import json,sys;print(json.load(sys.stdin)["value"])')
-          curl -fsS -X POST -H "Authorization: Bearer $T" "$W/backup/prune" || true
           exit $fail
