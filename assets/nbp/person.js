@@ -1348,12 +1348,12 @@
     }
     rows.sort((a, b) => (Number(b.y) || 0) - (Number(a.y) || 0));
     if (rows.length) {
-      const sf = u => /^https?:\/\//.test(u || '') ? u : '';
+      const sf = u => { try { const x = new URL(u, location.href); return /^https?:$/.test(x.protocol) ? x.href : ''; } catch (e) { return ''; } };
       const cards = rows.map(r => {
         const link = sf(r.u) || sf(r.x);
         const art = r.p ? `<img src="${esc(sf(r.p))}" ${r.q ? `data-alt="${esc(sf(r.q))}" ` : ''}alt="${esc(r.t)} 포스터" loading="lazy" decoding="async" onerror="if(this.dataset.alt&&this.src!==this.dataset.alt){this.src=this.dataset.alt}else{this.replaceWith(Object.assign(document.createElement('span'),{className:'wk-ph',textContent:this.alt.slice(0,2)}))}">` : `<span class="wk-ph">${esc(String(r.t).slice(0, 2))}</span>`;
         const body = `<div class="wk-art">${art}</div><div class="wk-t">${esc(r.t)}</div><div class="wk-m">${esc([r.y, r.r].filter(Boolean).join(' · '))}</div>`;
-        return link ? `<a class="wk-card" href="${esc(link)}" target="_blank" rel="noopener">${body}</a>` : `<div class="wk-card">${body}</div>`;
+        return link ? `<a class="wk-card" href="${esc(link)}"${new URL(link).host === location.host ? '' : ' target="_blank" rel="noopener"'}>${body}</a>` : `<div class="wk-card">${body}</div>`;
       }).join('');
       add('s-works', '작품·크레딧', 'movie', rows.length + '건', `<div class="wk-grid">${cards}</div><p class="wk-src">작품·포스터 원장: 컬처플로우 · 인물 원장: 렛츠피플</p>`);
     }
