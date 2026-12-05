@@ -14,7 +14,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          sparse-checkout: scripts/measure_r2_usage.py
+          sparse-checkout: scripts/ledger/measure_r2_usage.py
           sparse-checkout-cone-mode: false
       - name: 브랜치 묶어서 올리기
         run: |
@@ -25,7 +25,7 @@ jobs:
             curl -fsS --max-time 15 -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=newsboard-sync" | python3 -c 'import json,sys;print(json.load(sys.stdin)["value"])'
           }
           if [ "$GITHUB_EVENT_NAME" = schedule ]; then
-            if ! usage=$(python3 scripts/measure_r2_usage.py --stop-at 8000000000); then
+            if ! usage=$(python3 scripts/ledger/measure_r2_usage.py --stop-at 8000000000); then
               echo "::warning::R2 사용량을 확인하지 못해 예약된 전체 복제를 보류했습니다."
               exit 0
             fi
