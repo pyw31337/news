@@ -12,6 +12,8 @@ import urllib.parse
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
+from identity_conflict import identity_conflict
+
 BASE = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 CACHE_PATH = os.path.join(BASE, 'data', 'entity_media.json')
 UA = {'User-Agent': 'NewsBoard/1.0 (https://pyw31337.github.io/news/)'}
@@ -83,13 +85,19 @@ def title_matches_name(name, title):
     name, title = _norm_name(name), _norm_name(title)
     return bool(name and title and (name in title or title in name))
 
-def wikidata_files(title):
-    """위키백과 문서에서 QID를 찾은 뒤 로고(P154), 대표사진(P18)을 얻는다."""
+def wikidata_files(title, expect_name=None):
+    """위키백과 문서에서 QID를 찾은 뒤 로고(P154), 대표사진(P18)을 얻는다.
+
+    expect_name을 주면 리다이렉트로 해석된 문서 제목이 그 이름의 인물인지 확인한다.
+    '김건학' 조회가 '이도 (가수)'로 넘어가는 동명이인 사고를 막는다.
+    """
     if not title:
         return '', '', ''
     api = 'https://ko.wikipedia.org/w/api.php?action=query&format=json&redirects=1&prop=pageprops&titles=' + urllib.parse.quote(title)
     pages = (get_json(api).get('query', {}).get('pages', {}) or {}).values()
     page = next(iter(pages), {})
+    if expect_name and not title_matches_name(expect_name, page.get('title') or title):
+        return '', '', ''
     qid = (page.get('pageprops') or {}).get('wikibase_item')
     if not qid:
         return '', '', ''
@@ -167,6 +175,13 @@ def resolve(entity, cache):
     if typ == 'person' and wiki.get('title') and not title_matches_name(name, wiki['title']):
         cache.pop(key, None)
         return {}
+    # 이름만 같은 다른 사람(나이·출생연도 불일치)의 문서도 사진을 붙이지 않는다.
+    if typ == 'person' and identity_conflict(name, wiki,
+                                             [((x or {}).get('title') or '', ((x or {}).get('t') or '')[:4] or time.gmtime().tm_year)
+                                              for x in (entity.get('timeline') or [])]):
+        cache.pop(key, None)
+        entity['wiki'] = None
+        return {}
 
     # 대통령(전·현직) 등 국가원수는 국회의원 명부의 옛 증명사진보다 위키데이터/위키백과의 공식 대통령 초상화(P18)를 최우선 적용
     is_president = bool(re.search(r'대통령', (wiki.get('desc') or '') + ' ' + (wiki.get('extract') or '')))
@@ -177,7 +192,7 @@ def resolve(entity, cache):
         if not (is_president and cached.get('pol_id')):
             return cached
 
-    logo, photo, sym = wikidata_files(wiki.get('title') or name)
+    logo, photo, sym = wikidata_files(wiki.get('title') or name, name if typ == 'person' else None)
 
     # 대통령이고 위키데이터에 초상 사진이 있다면 공식 초상화 적용
     if is_president and photo:

@@ -6,6 +6,7 @@ import re, json, html, os, datetime as dt, urllib.request, urllib.parse, email.u
 from concurrent.futures import ThreadPoolExecutor
 from kiwipiepy import Kiwi
 from entity_media import enrich as enrich_entity_media
+from identity_conflict import identity_conflict
 from reporters import collect as collect_reporters
 
 KST = dt.timezone(dt.timedelta(hours=9))
@@ -445,10 +446,26 @@ def timeline(name):
 
 with ThreadPoolExecutor(8) as ex:
     W = dict(zip(cand, ex.map(wiki, cand)))
+
+# 동명이인 가드: 이름만 같은 다른 사람의 위키 문서(예: 김건학 → 이도(가수))를
+# 인물 카드에 붙이면 사진·설명이 엉뚱한 사건에 붙는다. 오늘 기사 제목이 이름에
+# 붙여 밝힌 나이·출생연도를 위키 출생연도와 대조하고, 본명이 다른 활동명이면
+# 신원(wiki)만 떼어 낸다. 이름·분류(kind)는 남겨 기사 기록은 그대로 둔다.
+def _identity_titles(name):
+    return [(a.get('title') or '', (a.get('time') or '')[:4] or NOW.year)
+            for a in arts if name and name in (a.get('title') or '')]
+
+TYP = {e: etype(w) for e, w in W.items()}
+IDENTITY_BLOCK = set()
+for e in cand:
+    if W[e] and identity_conflict(e, W[e], _identity_titles(e), NOW.year):
+        IDENTITY_BLOCK.add(e)
+        print('identity guard: drop wiki identity for', e, '→', W[e].get('title'))
+        W[e] = None
 tkw = set(trend_kw)
 # 실시간 22개만 보면 기업·기관이 하루만에 사라지므로, 후보 폭은 조금 더 넓혀
 # 최근 화제 풀의 씨앗을 만든다. 타임라인 수집은 아래 동시성 제한을 그대로 쓴다.
-ents = [e for e in cand if (W[e] and etype(W[e]) != 'event') or e in tkw][:36]
+ents = [e for e in cand if ((W[e] or e in IDENTITY_BLOCK) and TYP[e] != 'event') or e in tkw][:36]
 with ThreadPoolExecutor(8) as ex:
     TL = dict(zip(ents, ex.map(timeline, ents)))
 
@@ -490,7 +507,7 @@ for e in ents:
     w = W[e]; tl = TL[e]
     days = collections.Counter(x['t'][:10] for x in tl)
     h = hist.get(e, {}); prev = [v for d, v in sorted(h.items()) if d < today]
-    typ = etype(w)
+    typ = TYP[e] if e in IDENTITY_BLOCK else etype(w)
     entities.append(dict(name=e, type=typ, kind=entity_kind(e, w, typ), score=round(ent_score[e], 1), wiki=w, issues=sorted(ent_issue[e]),
                          timeline=tl[:400], daily=sorted(days.items()), history=sorted(h.items())[-30:],
                          delta=(round(ent_score[e] - prev[-1], 1) if prev else None),
@@ -505,6 +522,19 @@ try:
     pool = pool if isinstance(pool, dict) else {}
 except Exception:
     pool = {}
+# 이전 회차 풀에 남은 잘못된 신원(오염된 캐시)도 다음 화면에 다시 나가지 않게 정정한다.
+# 위키 신원에서 만든 초상 사진(위키미디어)만 지우고, 기사 보도사진은 남긴다.
+for _name, _ent in list(pool.items()):
+    if not isinstance(_ent, dict) or not isinstance(_ent.get('wiki'), dict):
+        continue
+    _titles = [((_x or {}).get('title') or '', ((_x or {}).get('t') or '')[:4] or NOW.year)
+               for _x in (_ent.get('timeline') or [])]
+    if identity_conflict(_ent.get('name') or _name, _ent['wiki'], _titles, NOW.year):
+        print('identity guard: clean pool wiki for', _name, '→', _ent['wiki'].get('title'))
+        _ent['wiki'] = None
+        _vis = _ent.get('visual') or {}
+        if re.search(r'wikipedia\.org|wikimedia\.org', _vis.get('url') or ''):
+            _ent['visual'] = {}
 for entity in entities:
     entity['last_seen'] = today
     pool[entity['name']] = entity
