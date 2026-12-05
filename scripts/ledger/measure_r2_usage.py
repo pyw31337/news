@@ -61,11 +61,7 @@ def measure(fetch, stop_at=None):
     return result
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output", type=Path)
-    parser.add_argument("--stop-at", type=int)
-    args = parser.parse_args()
+def read_usage(stop_at=None):
     bearer, renewed = token(), time.monotonic()
 
     def fetch(cursor):
@@ -75,7 +71,15 @@ def main():
         query = "?" + urllib.parse.urlencode({"cursor": cursor}) if cursor else ""
         return get_json(f"{BASE}/usage{query}", bearer)
 
-    document = json.dumps(measure(fetch, args.stop_at), ensure_ascii=False)
+    return measure(fetch, stop_at)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", type=Path)
+    parser.add_argument("--stop-at", type=int)
+    args = parser.parse_args()
+    document = json.dumps(read_usage(args.stop_at), ensure_ascii=False)
     if args.output:
         args.output.write_text(document + "\n", encoding="utf-8")
     else:
