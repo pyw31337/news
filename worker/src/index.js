@@ -311,10 +311,39 @@ async function ledgerList(env, req, url) {
 async function usage(env, req) {
   if (!await ghActions((req.headers.get('Authorization') || '').replace(/^Bearer\s+/i, ''))) return J(env, req, { error: 'auth' }, 401);
   const size = async d => { try { return (await d.prepare('SELECT 1').run()).meta.size_after || 0 } catch (e) { return -1 } };
-  let bytes = 0, objects = 0, cur;
-  do { const l = await env.BK.list({ cursor: cur, limit: 1000 }); for (const o of l.objects) { bytes += o.size; objects++ } cur = l.truncated ? l.cursor : null } while (cur);
+  const measured = await r2Footprint(env.BK);
   let rows = 0; try { rows = (await env.AR.prepare('SELECT rows FROM budget WHERE day=?').bind(new Date(now()).toISOString().slice(0, 10)).first())?.rows || 0 } catch (e) {}
-  return J(env, req, { d1: { sync: await size(env.DB), archive: env.AR ? await size(env.AR) : 0 }, r2: { bytes, objects }, archive_rows_today: rows });
+  return J(env, req, { d1: { sync: await size(env.DB), archive: env.AR ? await size(env.AR) : 0 }, r2: measured, archive_rows_today: rows });
+}
+
+async function r2Footprint(bucket) {
+  const prefixes = {
+    branches: ['branches/latest', 'branches/monthly'],
+    ledger: ['ledger/raw', 'ledger/ana', 'ledger/manifest'],
+    pub: ['pub/people', 'pub/img', 'pub/ent', 'pub/pol', 'pub/data'],
+    archive: [],
+  };
+  const prefixesBytes = new Map();
+  let bytes = 0, objects = 0, cursor;
+  do {
+    const page = await bucket.list({ cursor, limit: 1000 });
+    for (const object of page.objects) {
+      const [root, part] = object.key.split('/', 2);
+      let group = 'other';
+      if (Object.hasOwn(prefixes, root)) {
+        const path = root === 'branches' && /^20\d\d-\d\d$/.test(part) ? 'branches/monthly' : root + '/' + part;
+        group = prefixes[root].includes(path) ? path : root;
+      }
+      const counts = prefixesBytes.get(group) || { bytes: 0, objects: 0 };
+      counts.bytes += object.size;
+      counts.objects++;
+      prefixesBytes.set(group, counts);
+      bytes += object.size;
+      objects++;
+    }
+    cursor = page.truncated ? page.cursor : null;
+  } while (cursor);
+  return { bytes, objects, by_prefix: Object.fromEntries(prefixesBytes) };
 }
 // ── 인물 아카이브(공개 읽기, 수집기만 쓰기) ──
 const AJ = (env, req, o, s = 200, age = 600) => new Response(JSON.stringify(o), { status: s, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'public, max-age=' + age, ...cors(env, req) } });

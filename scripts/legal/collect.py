@@ -172,7 +172,12 @@ def guide():
     m = re.search(r'export const GUIDE = (\{.*?\n\});', open(f'{SCR}/legal_extract.mjs').read(), re.S)
     if m: jsave(f'{OUT}/guide/sentencing.json', {'note': '양형위원회 기본 영역(개월). 권고 기준.', 'raw_js': m.group(1)})
 
-for f, a in ((news, (sys.argv[2] if len(sys.argv) > 2 else None,)), (lawgo, (os.environ.get('LAW_OC', ''),)), (datagokr, (os.environ.get('DATA_GO_KR_KEY', ''),)), (press, ()), (wikidata, ()), (guide, ())):
+article_dir = sys.argv[2] if len(sys.argv) > 2 and not sys.argv[2].startswith('--') else None
+tasks = [(news, (article_dir,))]
+if '--articles-only' not in sys.argv[2:]:
+    tasks.extend(((lawgo, (os.environ.get('LAW_OC', ''),)), (datagokr, (os.environ.get('DATA_GO_KR_KEY', ''),)),
+                  (press, ()), (wikidata, ()), (guide, ())))
+for f, a in tasks:
     try: f(*a)
     except Exception as e: LOG['sources'][f.__name__ + '_fatal'] = repr(e)[:200]
 jsave(f'{OUT}/state.json', STATE)
