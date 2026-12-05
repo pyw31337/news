@@ -2,12 +2,12 @@
   "schema": 1,
   "policy": "Only provenance-verified political, Wikimedia, and archived entity portraits may render. Legacy filename-only images are retired.",
   "summary": {
-    "current_person_entities": 6,
-    "approved": 5,
+    "current_person_entities": 8,
+    "approved": 7,
     "withheld": 1,
     "legacy_local_retired": 58,
-    "entity_media_cache_issues": 0,
-    "sanitized": 0
+    "entity_media_cache_issues": 1,
+    "sanitized": 1
   },
   "current_entities": [
     {
@@ -25,11 +25,11 @@
       "wiki_title": "도널드 트럼프"
     },
     {
-      "name": "나경원",
+      "name": "조희대",
       "status": "approved",
-      "url": "media/ent/1d/1d7270af80b536ed.webp",
-      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Na%20Kyung-won%202019.jpg?width=360",
-      "wiki_title": "나경원"
+      "url": "media/ent/de/deac27e956f0f484.webp",
+      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Jo%20Heede%20in%20his%2017th%20Chief%20Justice%20inauguration%20ceremony.png?width=360",
+      "wiki_title": "조희대"
     },
     {
       "name": "푸틴",
@@ -39,18 +39,32 @@
       "wiki_title": "블라디미르 푸틴"
     },
     {
-      "name": "김민석",
-      "status": "no_portrait",
-      "url": "",
+      "name": "한동훈",
+      "status": "approved",
+      "url": "data/pol/photos/5DC8083A.webp",
       "source": "",
-      "wiki_title": ""
+      "wiki_title": "한동훈"
     },
     {
-      "name": "추미애",
-      "status": "approved",
-      "url": "data/pol/photos/URV1689Q.webp",
+      "name": "친명",
+      "status": "wiki_title_mismatch",
+      "url": "",
       "source": "",
-      "wiki_title": "추미애"
+      "wiki_title": "이재명계"
+    },
+    {
+      "name": "유시민",
+      "status": "approved",
+      "url": "media/ent/8a/8a6567162e6e35f2.webp",
+      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/160824%20Rhyu%20Si-min.png?width=360",
+      "wiki_title": "유시민"
+    },
+    {
+      "name": "모경종",
+      "status": "approved",
+      "url": "data/pol/photos/J1G57517.webp",
+      "source": "",
+      "wiki_title": "모경종"
     }
   ],
   "legacy_local_assets": [
@@ -403,6 +417,17 @@
       "replacement_available": false
     }
   ],
-  "entity_media_cache_issues": [],
-  "changes": []
+  "entity_media_cache_issues": [
+    {
+      "name": "KB금융",
+      "reason": "unverified_source",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/KB_logo.svg/langko-330px-KB_logo.svg.png?utm_source=ko.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    }
+  ],
+  "changes": [
+    {
+      "name": "친명",
+      "reason": "wiki_title_mismatch"
+    }
+  ]
 }
