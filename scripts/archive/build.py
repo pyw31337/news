@@ -3,11 +3,18 @@
 → 인물별 평생 타임라인(events)과 관계(edges)를 Cloudflare D1(newsboard-archive)에 저장.
 원칙: 공인의 공적 정보만. 주소·연락처 저장 안 함. 미성년자 제외. 의혹(allegation)과 확인된 사실(fact) 구분. 숫자는 원자료 그대로.
 나무위키는 이용약관상 자동 수집 금지라 사용하지 않음.
-사용: python build.py <politicians 데이터 폴더> [하루 처리 인원]"""
+사용: python build.py <politicians 데이터 폴더> [하루 처리 인원]
+로컬 우선: 만든 업로드 묶음은 먼저 ARCHIVE_SPOOL/pending/ 에 파일로 저장하고, 그 뒤 순서대로 업로드해 성공한 것만 지운다.
+업로드가 막히거나(예산 소진·서버 오류) 중단돼도 수집 결과는 남아 다음 실행이 이어서 올린다. 밀린 묶음이 많으면 새 수집은 쉬고 올리기만 한다."""
 import html, json, os, re, sys, time, hashlib, datetime, urllib.request, urllib.parse
 from collections import defaultdict
 
 PD = sys.argv[1]; LIMIT = int(sys.argv[2]) if len(sys.argv) > 2 else 300
+SPOOL = os.environ.get('ARCHIVE_SPOOL', '') or os.path.join(os.path.dirname(os.path.abspath(__file__)), '.spool')
+PENDING = os.path.join(SPOOL, 'pending'); os.makedirs(PENDING, exist_ok=True)
+BACKLOG_MAX = 2000
+if len([n for n in os.listdir(PENDING) if n.endswith('.json')]) > BACKLOG_MAX:
+    print('밀린 업로드 묶음이 많아 오늘은 새 수집을 쉬고 올리기만 합니다'); LIMIT = 0
 API = os.environ.get('ARCHIVE_API', 'https://newsboard-sync.pyw213.workers.dev'); KEY = os.environ.get('ARCHIVE_KEY', '')
 UA = 'NewsBoardArchive/1.0 (https://pyw31337.github.io/news/; contact via GitHub pyw31337)'
 TODAY = datetime.date.today(); ADULT = TODAY.year - 19
@@ -255,25 +262,35 @@ def post(body):
         except Exception:
             if i == 2: raise
         time.sleep(5 * (i + 1))
-try:
-    # D1 batch() has a hard statement limit.  A person contributes three
-    # statements (upsert, touch, prune) plus one per event, so batching by a
-    # fixed number of people is unsafe when one person has a long history.
-    # Keep every request comfortably below the limit and split large histories
-    # without losing the replace/prune semantics.
+def bodies():
+    """업로드 묶음을 순서대로 만든다. D1 batch() 문장 수 한도 때문에 사람당·60건 단위로 나눈다(replace/prune 의미 유지)."""
     for person in P_OUT:
         pev = [x for x in E_OUT if x['pid'] == person['id']]
         if not pev:
-            post({'persons': [person], 'replace': [person['id']], 'events': []})
+            yield {'persons': [person], 'replace': [person['id']], 'events': []}
             continue
         for i in range(0, len(pev), 60):
-            post({'persons': [person] if i == 0 else [],
-                  'replace': [person['id']] if i == 0 else [],
-                  'events': pev[i:i + 60]})
+            yield {'persons': [person] if i == 0 else [], 'replace': [person['id']] if i == 0 else [], 'events': pev[i:i + 60]}
     EL, NL = list(edges.values()), list(nodes.values())
-    for i in range(0, len(EL), 60): post({'edges': EL[i:i + 60]})
-    for i in range(0, len(NL), 60): post({'nodes': NL[i:i + 60]})
-    post({'run': {'persons': len(P_OUT), 'events': len(E_OUT), 'edges': len(EL), 'note': f'wikidata {len(qid_of)}'}})
-    print('완료')
+    for i in range(0, len(EL), 60): yield {'edges': EL[i:i + 60]}
+    for i in range(0, len(NL), 60): yield {'nodes': NL[i:i + 60]}
+    yield {'run': {'persons': len(P_OUT), 'events': len(E_OUT), 'edges': len(EL), 'note': f'wikidata {len(qid_of)}'}}
+
+# 1단계(로컬): 이번 수집분을 전부 파일로 저장 — 외부 서비스와 무관
+stamp = datetime.datetime.utcnow().strftime('%Y%m%dT%H%M%S')
+for n, body in enumerate(bodies()):
+    tmp = os.path.join(PENDING, f'{stamp}-{n:06d}.json.tmp')
+    json.dump(body, open(tmp, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+    os.replace(tmp, tmp[:-4])
+# 2단계(외부): 밀린 것부터 순서대로 올리고, 성공한 파일만 지운다. 막히면 멈추고 다음 실행으로 넘긴다.
+sent = 0
+try:
+    for name in sorted(n for n in os.listdir(PENDING) if n.endswith('.json')):
+        path = os.path.join(PENDING, name)
+        if post(json.load(open(path, encoding='utf-8'))) is None: break   # 인증 수단 없음: 파일은 남긴다
+        os.remove(path); sent += 1
+    print('완료', f'올린 묶음 {sent}', f'남은 묶음 {len([n for n in os.listdir(PENDING) if n.endswith(".json")])}')
 except Defer as e:
-    print('오늘 아카이브 쓰기 예산 소진 → 남은 인물은 다음 날 이어서 처리:', e)
+    print('오늘 아카이브 쓰기 예산 소진 → 남은 묶음은 다음 실행이 이어서 올립니다:', e)
+except Exception as e:
+    print('업로드 중단(수집 결과는 보존됨, 다음 실행에서 재시도):', type(e).__name__, str(e)[:200])

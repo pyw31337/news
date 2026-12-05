@@ -1,10 +1,10 @@
 name: person-archive
-# 인물 아카이브: 매일 우선순위 순으로 400명씩 타임라인·관계 갱신(7일 주기 재방문) → Cloudflare D1
+# 인물 아카이브: 매일 우선순위 순으로 400명씩 타임라인·관계 갱신(7일 주기 재방문) → 먼저 'archive-spool' 브랜치에 파일로 저장 → Cloudflare D1 에 예산 안에서 업로드(못 올린 묶음은 다음 실행이 이어서)
 on:
   schedule:
     - cron: '40 17 * * *'   # 매일 02:40 KST
   workflow_dispatch:
-permissions: { contents: read, id-token: write }   # id-token: 서버가 이 저장소의 작업인지 확인(ARCHIVE_KEY 불필요)
+permissions: { contents: write, id-token: write }   # id-token: 서버가 이 저장소의 작업인지 확인(ARCHIVE_KEY 불필요)
 concurrency: { group: archive, cancel-in-progress: false }
 jobs:
   build:
@@ -17,7 +17,31 @@ jobs:
         with: { ref: politicians, path: pdata }
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
+      - name: 밀린 업로드 묶음 가져오기(archive-spool 브랜치)
+        run: |
+          if git ls-remote --exit-code --heads origin archive-spool >/dev/null; then
+            git fetch --depth=1 origin archive-spool && git worktree add spool FETCH_HEAD
+          else
+            mkdir -p spool
+          fi
+          mkdir -p spool/pending
       - name: 아카이브 수집·업로드
         # Worker ingest payloads are bounded; smaller batches avoid transient 500s
         # when a 400-person run contains a large event history.
+        env: { ARCHIVE_SPOOL: '${{ github.workspace }}/spool' }
         run: python scripts/archive/build.py pdata 120
+      - name: 업로드 못 한 묶음 보존(archive-spool 브랜치)
+        if: always()
+        run: |
+          cd spool
+          rm -rf .git 2>/dev/null; true
+          cd "$GITHUB_WORKSPACE"
+          git worktree prune
+          tmp=$(mktemp -d); cp -r spool/pending "$tmp/pending"
+          git checkout --orphan archive-spool-new -f >/dev/null 2>&1 || git checkout --orphan archive-spool-new
+          git rm -rf . >/dev/null 2>&1 || true
+          mkdir -p pending && cp -r "$tmp/pending/." pending/ 2>/dev/null || true
+          [ -z "$(ls -A pending)" ] && echo "{}" > pending/.keep
+          git config user.name 'github-actions'; git config user.email 'actions@users.noreply.github.com'
+          git add -A pending && git commit -q -m "archive spool $(date -u +%F)"
+          git push -f origin HEAD:archive-spool
