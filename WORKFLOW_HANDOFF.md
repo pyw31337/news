@@ -6,3 +6,5 @@
 - Never commit secret values, `.env` files, tokens, cookies, or machine-specific paths.
 
 The authoritative workflow files remain in this repository under `.github/workflows/`. GitHub-hosted Actions do not depend on the old Mac.
+
+The local byline collector publishes `reporters_local.json` on the `data` branch. Assign its publication to one local scheduler at a time. Confirm the previous scheduler has stopped before enabling a replacement. Record the assignment and rollback in the canonical handoff.
