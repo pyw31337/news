@@ -7,6 +7,7 @@
 환경변수: BACKFILL_N(기본 6), MEDIA_MAX_MB(기본 900), MEDIA_NEW_MAX(실행당 새 이미지, 기본 100)"""
 import os, json, gzip, glob, hashlib, re, io, time, html, datetime as dt, urllib.request, urllib.parse
 from concurrent.futures import ThreadPoolExecutor
+from identity_conflict import identity_conflict
 BASE = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 ROOT = os.path.join(BASE, 'data'); MEDIA = os.path.join(BASE, 'media')
 KST = dt.timezone(dt.timedelta(hours=9)); NOW = dt.datetime.now(KST); DAY = NOW.strftime('%Y-%m-%d')
@@ -74,6 +75,18 @@ def merge_ent(name, typ, items, wiki=None):
                      last_seen=DAY, backfill=IDX.get(name, {}).get('backfill', 0))
 for e in D.get('entities', []):
     if e.get('name'): merge_ent(e['name'], e.get('type'), e.get('timeline') or [], e.get('wiki'))
+# 동명이인 가드(본명·예명 분리, 나이/출생연도 불일치)에 걸린 위키 신원은 누적 DB에서도 지운다.
+# 한 번 쌓인 오탐이 다른 화면에 남지 않게 하되, 오늘 수집에서 위키 조회가 잠시 실패한
+# 경우(정상 신원)는 지우지 않도록 저장된 신원을 오늘 기사 제목과 다시 대조해 판단한다.
+for e in D.get('entities', []):
+    _name = e.get('name')
+    if not _name: continue
+    _p = os.path.join(ED, h8(_name) + '.json')
+    _st = load(_p, None)
+    if not isinstance(_st, dict) or not isinstance(_st.get('wiki'), dict): continue
+    _titles = [((x or {}).get('title') or '', ((x or {}).get('t') or '')[:4]) for x in (e.get('timeline') or [])]
+    if identity_conflict(_name, _st['wiki'], _titles, int(DAY[:4])):
+        _st.pop('wiki', None); save(_p, _st); REPORT['identity_wiki_cleared'] = REPORT.get('identity_wiki_cleared', 0) + 1
 def gnews(q):
     t = get('https://news.google.com/rss/search?q=%s&hl=ko&gl=KR&ceid=KR:ko' % urllib.parse.quote(q)); out = []
     for it in re.findall(r'<item>(.*?)</item>', t, re.S):
