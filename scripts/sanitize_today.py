@@ -7,6 +7,9 @@
 import sys
 import json
 import os
+import re
+
+from identity_conflict import identity_conflict
 
 def sanitize_today(path):
     if not os.path.exists(path):
@@ -53,6 +56,17 @@ def sanitize_today(path):
         except Exception:
             pass
     for e in d.get('entities', []):
+        # 3-1. 이름만 같은 다른 사람의 위키 문서(예: 김건학 → 이도(가수))가 붙어 있으면
+        # 사진·설명 신원을 끊는다. 이미 수집·게시된 판본도 배포 전에 같은 규칙으로 고친다.
+        _w = e.get('wiki')
+        if isinstance(_w, dict) and identity_conflict(
+                e.get('name') or '', _w,
+                [((_x or {}).get('title') or '', ((_x or {}).get('t') or '')[:4])
+                 for _x in (e.get('timeline') or [])]):
+            e['wiki'] = None
+            _v = e.get('visual') or {}
+            if re.search(r'wikipedia\.org|wikimedia\.org', _v.get('url') or ''):
+                e['visual'] = {}
         v = e.get('visual') or {}
         src = v.get('src') or v.get('url') or ''
         if src in ent_idx and ent_idx[src].get('f'):
