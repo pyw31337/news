@@ -83,6 +83,16 @@ sync_data(){
     # 원격이 squash 등으로 히스토리가 재작성되었을 때 수백 개 구버전 커밋 rebase 루프 방지:
     # origin/data 기준으로 soft reset 후 로컬 변경분만 단일 커밋으로 깔끔하게 통합
     git -C data reset --soft origin/data
+    # 이 기기 작업 트리에 없는 파일은 '지운 것'이 아니라 '체크아웃하지 않은 것'이다.
+    # 그대로 커밋하면 CI·다른 기기가 만든 파일이 통째로 삭제된다(2026-12-05 de7c8fb3 에서 300여 건).
+    # 원격에 남아 있는 파일은 원격본으로 되살리고, 이 기기가 실제로 지운 파일만 삭제로 남긴다.
+    WT=$(git -C data rev-parse --show-toplevel 2>/dev/null)
+    git -C data diff --cached --name-only --diff-filter=D -z --no-renames 2>/dev/null \
+      | while IFS= read -r -d '' p; do
+          [ -n "$p" ] || continue
+          [ -e "$WT/$p" ] && continue
+          git -C data cat-file -e "origin/data:$p" 2>/dev/null && git -C data checkout -q origin/data -- "$p"
+        done
     git -C data commit -qm "local data: $(date '+%Y-%m-%d %H:%M') KST" 2>/dev/null || true
   fi
   for delay in 0 5 15; do

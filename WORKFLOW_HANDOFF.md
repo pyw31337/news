@@ -22,6 +22,10 @@ The authoritative workflow files remain in this repository under `.github/workfl
 
 - R2 사용량은 동일 버킷에서 이어지는 커서를 따라 분할 집계한다. quota.yml은 전체 순회를 마친 합계를 기록한다. backup.yml은 8 GB에 먼저 도달하면 조회를 종료하고 예약 복제를 보류한다.
 
+## 바이라인 수집 단일 발행자
+
+- The local byline collector publishes `reporters_local.json` on the `data` branch. Assign its publication to one local scheduler at a time. Confirm the previous scheduler has stopped before enabling a replacement. Record the assignment and rollback in the canonical handoff.
+
 ## 2026-12-06 기사 이미지 보강 예산
 
 - 뉴스보드 R2에서 `pub/img`가 약 12.97 GB로 실측됐다. `collect.yml`의 기사 수집과 DB 작성은 기존 예약을 유지하고 신규 이미지 후보를 기본 12개, 대표 사진을 찾을 기사 후보를 기본 18개로 제한한다. 필요하면 저장소 변수 `NEWS_MEDIA_NEW_MAX`, `NEWS_MEDIA_PAGE_MAX`로 조정한다.
