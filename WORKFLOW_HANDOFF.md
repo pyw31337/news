@@ -25,3 +25,9 @@ The authoritative workflow files remain in this repository under `.github/workfl
 ## 바이라인 수집 단일 발행자
 
 - The local byline collector publishes `reporters_local.json` on the `data` branch. Assign its publication to one local scheduler at a time. Confirm the previous scheduler has stopped before enabling a replacement. Record the assignment and rollback in the canonical handoff.
+
+## 2026-12-06 기사 이미지 보강 예산
+
+- 뉴스보드 R2에서 `pub/img`가 약 12.97 GB로 실측됐다. `collect.yml`의 기사 수집과 DB 작성은 기존 예약을 유지하고 신규 이미지 후보를 기본 12개, 대표 사진을 찾을 기사 후보를 기본 18개로 제한한다. 필요하면 저장소 변수 `NEWS_MEDIA_NEW_MAX`, `NEWS_MEDIA_PAGE_MAX`로 조정한다.
+- 과거 기사 이미지 보강 `og-thumbs.yml`은 매일 07:35 KST에 250개 후보·10분으로 실행한다. 수동 실행에는 최대 2,500건을 지정할 수 있다. 수집 시각과 원문 링크는 기사 DB에서 유지한다.
+- 저장량 절감은 R2 실측과 기존 발행본 복원 검증 뒤 진행한다. 수집 정책은 개별 저장소 변수와 워크플로우에서 되돌릴 수 있다.

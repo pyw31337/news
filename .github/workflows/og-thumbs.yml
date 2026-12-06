@@ -1,12 +1,12 @@
 name: og-thumbs
 # 수집 기사 대표 이미지(og:image) 보강 → R2 img/og/(480px WebP), data 브랜치 db/og/map.json(추가 전용).
-# 3시간마다 최대 2,500건·40분. robots.txt 준수, 같은 사이트 1.5초 간격. 규칙: scripts/og_backfill.py 머리말
+# 매일 07:35 KST에 최대 250건·10분. robots.txt 준수, 같은 사이트 1.5초 간격. 규칙: scripts/og_backfill.py 머리말
 on:
   schedule:
-    - cron: '35 */3 * * *'
+    - cron: '35 22 * * *'
   workflow_dispatch:
     inputs:
-      max: { description: '이번 회차 최대 건수', default: '2500' }
+      max: { description: '이번 회차 최대 건수', default: '250' }
 permissions: { contents: write, id-token: write }
 concurrency: { group: og-thumbs, cancel-in-progress: false }
 jobs:
@@ -24,8 +24,18 @@ jobs:
         with: { python-version: '3.12' }
       - run: pip install Pillow
       - name: 대표 이미지 → R2
-        timeout-minutes: 45
-        run: python -u scripts/og_backfill.py data --upload --max "${{ github.event.inputs.max || '2500' }}" --sec 2400
+        timeout-minutes: 12
+        env:
+          OG_MAX: ${{ inputs.max || '250' }}
+        run: |
+          case "$OG_MAX" in
+            ''|*[!0-9]*) echo "::error::max must be an integer from 1 to 2500"; exit 2 ;;
+          esac
+          if [ "$OG_MAX" -lt 1 ] || [ "$OG_MAX" -gt 2500 ]; then
+            echo "::error::max must be an integer from 1 to 2500"
+            exit 2
+          fi
+          python -u scripts/og_backfill.py data --upload --max "$OG_MAX" --sec 600
       - name: data 브랜치에 저장
         if: always()
         run: |
