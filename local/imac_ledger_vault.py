@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Recover compressed NewsBoard ledger objects using the Cloudflare R2 REST API."""
 from concurrent.futures import ThreadPoolExecutor
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 import fcntl
 import hashlib
 import json
@@ -16,11 +16,11 @@ from urllib.parse import quote, urlencode
 from urllib.request import Request, build_opener
 import urllib.error
 
+from imac_image_vault import KeepRedirect, atomic_write
+
 VAULT = Path("/Volumes/LETS-Developer/LETS_DATA_VAULT")
 ROOT = VAULT / "services/news/data/ledger-r2-recovery"
 CLOUDFLARE = "https://api.cloudflare.com/client/v4/"
-from imac_image_vault import KeepRedirect, atomic_write
-
 KEY = re.compile(r"ledger/(?:raw|ana|manifest)/(?:[a-zA-Z0-9_-]+/)*[a-zA-Z0-9._-]+")
 SHA = re.compile(r"[0-9a-f]{64}")
 
@@ -35,8 +35,18 @@ def ensure_volume():
 def request_headers():
     locations = [Path.home() / ".wrangler/config/default.toml",
                  Path.home() / "Library/Preferences/.wrangler/config/default.toml"]
-    token = tomllib.loads(next(p for p in locations if p.is_file()).read_text())["oauth_token"]
-    return {"Authorization": "Bearer " + token, "User-Agent": "newsboard-imac-ledger-recovery", "Accept-Encoding": "identity"}
+    config_path = next(p for p in locations if p.is_file())
+    config = tomllib.loads(config_path.read_text())
+    expires = datetime.fromisoformat(config["expiration_time"].replace("Z", "+00:00"))
+    if expires <= datetime.now(timezone.utc) + timedelta(minutes=5):
+        # Let the existing Wrangler session refresh using its normal auth flow.
+        subprocess.run(
+            ["npx", "--offline", "--yes", "wrangler@4", "whoami"],
+            check=True, timeout=45, stdin=subprocess.DEVNULL,
+            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+        )
+        config = tomllib.loads(config_path.read_text())
+    return {"Authorization": "Bearer " + config["oauth_token"], "User-Agent": "newsboard-imac-ledger-recovery", "Accept-Encoding": "identity"}
 
 
 def request(path, headers):
@@ -118,7 +128,10 @@ def sync_ledger():
         raise SystemExit("Missing or repeated ledger inventory.")
     print(f"Ledger restore: {len(rows)} objects; {sum(r['size'] for r in rows)} bytes.", flush=True)
     receipt = ROOT / "object-receipts.json"
-    previous = json.loads(receipt.read_text()) if receipt.is_file() else {}
+    try:
+        previous = json.loads(receipt.read_text())
+    except (FileNotFoundError, json.JSONDecodeError):
+        previous = {}
     checked = dict(previous)
     summary = {"checked_at": datetime.now(timezone.utc).isoformat(), "expected": len(rows), "verified": 0, "verified_bytes": 0}
     with ThreadPoolExecutor(max_workers=4) as pool:
