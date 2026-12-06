@@ -21,3 +21,7 @@ The authoritative workflow files remain in this repository under `.github/workfl
 - 뉴스 법률 브랜치의 과거 소스 데이터는 이관 증거로 보존한다. 롤백은 먼저 렛츠로의 해당 원천 수집을 중지하고 기존 뉴스 수집 옵션으로 돌아간다.
 
 - R2 사용량은 동일 버킷에서 이어지는 커서를 따라 분할 집계한다. quota.yml은 전체 순회를 마친 합계를 기록한다. backup.yml은 8 GB에 먼저 도달하면 조회를 종료하고 예약 복제를 보류한다.
+
+## 바이라인 수집 단일 발행자
+
+- The local byline collector publishes `reporters_local.json` on the `data` branch. Assign its publication to one local scheduler at a time. Confirm the previous scheduler has stopped before enabling a replacement. Record the assignment and rollback in the canonical handoff.
