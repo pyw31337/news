@@ -4,27 +4,21 @@ import argparse
 import json
 import os
 from pathlib import Path
+import subprocess
 import time
-import urllib.error
 import urllib.parse
-import urllib.request
 
 BASE = "https://newsboard-sync.pyw213.workers.dev"
 
 
 def get_json(url, token):
-    for attempt in range(3):
-        try:
-            request = urllib.request.Request(url, headers={"Authorization": f"Bearer {token}"})
-            with urllib.request.urlopen(request, timeout=25) as response:
-                return json.load(response)
-        except urllib.error.HTTPError as error:
-            if error.code not in (429, 500, 502, 503, 504) or attempt == 2:
-                raise
-        except (TimeoutError, urllib.error.URLError):
-            if attempt == 2:
-                raise
-        time.sleep(attempt + 1)
+    # Use the same HTTP client as the established quota workflow. The auth header travels via stdin.
+    result = subprocess.run(
+        ["curl", "--fail", "--silent", "--show-error", "--connect-timeout", "8",
+         "--max-time", "25", "--retry", "2", "--header", "@-", url],
+        input=f"Authorization: Bearer {token}\n", text=True, stdout=subprocess.PIPE, check=True, timeout=88,
+    )
+    return json.loads(result.stdout)
 
 
 def token():
@@ -67,11 +61,7 @@ def measure(fetch, stop_at=None):
     return result
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output", type=Path)
-    parser.add_argument("--stop-at", type=int)
-    args = parser.parse_args()
+def read_usage(stop_at=None):
     bearer, renewed = token(), time.monotonic()
 
     def fetch(cursor):
@@ -81,7 +71,15 @@ def main():
         query = "?" + urllib.parse.urlencode({"cursor": cursor}) if cursor else ""
         return get_json(f"{BASE}/usage{query}", bearer)
 
-    document = json.dumps(measure(fetch, args.stop_at), ensure_ascii=False)
+    return measure(fetch, stop_at)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", type=Path)
+    parser.add_argument("--stop-at", type=int)
+    args = parser.parse_args()
+    document = json.dumps(read_usage(args.stop_at), ensure_ascii=False)
     if args.output:
         args.output.write_text(document + "\n", encoding="utf-8")
     else:

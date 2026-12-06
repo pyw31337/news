@@ -1,8 +1,8 @@
 """R2 원장 업로드(GitHub Actions OIDC 전용). 키 값은 절대 출력하지 않는다.
 1순위: Worker /ledger/put (추가 전용: 같은 키 덮어쓰기 거부, sha256 검증) → R2 ledger/<key>
-2순위(새 Worker 배포 전): /backup/put → R2 branches/YYYY-MM/<이름> (이름에 내용 해시가 있어 같은 키 = 같은 내용)
+명시적 레거시 복구 모드: /backup/put → R2 branches/YYYY-MM/<이름> (이름에 내용 해시가 있어 같은 키 = 같은 내용)
 """
-import hashlib, json, os, time, urllib.request, urllib.error, urllib.parse
+import hashlib, json, os, subprocess, time, urllib.request, urllib.error, urllib.parse
 
 W = os.environ.get('NB_WORKER', 'https://newsboard-sync.pyw213.workers.dev')
 
@@ -42,7 +42,7 @@ def put(key, body, legacy=None):
                 return True, 'ledger/' + key
             if st == 409:
                 return False, 'conflict'          # 같은 키에 다른 내용: 덮어쓰지 않음
-            if st in (401, 404, 405) and legacy:  # 새 Worker 배포 전(옛 Worker는 모르는 경로를 401로 답함)
+            if st in (404, 405) and legacy and os.environ.get('NB_R2_LEGACY_TRANSPORT') == '1':
                 st, res = _req('PUT', '/backup/put?k=' + legacy, tok, body)
                 if st == 200:
                     return True, 'branches/' + legacy
@@ -71,8 +71,9 @@ def listing(prefix):
 
 
 def usage():
-    tok = oidc()
-    if not tok:
+    from measure_r2_usage import read_usage
+
+    try:
+        return read_usage()
+    except (OSError, ValueError, KeyError, subprocess.SubprocessError):
         return None
-    st, res = _req('GET', '/usage', tok)
-    return res if st == 200 else None

@@ -18,7 +18,7 @@ jobs:
           git clone -q --depth 1 --branch media "$repo" media || mkdir media
       - name: Cloudflare 사용량(D1·R2)
         continue-on-error: true
-        run: python3 scripts/measure_r2_usage.py --output usage.json
+        run: python3 scripts/ledger/measure_r2_usage.py --output usage.json
       - name: 점검·알림
         env: { GH_TOKEN: '${{ github.token }}', REPO: '${{ github.repository }}' }
         run: python3 scripts/quota.py
