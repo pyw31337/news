@@ -37,7 +37,6 @@ jobs:
         # 7분을 넘기면 다음 30분 회차가 대신 실행한다.
         timeout-minutes: 7
         run: python scripts/collect.py
-        env: { MEDIA_MAX_MB: '4000' }   # 썸네일 원본은 R2(10GB 무료)라 media 브랜치 900MB 상한 대신 R2 몫으로
       - name: 인물 사진·로고·국기 WebP 보관(여러 화면에서 반복해 쓰는 그래픽이라 먼저 확보)
         continue-on-error: true
         timeout-minutes: 3
@@ -151,6 +150,9 @@ jobs:
       - name: 자체 DB(기사·엔티티 백필)·썸네일 WebP
         continue-on-error: true
         timeout-minutes: 13
+        env:
+          MEDIA_NEW_MAX: ${{ vars.NEWS_MEDIA_NEW_MAX || '12' }}
+          PAGE_MAX: ${{ vars.NEWS_MEDIA_PAGE_MAX || '18' }}
         run: python scripts/db.py
       - name: 아카이브 보강(해외 뉴스·시장 지표도 날짜별로 남김)
         continue-on-error: true
