@@ -39,3 +39,5 @@ The authoritative workflow files remain in this repository under `.github/workfl
 - 마지막 정상 목록으로 재개할 수 있으며, 검증 실패나 공개 주소 오류는 다음 실행으로 미룹니다. 복구본은 기존 이미지의 공개 파생본입니다. 출처의 촬영·제작 원본과 구분합니다.
 
 - iMac의 `com.pyw31337.news-ledger-vault`는 매일 04:21 KST에 NewsBoard의 압축 원장 `ledger/raw/`, `ledger/ana/`, `ledger/manifest/`를 외장 볼트로 먼저 복구·검증합니다. REST 요청은 기존 Wrangler 계정의 읽기 작업만 사용합니다. 기존 파일과 공급자 SHA-256이 일치하면 재전송을 생략합니다. 읽기에 실패하면 이전 복구본과 영수증을 유지합니다.
+
+- 이미지 복구는 iMac의 인증된 R2 REST 경로를 우선 사용합니다. 0.4초당 한 요청, 하루 최대 5,000개를 복구하며 이 모드에서는 공개 Worker를 호출하지 않습니다. REST 접근이 불가능하면 공개 주소 경로의 상한은 1,000개입니다.
