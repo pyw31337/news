@@ -13,7 +13,7 @@ D = json.load(open(os.path.join(ROOT, 'today.json')))
 
 
 import atexit as _ax, collections as _co, urllib.parse as _up
-DIAG = {'ok': _co.Counter(), 'fail': _co.Counter(), 'deferred': _co.Counter(), 'errors': []}
+DIAG = {'ok': _co.Counter(), 'fail': _co.Counter(), 'deferred': _co.Counter(), 'expected_missing': _co.Counter(), 'errors': []}
 WIKI_HOST = 'ko.wikipedia.org'
 WIKI_RETRY_AT = 0.0
 def _dhost(u): return _up.urlsplit(u).netloc
@@ -21,7 +21,7 @@ _DDIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data')
 def _dsave():
     try:
         os.makedirs(_DDIR, exist_ok=True)
-        json.dump(dict(step='enrich', at=dt.datetime.now(dt.timezone(dt.timedelta(hours=9))).isoformat(), ok=DIAG['ok'], fail=DIAG['fail'], deferred=DIAG['deferred'], errors=DIAG['errors'][-40:]),
+        json.dump(dict(step='enrich', at=dt.datetime.now(dt.timezone(dt.timedelta(hours=9))).isoformat(), ok=DIAG['ok'], fail=DIAG['fail'], deferred=DIAG['deferred'], expected_missing=DIAG['expected_missing'], errors=DIAG['errors'][-40:]),
                   open(os.path.join(_DDIR, 'diag_enrich.json'), 'w'), ensure_ascii=False)
     except Exception as e: print('diag', e)
 _ax.register(_dsave)
@@ -50,6 +50,14 @@ def get(url, headers=None, enc='utf-8', timeout=15):
             _r = urllib.request.urlopen(urllib.request.Request(url, headers=h), timeout=timeout).read().decode(enc, 'replace'); DIAG['ok'][_dhost(url)] += 1; return _r
         except urllib.error.HTTPError as e:
             err = e
+            # An absent wiki summary is expected for many trending names.
+            # It is distinct from a failed enrichment source and should not
+            # mark the whole analysis stage degraded.
+            if (host == WIKI_HOST
+                    and _up.urlsplit(url).path.startswith('/api/rest_v1/page/summary/')
+                    and e.code == 404):
+                DIAG['expected_missing'][host] += 1
+                return ''
             if host == WIKI_HOST and e.code in (403, 429, 503):
                 WIKI_RETRY_AT = time.monotonic() + _wiki_backoff(
                     e.headers.get('Retry-After') if e.headers else None
