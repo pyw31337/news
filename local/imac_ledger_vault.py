@@ -11,16 +11,14 @@ import plistlib
 import re
 import subprocess
 from tempfile import NamedTemporaryFile
-import tomllib
 from urllib.parse import quote, urlencode
-from urllib.request import Request, build_opener
 import urllib.error
 
-from imac_image_vault import KeepRedirect, atomic_write
+from imac_image_vault import atomic_write
+from imac_r2_read import request_headers, request, read_json
 
 VAULT = Path("/Volumes/LETS-Developer/LETS_DATA_VAULT")
 ROOT = VAULT / "services/news/data/ledger-r2-recovery"
-CLOUDFLARE = "https://api.cloudflare.com/client/v4/"
 KEY = re.compile(r"ledger/(?:raw|ana|manifest)/(?:[a-zA-Z0-9_-]+/)*[a-zA-Z0-9._-]+")
 SHA = re.compile(r"[0-9a-f]{64}")
 
@@ -30,32 +28,6 @@ def ensure_volume():
     if (info.get("VolumeUUID") != "0D8D8963-1040-473B-A823-554587144DD9"
             or info.get("MountPoint") != str(VAULT.parent) or VAULT.resolve() != VAULT or not VAULT.is_dir()):
         raise SystemExit("Expected external volume unavailable.")
-
-
-def request_headers():
-    locations = [Path.home() / ".wrangler/config/default.toml",
-                 Path.home() / "Library/Preferences/.wrangler/config/default.toml"]
-    config_path = next(p for p in locations if p.is_file())
-    config = tomllib.loads(config_path.read_text())
-    expires = datetime.fromisoformat(config["expiration_time"].replace("Z", "+00:00"))
-    if expires <= datetime.now(timezone.utc) + timedelta(minutes=5):
-        # Let the existing Wrangler session refresh using its normal auth flow.
-        subprocess.run(
-            ["npx", "--offline", "--yes", "wrangler@4", "whoami"],
-            check=True, timeout=45, stdin=subprocess.DEVNULL,
-            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
-        )
-        config = tomllib.loads(config_path.read_text())
-    return {"Authorization": "Bearer " + config["oauth_token"], "User-Agent": "newsboard-imac-ledger-recovery", "Accept-Encoding": "identity"}
-
-
-def request(path, headers):
-    return build_opener(KeepRedirect).open(Request(CLOUDFLARE + path, headers=headers), timeout=30)
-
-
-def read_json(path, headers):
-    with request(path, headers) as response:
-        return json.load(response)
 
 
 def list_prefix(base, prefix, headers):
@@ -117,12 +89,46 @@ def restore(base, row, headers, previous):
         return False
 
 
+def capture_account_usage(account, headers):
+    now = datetime.now(timezone.utc)
+    query = """query($id:string!,$start:Date,$end:Date,$since:Time,$now:Time) {
+      viewer { accounts(filter:{accountTag:$id}) {
+        d1AnalyticsAdaptiveGroups(limit:100,filter:{date_geq:$start,date_leq:$end}) {
+          dimensions { databaseId date } sum { rowsRead rowsWritten }
+        }
+        r2StorageAdaptiveGroups(limit:100,filter:{datetime_geq:$since,datetime_leq:$now}) {
+          dimensions { bucketName } max { payloadSize metadataSize objectCount }
+        }
+      } }
+    }"""
+    variables = {
+        "id": account, "start": (now - timedelta(days=1)).date().isoformat(),
+        "end": now.date().isoformat(), "since": (now - timedelta(hours=6)).isoformat(), "now": now.isoformat(),
+    }
+    body = json.dumps({"query": query, "variables": variables}).encode()
+    with request("graphql", headers, body) as response:
+        result = json.load(response)
+    if result.get("errors"):
+        raise ValueError("Cloudflare analytics query failed")
+    metrics = result["data"]["viewer"]["accounts"][0]
+    databases = read_json(f"accounts/{account}/d1/database?per_page=100", headers)["result"]
+    names = {entry["uuid"]: entry["name"] for entry in databases}
+    for entry in metrics["d1AnalyticsAdaptiveGroups"]:
+        dimensions = entry["dimensions"]
+        dimensions["database"] = names.get(dimensions.pop("databaseId"), "unknown")
+    root = VAULT / "manifests/ops/cloudflare"
+    output = {"observed_at": now.isoformat(), **metrics}
+    atomic_write(root / f"{now.date().isoformat()}.json", json.dumps(output, indent=2).encode() + b"\n")
+    print("Stored the Cloudflare D1 and R2 account observations on the external vault.")
+
+
 def sync_ledger():
     headers = request_headers()
     accounts = read_json("accounts?per_page=10", headers)["result"]
     if len(accounts) != 1:
         raise SystemExit("Cloudflare account must be identified explicitly.")
-    base = f"accounts/{accounts[0]['id']}/r2/buckets/newsboard-backup/objects"
+    account = accounts[0]["id"]
+    base = f"accounts/{account}/r2/buckets/newsboard-backup/objects"
     rows = [obj for part in ("raw", "ana", "manifest") for obj in list_prefix(base, f"ledger/{part}/", headers)]
     if not rows or len({r["key"] for r in rows}) != len(rows):
         raise SystemExit("Missing or repeated ledger inventory.")
@@ -145,6 +151,10 @@ def sync_ledger():
     atomic_write(receipt, json.dumps(checked, separators=(",", ":")).encode() + b"\n")
     atomic_write(ROOT / "last-run.json", json.dumps(summary, indent=2).encode() + b"\n")
     print(json.dumps(summary), flush=True)
+    try:
+        capture_account_usage(account, headers)
+    except (OSError, ValueError, KeyError, IndexError) as error:
+        print(f"Cloudflare metrics deferred ({type(error).__name__}).", flush=True)
     return 1 if summary["failed"] else 0
 
 

@@ -14,11 +14,15 @@ import plistlib
 import re
 import sqlite3
 import subprocess
+import threading
+import time
 from tempfile import NamedTemporaryFile
 from urllib.parse import quote
-from urllib.request import HTTPRedirectHandler, Request, build_opener, urlopen
+from urllib.request import Request, build_opener, urlopen
 import urllib.error
 from zipfile import ZipFile
+
+from imac_r2_read import KeepRedirect, read_json, request, request_headers
 
 WORKER = "https://newsboard-sync.pyw213.workers.dev"
 ARTIFACTS = "https://api.github.com/repos/pyw31337/news/actions/artifacts?name=article-images-inventory&per_page=5"
@@ -27,11 +31,6 @@ VOLUME_UUID = "0D8D8963-1040-473B-A823-554587144DD9"
 IMAGE = re.compile(r"img/(?:[a-z0-9_-]+/)*[a-z0-9_-]+\.(?:webp|png|jpg|jpeg)", re.I)
 MAX_BYTES = 12 * 1024 * 1024
 MANIFEST_BYTES = 64 * 1024 * 1024
-
-
-class KeepRedirect(HTTPRedirectHandler):
-    def redirect_request(self, *args, **kwargs):
-        return None
 
 
 def read_url(request, limit=MANIFEST_BYTES, opener=None):
@@ -107,13 +106,43 @@ def verify_inventory(blob):
     return document
 
 
-def recover(root, key, size, expected):
+def direct_reader():
     try:
-        data = subprocess.run(
-            ["/usr/bin/curl", "--fail", "--silent", "--show-error", "--connect-timeout", "8",
-             "--max-time", "20", "--max-filesize", str(size), WORKER + "/m/" + quote(key, safe="/")],
-            capture_output=True, timeout=23, check=True,
-        ).stdout
+        headers = request_headers()
+        accounts = read_json("accounts?per_page=10", headers)["result"]
+        if len(accounts) != 1:
+            raise ValueError("Cloudflare account needs an explicit selection")
+        root = f"accounts/{accounts[0]['id']}/r2/buckets/newsboard-backup/objects"
+        read_json(root + "?prefix=pub%2Fimg%2F&per_page=1", headers)
+    except (OSError, ValueError, KeyError, StopIteration, subprocess.SubprocessError):
+        return None
+
+    lock = threading.Lock()
+    next_request = 0.0
+
+    def fetch(key, size):
+        nonlocal next_request
+        with lock:
+            delay = next_request - time.monotonic()
+            if delay > 0:
+                time.sleep(delay)
+            next_request = time.monotonic() + 0.4
+        with request(root + "/" + quote("pub/" + key, safe=""), headers) as response:
+            return response.read(size + 1)
+
+    return fetch
+
+
+def recover(root, key, size, expected, direct=None):
+    try:
+        if direct is not None:
+            data = direct(key, size)
+        else:
+            data = subprocess.run(
+                ["/usr/bin/curl", "--fail", "--silent", "--show-error", "--connect-timeout", "8",
+                 "--max-time", "20", "--max-filesize", str(size), WORKER + "/m/" + quote(key, safe="/")],
+                capture_output=True, timeout=23, check=True,
+            ).stdout
     except (OSError, subprocess.SubprocessError):
         return None
     is_image = (
@@ -132,10 +161,10 @@ def recover(root, key, size, expected):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--vault", type=Path, default=Path("/Volumes/LETS-Developer/LETS_DATA_VAULT"))
-    parser.add_argument("--limit", type=int, default=1000)
+    parser.add_argument("--limit", type=int, default=5000)
     args = parser.parse_args()
-    if not 1 <= args.limit <= 3000:
-        parser.error("--limit must be between 1 and 3000")
+    if not 1 <= args.limit <= 5000:
+        parser.error("--limit must be between 1 and 5000")
     volume = plistlib.loads(subprocess.check_output(["/usr/sbin/diskutil", "info", "-plist", str(args.vault.parent)]))
     if (volume.get("VolumeUUID") != VOLUME_UUID or volume.get("MountPoint") != str(args.vault.parent)
             or args.vault.resolve() != args.vault or not args.vault.is_dir()):
@@ -148,6 +177,8 @@ def main():
         except BlockingIOError:
             return
         objects, source, measured_at = inventory(root)
+        direct = direct_reader()
+        request_limit = args.limit if direct is not None else min(args.limit, 1000)
         with sqlite3.connect(root / "receipts.sqlite") as db:
             db.execute("CREATE TABLE IF NOT EXISTS receipts(key TEXT PRIMARY KEY, size INTEGER, digest TEXT, remote_sha TEXT, etag TEXT, verified_at TEXT)")
             db.execute("CREATE TABLE IF NOT EXISTS retry(key TEXT PRIMARY KEY, after TEXT NOT NULL)")
@@ -165,11 +196,11 @@ def main():
                     if file.is_file() and file.stat().st_size == size:
                         current += 1
                         continue
-                if key not in retries and len(eligible) < args.limit:
+                if key not in retries and len(eligible) < request_limit:
                     eligible.append((key, size, digest, etag))
             restored = failed = verified_bytes = 0
             with ThreadPoolExecutor(max_workers=4) as pool:
-                blobs = pool.map(lambda row: recover(root, *row[:3]), eligible)
+                blobs = pool.map(lambda row: recover(root, *row[:3], direct=direct), eligible)
                 for (key, size, digest, etag), recovered in zip(eligible, blobs):
                     if recovered:
                         db.execute("INSERT OR REPLACE INTO receipts VALUES (?,?,?,?,?,?)",
@@ -187,6 +218,7 @@ def main():
             summary = {
                 "status": "partial" if failed else "ok", "checked_at": now.isoformat(),
                 "inventory_source": source, "inventory_at": measured_at, "inventory_objects": len(objects),
+                "transport": "r2_rest" if direct is not None else "public_worker", "request_limit": request_limit,
                 "vault_objects": current + restored, "restored": restored, "failed": failed,
                 "restored_bytes": verified_bytes,
             }
