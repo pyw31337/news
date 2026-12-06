@@ -283,6 +283,23 @@ async function pubPut(env, req, url) {
   const o = await env.BK.put('pub/' + k, req.body, { httpMetadata: { contentType: MIME[ext] || 'application/octet-stream' }, customMetadata: { sha256: req.headers.get('X-Sha256') || '' } });
   return J(env, req, { ok: true, k, bytes: o.size, etag: o.etag });
 }
+// Authenticated inventory of the existing public article derivatives.
+async function publicImageInventory(env, req, url) {
+  const bearer = (req.headers.get('Authorization') || '').replace(/^Bearer\s+/i, '');
+  if (!await ghActions(bearer)) return J(env, req, { error: 'auth' }, 401);
+  let cursor = url.searchParams.get('cursor') || undefined;
+  const objects = [];
+  for (let pageIndex = 0; pageIndex < 3; pageIndex++) {
+    const page = await env.BK.list({ prefix: 'pub/img/', cursor, limit: 1000, include: ['customMetadata'] });
+    for (const object of page.objects) {
+      objects.push([object.key.slice(4), object.size, object.customMetadata?.sha256 || '', object.etag]);
+    }
+    cursor = page.truncated ? page.cursor : null;
+    if (!cursor) break;
+  }
+  return J(env, req, { objects, next_cursor: cursor ?? null });
+}
+
 // ── 무손실 원장(ledger): 추가 전용. PUT /ledger/put?k=raw/<출처>/YYYY/MM/DD/<이름> 또는 ana/<표>/YYYY/MM/<이름>
 // 같은 키가 이미 있으면 덮어쓰지 않음(같은 내용이면 200 dup, 다르면 409). 목록·해시 확인은 GET /ledger/list?prefix=(OIDC)
 const LEDGER_KEY = k => typeof k === 'string' && /^(raw|ana|manifest)\/[a-z0-9_-]{1,40}\/(\d{4}\/\d{2}(\/\d{2})?\/)?[A-Za-z0-9._-]{1,120}$/.test(k);
@@ -544,6 +561,7 @@ export default {
       if (p === '/backup/prune' && req.method === 'POST') return pruneBranchBackups(env, req);
       if (p.startsWith('/m/') && (req.method === 'GET' || req.method === 'HEAD')) return await pubGet(env, req, ctx, decodeURIComponent(p.slice(3)));
       if (p === '/pub/put' && req.method === 'PUT') return await pubPut(env, req, url);
+      if (p === '/pub/image-inventory' && req.method === 'GET') return publicImageInventory(env, req, url);
       if (p === '/ledger/put' && req.method === 'PUT') return await ledgerPut(env, req, url);
       if (p === '/ledger/list' && req.method === 'GET') return await ledgerList(env, req, url);
       if (p === '/usage' && req.method === 'GET') return usage(env, req);

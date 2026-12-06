@@ -1,0 +1,28 @@
+name: R2 article image recovery inventory
+on:
+  schedule:
+    - cron: '13 17 * * 0' # Monday 02:13 KST
+  workflow_dispatch:
+concurrency:
+  group: r2-article-image-inventory
+  cancel-in-progress: false
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python scripts/ledger/image_inventory.py article-images.json.gz
+      - uses: actions/upload-artifact@v4
+        with:
+          name: article-images-inventory
+          path: article-images.json.gz
+          retention-days: 8
+          compression-level: 0
+          if-no-files-found: error
