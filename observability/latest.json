@@ -1,0 +1,164 @@
+{
+  "run_id": "47671566542",
+  "observed_at": "2026-12-06T16:18:37+00:00",
+  "observed_at_kst": "2026-12-07T01:18:37+09:00",
+  "source": "github_actions",
+  "workflow": "collect-news",
+  "commit": "689256c76545d3b70bf4774f560ec13638e4c798",
+  "host": "github-actions",
+  "stages": {
+    "collect": {
+      "status": "success",
+      "ok": 302,
+      "fail": 0,
+      "errors": 0,
+      "artifact": true
+    },
+    "analyze": {
+      "status": "success",
+      "ok": 463,
+      "fail": 0,
+      "errors": 0,
+      "artifact": true
+    },
+    "quality": {
+      "status": "success",
+      "quality_issue_count": 10,
+      "event_quality_present": true,
+      "detail": {
+        "low_score": 8,
+        "low_photo": 7,
+        "low_source": 5,
+        "missing_event_stages": 9
+      }
+    },
+    "publish": {
+      "status": "success",
+      "published_at": "2026-12-06T16:18:54+00:00",
+      "data_commit": "ac9ab79d0a86cfbef6bd8be7cca26eff37d3c4f7",
+      "note": "data 브랜치 커밋 이후 게시 확인"
+    }
+  },
+  "counts": {
+    "issues": 10,
+    "sources": 196,
+    "entities": 36,
+    "global_issues": 12,
+    "quality_issues": 10
+  },
+  "artifacts": {
+    "today": "d0dae2478994b07dd09b9df568e94375bf23c84e157240033695ce63ca553be7",
+    "global": "efedba3e7ccf5f6255dddea214b3154547526064adb4f5b6b52565514a1a6fa7",
+    "quality": "34cf9b821d12c288032fb4a54e0e401d240b197a4270301ad323108e63fd05ba",
+    "status": "9ca082aa9901e078ff7388aef83af8105254e23dc30ac160082e39fda74de37f",
+    "event_quality": "1eeac32e0dbb30613c921db0ffbe0714c5ae00a8f9d6d717a8cba62de3d9254e"
+  },
+  "diagnostics": {
+    "collect": {
+      "by_kind": {},
+      "by_host": {},
+      "surface": {
+        "core": 0,
+        "auxiliary": 0
+      },
+      "expected_missing": {
+        "ko.wikipedia.org": 7
+      },
+      "examples": []
+    },
+    "analyze": {
+      "by_kind": {},
+      "by_host": {},
+      "surface": {
+        "core": 0,
+        "auxiliary": 0
+      },
+      "expected_missing": {
+        "ko.wikipedia.org": 15
+      },
+      "examples": []
+    },
+    "global": {
+      "by_kind": {
+        "other": 3,
+        "rate_limit": 1
+      },
+      "by_host": {
+        "www.tubantia.nl": 1,
+        "www.ad.nl": 1,
+        "www.health.com": 1,
+        "washingtonexec.com": 1
+      },
+      "surface": {
+        "core": 4,
+        "auxiliary": 0
+      },
+      "expected_missing": {},
+      "examples": [
+        {
+          "t": "01:14:15",
+          "host": "www.tubantia.nl",
+          "path": "/fc-twente/tweede-domper-fc-twente-in-een-paar-dagen-tijd-pl",
+          "err": "HTTP Error 403: Forbidden"
+        },
+        {
+          "t": "01:14:15",
+          "host": "www.ad.nl",
+          "path": "/voetbal/live-eredivisie-meulensteen-valt-vroeg-geblesseerd-",
+          "err": "HTTP Error 403: Forbidden"
+        },
+        {
+          "t": "01:14:16",
+          "host": "www.health.com",
+          "path": "/vitamin-k-liver-benefits-12058763",
+          "err": "HTTP Error 403: Forbidden"
+        },
+        {
+          "t": "01:14:23",
+          "host": "washingtonexec.com",
+          "path": "/government-contract-awards/mantech-2",
+          "err": "HTTP Error 429: Too Many Requests"
+        }
+      ]
+    },
+    "other": {
+      "db": {
+        "by_kind": {},
+        "by_host": {},
+        "surface": {
+          "core": 0,
+          "auxiliary": 0
+        },
+        "expected_missing": {},
+        "examples": []
+      },
+      "official": {
+        "by_kind": {},
+        "by_host": {
+          "dart": 1
+        },
+        "surface": {
+          "core": 0,
+          "auxiliary": 0
+        },
+        "expected_missing": {},
+        "examples": []
+      },
+      "naver": {
+        "by_kind": {},
+        "by_host": {},
+        "surface": {
+          "core": 0,
+          "auxiliary": 0
+        },
+        "expected_missing": {},
+        "examples": []
+      }
+    }
+  },
+  "status_snapshot": {
+    "updated": "2026-12-07T01:18:08.874164+09:00",
+    "error_count": 4
+  },
+  "publish_verified_at": "2026-12-06T16:18:54+00:00"
+}

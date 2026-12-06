@@ -1,0 +1,345 @@
+{
+  "schema": "newsboard.editorial-queue.v2",
+  "date": "2026-12-07",
+  "generated_at": "2026-12-07T01:18:08+09:00",
+  "handoff": {
+    "state": "brief_ready",
+    "owner": "unassigned",
+    "daily_minimum": "Select one highest-priority reviewed candidate for a bespoke visual asset. Other candidates may use the safe fallback.",
+    "daily_caps": {
+      "comics": 3,
+      "card_news": 3
+    },
+    "providers": [
+      "Claude",
+      "Gemini",
+      "Grok",
+      "local Apple model",
+      "human editor"
+    ],
+    "next_action": "Select one item, check every story beat against linked sources, create or reuse an asset that satisfies visual_contract, then register it in assets/editorial-art.json.",
+    "resume_commands": [
+      "python scripts/editorial_queue.py --validate",
+      "FUN_DATA=data FUN_AI_SEC=0 python scripts/fun.py",
+      "npm run validate"
+    ],
+    "completion_definition": "A comic/card item has four evidence-backed beats, a registered visual asset or safe fallback, and passes the no-filler validator."
+  },
+  "candidates": [
+    {
+      "issue_id": "i5a99f6dc",
+      "title": "주식 덕에 '10억 부자' 얼마나 늘었길래…한국 '초유의 상황'",
+      "category": "경제",
+      "rank": 4,
+      "priority_score": 37,
+      "production_types": [
+        "comic",
+        "card_news"
+      ],
+      "status": "needs_fact_review",
+      "facts": [
+        "국내에서 금융자산을 10억원 이상 보유한 부자가 1년 새 약 15% 급증하여 54만5000명으로 증가했습니다.",
+        "\"주식·ETF로 돈 좀 만졌다\"…10억 부자 첫 50만명 넘어 \"금융자산 3436조\"",
+        "부자들 가운데 내년 주식 투자금을 늘리겠다는 응답은 26.8%로 1년 전보다",
+        "9.8%포인트 늘었지만, ‘국내...",
+        "내년 유망 투자처로 금·보석을 꼽은 비율은 24.0%로 14.8%포인트 줄었고, 대신 상장지수펀드(ETF)는 23.3%로 14.8..."
+      ],
+      "sources": [
+        {
+          "press": "전자신문",
+          "title": "\"주식·ETF로 돈 좀 만졌다\"…10억 부자 첫 50만명 넘어 \"금융자산 3436조\"",
+          "url": "https://n.news.naver.com/article/030/0003493623"
+        },
+        {
+          "press": "donga.com",
+          "title": "금융자산 10억이상 부자, 작년 처음 50만명 넘겨… “증시 덕분”",
+          "url": "https://n.news.naver.com/mnews/article/020/0003767760?sid=101"
+        },
+        {
+          "press": "hankyung.com",
+          "title": "\"10억 부자 됐어요\"…한국인들 돈 불려준 '효자' 정체",
+          "url": "https://n.news.naver.com/mnews/article/015/0005362490?sid=101"
+        },
+        {
+          "press": "khan.co.kr",
+          "title": "불장 타고…‘10억 금융 부자’ 54만명",
+          "url": "https://n.news.naver.com/mnews/article/032/0003487332?sid=101"
+        }
+      ],
+      "story_beats": [
+        {
+          "panel": 1,
+          "purpose": "무슨 일이 있었나",
+          "evidence": "국내에서 금융자산을 10억원 이상 보유한 부자가 1년 새 약 15% 급증하여 54만5000명으로 증가했습니다."
+        },
+        {
+          "panel": 2,
+          "purpose": "왜 이 일이 생겼나",
+          "evidence": "부자들 가운데 내년 주식 투자금을 늘리겠다는 응답은 26.8%로 1년 전보다"
+        },
+        {
+          "panel": 3,
+          "purpose": "핵심 수치·근거",
+          "evidence": "\"주식·ETF로 돈 좀 만졌다\"…10억 부자 첫 50만명 넘어 \"금융자산 3436조\""
+        },
+        {
+          "panel": 4,
+          "purpose": "다음에 검증할 지표·조건",
+          "evidence": "다음 발표에서 원인이 된 조건과 핵심 수치의 변화를 확인"
+        }
+      ],
+      "visual_brief": {
+        "scene": "reportage",
+        "direction": "사건을 설명하는 실제 사물·공간을 쓰고 도시 배경·노을 반복을 피할 것",
+        "comic": "세로 4컷: 상단 가로 와이드 1컷 → 가운데 좌·우 분할 2컷 → 하단 가로 와이드 1컷. 같은 보리·누리 캐릭터의 의상·비율을 유지하되, 네 컷의 카메라·행동·실제 사물은 모두 달리한다. 이미지 안에는 읽을 한글, 말풍선, 회사 로고, 실존 인물 얼굴을 넣지 않는다. 말풍선과 대사는 웹 오버레이로 제공한다.",
+        "card_news": "표지 1장 + 사건·원인·근거·다음 신호를 독립 카드로. 각 카드에는 해당 사실을 설명하는 고유한 도표·물체·공간을 쓰며, 근거 없는 장식 문구와 같은 배경 재사용을 금지한다."
+      },
+      "visual_contract": {
+        "layout": "comic: 1-wide / 2-split / 1-wide, card: one visual idea per card",
+        "continuity": "Bori is warm orange; Nuri is navy. Keep silhouette and costume consistent across the four panels.",
+        "composition": "Leave clean upper-side negative space for two HTML speech bubbles. Do not place essential evidence behind bubble zones.",
+        "evidence": "Every panel must visibly support its assigned story beat; panel 2 is the cause, panel 3 is the named number or evidence, panel 4 is a concrete next signal.",
+        "forbid": [
+          "read-the-original CTA",
+          "generic city sunset",
+          "generic classroom chalkboard",
+          "copied panel composition",
+          "invented chart number",
+          "real-person likeness"
+        ],
+        "acceptance": [
+          "four distinct panel scenes",
+          "no rasterized text or speech bubbles",
+          "source beats checked",
+          "asset registered in assets/editorial-art.json"
+        ]
+      },
+      "asset": {
+        "existing": "",
+        "action": "generate_after_human_fact_check"
+      },
+      "quality_gate": {
+        "cause_grounded": true,
+        "numeric_or_specific_evidence": true,
+        "sources": 4,
+        "continuity_quality": 0.68,
+        "continuity_gaps": [
+          "발단·의혹",
+          "입장·공방",
+          "수사·대응"
+        ],
+        "no_generic_closing": true
+      }
+    },
+    {
+      "issue_id": "i1170d639",
+      "title": "비트코인 한달새 반토막…4만弗도 위태",
+      "category": "경제",
+      "rank": 5,
+      "priority_score": 37,
+      "production_types": [
+        "comic",
+        "card_news"
+      ],
+      "status": "needs_fact_review",
+      "facts": [
+        "비트코인 가격이 일주일 만에 27% 급락하면서 4만 달러 선마저 위협받고 있다.",
+        "\"가상화폐 종말 오나\"… 잠자던 비트코인 2.8만개 피난",
+        "따르면 비트코인 1개의 가격은 미 동부시간 5일 낮 12시 기준 24시간 전보다",
+        "14.74% 급락한 4만341달러를...",
+        "지난달 5일 8만 달러 수준이었던 것과 비교해 한 달 만에 반토막이 났고, 지난해 10월 6일 기록했던 사상 최고가..."
+      ],
+      "sources": [
+        {
+          "press": "매일경제",
+          "title": "\"가상화폐 종말 오나\"… 잠자던 비트코인 2.8만개 피난",
+          "url": "https://www.mk.co.kr/news/world/12227298"
+        },
+        {
+          "press": "edaily.co.kr",
+          "title": "'부자아빠'의 근황 \"대폭락 이미 시작됐다…금·은·부동산은 보유\"",
+          "url": "https://n.news.naver.com/mnews/article/018/0006420977?sid=101"
+        },
+        {
+          "press": "obsnews.co.kr",
+          "title": "\"수년 안에 인류 멸종\"…잇단 AI 파국 경고",
+          "url": "https://www.obsnews.co.kr/news/articleView.html?idxno=1546153"
+        },
+        {
+          "press": "kjdaily.com",
+          "title": "비트코인 14.74% 급락…4만달러선 붕괴 위기",
+          "url": "http://www.kjdaily.com/article.php?aid=1796569522694539276"
+        }
+      ],
+      "story_beats": [
+        {
+          "panel": 1,
+          "purpose": "무슨 일이 있었나",
+          "evidence": "비트코인 가격이 일주일 만에 27% 급락하면서 4만 달러 선마저 위협받고 있다."
+        },
+        {
+          "panel": 2,
+          "purpose": "왜 이 일이 생겼나",
+          "evidence": "지난해 10월 기록한 역대 최고가(12만6천210.5달러)와 비교하면 낮 12시 기준 65.9% 하락했다."
+        },
+        {
+          "panel": 3,
+          "purpose": "핵심 수치·근거",
+          "evidence": "\"가상화폐 종말 오나\"… 잠자던 비트코인 2.8만개 피난"
+        },
+        {
+          "panel": 4,
+          "purpose": "다음에 검증할 지표·조건",
+          "evidence": "다음 발표에서 원인이 된 조건과 핵심 수치의 변화를 확인"
+        }
+      ],
+      "visual_brief": {
+        "scene": "ledger",
+        "direction": "장부·물류·그래프를 쓰되 실제 회사 로고·실제 인물은 제외",
+        "comic": "세로 4컷: 상단 가로 와이드 1컷 → 가운데 좌·우 분할 2컷 → 하단 가로 와이드 1컷. 같은 보리·누리 캐릭터의 의상·비율을 유지하되, 네 컷의 카메라·행동·실제 사물은 모두 달리한다. 이미지 안에는 읽을 한글, 말풍선, 회사 로고, 실존 인물 얼굴을 넣지 않는다. 말풍선과 대사는 웹 오버레이로 제공한다.",
+        "card_news": "표지 1장 + 사건·원인·근거·다음 신호를 독립 카드로. 각 카드에는 해당 사실을 설명하는 고유한 도표·물체·공간을 쓰며, 근거 없는 장식 문구와 같은 배경 재사용을 금지한다."
+      },
+      "visual_contract": {
+        "layout": "comic: 1-wide / 2-split / 1-wide, card: one visual idea per card",
+        "continuity": "Bori is warm orange; Nuri is navy. Keep silhouette and costume consistent across the four panels.",
+        "composition": "Leave clean upper-side negative space for two HTML speech bubbles. Do not place essential evidence behind bubble zones.",
+        "evidence": "Every panel must visibly support its assigned story beat; panel 2 is the cause, panel 3 is the named number or evidence, panel 4 is a concrete next signal.",
+        "forbid": [
+          "read-the-original CTA",
+          "generic city sunset",
+          "generic classroom chalkboard",
+          "copied panel composition",
+          "invented chart number",
+          "real-person likeness"
+        ],
+        "acceptance": [
+          "four distinct panel scenes",
+          "no rasterized text or speech bubbles",
+          "source beats checked",
+          "asset registered in assets/editorial-art.json"
+        ]
+      },
+      "asset": {
+        "existing": "",
+        "action": "generate_after_human_fact_check"
+      },
+      "quality_gate": {
+        "cause_grounded": true,
+        "numeric_or_specific_evidence": true,
+        "sources": 4,
+        "continuity_quality": 0.84,
+        "continuity_gaps": [
+          "입장·공방",
+          "사법·처분",
+          "파장·후속"
+        ],
+        "no_generic_closing": true
+      }
+    },
+    {
+      "issue_id": "if5a2ea0f",
+      "title": "유튜브 “100% AI 음악 돈 안 준다”",
+      "category": "IT",
+      "rank": 9,
+      "priority_score": 37,
+      "production_types": [
+        "comic",
+        "card_news"
+      ],
+      "status": "needs_fact_review",
+      "facts": [
+        "유튜브가 인공지능(AI)을 전적으로 활용해 제작한 음악을 유료 구독수익 배분 대상에서 제외하기로 결정했다.",
+        "숏폼 이용자의 74.5%는 AI로 제작됐다고 추정되는 콘텐츠를 본 적이 있다고 밝혔다.",
+        "여러 회차를 짧게 구성한 숏드라마의 시청 경험률은 14.6%로 전년 대비 소폭 상승했다.",
+        "동영상 이외 분야에서는 음악이 87.5%로...",
+        "AI 시대, 사람들이 ‘결과’ 대신 ‘과정’ 묻기 시작했다"
+      ],
+      "sources": [
+        {
+          "press": "sedaily.com",
+          "title": "“딱 하나만 더 보고 자야지” 했다가 밤새운다…국민 10명 중 9명이 빠...",
+          "url": "https://n.news.naver.com/mnews/article/011/0004689954?sid=102"
+        },
+        {
+          "press": "시사IN",
+          "title": "AI 시대, 사람들이 ‘결과’ 대신 ‘과정’ 묻기 시작했다 [요즘 유튜브]",
+          "url": "https://n.news.naver.com/article/308/0000039060"
+        },
+        {
+          "press": "ajunews.com",
+          "title": "[성장의 그늘] \"회전문 관객도 사라져\"…'팬덤'만 살아남은 공연계",
+          "url": "https://www.ajunews.com/view/20261130141221084"
+        },
+        {
+          "press": "heraldmuse.com",
+          "title": "“에스파 옆에 저 여자 누구야?” 충격적 등장에 난리더니…결국 활동 ...",
+          "url": "https://m.entertain.naver.com/article/112/0003815351"
+        }
+      ],
+      "story_beats": [
+        {
+          "panel": 1,
+          "purpose": "무슨 일이 있었나",
+          "evidence": "유튜브가 인공지능(AI)을 전적으로 활용해 제작한 음악을 유료 구독수익 배분 대상에서 제외하기로 결정했다."
+        },
+        {
+          "panel": 2,
+          "purpose": "왜 이 일이 생겼나",
+          "evidence": "여러 회차를 짧게 구성한 숏드라마의 시청 경험률은 14.6%로 전년 대비 소폭 상승했다."
+        },
+        {
+          "panel": 3,
+          "purpose": "핵심 수치·근거",
+          "evidence": "숏폼 이용자의 74.5%는 AI로 제작됐다고 추정되는 콘텐츠를 본 적이 있다고 밝혔다."
+        },
+        {
+          "panel": 4,
+          "purpose": "다음에 검증할 지표·조건",
+          "evidence": "다음 발표에서 원인이 된 조건과 핵심 수치의 변화를 확인"
+        }
+      ],
+      "visual_brief": {
+        "scene": "science",
+        "direction": "관측·실험·데이터라는 실제 설명 요소를 사용, 범용 칠판은 피할 것",
+        "comic": "세로 4컷: 상단 가로 와이드 1컷 → 가운데 좌·우 분할 2컷 → 하단 가로 와이드 1컷. 같은 보리·누리 캐릭터의 의상·비율을 유지하되, 네 컷의 카메라·행동·실제 사물은 모두 달리한다. 이미지 안에는 읽을 한글, 말풍선, 회사 로고, 실존 인물 얼굴을 넣지 않는다. 말풍선과 대사는 웹 오버레이로 제공한다.",
+        "card_news": "표지 1장 + 사건·원인·근거·다음 신호를 독립 카드로. 각 카드에는 해당 사실을 설명하는 고유한 도표·물체·공간을 쓰며, 근거 없는 장식 문구와 같은 배경 재사용을 금지한다."
+      },
+      "visual_contract": {
+        "layout": "comic: 1-wide / 2-split / 1-wide, card: one visual idea per card",
+        "continuity": "Bori is warm orange; Nuri is navy. Keep silhouette and costume consistent across the four panels.",
+        "composition": "Leave clean upper-side negative space for two HTML speech bubbles. Do not place essential evidence behind bubble zones.",
+        "evidence": "Every panel must visibly support its assigned story beat; panel 2 is the cause, panel 3 is the named number or evidence, panel 4 is a concrete next signal.",
+        "forbid": [
+          "read-the-original CTA",
+          "generic city sunset",
+          "generic classroom chalkboard",
+          "copied panel composition",
+          "invented chart number",
+          "real-person likeness"
+        ],
+        "acceptance": [
+          "four distinct panel scenes",
+          "no rasterized text or speech bubbles",
+          "source beats checked",
+          "asset registered in assets/editorial-art.json"
+        ]
+      },
+      "asset": {
+        "existing": "",
+        "action": "generate_after_human_fact_check"
+      },
+      "quality_gate": {
+        "cause_grounded": true,
+        "numeric_or_specific_evidence": true,
+        "sources": 4,
+        "continuity_quality": 0.76,
+        "continuity_gaps": [
+          "발단·의혹",
+          "입장·공방",
+          "사법·처분"
+        ],
+        "no_generic_closing": true
+      }
+    }
+  ]
+}

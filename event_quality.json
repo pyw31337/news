@@ -1,0 +1,192 @@
+{
+  "schema": "newsboard.event-quality.v2",
+  "updated_at": "2026-12-06 16:18:07",
+  "date": "2026-12-07",
+  "total_issues": 10,
+  "average_quality": 0.85,
+  "issues": [
+    {
+      "id": "i7ac1a4d8",
+      "title": "이 대통령 부부, 청와대 관저 입주…문 전 대통령 퇴임 후 1,672일만",
+      "episode": "episode:b8398b2c0b375c",
+      "quality": 1.0,
+      "stages": [
+        "일반 보도",
+        "입장·공방",
+        "수사·대응",
+        "파장·후속",
+        "사법·처분",
+        "발단·의혹"
+      ],
+      "gaps": [],
+      "duplicate_candidates": 60,
+      "event_count": 123,
+      "evidence_rate": 1.0
+    },
+    {
+      "id": "i2284dd4c",
+      "title": "김민석 직격한 정청래 \"민주당, 무능…개혁 선봉장될 것\"[영상]",
+      "episode": "episode:2ae7d10879d822",
+      "quality": 1.0,
+      "stages": [
+        "파장·후속",
+        "일반 보도",
+        "입장·공방",
+        "수사·대응",
+        "사법·처분"
+      ],
+      "gaps": [
+        "발단·의혹"
+      ],
+      "duplicate_candidates": 28,
+      "event_count": 19,
+      "evidence_rate": 1.0
+    },
+    {
+      "id": "ida59c6b7",
+      "title": "‘중학교 흉기살인’ 김건학, 사전 답사만 세 차례…”쳐다봐서 기분 나빴다”",
+      "episode": "episode:cee48c962d4bc8",
+      "quality": 1.0,
+      "stages": [
+        "입장·공방",
+        "사법·처분",
+        "파장·후속",
+        "일반 보도",
+        "수사·대응"
+      ],
+      "gaps": [
+        "발단·의혹"
+      ],
+      "duplicate_candidates": 28,
+      "event_count": 7,
+      "evidence_rate": 1.0
+    },
+    {
+      "id": "i5a99f6dc",
+      "title": "주식 덕에 '10억 부자' 얼마나 늘었길래…한국 '초유의 상황'",
+      "episode": "episode:2c6d5131493949",
+      "quality": 0.68,
+      "stages": [
+        "일반 보도"
+      ],
+      "gaps": [
+        "발단·의혹",
+        "입장·공방",
+        "수사·대응"
+      ],
+      "duplicate_candidates": 24,
+      "event_count": 15,
+      "evidence_rate": 1.0
+    },
+    {
+      "id": "i1170d639",
+      "title": "비트코인 한달새 반토막…4만弗도 위태",
+      "episode": "episode:c1299640f0ec27",
+      "quality": 0.84,
+      "stages": [
+        "수사·대응",
+        "일반 보도",
+        "발단·의혹"
+      ],
+      "gaps": [
+        "입장·공방",
+        "사법·처분",
+        "파장·후속"
+      ],
+      "duplicate_candidates": 29,
+      "event_count": 9,
+      "evidence_rate": 1.0
+    },
+    {
+      "id": "i7bc2ca05",
+      "title": "HD건설기계, 기후대응 평가 2년 연속 최고 등급...인천캠퍼스 등 재생에너지 사용 비중 확대",
+      "episode": "episode:231ff49846d4d0",
+      "quality": 0.84,
+      "stages": [
+        "일반 보도",
+        "수사·대응",
+        "파장·후속"
+      ],
+      "gaps": [
+        "발단·의혹",
+        "입장·공방",
+        "사법·처분"
+      ],
+      "duplicate_candidates": 28,
+      "event_count": 8,
+      "evidence_rate": 1.0
+    },
+    {
+      "id": "i10901c7b",
+      "title": "강금실 “국가보안법 폐지, 안보 지형상 현명한 선택 아냐”",
+      "episode": "episode:b4f43cd143e498",
+      "quality": 0.76,
+      "stages": [
+        "일반 보도",
+        "입장·공방"
+      ],
+      "gaps": [
+        "발단·의혹",
+        "수사·대응",
+        "사법·처분"
+      ],
+      "duplicate_candidates": 26,
+      "event_count": 5,
+      "evidence_rate": 1.0
+    },
+    {
+      "id": "if1d79ac1",
+      "title": "내란특수본, 'YTN 민영화 부당개입 의혹' 추경호 11시간 넘게 조사(종합)",
+      "episode": "episode:c7e3affaa55f05",
+      "quality": 0.92,
+      "stages": [
+        "사법·처분",
+        "수사·대응",
+        "일반 보도",
+        "발단·의혹"
+      ],
+      "gaps": [
+        "입장·공방",
+        "파장·후속"
+      ],
+      "duplicate_candidates": 23,
+      "event_count": 16,
+      "evidence_rate": 1.0
+    },
+    {
+      "id": "if5a2ea0f",
+      "title": "유튜브 “100% AI 음악 돈 안 준다”",
+      "episode": "episode:27e3b1a611720f",
+      "quality": 0.76,
+      "stages": [
+        "수사·대응",
+        "일반 보도"
+      ],
+      "gaps": [
+        "발단·의혹",
+        "입장·공방",
+        "사법·처분"
+      ],
+      "duplicate_candidates": 22,
+      "event_count": 9,
+      "evidence_rate": 1.0
+    },
+    {
+      "id": "i24141125",
+      "title": "‘미스터 션샤인’ 원로배우 이호재 별세…전날까지 무대 투혼",
+      "episode": "episode:618401613578bf",
+      "quality": 0.68,
+      "stages": [
+        "일반 보도"
+      ],
+      "gaps": [
+        "발단·의혹",
+        "입장·공방",
+        "수사·대응"
+      ],
+      "duplicate_candidates": 21,
+      "event_count": 8,
+      "evidence_rate": 1.0
+    }
+  ]
+}
