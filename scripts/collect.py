@@ -17,13 +17,13 @@ kiwi = Kiwi()
 
 
 import atexit as _ax, collections as _co, urllib.parse as _up
-DIAG = {'ok': _co.Counter(), 'fail': _co.Counter(), 'errors': []}
+DIAG = {'ok': _co.Counter(), 'fail': _co.Counter(), 'expected_missing': _co.Counter(), 'errors': []}
 def _dhost(u): return _up.urlsplit(u).netloc
 _DDIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data')
 def _dsave():
     try:
         os.makedirs(_DDIR, exist_ok=True)
-        json.dump(dict(step='collect', at=dt.datetime.now(dt.timezone(dt.timedelta(hours=9))).isoformat(), ok=DIAG['ok'], fail=DIAG['fail'], errors=DIAG['errors'][-40:]),
+        json.dump(dict(step='collect', at=dt.datetime.now(dt.timezone(dt.timedelta(hours=9))).isoformat(), ok=DIAG['ok'], fail=DIAG['fail'], expected_missing=DIAG['expected_missing'], errors=DIAG['errors'][-40:]),
                   open(os.path.join(_DDIR, 'diag_collect.json'), 'w'), ensure_ascii=False)
     except Exception as e: print('diag', e)
 _ax.register(_dsave)
@@ -38,6 +38,14 @@ def get(url, enc=None, timeout=20):
             DIAG['ok'][_dhost(url)] += 1; return b.decode(enc, 'replace')
         except Exception as e:
             err = e
+            # A missing Wikipedia page is normal for an entity candidate, not a
+            # collection outage. Keep it visible as a separate metric without
+            # degrading the entire news run.
+            if (_dhost(url) == 'ko.wikipedia.org'
+                    and _up.urlsplit(url).path.startswith('/api/rest_v1/page/summary/')
+                    and getattr(e, 'code', 0) == 404):
+                DIAG['expected_missing'][_dhost(url)] += 1
+                return ''
             if getattr(e, 'code', 0) == 404: break
             time.sleep(4 * (i + 1) if getattr(e, 'code', 0) == 429 else 1)
     DIAG['fail'][_dhost(url)] += 1; DIAG['errors'].append(dict(t=time.strftime('%H:%M:%S', time.gmtime(time.time() + 32400)), host=_dhost(url), path=_up.urlsplit(url).path[:60], err=str(err)[:120])); print('fail', url[:120], err); return ''

@@ -68,7 +68,7 @@ def error_kind(error):
 
 def diag_detail(data):
     if not isinstance(data, dict):
-        return {"by_kind": {}, "by_host": {}, "examples": []}
+        return {"by_kind": {}, "by_host": {}, "expected_missing": {}, "examples": []}
     by_kind = {}
     by_host = {}
     surface = {"core": 0, "auxiliary": 0}
@@ -82,7 +82,8 @@ def diag_detail(data):
         raw = json.dumps(item, ensure_ascii=False).lower()
         auxiliary = any(token in raw for token in ("reporter", "profile", "image", "thumbnail", "portrait", "logo", "avatar"))
         surface["auxiliary" if auxiliary else "core"] += 1
-    return {"by_kind": by_kind, "by_host": by_host, "surface": surface, "examples": examples[-8:]}
+    return {"by_kind": by_kind, "by_host": by_host, "surface": surface,
+            "expected_missing": data.get("expected_missing") or {}, "examples": examples[-8:]}
 
 
 def stage(name, diag, artifact):
