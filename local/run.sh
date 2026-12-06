@@ -95,6 +95,19 @@ sync_data(){
         done
     git -C data commit -qm "local data: $(date '+%Y-%m-%d %H:%M') KST" 2>/dev/null || true
   fi
+  # GitHub Actions owns the public run ledger. A local data checkout can be
+  # hours or days behind, so never let its stale observability snapshot or
+  # append-only run history overwrite the current remote evidence.
+  for p in observability/latest.json observability/runs.jsonl; do
+    if git -C data cat-file -e "origin/data:$p" 2>/dev/null; then
+      git -C data checkout -q origin/data -- "$p" || { echo "운영 원장 복원 실패: $p"; queue_status; return 1; }
+    fi
+  done
+  git -C data add -f -- observability/latest.json observability/runs.jsonl 2>/dev/null || true
+  if ! git -C data diff --cached --quiet; then
+    git -C data -c user.name="newsboard-$(hostname -s)" -c user.email=local@users.noreply.github.com \
+      commit -qm "local data: preserve current observability"
+  fi
   for delay in 0 5 15; do
     [ "$delay" -eq 0 ] || sleep "$delay"
     git -C data push -q origin HEAD:data && { echo "data uploaded"; printf 'uploaded_at=%s\npending_commits=0\n' "$(date '+%Y-%m-%dT%H:%M:%S%z')" > "$B/upload-queue/data.status"; return 0; }
