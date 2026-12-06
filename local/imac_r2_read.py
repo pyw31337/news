@@ -31,8 +31,11 @@ def request_headers():
     return {"Authorization": "Bearer " + config["oauth_token"], "User-Agent": "newsboard-imac-ledger-recovery", "Accept-Encoding": "identity"}
 
 
-def request(path, headers):
-    return build_opener(KeepRedirect).open(Request(CLOUDFLARE + path, headers=headers), timeout=30)
+def request(path, headers, body=None):
+    request_headers = headers if body is None else {**headers, "Content-Type": "application/json"}
+    return build_opener(KeepRedirect).open(
+        Request(CLOUDFLARE + path, headers=request_headers, data=body), timeout=30,
+    )
 
 
 def read_json(path, headers):
