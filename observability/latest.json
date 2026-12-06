@@ -1,24 +1,24 @@
 {
-  "run_id": "47671566542",
-  "observed_at": "2026-12-06T16:18:37+00:00",
-  "observed_at_kst": "2026-12-07T01:18:37+09:00",
+  "run_id": "47668525769",
+  "observed_at": "2026-12-06T15:51:44+00:00",
+  "observed_at_kst": "2026-12-07T00:51:44+09:00",
   "source": "github_actions",
   "workflow": "collect-news",
   "commit": "689256c76545d3b70bf4774f560ec13638e4c798",
   "host": "github-actions",
   "stages": {
     "collect": {
-      "status": "success",
-      "ok": 302,
-      "fail": 0,
-      "errors": 0,
+      "status": "degraded",
+      "ok": 295,
+      "fail": 9,
+      "errors": 9,
       "artifact": true
     },
     "analyze": {
-      "status": "success",
-      "ok": 463,
-      "fail": 0,
-      "errors": 0,
+      "status": "degraded",
+      "ok": 441,
+      "fail": 5,
+      "errors": 5,
       "artifact": true
     },
     "quality": {
@@ -26,97 +26,215 @@
       "quality_issue_count": 10,
       "event_quality_present": true,
       "detail": {
-        "low_score": 8,
+        "low_score": 9,
         "low_photo": 7,
-        "low_source": 5,
+        "low_source": 4,
         "missing_event_stages": 9
       }
     },
     "publish": {
       "status": "success",
-      "published_at": "2026-12-06T16:18:54+00:00",
-      "data_commit": "ac9ab79d0a86cfbef6bd8be7cca26eff37d3c4f7",
+      "published_at": "2026-12-06T15:52:00+00:00",
+      "data_commit": "3fd510f6632030202a1e62d390d3936404ea0388",
       "note": "data 브랜치 커밋 이후 게시 확인"
     }
   },
   "counts": {
     "issues": 10,
-    "sources": 196,
+    "sources": 199,
     "entities": 36,
     "global_issues": 12,
     "quality_issues": 10
   },
   "artifacts": {
-    "today": "d0dae2478994b07dd09b9df568e94375bf23c84e157240033695ce63ca553be7",
-    "global": "efedba3e7ccf5f6255dddea214b3154547526064adb4f5b6b52565514a1a6fa7",
-    "quality": "34cf9b821d12c288032fb4a54e0e401d240b197a4270301ad323108e63fd05ba",
-    "status": "9ca082aa9901e078ff7388aef83af8105254e23dc30ac160082e39fda74de37f",
-    "event_quality": "1eeac32e0dbb30613c921db0ffbe0714c5ae00a8f9d6d717a8cba62de3d9254e"
+    "today": "11c7ebe7f2b0162b102c6650775b506fb2d682c8768e8d0c8e3980e56c1dd83b",
+    "global": "af198dcc4ef10b666f455327fe20a6be3a874968ec14c8006badca2bae8dd065",
+    "quality": "8ce26793f52ffa4000554c6841d90272c7bd1b3e552ddfc5aada5b52b55be3a2",
+    "status": "446dffb6260b2477cb5ede40a53fb837bba52349cbd4231337fcf72bc31c58fb",
+    "event_quality": "6bff927bc37f1d9894fd5bbc3c45baec434e0686595b1bc66294e0b5246d7429"
   },
   "diagnostics": {
     "collect": {
-      "by_kind": {},
-      "by_host": {},
+      "by_kind": {
+        "timeout": 9
+      },
+      "by_host": {
+        "rss.donga.com": 1,
+        "n.news.naver.com": 8
+      },
       "surface": {
-        "core": 0,
-        "auxiliary": 0
+        "core": 1,
+        "auxiliary": 8
       },
       "expected_missing": {
-        "ko.wikipedia.org": 7
+        "ko.wikipedia.org": 8
       },
-      "examples": []
+      "examples": [
+        {
+          "t": "00:44:39",
+          "host": "n.news.naver.com",
+          "path": "/article/005/0001889461",
+          "err": "reporter: The read operation timed out"
+        },
+        {
+          "t": "00:44:39",
+          "host": "n.news.naver.com",
+          "path": "/article/658/0000163148",
+          "err": "reporter: The read operation timed out"
+        },
+        {
+          "t": "00:44:47",
+          "host": "n.news.naver.com",
+          "path": "/article/050/0000114205",
+          "err": "reporter: The read operation timed out"
+        },
+        {
+          "t": "00:44:47",
+          "host": "n.news.naver.com",
+          "path": "/article/030/0003493623",
+          "err": "reporter: The read operation timed out"
+        },
+        {
+          "t": "00:44:54",
+          "host": "n.news.naver.com",
+          "path": "/article/008/0005451322",
+          "err": "reporter: The read operation timed out"
+        },
+        {
+          "t": "00:45:00",
+          "host": "n.news.naver.com",
+          "path": "/article/629/0000558777",
+          "err": "reporter: The read operation timed out"
+        },
+        {
+          "t": "00:45:00",
+          "host": "n.news.naver.com",
+          "path": "/article/001/0016482799",
+          "err": "reporter: The read operation timed out"
+        },
+        {
+          "t": "00:45:01",
+          "host": "n.news.naver.com",
+          "path": "/article/374/0000547853",
+          "err": "reporter: The read operation timed out"
+        }
+      ]
     },
     "analyze": {
-      "by_kind": {},
-      "by_host": {},
+      "by_kind": {
+        "timeout": 5
+      },
+      "by_host": {
+        "n.news.naver.com": 5
+      },
       "surface": {
-        "core": 0,
+        "core": 5,
         "auxiliary": 0
       },
       "expected_missing": {
-        "ko.wikipedia.org": 15
+        "ko.wikipedia.org": 12
       },
-      "examples": []
+      "examples": [
+        {
+          "t": "00:45:58",
+          "host": "n.news.naver.com",
+          "path": "/article/437/0000524192",
+          "err": "The read operation timed out"
+        },
+        {
+          "t": "00:45:58",
+          "host": "n.news.naver.com",
+          "path": "/article/586/0000143730",
+          "err": "The read operation timed out"
+        },
+        {
+          "t": "00:45:59",
+          "host": "n.news.naver.com",
+          "path": "/article/660/0000122992",
+          "err": "The read operation timed out"
+        },
+        {
+          "t": "00:45:59",
+          "host": "n.news.naver.com",
+          "path": "/article/005/0001889461",
+          "err": "The read operation timed out"
+        },
+        {
+          "t": "00:46:11",
+          "host": "n.news.naver.com",
+          "path": "/article/666/0000135292",
+          "err": "The read operation timed out"
+        }
+      ]
     },
     "global": {
       "by_kind": {
-        "other": 3,
+        "other": 9,
         "rate_limit": 1
       },
       "by_host": {
-        "www.tubantia.nl": 1,
-        "www.ad.nl": 1,
-        "www.health.com": 1,
-        "washingtonexec.com": 1
+        "www.timesofisrael.com": 1,
+        "people.com": 1,
+        "demokratis.co.id": 1,
+        "apnews.com": 1,
+        "www.broadwayworld.com": 1,
+        "www.nytimes.com": 2,
+        "news.tfw2005.com": 1,
+        "www.telegraph.co.uk": 1,
+        "www.campusreform.org": 1
       },
       "surface": {
-        "core": 4,
+        "core": 10,
         "auxiliary": 0
       },
       "expected_missing": {},
       "examples": [
         {
-          "t": "01:14:15",
-          "host": "www.tubantia.nl",
-          "path": "/fc-twente/tweede-domper-fc-twente-in-een-paar-dagen-tijd-pl",
+          "t": "00:47:05",
+          "host": "demokratis.co.id",
+          "path": "/en/grimes-kayce-life-after-monica",
+          "err": "HTTP Error 520: <none>"
+        },
+        {
+          "t": "00:47:08",
+          "host": "apnews.com",
+          "path": "/article/viral-video-indian-song-chanticleer-56e88c628c1fc65",
           "err": "HTTP Error 403: Forbidden"
         },
         {
-          "t": "01:14:15",
-          "host": "www.ad.nl",
-          "path": "/voetbal/live-eredivisie-meulensteen-valt-vroeg-geblesseerd-",
+          "t": "00:47:08",
+          "host": "www.broadwayworld.com",
+          "path": "/central-pa/article/Review-ITS-A-WONDERFUL-LIFE-at-TAFE-Thea",
           "err": "HTTP Error 403: Forbidden"
         },
         {
-          "t": "01:14:16",
-          "host": "www.health.com",
-          "path": "/vitamin-k-liver-benefits-12058763",
+          "t": "00:47:08",
+          "host": "www.nytimes.com",
+          "path": "/athletic/7837618/2026/12/05/college-football-bowls-ohio-sta",
           "err": "HTTP Error 403: Forbidden"
         },
         {
-          "t": "01:14:23",
-          "host": "washingtonexec.com",
-          "path": "/government-contract-awards/mantech-2",
+          "t": "00:47:08",
+          "host": "www.nytimes.com",
+          "path": "/athletic/7839563/2026/12/05/indiana-ucla-big-ten-championsh",
+          "err": "HTTP Error 403: Forbidden"
+        },
+        {
+          "t": "00:47:08",
+          "host": "news.tfw2005.com",
+          "path": "/2026/12/06/transformers-generations-selects-super-megatron-",
+          "err": "HTTP Error 403: Forbidden"
+        },
+        {
+          "t": "00:47:08",
+          "host": "www.telegraph.co.uk",
+          "path": "/news/2026/12/06/culture-wars-given-christianity-new-lease-l",
+          "err": "HTTP Error 402: Payment Required"
+        },
+        {
+          "t": "00:47:14",
+          "host": "www.campusreform.org",
+          "path": "/article/uwmadison-promotes-bipoc-social-justice-themed-arts",
           "err": "HTTP Error 429: Too Many Requests"
         }
       ]
@@ -157,8 +275,8 @@
     }
   },
   "status_snapshot": {
-    "updated": "2026-12-07T01:18:08.874164+09:00",
-    "error_count": 4
+    "updated": "2026-12-07T00:51:12.184386+09:00",
+    "error_count": 24
   },
-  "publish_verified_at": "2026-12-06T16:18:54+00:00"
+  "publish_verified_at": "2026-12-06T15:52:00+00:00"
 }

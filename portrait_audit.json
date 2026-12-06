@@ -2,12 +2,12 @@
   "schema": 1,
   "policy": "Only provenance-verified political, Wikimedia, and archived entity portraits may render. Legacy filename-only images are retired.",
   "summary": {
-    "current_person_entities": 14,
-    "approved": 12,
-    "withheld": 2,
+    "current_person_entities": 6,
+    "approved": 5,
+    "withheld": 1,
     "legacy_local_retired": 58,
-    "entity_media_cache_issues": 1,
-    "sanitized": 1
+    "entity_media_cache_issues": 0,
+    "sanitized": 0
   },
   "current_entities": [
     {
@@ -18,46 +18,32 @@
       "wiki_title": "이재명"
     },
     {
-      "name": "친명계",
-      "status": "wiki_title_mismatch",
-      "url": "",
-      "source": "",
-      "wiki_title": "이재명계"
+      "name": "트럼프",
+      "status": "approved",
+      "url": "media/ent/51/51d80b245f6cbf5e.webp",
+      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Official%20Presidential%20Portrait%20of%20President%20Donald%20J.%20Trump%20%282025%29%20%283x4%29.jpg?width=360",
+      "wiki_title": "도널드 트럼프"
     },
     {
-      "name": "김건학",
+      "name": "나경원",
+      "status": "approved",
+      "url": "media/ent/1d/1d7270af80b536ed.webp",
+      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Na%20Kyung-won%202019.jpg?width=360",
+      "wiki_title": "나경원"
+    },
+    {
+      "name": "푸틴",
+      "status": "approved",
+      "url": "media/ent/fa/fab593ba1c73d1fa.webp",
+      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Putin%20V%202026%2008%2010.png?width=360",
+      "wiki_title": "블라디미르 푸틴"
+    },
+    {
+      "name": "김민석",
       "status": "no_portrait",
       "url": "",
       "source": "",
       "wiki_title": ""
-    },
-    {
-      "name": "오세훈",
-      "status": "approved",
-      "url": "data/pol/photos/LB24097N.webp",
-      "source": "",
-      "wiki_title": "오세훈"
-    },
-    {
-      "name": "강금실",
-      "status": "approved",
-      "url": "media/ent/36/36e73a023752a876.webp",
-      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/KumsilKang.JPG?width=360",
-      "wiki_title": "강금실"
-    },
-    {
-      "name": "조희대",
-      "status": "approved",
-      "url": "media/ent/de/deac27e956f0f484.webp",
-      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Jo%20Heede%20in%20his%2017th%20Chief%20Justice%20inauguration%20ceremony.png?width=360",
-      "wiki_title": "조희대"
-    },
-    {
-      "name": "추경호",
-      "status": "approved",
-      "url": "media/ent/3d/3dc9e999037678d2.webp",
-      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/%EC%B6%94%EA%B2%BD%ED%98%B8%20%EB%B6%80%EC%B4%9D%EB%A6%AC%20%EC%98%88%EB%B0%A9%20%EB%B0%9B%EC%95%84%20001%20%28cropped%29.jpg?width=360",
-      "wiki_title": "추경호"
     },
     {
       "name": "추미애",
@@ -65,48 +51,6 @@
       "url": "data/pol/photos/URV1689Q.webp",
       "source": "",
       "wiki_title": "추미애"
-    },
-    {
-      "name": "조국",
-      "status": "approved",
-      "url": "data/pol/photos/T3E4932G.webp",
-      "source": "",
-      "wiki_title": "조국"
-    },
-    {
-      "name": "모경종",
-      "status": "approved",
-      "url": "data/pol/photos/J1G57517.webp",
-      "source": "",
-      "wiki_title": "모경종"
-    },
-    {
-      "name": "한동훈",
-      "status": "approved",
-      "url": "data/pol/photos/5DC8083A.webp",
-      "source": "",
-      "wiki_title": "한동훈"
-    },
-    {
-      "name": "홍준표",
-      "status": "approved",
-      "url": "data/pol/photos/NAL4555X.webp",
-      "source": "",
-      "wiki_title": "홍준표"
-    },
-    {
-      "name": "배현진",
-      "status": "approved",
-      "url": "data/pol/photos/4X525582.webp",
-      "source": "",
-      "wiki_title": "배현진"
-    },
-    {
-      "name": "트럼프",
-      "status": "approved",
-      "url": "media/ent/51/51d80b245f6cbf5e.webp",
-      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Official%20Presidential%20Portrait%20of%20President%20Donald%20J.%20Trump%20%282025%29%20%283x4%29.jpg?width=360",
-      "wiki_title": "도널드 트럼프"
     }
   ],
   "legacy_local_assets": [
@@ -459,17 +403,6 @@
       "replacement_available": false
     }
   ],
-  "entity_media_cache_issues": [
-    {
-      "name": "KB금융",
-      "reason": "unverified_source",
-      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/KB_logo.svg/langko-330px-KB_logo.svg.png?utm_source=ko.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-    }
-  ],
-  "changes": [
-    {
-      "name": "친명계",
-      "reason": "wiki_title_mismatch"
-    }
-  ]
+  "entity_media_cache_issues": [],
+  "changes": []
 }
