@@ -61,6 +61,13 @@
     if (y) return y + '년';
     return m + '개월';
   }
+  function ddayShort(iso) {
+    var d = parse(iso);
+    if (!d) return '';
+    var n = daysBetween(today(), d);
+    if (n === 0) return 'D-day';
+    return n > 0 ? 'D-' + n : 'D+' + Math.abs(n);
+  }
   function dday(iso) {
     var d = parse(iso);
     if (!d) return '';
@@ -140,7 +147,7 @@
     return '<div class="kpis wrap">' + kpis.map(function (k) {
       var value = k.value;
       if (k.from) value = '<span data-elapsed="' + attr(k.from) + '">' + esc(value) + '</span>';
-      if (k.date) value = '<span data-dday="' + attr(k.date) + '">' + esc(value) + '</span>';
+      if (k.date) value = '<span data-dday="' + attr(k.date) + '" data-dday-mode="D">' + esc(ddayShort(k.date)) + '</span>';
       return '<div class="kpi">' +
         '<p class="kpi-l">' + esc(k.label) + '</p>' +
         '<p class="kpi-v">' + value + (k.unit ? '<small>' + esc(k.unit) + '</small>' : '') + '</p>' +
@@ -304,7 +311,7 @@
     var up = '';
     if (upcoming && upcoming.length) {
       up = '<div class="upcoming">' + upcoming.map(function (e) {
-        return '<div class="up"><p class="up-d" data-dday="' + attr(e.date) + '">' + esc(dday(e.date)) + '</p>' +
+        return '<div class="up"><p class="up-d" data-dday="' + attr(e.date) + '" data-dday-mode="D">' + esc(ddayShort(e.date)) + '</p>' +
           '<b>' + esc(e.title) + '</b><p>' + esc(e.note || '') + '</p></div>';
       }).join('') + '</div>';
     }
@@ -476,7 +483,7 @@
       if (from && until) el.textContent = elapsedText(from, until);
     });
     document.querySelectorAll('[data-dday]').forEach(function (el) {
-      el.textContent = dday(el.dataset.dday);
+      el.textContent = el.dataset.ddayMode === 'D' ? ddayShort(el.dataset.dday) : dday(el.dataset.dday);
     });
     document.querySelectorAll('[data-rel]').forEach(function (el) {
       el.textContent = relLabel(el.dataset.rel);
