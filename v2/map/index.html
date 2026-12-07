@@ -44,6 +44,7 @@
 .sm-flow b{font-size:.86rem}.sm-flow small{display:block;font-size:.72rem;color:var(--mute)}
 .sm-cta{margin:26px 16px 0;padding:16px;border-radius:20px;background:var(--ink);color:#fff}.sm-cta b{display:block;font-size:1rem}.sm-cta p{margin:6px 0 0;font-size:.8rem;color:#c6cbe0;line-height:1.5}
 </style>
+<link rel="stylesheet" href="../../assets/lds-controls.css">
 </head>
 <body>
 <header class="hd"><a class="brand" href="v2/"><b>News</b>Board<i>.</i></a><span class="pv">v2 미리보기</span><span class="hut"><a href="v2/#search" aria-label="검색"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M21 21l-6-6"/></svg></a><a href="alerts" aria-label="알림"><svg viewBox="0 0 24 24"><path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2-3v-3a7 7 0 0 1 4-6"/><path d="M9 17v1a3 3 0 0 0 6 0v-1"/></svg></a><a href="my" aria-label="마이페이지"><svg viewBox="0 0 24 24"><path d="M8 7a4 4 0 1 0 8 0a4 4 0 0 0-8 0"/><path d="M6 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/></svg></a></span></header>
@@ -108,5 +109,6 @@ const MV=[['타임라인 (아래 탭)','흐름 탭 안 첫 화면'],['화제 (�
 document.getElementById('mv').innerHTML=`<div><span>지금(v1)</span><i></i><span>제안</span></div>`+MV.map(([a,b])=>`<div><s>${a}</s><i>→</i><b>${b}</b></div>`).join('');
 })();
 </script>
+<script src="../../assets/lds-controls.js" defer></script>
 </body>
 </html>

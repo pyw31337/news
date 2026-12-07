@@ -125,6 +125,6 @@ async function detail(id){
 
   ${(p.history||[]).length?`<div class="sec"><h2><small>Career</small>주요 경력</h2></div><div class="card pad"><ul class="hist">${p.history.map(h=>`<li>${esc(h)}</li>`).join('')}</ul></div>`:''}
   <div class="card pad src"><h3>출처</h3><ul>${(p.sources||[]).map(s=>`<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a> · ${esc(s.fetched)} 수집</li>`).join('')}</ul><p class="fine">사진: ${esc(p.photo_credit||'')}</p></div>`;
-  $('#shr').onclick=async()=>{const u=location.href;if(navigator.share){try{await navigator.share({title:document.title,url:u})}catch(e){}}else{try{await navigator.clipboard.writeText(u);alert('링크를 복사했어요')}catch(e){prompt('링크',u)}}};
+  $('#shr').onclick=async()=>{const u=location.href;if(navigator.share){try{await navigator.share({title:document.title,url:u})}catch(e){}}else{try{await navigator.clipboard.writeText(u);LDSC.toast('링크를 복사했어요')}catch(e){LDSC.prompt('링크',u,{title:'링크 복사'})}}};
 }
 boot();

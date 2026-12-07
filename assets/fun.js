@@ -296,6 +296,6 @@ window.today=function(){const h=decodeURIComponent(location.pathname.slice(BASEP
 const _set=window.settings;
 if(_set)window.settings=function(){const r=_set.apply(this,arguments);app.insertAdjacentHTML('beforeend',`<div class="card lset"><h3>퀴즈 효과</h3><label><input type="checkbox" id="lsnd" ${L.sound?'checked':''}> 정답·오답 소리</label><label><input type="checkbox" id="lhap" ${L.haptic?'checked':''}> 진동(지원하는 휴대폰)</label><button class="chip" id="lrst">학습 기록 초기화</button></div>`);
   document.getElementById('lsnd').onchange=e=>{L.sound=e.target.checked;saveL();beep(true)};document.getElementById('lhap').onchange=e=>{L.haptic=e.target.checked;saveL();buzz(20)};
-  document.getElementById('lrst').onclick=()=>{if(confirm('XP·연속 기록·복습 목록을 지울까요?')){localStorage.removeItem(LK);location.reload()}};return r};
+  document.getElementById('lrst').onclick=async()=>{if(await LDSC.confirm('XP·연속 기록·복습 목록을 지울까요?',{title:'학습 기록 지우기',okText:'지우기',danger:true})){localStorage.removeItem(LK);location.reload()}};return r};
 loadF();
 })();
