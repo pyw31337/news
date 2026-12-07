@@ -10,6 +10,25 @@ try:
     inject_cache_version(SITE)
 except Exception as ex:
     print('  [cache_burst] Warning: Could not run inject_cache_version:', ex)
+def _build_v4_home(site):
+    """v4 홈 데이터 조립. 배포(pages.yml)·수집(collect.yml) 모두 이 스크립트를 부르므로
+    워크플로를 고치지 않아도 매 회차 v4_home.json이 새로 만들어진다."""
+    if not os.path.exists(os.path.join(site, 'data', 'today.json')):
+        return
+    script = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'v4', 'build_home.py')
+    if not os.path.exists(script):
+        return
+    try:
+        import subprocess
+        r = subprocess.run([sys.executable, script, site], capture_output=True, text=True, timeout=240)
+        for line in (r.stdout or '').strip().splitlines()[:4]:
+            print(line)
+        if r.returncode != 0:
+            print('  [v4] 홈 데이터 생성 실패:', (r.stderr or '').strip()[:500])
+    except Exception as ex:
+        print('  [v4] 홈 데이터 생성 예외:', ex)
+
+_build_v4_home(SITE)
 T = open(os.path.join(SITE, 'index.html'), encoding='utf-8').read()
 DEF_IMG = ORIGIN + 'og-image.png?v=11'
 def load(p):
@@ -18,6 +37,19 @@ def load(p):
 D = load(os.path.join(SITE, 'data', 'today.json')); G = load(os.path.join(SITE, 'data', 'global.json'))
 esc = lambda s: html.escape(re.sub(r'\s+', ' ', str(s or '')).strip(), quote=True)
 cut = lambda s, n: (s if len(s) <= n else s[:n - 1] + '…')
+def rebase(h, prefix):
+    """하위 경로에 같은 셸을 복사할 때 상대 자산·메뉴 링크가 404가 되지 않게 깊이만큼 올린다."""
+    if not prefix:
+        return h
+    for token in ('href="assets/', 'src="assets/'):
+        h = h.replace(token, token.replace('"', '"' + prefix, 1))
+    h = h.replace('<meta name="nb-base" content="./">', '<meta name="nb-base" content="' + prefix + '">')
+    h = h.replace('href="./"', 'href="' + prefix + '"')
+    for link in ('timeline/', 'market/', 'persons/'):
+        h = h.replace('href="' + link + '"', 'href="' + prefix + link + '"')
+    return h
+
+
 def page(path, title, desc, img=None):
     from urllib.parse import quote
     url = ORIGIN + quote(path, safe='/') + ('/' if path else '')
@@ -38,6 +70,7 @@ def page(path, title, desc, img=None):
     h = re.sub(r'<title>.*?</title>', '<title>%s</title>' % (t + (' · NewsBoard' if path else '')), h, flags=re.S)
     h = re.sub(r'(<meta name="description" content=")[^"]*', lambda m: m.group(1) + d, h)
     if path is None: return h
+    h = rebase(h, '../' * (path.count('/') + 1))
     out = os.path.join(SITE, path); os.makedirs(out, exist_ok=True)
     open(os.path.join(out, 'index.html'), 'w', encoding='utf-8').write(h)
     return 1

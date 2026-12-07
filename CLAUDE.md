@@ -96,3 +96,21 @@
    - 큐·동기화: `lets/packages/ingest-kit` (`ingest/localdb.py` 로컬 큐, `ingest/sync.py` R2→D1 예산 동기화). 명령 `ingest.py run|sync|import-d1|status`. 상세: `lets/docs/LOCAL_FIRST.md`.
    - 묶음 스풀 패턴: `news/scripts/archive/build.py` (먼저 `pending/` 파일로 저장 → 순서대로 업로드 → 성공분만 삭제, GitHub Actions에서는 `archive-spool` 브랜치에 보존).
 6. **새 수집기·워크플로우를 만들 때**: 위 5개 항목에 맞는지 먼저 점검한다. D1/R2/Supabase에 직접 쓰는 코드를 넣어야 하면 로컬 보존 단계와 예산·재시도 로직을 함께 넣는다. 인계 로그에 "외부 의존 지점"을 적는다.
+
+---
+
+## 7. 홈 화면(v4) 조립 규칙
+
+홈 `/news/`는 정적 스냅샷이 아니라 **매 수집 회차마다 다시 조립되는 화면**이다(`collect-news` 30분 주기, `pages.yml` 배포 때도 동일).
+
+1. **역할 분담**
+   - `scripts/v4/build_home.py _site` → `_site/data/v4_home.json` (히어로·스텝·스탯·말 바꾸기·프레임·추적·생활 번역·출처).
+   - `assets/v4/home.js` → JSON을 읽어 그린다. **상대 시간(추적 N일째·N년 N개월 전·D-3·N일 전 보도)은 빌드 값이 아니라 브라우저에서 날짜로 다시 계산**한다(자정·캐시된 화면 대응).
+   - `assets/v4/home.css` → 인물 페이지(`assets/nbp/tokens.css`)와 같은 색·글꼴 토큰만 쓴다. 새 색을 만들지 않는다.
+2. **무엇을 계산하고 무엇을 편집하는가**
+   - 계산: 추적 일수·조용한 날·단계 레인, 시세 문장, 같은 날 여러 신문 제목 대조, 예정 일정(D-day), 기사 링크.
+   - 편집 앵커(`scripts/v4/editorial.json`): 원문 대조가 필요한 말 바꾸기 진술·본문 ●○ 표·추적 사건의 서사. `until`이 지나면 자동으로 빠지고, 데이터에서 잡히는 후보로 대체된다.
+   - 자동 추출이 후보를 못 찾으면 그 섹션과 목차 항목을 **숨긴다**. 없는 말 바꾸기를 지어내지 않는다.
+3. **LLM 금지**: Gemini 402(선불 크레딧 소진) 상태이므로 빌드는 LLM 없이 결정적으로 끝나야 한다(파이프라인을 AI 호출로 막지 않는다).
+4. **숫자 금지**: DB 건수·수집량을 화면에 올리지 않는다. 사건 자체의 지표(말 바뀐 횟수·추적 일수·D-day)만 쓴다.
+5. **자산 경로**: 하위 경로(`/timeline/` 등)에 같은 셸을 복사하는 `scripts/build_pages.py`가 `assets/`·`nb-base`·메뉴 링크를 깊이만큼 올린다(`rebase`). 새 상대 자산을 넣으면 `rebase` 목록에 추가한다.

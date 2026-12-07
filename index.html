@@ -2,76 +2,72 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
-<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="nb-base" content="./">
 <meta name="theme-color" content="#fbfbfa">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="같은 사건을 여러 신문이 어떻게 다르게 썼는지, 말이 바뀐 지점과 아직 끝나지 않은 사건을 원문으로 추적합니다.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="NewsBoard">
 <meta property="og:title" content="NewsBoard · 오늘의 이슈 흐름">
-<meta property="og:description" content="수집된 이슈·기사·인물·관계·민심을 실제 데이터로 탐색합니다.">
+<meta property="og:description" content="말 바꾸기·프레임 대조·끝까지 추적·내 생활 번역. 원문으로 확인하는 오늘.">
 <title>NewsBoard · 오늘의 이슈 흐름</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="v2-home.css?v=10">
-<link rel="stylesheet" href="timeline.css?v=1">
-<link rel="stylesheet" href="https://pyw31337.github.io/lets/css/lets-design-system.css?v=1.1.0">
-<link rel="stylesheet" href="assets/lds-controls.css">
+<link rel="stylesheet" href="assets/nbp/tokens.css?v=202612071800">
+<link rel="stylesheet" href="assets/v4/home.css?v=202612071800">
 </head>
 <body>
-<header class="site-head">
-  <div class="head-in">
-    <a class="brand" href="./">NewsBoard<i>.</i></a>
-    <nav class="main-nav" aria-label="주요 메뉴">
-      <a class="is-on" href="./">오늘</a>
-      <a href="v2/live/">흐름</a>
-      <a href="v2/persons/">인물</a>
-      <a href="v2/market/">마켓</a>
-      <a href="v2/archive/">아카이브</a>
+
+<svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;overflow:hidden">
+  <symbol id="i-briefcase" viewBox="0 0 24 24"><path d="M3 8.5h18v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M8 8.5V6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2.5"/><path d="M3 13.5a20 20 0 0 0 18 0"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 3v18M7 21h10M4 7h16"/><path d="M2 14a2.2 2.2 0 0 0 4.4 0L4 7.6 2 14ZM17.6 14a2.2 2.2 0 0 0 4.4 0L20 7.6 17.6 14Z"/></symbol>
+  <symbol id="i-quote" viewBox="0 0 24 24"><path d="M10 8H5v6h5v-2H8c0-1.5.7-2.6 2-3.2V8Z"/><path d="M19 8h-5v6h5v-2h-2c0-1.5.7-2.6 2-3.2V8Z"/></symbol>
+  <symbol id="i-news" viewBox="0 0 24 24"><path d="M4 5h12v15H6a2 2 0 0 1-2-2z"/><path d="M16 9h2a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2"/><path d="M7 9h6M7 12.5h6M7 16h4"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.4 15.4 21 21"/></symbol>
+  <symbol id="i-mega" viewBox="0 0 24 24"><path d="M3 10.5v3.5l13 5V5.5z"/><path d="M16 8.2a4 4 0 0 1 0 7.6"/><path d="M6 14.2v4a1.8 1.8 0 0 0 3.6 0v-2.6"/></symbol>
+  <symbol id="i-gavel" viewBox="0 0 24 24"><path d="M14.5 3.5l6 6-2.5 2.5-6-6z"/><path d="M12 6 6.5 11.5l6 6L18 12"/><path d="M7 14l-3.5 3.5a2.1 2.1 0 0 0 3 3L10 17"/><path d="M3 21h6"/></symbol>
+  <symbol id="i-mute" viewBox="0 0 24 24"><path d="M3.5 9.5v5h3.4L12 19V5L6.9 9.5z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.2V12l3.2 1.9"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 6.5 12 6.5 21.5 12 21.5 12 18 17.5 12 17.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.8"/></symbol>
+  <symbol id="i-swap" viewBox="0 0 24 24"><path d="M4 8h12.5a3 3 0 0 1 3 3v1"/><path d="M16.5 5.5 19.5 8l-3 2.5"/><path d="M20 16H7.5a3 3 0 0 1-3-3v-1"/><path d="M7.5 18.5 4.5 16l3-2.5"/></symbol>
+  <symbol id="i-hourglass" viewBox="0 0 24 24"><path d="M7 3.5h10M7 20.5h10"/><path d="M8 3.5v2.2c0 2.6 4 3.8 4 6.3 0-2.5 4-3.7 4-6.3V3.5"/><path d="M8 20.5v-2.2c0-2.6 4-3.8 4-6.3 0 2.5 4 3.7 4 6.3v2.2"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="i-external" viewBox="0 0 24 24"><path d="M13 5h6v6"/><path d="M19 5l-9 9"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></symbol>
+  <symbol id="i-won" viewBox="0 0 24 24"><path d="M4.5 6l3.3 12 4.2-8.4 4.2 8.4L19.5 6"/><path d="M6.3 10.3h11.4M6.3 13.7h11.4"/></symbol>
+  <symbol id="i-droplet" viewBox="0 0 24 24"><path d="M12 3.2s6 6.4 6 10.3a6 6 0 0 1-12 0c0-3.9 6-10.3 6-10.3Z"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 4v16h16"/><path d="M7.5 15.5l4-5 3 3 4.5-6"/></symbol>
+  <symbol id="i-percent" viewBox="0 0 24 24"><path d="M6 18 18 6"/><circle cx="7.5" cy="7.5" r="2.3"/><circle cx="16.5" cy="16.5" r="2.3"/></symbol>
+  <symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M10 8.2h3a2 2 0 0 1 0 4h-3m0 0h3.4a2 2 0 0 1 0 4H10M11 6.5v1.7M13 6.5v1.7M11 16.2v1.7M13 16.2v1.7M10 8.2v8"/></symbol>
+  <symbol id="i-basket" viewBox="0 0 24 24"><path d="M4 9h16l-1.6 10.5H5.6z"/><path d="M8.5 9 12 3.8 15.5 9"/><path d="M9.8 12.5V16M14.2 12.5V16"/></symbol>
+  <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 4v16M6 14l6 6 6-6"/></symbol>
+</svg>
+
+<a class="skip" href="#main">본문으로</a>
+
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="./"><b>News</b>Board<i>.</i></a>
+    <nav aria-label="주요 메뉴">
+      <a class="on" href="./">오늘</a>
+      <a href="timeline/">타임라인</a>
+      <a href="market/">마켓</a>
+      <a href="persons/">인물</a>
     </nav>
-    <div class="region" role="group" aria-label="뉴스 지역">
-      <button class="is-on" data-region="kr">국내</button>
-      <button data-region="global-ko">해외(국문)</button>
-      <button data-region="global-en">해외(영문)</button>
-    </div>
-    <div class="head-tools">
-      <button class="tool" id="searchBtn" aria-label="이슈·인물 검색"><svg class="icon"><use href="#i-search"></use></svg></button>
-      <a class="tool" href="login/" aria-label="로그인"><svg class="icon"><use href="#i-user"></use></svg></a>
-    </div>
-  </div>
-</header>
-
-<!-- Macro Pulse & Briefing Bar (Fused from v3) -->
-<aside class="macro-pulse" id="macroTicker"></aside>
-
-<main class="wrap page" id="app">
-  <p class="load">수집된 이슈·기사·인물 데이터를 불러오는 중…</p>
-</main>
-
-<footer class="wrap footer">
-  <div class="footer-inner">
-    <strong>NewsBoard v2</strong>
-    <span>인물 페이지 디자인시스템 기반 · 실제 원문과 데이터 흐름을 연결합니다.</span>
-  </div>
-</footer>
-
-<!-- Modal Search Palette (Fused from v3, replacing prompt) -->
-<div class="modal-overlay" id="searchModal" role="dialog" aria-modal="true" aria-label="빠른 검색 팔레트">
-  <div class="search-dialog">
-    <div class="search-input-wrap">
-      <span style="font-size:18px; color:var(--muted); margin-right:12px;">⌕</span>
-      <input type="text" id="modalSearchInput" placeholder="이슈, 인물, 기관, 키워드 검색…" autocomplete="off">
-      <button id="closeSearchBtn" style="padding:4px 8px; font-size:12px; color:var(--muted); font-weight:700;">ESC</button>
-    </div>
-    <div class="search-results-list" id="modalSearchResults"></div>
-  </div>
+  </header>
 </div>
 
-<script src="assets/nbp/icons.js"></script>
-<script src="https://pyw31337.github.io/lets/js/lets-design-system.js?v=1.1.0"></script>
-<script src="lds-init.js?v=2"></script>
-<script src="v2-home.js?v=11"></script>
-<script src="nav.js?v=2"></script>
-<script src="assets/lds-controls.js" defer></script>
+<main id="main">
+  <div class="wrap" style="padding:96px 0 120px"><p class="load" style="font-size:14px;color:var(--c-ink-3)">오늘의 이슈를 불러오는 중…</p></div>
+</main>
+
+<footer class="foot"><div class="wrap" id="foot"></div></footer>
+
+<noscript>
+  <div class="wrap" style="padding:0 0 64px"><p style="font-size:14px;color:var(--c-ink-2)">이 화면은 자바스크립트로 오늘 데이터를 그립니다. <a href="v2/live/" style="color:var(--c-accent)">지난 흐름 보기</a></p></div>
+</noscript>
+
+<script src="assets/v4/home.js?v=202612071800" defer></script>
 </body>
 </html>
