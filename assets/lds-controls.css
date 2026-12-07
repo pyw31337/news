@@ -11,6 +11,11 @@
 /* ---- 공통 ---------------------------------------------------------------- */
 .lds-select-native {
   position: absolute !important;
+  left: -9999px !important;
+  top: 0 !important;
+  width: 1px !important;
+  height: 1px !important;
+  opacity: 0 !important;
   visibility: hidden !important;
   pointer-events: none !important;
   margin: 0 !important;
@@ -269,7 +274,7 @@ input[type="number"].lds-num::-webkit-inner-spin-button { -webkit-appearance: no
 }
 
 /* ---- 날짜 입력 ----------------------------------------------------------- */
-.lds-date-native { position: absolute !important; visibility: hidden !important; pointer-events: none !important; margin: 0 !important; }
+.lds-date-native { position: absolute !important; left: -9999px !important; top: 0 !important; width: 1px !important; height: 1px !important; opacity: 0 !important; visibility: hidden !important; pointer-events: none !important; margin: 0 !important; }
 .lds-date {
   display: inline-flex;
   align-items: center;

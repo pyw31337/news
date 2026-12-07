@@ -218,14 +218,14 @@
     btn.appendChild(label);
     btn.appendChild(chev.firstChild);
 
+    var baseW = r.width > 12 ? Math.ceil(r.width) : 0;
     function fit() {
-      var b = s.getBoundingClientRect();
-      var natW = b.width > 12 ? Math.ceil(b.width) : 0;
       var maxw = window.getComputedStyle(s).maxWidth;
       if (maxw && maxw !== 'none') btn.style.maxWidth = maxw;
       btn.style.width = 'auto';
       var autoW = Math.ceil(btn.getBoundingClientRect().width);
-      btn.style.width = Math.max(natW, autoW) + 'px';
+      var w = Math.max(baseW, autoW);
+      if (w > 0) btn.style.width = 'min(' + w + 'px, 100%)';
     }
     function sync() {
       var o = s.options[s.selectedIndex];
