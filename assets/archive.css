@@ -25,7 +25,8 @@ button{font:inherit;color:inherit;letter-spacing:inherit;background:none;border:
 
 /* ── 헤더 (홈과 같은 띠) ─────────────────────────────── */
 .top{display:flex;align-items:center;justify-content:space-between;height:56px;gap:var(--s-4)}
-.brand{font-size:17px;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+.brand{font-size:17px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;display:inline-flex;align-items:center}
+.brand-sym{width:22px;height:22px;object-fit:contain;flex:none;margin-right:8px}
 .brand i{color:var(--c-accent);font-style:normal}
 .top .acct{flex:none;display:flex;align-items:center;margin-left:auto}
 .top nav{display:flex;flex:1;min-width:0;gap:clamp(7px,1.4vw,22px);font-size:var(--fs-sm);font-weight:600;color:var(--c-ink-3);white-space:nowrap;overflow-x:auto;scrollbar-width:none;justify-content:flex-start}
