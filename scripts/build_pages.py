@@ -87,8 +87,12 @@ def _build_v4_home(site):
 
 def _build_v4_archive(site):
     """말 바꾸기·끝까지 추적·프레임 대조 누적 아카이브(/news/archive/).
-    - 배포본(_site)에 data 브랜치의 v4_archive를 먼저 깔고, 오늘 화면(v4_home.json)을 병합한다.
-    - 워크플로를 고치지 않아도 되도록 페이지 파일 복사까지 여기서 한다(collect·pages 공통)."""
+
+    1) 배포본(_site)에 data 브랜치의 v4_archive를 깔고
+    2) 아직 없는 날짜는 data/archive의 그날 주요 이슈로 자동 프레임 대조를 다시 만들고
+       (있으면 건너뛰므로 회차 비용이 거의 없다 — 수집이 멈춰 있어도 배포할 때마다 스스로 채운다)
+    3) 오늘 화면(v4_home.json)의 말 바꾸기·추적·프레임을 병합한다.
+    워크플로를 고치지 않아도 되도록 페이지 파일 복사까지 여기서 한다(collect·pages 공통)."""
     import shutil
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     src_page = os.path.join(root, 'archive')
@@ -98,18 +102,31 @@ def _build_v4_archive(site):
         for fn in os.listdir(src_page):
             if fn.endswith(('.html', '.css', '.js')):
                 shutil.copy2(os.path.join(src_page, fn), os.path.join(dst, fn))
-    store_src = os.path.join(os.getcwd(), 'data', 'v4_archive')
+    data_dir = os.path.join(os.getcwd(), 'data')
+    store_src = os.path.join(data_dir, 'v4_archive')
     store_dst = os.path.join(site, 'data', 'v4_archive')
     if os.path.isdir(store_src):
         shutil.copytree(store_src, store_dst, dirs_exist_ok=True)
+    os.makedirs(store_dst, exist_ok=True)
+
+    import subprocess
+    backfill = os.path.join(root, 'scripts', 'v4', 'archive_backfill.py')
+    if os.path.isdir(os.path.join(data_dir, 'archive')) and os.path.exists(backfill):
+        try:
+            r = subprocess.run([sys.executable, backfill, '--data', data_dir, '--store', store_dst, '--frame-days', '180'],
+                               capture_output=True, text=True, timeout=180)
+            if r.stdout.strip():
+                print('  ' + r.stdout.strip().splitlines()[-1])
+            if r.returncode != 0:
+                print('  [archive] 과거 채우기 실패:', (r.stderr or '').strip()[:300])
+        except Exception as ex:
+            print('  [archive] 과거 채우기 예외:', ex)
+
     home = os.path.join(site, 'data', 'v4_home.json')
-    if not os.path.exists(home):
-        return
     script = os.path.join(root, 'scripts', 'v4', 'archive_store.py')
-    if not os.path.exists(script):
+    if not os.path.exists(home) or not os.path.exists(script):
         return
     try:
-        import subprocess
         r = subprocess.run([sys.executable, script, home, '--store', store_dst, '--quiet'],
                            capture_output=True, text=True, timeout=120)
         if r.returncode != 0:
