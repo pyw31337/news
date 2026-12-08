@@ -30,3 +30,17 @@
 @media (max-width:767px){
   :root{ --lds-space-section:64px; --lds-space-group:32px; --lds-space-item:10px; --lds-space-inner:4px }
 }
+
+/* ---------- 다크 모드 (피클 앱 기준: 바탕 #121212 · 서피스 #1C1C1E · 본문 #F4F4F5) ---------- */
+html[data-theme="dark"]{
+  color-scheme: dark;
+  --c-bg:#121212; --c-surface:#1C1C1E; --c-sunken:#242426; --c-sunken-2:#2C2C2E;
+  --c-line:#2E2E31; --c-line-strong:#3A3A3D;
+  --c-ink-1:#F4F4F5; --c-ink-2:#C4C4CA; --c-ink-3:#94949C; --c-ink-4:#7C7C84;
+  --c-accent:#7FA0FF; --c-accent-soft:rgba(127,160,255,.14);
+  --c-pos:#4FCE9E; --c-pos-soft:#0E2A22; --c-neg:#FF8F85; --c-neg-soft:#2C1615;
+  --c-warn:#E6B45C; --c-warn-soft:#2A2214; --c-mute:#3A3A3D;
+  --c-k1:#7FA0FF; --c-k2:#6E8CE8; --c-k3:#5C74C0; --c-k4:#3D4C7A; --c-k5:#22283A;
+  --lds-space-section-hairline:#242426;
+  --e-1:0 1px 2px rgba(0,0,0,.5),0 1px 1px rgba(0,0,0,.4); --e-2:0 8px 24px rgba(0,0,0,.5);
+}

@@ -20,7 +20,7 @@ button{font:inherit;color:inherit;letter-spacing:inherit;background:none;border:
 .wrap{max-width:var(--page-max);margin:0 auto;padding:0 var(--gutter)}
 .ic{width:1.1em;height:1.1em;flex:none;vertical-align:-.16em;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-.skip{position:absolute;left:16px;top:-64px;z-index:50;padding:10px 16px;background:var(--c-ink-1);color:#fff;font-size:var(--fs-sm);font-weight:600}
+.skip{position:absolute;left:16px;top:-64px;z-index:50;padding:10px 16px;background:var(--c-ink-1);color:var(--c-bg);font-size:var(--fs-sm);font-weight:600}
 .skip:focus{top:0}
 
 /* ── 헤더 (홈과 같은 띠) ─────────────────────────────── */
@@ -57,7 +57,7 @@ button{font:inherit;color:inherit;letter-spacing:inherit;background:none;border:
 .tab{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;border-radius:var(--r-full);font-size:12.5px;font-weight:700;color:var(--c-ink-3);white-space:nowrap;transition:background .15s,color .15s}
 .tab:hover{color:var(--c-ink-1);background:var(--c-sunken)}
 .tab small{font-size:11px;font-weight:700;color:var(--c-ink-4);font-variant-numeric:tabular-nums}
-.tab.on{background:var(--c-ink-1);color:#fff}
+.tab.on{background:var(--c-ink-1);color:var(--c-bg)}
 .tab.on small{color:rgba(255,255,255,.65)}
 .search{position:relative;margin-left:auto;flex:0 1 300px;min-width:150px}
 .search .ic{position:absolute;left:11px;top:50%;transform:translateY(-50%);width:15px;height:15px;color:var(--c-ink-4);pointer-events:none}
