@@ -275,7 +275,7 @@ def build_gantt(st, today, num):
         kpis.append({"label": st["next"].get("label", "예정"), "value": f"D-{(n - today).days}", "unit": "",
                      "sub": st["next"].get("sub", ""), "date": n.isoformat()})
     return {
-        "kind": "gantt", "id": st["id"], "heading": st.get("heading", ""),
+        "kind": "gantt", "id": st["id"], "heading": strip_no(st.get("heading", "")),
         "subject_type": st.get("subject_type") or "person",
         "subject": st.get("subject") or "", "issue": st.get("issue") or "",
         "role": st.get("role") or "",
