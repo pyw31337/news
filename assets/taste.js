@@ -137,7 +137,7 @@
     var top = t.weights.slice(0, 12), max = top.length ? top[0].w : 1;
     return '<div class="nb-bars">' + top.map(function (x, i) {
       var l = labelOf(x.f);
-      return '<div class="nb-bar"><span class="k">' + esc(l.label) + '</span><span class="track"><i class="' + (i < 3 ? 'on' : '') + '" style="width:' + Math.max(7, Math.round(x.w / max * 100)) + '%"></i></span><span class="pc">' + Math.round(x.share * 100) + '%</span></div>';
+      return '<div class="nb-bar"><span class="k" title="' + esc(l.kind) + '">' + esc(l.kind) + ' · ' + esc(l.label) + '</span><span class="track"><i class="' + (i < 3 ? 'on' : '') + '" style="width:' + Math.max(7, Math.round(x.w / max * 100)) + '%"></i></span><span class="pc">' + Math.round(x.share * 100) + '%</span></div>';
     }).join('') + '</div>';
   }
   function chips(t, kind) {
