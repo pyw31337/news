@@ -17,6 +17,7 @@
 #     그래서 이름 목록은 항상 -z(NUL 구분) + core.quotePath=false 로 읽는다.
 #
 # 실행: data 브랜치 워크트리에서 (collect.yml 은 working-directory: data 로 부른다)
+#   커밋 전에 v4_archive(말 바꾸기·추적·프레임 누적)를 갱신한다.
 #   bash ../scripts/ci/commit_data_branch.sh [시도횟수]
 set -uo pipefail
 
@@ -103,6 +104,26 @@ merge_remote_data() {
   fi
   return 0
 }
+
+# 말 바꾸기·끝까지 추적·프레임 대조 누적(v4_archive/)
+# 홈(v4_home.json)은 하루치로 덮어써지므로, 커밋 직전에 오늘 화면을 다시 조립해
+# 날짜별 기록으로 병합한다. 워크플로(.github/workflows)를 고치지 않아도 매 회차 쌓인다.
+build_v4_archive() {
+  [ -f ../scripts/v4/build_home.py ] || return 0
+  [ -f today.json ] || return 0
+  local tmp
+  tmp="$(mktemp -d)" || return 0
+  mkdir -p "$tmp/data"
+  cp today.json "$tmp/data/today.json"
+  ln -sfn "$PWD/archive" "$tmp/data/archive"
+  if python3 ../scripts/v4/build_home.py "$tmp" >/dev/null 2>&1; then
+    python3 ../scripts/v4/archive_store.py "$tmp/data/v4_home.json" --store v4_archive >&2 || true
+  else
+    log "v4_home 조립 실패 — v4_archive는 이번 회차를 건너뛴다"
+  fi
+  rm -rf "$tmp"
+}
+build_v4_archive
 
 for n in $(seq 1 "$ATTEMPTS"); do
   abort_stale_merge

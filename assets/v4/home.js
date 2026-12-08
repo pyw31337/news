@@ -34,6 +34,7 @@
     return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) { return ESC[c]; });
   }
   function attr(v) { return esc(v); }
+
   function num(v) { return String(v == null ? '' : v); }
 
   /* ── 날짜 ─────────────────────────────────────────────── */
@@ -234,7 +235,8 @@
   function flipHTML(d, counts) {
     var stories = d.storylines || [];
     if (!stories.length) return '';
-    var head = '<div class="sh"><h2 class="sh-t">' + svg('swap') + ' 말 바꾸기 <span class="sh-n">' + counts.flip + '건</span></h2></div>';
+    var head = '<div class="sh"><h2 class="sh-t">' + svg('swap') + ' 말 바꾸기 <span class="sh-n">' + counts.flip + '건</span></h2>' +
+      '<div class="sh-a"><a class="sh-more" href="archive/#flip">' + esc('말 바꾸기 전체보기') + svg('external') + '</a></div></div>';
     var body = stories.map(function (s) {
       return s.kind === 'gantt' ? ganttHTML(s) : pairHTML(s);
     }).join('');
@@ -287,7 +289,8 @@
     }
 
     return '<section class="sec" id="frames"><div class="sh"><h2 class="sh-t">' + svg('news') +
-      ' 프레임 대조 <span class="sh-n">' + count + '개 신문</span></h2></div>' +
+      ' 프레임 대조 <span class="sh-n">' + count + '개 신문</span></h2>' +
+      '<div class="sh-a"><a class="sh-more" href="archive/#frame">' + esc('프레임 대조 전체보기') + svg('external') + '</a></div></div>' +
       '<div class="press-grid">' + presses + '</div>' + table +
       (f.verdict ? '<div class="verdict"><p>' + f.verdict + '</p></div>' : '') +
       other + '</section>';
@@ -318,7 +321,8 @@
 
     return '<section class="sec" id="follow"><div class="sh"><h2 class="sh-t">' + svg('search') +
       ' 끝까지 추적 <span class="sh-n">' + t.count + '건</span></h2>' +
-      '<div class="sh-a"><div class="seg" role="group" aria-label="사건 단계 필터">' + seg + '</div></div></div>' +
+      '<div class="sh-a"><div class="seg" role="group" aria-label="사건 단계 필터">' + seg + '</div>' +
+      '<a class="sh-more" href="archive/#track">' + esc('끝까지 추적 전체보기') + svg('external') + '</a></div></div>' +
       '<div class="lanes" id="lanes">' + lanes + '</div>' + up + '</section>';
   }
 

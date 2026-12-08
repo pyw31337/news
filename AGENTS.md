@@ -114,3 +114,22 @@
 3. **LLM 금지**: Gemini 402(선불 크레딧 소진) 상태이므로 빌드는 LLM 없이 결정적으로 끝나야 한다(파이프라인을 AI 호출로 막지 않는다).
 4. **숫자 금지**: DB 건수·수집량을 화면에 올리지 않는다. 사건 자체의 지표(말 바뀐 횟수·추적 일수·D-day)만 쓴다.
 5. **자산 경로**: 하위 경로(`/timeline/` 등)에 같은 셸을 복사하는 `scripts/build_pages.py`가 `assets/`·`nb-base`·메뉴 링크를 깊이만큼 올린다(`rebase`). 새 상대 자산을 넣으면 `rebase` 목록에 추가한다.
+
+---
+
+## 8. 누적 아카이브(`/news/archive/`) — 말 바꾸기 · 끝까지 추적 · 프레임 대조
+
+홈은 매 수집 회차 하루치로 덮어써진다. 세 분석은 **날짜별로 쌓아 두고 계속 찾아볼 수 있게** 따로 남긴다.
+
+1. **저장(data 브랜치 `v4_archive/`)**
+   - `index.json`: 누적 정본. 아카이브 화면이 읽는 유일한 파일(말 바꾸기·추적·프레임 + `range`·`counts`).
+   - `YYYY-MM-DD.json`: 그날 새로 잡히거나 갱신된 기록만. 정본은 이 날짜 파일들을 병합해 다시 만들 수 있다(`archive_store.py --rebuild`).
+   - 말 바꾸기는 같은 id의 진술을 날짜·인용문으로 합치고, 추적은 사건 타임라인의 보도를 합치며, 프레임은 날짜별 1건이다.
+2. **쓰는 곳**
+   - `scripts/v4/archive_store.py` — `v4_home.json`을 정규화해 정본에 병합.
+   - `scripts/ci/commit_data_branch.sh` — `collect`가 매 회차 부르는 커밋 스크립트. 커밋 직전에 오늘 화면을 임시 폴더에 조립해 `data/v4_archive/`에 병합한다(워크플로 파일을 고치지 않아도 쌓인다).
+   - `scripts/build_pages.py` → `_build_v4_archive()`: 배포할 때 `data/v4_archive`를 `_site/data`로 깔고 `archive/` 화면 파일을 `_site/archive/`로 복사한 뒤, 오늘치를 더한다(정본은 data 브랜치).
+   - `scripts/v4/archive_backfill.py` — 과거 자료 초기 적재(편집 앵커의 진술 이력 + `data/archive`의 지난 날짜 자동 프레임 대조). 필요할 때 수동 실행.
+3. **화면**: `archive/index.html` + `assets/archive.css` + `assets/archive.js`. 탭(전체·말 바꾸기·추적·프레임) · 검색 · 기간 · 자주 나온 말 칩. 해시 `#flip` `#track` `#frame`으로 바로 열린다. 홈 각 섹션 머리의 ‘전체보기’가 이 화면으로 온다.
+4. **지키는 것**: 화면에 없는 분석을 만들지 않는다. 제목에서 자동으로 잡은 진술은 ‘제목에 인용된 발언’으로 표시해 원문 대조(편집 앵커)와 구분한다.
+5. **CSS 이름 주의**: `.up`은 ‘다가오는 일정’ 카드 전용(`.upcoming .up`)이다. 시세의 오름 표시는 `.money-delta.up`·`.tick-rate.up`이므로 두 이름을 다시 겹쳐 쓰지 않는다(겹쳤을 때 환율·증시·코인 숫자 아래에 2px 회색 밑줄이 생겼다).

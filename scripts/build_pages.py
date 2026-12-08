@@ -85,7 +85,40 @@ def _build_v4_home(site):
     except Exception as ex:
         print('  [v4] 홈 데이터 생성 예외:', ex)
 
+def _build_v4_archive(site):
+    """말 바꾸기·끝까지 추적·프레임 대조 누적 아카이브(/news/archive/).
+    - 배포본(_site)에 data 브랜치의 v4_archive를 먼저 깔고, 오늘 화면(v4_home.json)을 병합한다.
+    - 워크플로를 고치지 않아도 되도록 페이지 파일 복사까지 여기서 한다(collect·pages 공통)."""
+    import shutil
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    src_page = os.path.join(root, 'archive')
+    if os.path.isdir(src_page):
+        dst = os.path.join(site, 'archive')
+        os.makedirs(dst, exist_ok=True)
+        for fn in os.listdir(src_page):
+            if fn.endswith(('.html', '.css', '.js')):
+                shutil.copy2(os.path.join(src_page, fn), os.path.join(dst, fn))
+    store_src = os.path.join(os.getcwd(), 'data', 'v4_archive')
+    store_dst = os.path.join(site, 'data', 'v4_archive')
+    if os.path.isdir(store_src):
+        shutil.copytree(store_src, store_dst, dirs_exist_ok=True)
+    home = os.path.join(site, 'data', 'v4_home.json')
+    if not os.path.exists(home):
+        return
+    script = os.path.join(root, 'scripts', 'v4', 'archive_store.py')
+    if not os.path.exists(script):
+        return
+    try:
+        import subprocess
+        r = subprocess.run([sys.executable, script, home, '--store', store_dst, '--quiet'],
+                           capture_output=True, text=True, timeout=120)
+        if r.returncode != 0:
+            print('  [archive] 누적 갱신 실패:', (r.stderr or '').strip()[:300])
+    except Exception as ex:
+        print('  [archive] 누적 갱신 예외:', ex)
+
 _build_v4_home(SITE)
+_build_v4_archive(SITE)
 _build_taste(SITE)
 T = open(os.path.join(SITE, 'index.html'), encoding='utf-8').read()
 DEF_IMG = ORIGIN + 'og-image.png?v=11'

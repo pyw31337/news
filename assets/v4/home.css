@@ -99,7 +99,11 @@ button{font:inherit;color:inherit;letter-spacing:inherit;background:none;border:
 .sh-t{display:flex;align-items:center;gap:10px;font-size:var(--fs-xl);font-weight:700;line-height:var(--lh-tight);letter-spacing:var(--ls-head)}
 .sh-t .ic{width:20px;height:20px;color:var(--c-accent)}
 .sh-n{font-size:var(--fs-sm);font-weight:500;color:var(--c-ink-3);font-variant-numeric:tabular-nums}
-.sh-a{margin-left:auto;min-width:0;max-width:100%}
+.sh-a{margin-left:auto;min-width:0;max-width:100%;display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:8px var(--s-4)}
+.sh-more{display:inline-flex;align-items:center;gap:4px;height:28px;padding:0 10px;border-radius:var(--r-full);font-size:12px;font-weight:700;color:var(--c-ink-3);white-space:nowrap;transition:background .15s,color .15s}
+.sh-more:hover{background:var(--c-accent-soft);color:var(--c-accent)}
+.sh-more .ic{width:11px;height:11px;color:var(--c-ink-4)}
+.sh-more:hover .ic{color:var(--c-accent)}
 .sub-t{display:flex;align-items:baseline;gap:8px;font-size:var(--fs-lg);font-weight:600;letter-spacing:var(--ls-head);line-height:var(--lh-tight);margin-bottom:var(--s-4)}
 .sub-t small{font-size:var(--fs-sm);font-weight:500;color:var(--c-ink-3)}
 
@@ -237,11 +241,14 @@ button{font:inherit;color:inherit;letter-spacing:inherit;background:none;border:
 .now-label .ic{width:13px;height:13px;color:var(--c-ink-4)}
 .case-now p:last-child{margin-top:4px;font-size:var(--fs-sm);line-height:1.55;color:var(--c-ink-2)}
 
+/* '다가오는 일정' 카드. 예전에는 클래스 이름이 .up 하나였는데, 시세의 방향 표시
+   (.money-delta.up·.tick-rate.up = 오름)와 이름이 겹쳐 환율·증시·코인 숫자 아래에
+   2px 회색 밑줄이 딸려 들어갔다. 그래서 일정 카드에만 걸리도록 범위를 좁혔다. */
 .upcoming{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 var(--s-6);margin-top:var(--s-8)}
-.up{padding-top:var(--s-4);border-top:2px solid var(--c-line-strong);min-width:0}
-.up-d{font-size:var(--fs-2xl);font-weight:700;letter-spacing:var(--ls-head);line-height:1;color:var(--c-accent);font-variant-numeric:tabular-nums}
-.up b{display:block;margin-top:6px;font-size:var(--fs-sm);font-weight:700}
-.up p{margin-top:2px;font-size:var(--fs-xs);color:var(--c-ink-3);line-height:1.5}
+.upcoming .up{padding-top:var(--s-4);border-top:2px solid var(--c-line-strong);min-width:0}
+.upcoming .up-d{font-size:var(--fs-2xl);font-weight:700;letter-spacing:var(--ls-head);line-height:1;color:var(--c-accent);font-variant-numeric:tabular-nums}
+.upcoming .up b{display:block;margin-top:6px;font-size:var(--fs-sm);font-weight:700}
+.upcoming .up p{margin-top:2px;font-size:var(--fs-xs);color:var(--c-ink-3);line-height:1.5}
 
 /* ── 내 생활 번역 ─────────────────────────────────────── */
 .ticker{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-top:1px solid var(--c-line);border-bottom:1px solid var(--c-line);margin-bottom:var(--s-7)}
@@ -322,7 +329,8 @@ button{font:inherit;color:inherit;letter-spacing:inherit;background:none;border:
   .industry{grid-template-columns:1fr;gap:var(--s-4)}
 }
 @media (max-width:767px){
-  .top nav{gap:14px;font-size:12.5px}
+  .top nav{gap:12px;font-size:12.5px;min-width:0;overflow-x:auto;scrollbar-width:none}
+  .top nav::-webkit-scrollbar{display:none}
   .hero{grid-template-columns:1fr;gap:var(--s-6);padding-block:var(--s-6)}
   .hero-ph{order:-1;justify-self:start;width:140px;max-width:140px}
   .hero-ph figcaption{display:none}
@@ -369,8 +377,8 @@ button{font:inherit;color:inherit;letter-spacing:inherit;background:none;border:
   .case-now{grid-column:1;margin-top:var(--s-2);padding-top:8px;border-top:1px solid var(--c-line);border-left:0;padding-left:0}
   .now-label{display:flex}
   .upcoming{grid-template-columns:1fr;gap:0}
-  .up{padding:var(--s-3) 0 var(--s-4);border-top-width:1px}
-  .up-d{font-size:var(--fs-xl)}
+  .upcoming .up{padding:var(--s-3) 0 var(--s-4);border-top-width:1px}
+  .upcoming .up-d{font-size:var(--fs-xl)}
   .ticker{grid-template-columns:repeat(2,minmax(0,1fr))}
   .tick{padding:var(--s-3) var(--s-3) var(--s-2)}
   .tick:nth-child(odd){border-left:0;padding-left:0}
@@ -405,4 +413,12 @@ button{font:inherit;color:inherit;letter-spacing:inherit;background:none;border:
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+
+/* 아주 좁은 화면(≤520px): 메뉴가 6개(아카이브 포함)라 한 줄에 다 들어가지 않는다.
+   브랜드·계정은 첫 줄, 메뉴는 둘째 줄로 내려 잘리지 않게 한다. */
+@media (max-width:520px){
+  .top{flex-wrap:wrap;height:auto;padding:8px 0 0;gap:4px 8px}
+  .top nav{order:3;flex:0 0 100%;gap:14px;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;padding-bottom:6px}
+  .top nav::-webkit-scrollbar{display:none}
 }

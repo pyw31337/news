@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ko" data-lets-app="news">
+<head>
+<script defer src="https://pyw31337.github.io/lets/sdk/lets-auth.js?v=sso3"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fbfbfa">
+<title>아카이브 · NewsBoard</title>
+<meta name="description" content="말 바꾸기·끝까지 추적·프레임 대조를 날짜별로 쌓아 둔 누적 아카이브. 인물·키워드·기간으로 찾아봅니다.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/news/assets/nbp/tokens.css?v=202612071800">
+<link rel="stylesheet" href="/news/assets/archive.css?v=20261208a">
+<link rel="icon" href="/news/favicon.ico" sizes="any">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NewsBoard">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="아카이브 · NewsBoard">
+<meta property="og:description" content="누가 어떤 말을 어떻게 바꿨는지, 사건이 어디까지 왔는지, 같은 사건을 신문들이 어떻게 다르게 썼는지 — 날짜별로 쌓은 기록.">
+<meta property="og:url" content="https://pyw31337.github.io/news/archive/">
+<meta property="og:image" content="https://pyw31337.github.io/news/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://pyw31337.github.io/news/archive/">
+<link rel="manifest" href="/news/manifest.webmanifest">
+</head>
+<body>
+
+<svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;overflow:hidden">
+  <symbol id="i-swap" viewBox="0 0 24 24"><path d="M4 8h12.5a3 3 0 0 1 3 3v1"/><path d="M16.5 5.5 19.5 8l-3 2.5"/><path d="M20 16H7.5a3 3 0 0 1-3-3v-1"/><path d="M7.5 18.5 4.5 16l3-2.5"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.4 15.4 21 21"/></symbol>
+  <symbol id="i-news" viewBox="0 0 24 24"><path d="M4 5h12v15H6a2 2 0 0 1-2-2z"/><path d="M16 9h2a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2"/><path d="M7 9h6M7 12.5h6M7 16h4"/></symbol>
+  <symbol id="i-external" viewBox="0 0 24 24"><path d="M13 5h6v6"/><path d="M19 5l-9 9"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.2V12l3.2 1.9"/></symbol>
+  <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 4v16M6 14l6 6 6-6"/></symbol>
+</svg>
+
+<a class="skip" href="#main">본문으로</a>
+
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="/news/"><b>News</b>Board<i>.</i></a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="/news/timeline/">타임라인</a>
+      <a href="/news/market/">마켓</a>
+      <a href="/news/persons/">인물</a>
+      <a href="/news/taste/">취향</a>
+      <a href="/news/archive/" class="on" aria-current="page">아카이브</a>
+    </nav>
+    <div data-lets-account class="acct"></div>
+  </header>
+</div>
+
+<main id="main">
+  <div class="wrap">
+    <section class="ahead">
+      <p class="eyebrow">ARCHIVE · 쌓인 기록</p>
+      <h1>아카이브 <small>말 바꾸기 · 끝까지 추적 · 프레임 대조</small></h1>
+      <p class="lede">홈에 하루씩 실린 분석을 <b>날짜별로 쌓아</b> 둡니다. 누가 어떤 말을 했다가 <b>어떻게 바꿨는지</b>, 사건이 <b>어디까지 왔는지</b>, 같은 사건을 신문들이 <b>어떤 말로 앞세웠는지</b>를 인물·키워드·기간으로 찾아보세요.</p>
+      <div class="sumline" id="sumline"><span>기록을 불러오는 중…</span></div>
+    </section>
+  </div>
+
+  <div class="tools">
+    <div class="wrap"><div class="tools-in">
+      <div class="tabs" role="tablist" aria-label="기록 종류">
+        <button type="button" class="tab on" role="tab" data-tab="all" aria-selected="true">전체 <small>0</small></button>
+        <button type="button" class="tab" role="tab" data-tab="flip" aria-selected="false">말 바꾸기 <small>0</small></button>
+        <button type="button" class="tab" role="tab" data-tab="track" aria-selected="false">끝까지 추적 <small>0</small></button>
+        <button type="button" class="tab" role="tab" data-tab="frame" aria-selected="false">프레임 대조 <small>0</small></button>
+      </div>
+      <label class="search" for="q">
+        <svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>
+        <input id="q" type="search" autocomplete="off" placeholder="인물 · 키워드로 찾기 (예: 한준호, 셧다운)" aria-label="아카이브 검색">
+        <button type="button" class="x" aria-label="검색어 지우기"><svg class="ic" aria-hidden="true"><use href="#i-minus"/></svg></button>
+      </label>
+      <label class="sr-only" for="period">기간</label>
+      <select class="period" id="period">
+        <option value="all">전체 기간</option>
+        <option value="1m">최근 1개월</option>
+        <option value="3m">최근 3개월</option>
+        <option value="6m">최근 6개월</option>
+        <option value="1y">최근 1년</option>
+      </select>
+    </div></div>
+  </div>
+
+  <div class="wrap">
+    <div class="countline" id="countline"><span>기록을 불러오는 중…</span></div>
+    <div class="chips" id="chips"></div>
+    <div class="list" id="archive-root"><p class="lede">기록을 불러오는 중…</p></div>
+    <footer class="foot">
+      <b>NewsBoard 아카이브.</b> 홈의 말 바꾸기·끝까지 추적·프레임 대조를 매일 data/v4_archive 에 날짜별로 남기고, 이 화면은 그 정본(index.json)을 읽습니다.
+      말 바꾸기의 진술과 프레임 대조의 ●○표는 각 언론사 원문을 대조한 결과이고, 제목에서 자동으로 잡은 기록은 ‘제목에 인용된 발언’으로 표시합니다.
+    </footer>
+  </div>
+</main>
+
+<script src="/news/assets/archive.js?v=20261208a" defer></script>
+</body>
+</html>
