@@ -284,6 +284,11 @@ def build_gantt(st, today, num):
     }
 
 
+def strip_no(s):
+    """'① 한준호 · 조종사 시험' → '한준호 · 조종사 시험' (주체별 필터와 순서가 생기면서 번호는 뺀다)"""
+    return re.sub(r"^[\s①-⑳0-9.]+", "", str(s or "")).strip()
+
+
 def build_pair(st, today):
     def side(side, is_now):
         dt = d(side["date"])
@@ -295,7 +300,7 @@ def build_pair(st, today):
             "url": side.get("url", ""), "elapsed": elapsed_text(dt, d(st["new"]["date"])),
         }
     return {
-        "kind": "pair", "id": st["id"], "heading": st.get("heading", ""),
+        "kind": "pair", "id": st["id"], "heading": strip_no(st.get("heading", "")),
         "subject_type": st.get("subject_type") or "person",
         "subject": st.get("subject") or "", "issue": st.get("issue") or "",
         "role": st.get("role") or "",
