@@ -90,10 +90,10 @@ button{font:inherit;color:inherit;letter-spacing:inherit;background:none;border:
 .nrt-text{font-size:.80rem;color:#1e293b;line-height:1.4}
 @keyframes tip-in{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}
 
-/* 섹션: 일관된 모듈형 간격 및 여백 통일 */
-.sec{padding:68px 0 64px 0;border-top:1px solid var(--c-line)}
-.sec:first-child{border-top:0;padding-top:36px}
-.sh{display:flex;align-items:center;justify-content:space-between;gap:var(--s-3);margin-bottom:28px;flex-wrap:wrap}
+/* 섹션: 일관된 모듈형 간격 및 여백 통일 (LDS v4 — 섹션 120 > 그룹 48 > 항목 12 > 내부 6) */
+.sec{padding:calc(var(--lds-space-section,120px) / 2) 0;border-top:1px solid var(--lds-space-section-hairline,#f1f5f9)}
+.sec:first-child{border-top:0;padding-top:var(--lds-space-group,48px)}
+.sh{display:flex;align-items:center;justify-content:space-between;gap:var(--s-3);margin-bottom:calc(var(--lds-space-group,48px) / 2);flex-wrap:wrap}
 .sh-t{display:flex;align-items:center;gap:var(--s-2);font-size:var(--fs-xl);font-weight:var(--fw-bold);line-height:var(--lh-tight);letter-spacing:var(--ls-head)}
 .sh-t .ic{color:var(--c-accent)}
 .sh-n{font-size:var(--fs-sm);font-weight:var(--fw-medium);color:var(--c-ink-3)}
@@ -119,8 +119,8 @@ button{font:inherit;color:inherit;letter-spacing:inherit;background:none;border:
 .stat-s .pos{color:var(--c-pos);font-weight:var(--fw-semibold)}
 
 /* 펼치기 (하단 섹션과 충분한 여백 확보) */
-.exp{margin-top:var(--s-4);margin-bottom:24px}
-.exp:last-child{margin-bottom:24px}
+.exp{margin-top:var(--lds-space-item,12px);margin-bottom:0}
+.exp:last-child{margin-bottom:0}
 .exp-b{display:inline-flex;align-items:center;gap:var(--s-2);padding:var(--s-2) var(--s-4);border-radius:var(--r-full);background:var(--c-sunken);font-size:var(--fs-sm);font-weight:var(--fw-semibold);color:var(--c-ink-2);transition:background .15s}
 .exp-b:hover{background:var(--c-sunken-2)}
 .exp-n{font-weight:var(--fw-medium);color:var(--c-ink-3)}
@@ -411,8 +411,9 @@ button{font:inherit;color:inherit;letter-spacing:inherit;background:none;border:
 .tl-s{display:inline-flex;align-items:center;gap:4px;margin-top:4px;font-size:var(--fs-xs);color:var(--c-ink-4)}
 a.tl-s:hover{color:var(--c-accent)}
 .tl-s .ic{width:13px;height:13px}
-/* 국회 등록 경력 */
-.reg{margin-top:var(--s-8)}
+/* 국회 등록 경력 — 그룹 사이는 섹션 안쪽 간격(48) */
+.reg{margin-top:var(--lds-space-group,48px)}
+.reg:first-child{margin-top:0}
 .reg .sub-t .ic{color:var(--c-ink-4);align-self:center}
 .src-i{display:inline-flex;align-items:center;color:var(--c-ink-4);outline:none;cursor:help}.src-i:focus-visible{color:var(--c-accent)}.src-i .ic{width:14px;height:14px}
 .reg-l{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 var(--s-6)}
@@ -420,6 +421,10 @@ a.tl-s:hover{color:var(--c-accent)}
 .reg-d{font-size:var(--fs-xs);color:var(--c-ink-3);font-variant-numeric:tabular-nums;white-space:nowrap}
 .reg-i b{font-size:var(--fs-sm);font-weight:var(--fw-semibold);line-height:var(--lh-snug)}
 .reg-g{font-size:var(--fs-xs);color:var(--c-ink-4);margin-top:2px}
+/* 기간이 없는 경력은 한 번만 표기하고 목록을 따로 둔다(같은 문구 반복 제거) */
+.reg-nd{display:flex;align-items:baseline;gap:6px;margin:calc(var(--lds-space-group,48px) / 2) 0 var(--lds-space-item,12px);font-size:var(--fs-sm);font-weight:var(--fw-medium);color:var(--c-ink-3)}
+.reg-nd small{font-size:var(--fs-xs);color:var(--c-ink-4)}
+.reg-l--nd .reg-i{min-height:0}
 /* 출처 칩 */
 .hero-src{display:flex;flex-wrap:wrap;gap:var(--s-2);margin-top:var(--s-6)}
 .src-chip{display:inline-flex;align-items:center;gap:6px;padding:6px var(--s-3);border-radius:var(--r-full);background:var(--c-sunken);font-size:var(--fs-sm);font-weight:var(--fw-semibold);color:var(--c-ink-2);white-space:nowrap}

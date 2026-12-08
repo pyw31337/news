@@ -29,8 +29,10 @@
           else if (k === 'car') {
             const old = B.car || {};
             B.car = Object.fromEntries(Object.entries(v).map(([t, rows]) => {
-              const keys = new Map((old[t] || []).map(r => [r[0], r[3]]));
-              return [t, rows.map(r => [r[0], r[1], r[2], keys.get(r[0]) || ''])];
+              /* 렛츠피플 원장에는 연도가 없고 뉴스보드 수집본에는 있는 경우가 있다.
+                 이름이 같으면 뉴스보드의 값(연도·딥링크)을 잃지 않는다. */
+              const keep = new Map((old[t] || []).map(r => [r[0], [r[1], r[3]]]));
+              return [t, rows.map(r => { const k2 = keep.get(r[0]) || ['', '']; return [r[0], r[1] ?? k2[0] ?? null, r[2], r[3] || k2[1] || '']; })];
             }));
             for (const [t, rows] of Object.entries(old)) if (!B.car[t]) B.car[t] = rows;
           } else B[k] = v;
@@ -847,13 +849,44 @@
   });
   const mergedCareers = [...careerMap.values()].sort((a, b) => start(b) - start(a) || a.label.localeCompare(b.label, 'ko'));
 
+  /* ── 표기 정제: 출처는 두 글자, 기간은 한 곳에, 훈장은 한국어 이름 + 원문 툴팁 ── */
+  const shortSrc = s => String(s).replace(/대한민국 국회/g, '국회').replace(/위키데이터/g, '위키');
+  /* 같은 훈장을 영어·이탈리아어 두 이름으로 수집한 경우 한 줄로 합친다. */
+  const AWARD_ALIAS = [
+    [/Knight Grand Cross[^|]*Italian Republic|Cavaliere di Gran Croce[^|]*Repubblica Italiana/i, '이탈리아 공화국 공로훈장 대십자'],
+    [/^무궁화대훈장$/, '무궁화대훈장'],
+    [/^타임\s*100$/i, '타임 100'],
+  ];
+  const awardKey = n => {
+    const raw = cleanText(n);
+    for (const [re, ko] of AWARD_ALIAS) if (re.test(raw)) return ko;
+    return raw;
+  };
+  const awardList = (() => {
+    const seen = new Map();
+    for (const x of car.award || []) {
+      const key = awardKey(x[0]);
+      if (!key) continue;
+      const prev = seen.get(key);
+      const year = Number(x[1]) || (prev && Number(prev.year)) || 0;
+      /* 원문 이름이 한국어가 아니면 툴팁으로 원문을 보존한다. */
+      const tip = /[A-Za-z]/.test(key) ? '' : (x[0] !== key ? x[0] : '');
+      seen.set(key, { label: key, year, href: (prev && prev.href) || x[3] || '', tip: tip || (prev && prev.tip) || '' });
+    }
+    return [...seen.values()].sort((a, b) => (b.year || 0) - (a.year || 0) || a.label.localeCompare(b.label, 'ko'));
+  })();
+  const careerDated = mergedCareers.filter(x => x.d && x.d !== '기간 미상');
+  const careerUndated = mergedCareers.filter(x => !(x.d && x.d !== '기간 미상'));
+  const careerRow = x => {
+    const tipText = [x.d && x.d !== '기간 미상' ? `활동 기간: ${x.d}` : '', x.sources.length > 1 ? `등록 출처: ${x.sources.map(shortSrc).join(' · ')}` : ''].filter(Boolean).join('\n');
+    const tipAttr = tipText ? ` data-tip="${esc(tipText)}"` : '';
+    return `<li class="reg-i"${tipAttr}><span class="reg-d">${esc(x.period)}</span>${x.href ? `<a class="lk" href="${esc(x.href)}"><b>${esc(x.label)}</b></a>` : `<b>${esc(x.label)}</b>`}<span class="reg-g">${esc(x.sources.map(shortSrc).join('·'))}</span></li>`;
+  };
   const regBlock = [
-    mergedCareers.length && `<div class="reg"><h3 class="sub-t">${ic('briefcase')}공직·주요 경력 <small>${mergedCareers.length}건</small><span class="src-i" data-tip="국회 공보 및 위키데이터에 공식 등록된 공직·사회 경력입니다.">${ic('info-circle')}<span class="sr-only">수집 기준</span></span></h3><ul class="reg-l">${mergedCareers.map(x => {
-      const tipText = [x.d && x.d !== '기간 미상' ? `활동 기간: ${x.d}` : '', x.sources.length > 1 ? `등록 출처: ${x.sources.join(' · ')}` : ''].filter(Boolean).join('\n');
-      const tipAttr = tipText ? ` data-tip="${esc(tipText)}"` : '';
-      return `<li class="reg-i"${tipAttr}><span class="reg-d">${esc(x.period)}</span>${x.href ? `<a class="lk" href="${esc(x.href)}"><b>${esc(x.label)}</b></a>` : `<b>${esc(x.label)}</b>`}<span class="reg-g">${esc(x.sources.join('·'))}</span></li>`;
-    }).join('')}</ul></div>`,
-    car.award?.length && `<div class="reg"><h3 class="sub-t">${ic('trophy')}수상 <small>${car.award.length}건</small></h3><ul class="reg-l">${car.award.slice().sort((a, b) => Number(b[1] || 0) - Number(a[1] || 0)).map(x => `<li class="reg-i"><span class="reg-d">${esc(x[1] || '연도 미상')}</span><a class="lk" href="${href.g(x[3])}"><b>${esc(x[0])}</b></a></li>`).join('')}</ul></div>`,
+    mergedCareers.length && `<div class="reg"><h3 class="sub-t">${ic('briefcase')}공직·주요 경력 <small>${mergedCareers.length}건</small><span class="src-i" data-tip="국회 공보 및 위키데이터에 공식 등록된 공직·사회 경력입니다.">${ic('info-circle')}<span class="sr-only">수집 기준</span></span></h3>
+      <ul class="reg-l">${careerDated.map(careerRow).join('')}</ul>
+      ${careerUndated.length ? `<p class="reg-nd">기간 미상 <small>${careerUndated.length}건</small></p><ul class="reg-l reg-l--nd">${careerUndated.map(x => `<li class="reg-i">${x.href ? `<a class="lk" href="${esc(x.href)}"><b>${esc(x.label)}</b></a>` : `<b>${esc(x.label)}</b>`}<span class="reg-g">${esc(x.sources.map(shortSrc).join('·'))}</span></li>`).join('')}</ul>` : ''}</div>`,
+    awardList.length && `<div class="reg"><h3 class="sub-t">${ic('trophy')}수상 <small>${awardList.length}건</small></h3><ul class="reg-l">${awardList.map(x => `<li class="reg-i"${x.tip ? ` data-tip="${esc(x.tip)}"` : ''}><span class="reg-d">${x.year || '연도 미상'}</span>${x.href ? `<a class="lk" href="${href.g(x.href)}"><b>${esc(x.label)}</b></a>` : `<b>${esc(x.label)}</b>`}</li>`).join('')}</ul></div>`,
   ].filter(Boolean).join('');
   if (rows.length || regBlock || timeline.length) {
     const cnt = NB.FILTERS.map(([n, f]) => [n, timeline.filter(f).length]);

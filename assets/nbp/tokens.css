@@ -17,9 +17,16 @@
   /* 간격(4 배수) */
   --s-1:4px; --s-2:8px; --s-3:12px; --s-4:16px; --s-5:20px; --s-6:24px; --s-7:32px; --s-8:48px; --s-9:64px; --s-10:96px;
   --sec-y:clamp(40px,5vw,72px);
+  /* LDS v4 위계 — lets/css/lds-hierarchy.css 와 같은 값(fallback). 섹션 > 그룹 > 항목 > 내부 */
+  --lds-space-section:120px; --lds-space-group:48px; --lds-space-item:12px; --lds-space-inner:6px;
+  --lds-space-section-hairline:#f1f5f9;
   /* 모서리·높이 */
   --r-sm:6px; --r-md:10px; --r-lg:16px; --r-full:999px;
   --e-1:0 1px 2px rgba(20,22,28,.08),0 1px 1px rgba(20,22,28,.04); --e-2:0 8px 24px rgba(20,22,28,.08);
   /* 레이아웃 */
   --page-max:1440px; --gutter:clamp(20px,4.4vw,64px);
+}
+/* 모바일: 절대값만 줄이고 섹션>그룹>항목 순서는 그대로 둔다 */
+@media (max-width:767px){
+  :root{ --lds-space-section:64px; --lds-space-group:32px; --lds-space-item:10px; --lds-space-inner:4px }
 }
