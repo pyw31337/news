@@ -50,7 +50,7 @@ button{font:inherit;color:inherit;letter-spacing:inherit;background:none;border:
 .sumline b{font-size:15px;font-weight:800;color:var(--c-ink-1);font-variant-numeric:tabular-nums;margin-right:3px}
 
 /* ── 도구 막대 (스크롤해도 붙어 있음) ──────────────── */
-.tools{position:sticky;top:0;z-index:20;background:rgba(251,251,250,.94);backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid var(--c-line)}
+.tools{position:sticky;top:0;z-index:20;background:color-mix(in srgb, var(--c-bg) 94%, transparent);backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid var(--c-line)}
 .tools-in{display:flex;align-items:center;gap:var(--s-4);padding:10px 0}
 .tabs{display:flex;align-items:center;gap:2px;overflow-x:auto;scrollbar-width:none;min-width:0}
 .tabs::-webkit-scrollbar{display:none}
@@ -58,7 +58,7 @@ button{font:inherit;color:inherit;letter-spacing:inherit;background:none;border:
 .tab:hover{color:var(--c-ink-1);background:var(--c-sunken)}
 .tab small{font-size:11px;font-weight:700;color:var(--c-ink-4);font-variant-numeric:tabular-nums}
 .tab.on{background:var(--c-ink-1);color:var(--c-bg)}
-.tab.on small{color:rgba(255,255,255,.65)}
+.tab.on small{color:color-mix(in srgb, var(--c-bg) 65%, transparent)}
 .search{position:relative;margin-left:auto;flex:0 1 300px;min-width:150px}
 .search .ic{position:absolute;left:11px;top:50%;transform:translateY(-50%);width:15px;height:15px;color:var(--c-ink-4);pointer-events:none}
 .search input{width:100%;height:34px;padding:0 30px 0 33px;border:1px solid var(--c-line);border-radius:var(--r-full);background:var(--c-surface);font-size:12.5px;font-weight:500;color:var(--c-ink-1)}
@@ -211,3 +211,6 @@ mark{background:rgba(36,80,224,.14);color:inherit;padding:0 1px;border-radius:2p
   .top nav{order:3;flex:0 0 100%;gap:14px;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;padding-bottom:6px}
   .top nav::-webkit-scrollbar{display:none}
 }
+
+/* 다크 모드 — 아카이브 도구줄·건수 표시 */
+html[data-theme="dark"] .tools small, html[data-theme="dark"] .tools .n { color: var(--c-ink-3); }
