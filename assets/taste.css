@@ -56,3 +56,18 @@ a.nb-chip:hover{background:var(--c-accent-soft);color:var(--c-accent)}
 /* 이슈 카드에 붙는 하트(홈) — 카드 위치를 기준으로 */
 .lead,.srow,.card.mini,.ds-head,.dhead{position:relative}
 .lead .nb-like,.srow .nb-like,.card.mini .nb-like{top:8px;right:8px;background:rgba(255,255,255,.9)}
+
+/* 좋아요(♥)와 취향(👍/👎) — 두 버튼은 세로로 나란히, 모양과 색으로 구분 */
+.nb-icard{grid-template-columns:86px minmax(0,1fr) auto}
+.nb-acts{display:grid;justify-items:center;gap:2px}
+.nb-pref{display:inline-flex;align-items:center;gap:0;border-radius:99px}
+.nb-pref-b{width:26px;height:26px;display:grid;place-items:center;border:0;border-radius:50%;background:transparent;color:var(--c-ink-4);cursor:pointer;transition:background .16s,color .16s}
+.nb-pref-b svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8}
+.nb-pref-b:hover{background:var(--c-sunken);color:var(--c-ink-2)}
+.nb-pref-b.up.on{color:var(--c-accent)}
+.nb-pref-b.up.on svg{fill:currentColor}
+.nb-pref-b.down.on{color:#8a5a46}
+.nb-pref-b.down.on svg{fill:currentColor}
+.nb-chips-neg .nb-chips-k{color:var(--c-ink-4)}
+.nb-chip-neg{background:rgba(138,90,70,.1);color:#8a5a46}
+.nb-sech span a{color:inherit;text-decoration:underline;text-underline-offset:3px}
