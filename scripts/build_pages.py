@@ -10,6 +10,63 @@ try:
     inject_cache_version(SITE)
 except Exception as ex:
     print('  [cache_burst] Warning: Could not run inject_cache_version:', ex)
+def _build_taste(site):
+    """내 취향(/news/taste/) — 아카이브 이슈를 후보 색인으로 묶고, 취향 화면 HTML을 만든다.
+    좋아요·추천 계산은 브라우저에서 하므로 여기서는 후보만 줄여 쓴다."""
+    import glob
+    base = os.path.join(site, 'data')
+    idx_path = os.path.join(base, 'archive', 'index.json')
+    dates = []
+    try:
+        dates = json.load(open(idx_path, encoding='utf-8'))[:120]
+    except Exception:
+        dates = []
+    pool, seen = [], set()
+
+    def add(it, date=''):
+        iid = str(it.get('id') or '')
+        if not iid or iid in seen:
+            return
+        seen.add(iid)
+        summary = it.get('summary')
+        if isinstance(summary, list):
+            summary = ' '.join(str(x) for x in summary[:2])
+        pool.append({
+            'id': iid, 'title': it.get('title') or '', 'cat': it.get('category') or '',
+            'press': it.get('press') or '', 'image': it.get('image') or '',
+            'url': it.get('url') or '', 'date': date or it.get('date') or '',
+            'rank': it.get('rank') or 99, 'keywords': (it.get('keywords') or [])[:8],
+            'entities': (it.get('entities') or [])[:8], 'summary': (summary or '')[:180],
+        })
+    for d in dates:
+        path = os.path.join(base, 'archive', f'{d}.json')
+        if not os.path.exists(path):
+            continue
+        try:
+            day = json.load(open(path, encoding='utf-8'))
+        except Exception:
+            continue
+        for it in day.get('issues') or []:
+            add(it, d)
+    try:
+        today = json.load(open(os.path.join(base, 'today.json'), encoding='utf-8'))
+        for it in today.get('issues') or []:
+            add(it, (today.get('date') or '')[:10])
+    except Exception:
+        pass
+    if pool:
+        os.makedirs(base, exist_ok=True)
+        json.dump(pool, open(os.path.join(base, 'taste_pool.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+        print('  [taste] 후보 이슈', len(pool))
+    src = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'taste.html')
+    if os.path.exists(src):
+        out = os.path.join(site, 'taste')
+        os.makedirs(out, exist_ok=True)
+        html = open(src, encoding='utf-8').read().replace('__BUILD__', '20261208a')
+        open(os.path.join(out, 'index.html'), 'w', encoding='utf-8').write(html)
+        print('  [taste] /taste/ 화면 생성')
+
+
 def _build_v4_home(site):
     """v4 홈 데이터 조립. 배포(pages.yml)·수집(collect.yml) 모두 이 스크립트를 부르므로
     워크플로를 고치지 않아도 매 회차 v4_home.json이 새로 만들어진다."""
@@ -29,6 +86,7 @@ def _build_v4_home(site):
         print('  [v4] 홈 데이터 생성 예외:', ex)
 
 _build_v4_home(SITE)
+_build_taste(SITE)
 T = open(os.path.join(SITE, 'index.html'), encoding='utf-8').read()
 DEF_IMG = ORIGIN + 'og-image.png?v=11'
 def load(p):
@@ -45,7 +103,7 @@ def rebase(h, prefix):
         h = h.replace(token, token.replace('"', '"' + prefix, 1))
     h = h.replace('<meta name="nb-base" content="./">', '<meta name="nb-base" content="' + prefix + '">')
     h = h.replace('href="./"', 'href="' + prefix + '"')
-    for link in ('timeline/', 'market/', 'persons/'):
+    for link in ('timeline/', 'market/', 'persons/', 'taste/'):
         h = h.replace('href="' + link + '"', 'href="' + prefix + link + '"')
     return h
 

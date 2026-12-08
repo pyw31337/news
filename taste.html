@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ko" data-lets-app="news">
+<head>
+<script defer src="https://pyw31337.github.io/lets/sdk/lets-auth.js?v=sso3"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fbfbfa">
+<title>내 취향 · NewsBoard</title>
+<meta name="description" content="관심(좋아요)한 이슈의 분야·키워드·인물을 분석해, 이유가 붙은 맞춤 이슈를 골라 드립니다.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/news/assets/nbp/tokens.css?v=202612071800">
+<link rel="stylesheet" href="/news/assets/v4/home.css?v=202612071800">
+<link rel="stylesheet" href="/news/assets/taste.css?v=20261208a">
+<link rel="icon" href="/news/favicon.ico" sizes="any">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NewsBoard">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="내 취향 · NewsBoard">
+<meta property="og:description" content="관심 이슈의 분야·키워드·인물로 만든 맞춤 이슈 추천.">
+<meta property="og:url" content="https://pyw31337.github.io/news/taste/">
+<meta property="og:image" content="https://pyw31337.github.io/news/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://pyw31337.github.io/news/taste/">
+<link rel="manifest" href="/news/manifest.webmanifest">
+</head>
+<body>
+<a class="skip" href="#main">본문으로</a>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="/news/"><b>News</b>Board<i>.</i></a>
+    <nav aria-label="주요 메뉴">
+      <a href="/news/">오늘</a>
+      <a href="/news/timeline/">타임라인</a>
+      <a href="/news/market/">마켓</a>
+      <a href="/news/persons/">인물</a>
+      <a href="/news/taste/" class="on" aria-current="page">취향</a>
+    </nav>
+    <div data-lets-account style="margin-left:auto"></div>
+  </header>
+</div>
+
+<main id="main" class="wrap">
+  <section class="nb-head">
+    <p class="nb-eyebrow">MY TASTE · 관심 이슈</p>
+    <h1>내 취향</h1>
+    <p class="nb-lede">관심(<b>♥</b>)한 이슈의 <b>분야 · 키워드 · 인물 · 언론사</b>를 겹쳐 봅니다. 좋아하는 결이 쌓일수록 추천이 또렷해지고, 왜 골랐는지도 함께 보여 줍니다.</p>
+    <div class="nb-sumline"><span id="taste-summary">취향 계산 중</span><span>좋아요는 렛츠 통합 계정에 저장됩니다</span></div>
+  </section>
+  <div id="taste-root"><p class="nb-quiet" style="padding:36px 0">취향을 계산하는 중…</p></div>
+</main>
+
+<footer class="foot"><div class="wrap" id="foot"><span>NewsBoard — 같은 사건을 여러 신문이 어떻게 썼는지 원문으로 추적합니다.</span></div></footer>
+
+<script src="/news/assets/taste.js?v=20261208b" defer></script>
+</body>
+</html>
