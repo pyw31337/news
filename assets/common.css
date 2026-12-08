@@ -19,7 +19,7 @@ body,button,input,select,textarea,q,.quote,.cmts a,.ds-say,.vqc q{font-family:'P
 
 /* 3) 지표 줄(관련 기사·언론사·댓글·화제도): 캡슐 없이 평평하게, 사이 점 구분 */
 .schips{gap:4px 14px!important}
-.schip{height:auto!important;padding:0!important;border:0!important;background:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-radius:0!important;font-size:.8125rem!important;font-weight:600;gap:4px!important}
+.schip{ display:inline-flex; align-items:center; justify-content:center; line-height:1; height:auto!important;padding:0!important;border:0!important;background:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-radius:0!important;font-size:.8125rem!important;font-weight:600;gap:4px!important}
 .schip::after{content:none!important}
 .schip b{font-weight:900}
 .schips.light .schip{color:var(--ink2,#4a5170)!important}.schips.light .schip b{color:var(--ink,#0f1630)}

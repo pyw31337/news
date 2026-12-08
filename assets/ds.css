@@ -42,7 +42,7 @@ q.ds-say::before{content:'“'}q.ds-say::after{content:'”'}
 .ds-badge b{font-weight:var(--ds-w-black);color:var(--ds-brand);margin:0 1px}
 .ds-badge.cat{color:#fff;background:var(--ds-ink)}.ds-badge.c-정치{background:var(--ds-blue)}.ds-badge.c-경제{background:var(--ds-green)}.ds-badge.c-사회{background:var(--ds-brand)}.ds-badge.c-세계{background:var(--ds-violet)}.ds-badge.c-IT{background:#0aa5c8}.ds-badge.c-연예{background:var(--ds-pink)}.ds-badge.c-스포츠{background:#f08a00}
 .ds-badge.rank{background:#fff;box-shadow:inset 0 0 0 1px var(--ds-line)}.ds-badge.warn{background:#fff4e0;color:#b86e00;height:20px;font-size:.6875rem}
-.ds-tag{display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:var(--ds-r-pill);font-size:.75rem;font-weight:var(--ds-w-med);color:var(--ds-ink-2);background:#fff;box-shadow:inset 0 0 0 1px var(--ds-line)}
+.ds-tag{ justify-content:center; line-height:1; display:inline-flex;align-items:center;min-height:26px;padding:0 10px;border-radius:var(--ds-r-pill);font-size:.75rem;font-weight:var(--ds-w-med);color:var(--ds-ink-2);background:#fff;box-shadow:inset 0 0 0 1px var(--ds-line)}
 .ds-tag.k{color:var(--ds-ink);font-weight:var(--ds-w-bold);background:#f6f7fb;box-shadow:none}
 .chip{height:26px;padding:0 11px;font-weight:var(--ds-w-bold);font-size:.75rem}
 .schip{border-radius:var(--ds-r-pill)!important}
