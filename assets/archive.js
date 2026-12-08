@@ -1,6 +1,7 @@
 /* 뉴스보드 — 누적 아카이브 (assets/archive.js)
    data/v4_archive/index.json 하나를 읽어 브라우저에서 거른다.
-   말 바꾸기 · 끝까지 추적 · 프레임 대조를 한 화면에서 탭·검색·기간으로 찾는다. */
+   말 바꾸기 · 끝까지 추적 · 프레임 대조를 한 화면에서 탭·검색·기간·주체·쟁점으로 찾는다.
+   말 바꾸기의 주체는 인물·언론사·단체를 함께 다룬다(특정 정파나 의도를 단정하지 않는다). */
 (function () {
   'use strict';
 
@@ -18,8 +19,19 @@
   var ESC = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
   function esc(v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) { return ESC[c]; }); }
 
+  var TYPES = [
+    { k: 'all', n: '전체' },
+    { k: 'person', n: '인물' },
+    { k: 'press', n: '언론사' },
+    { k: 'org', n: '단체' }
+  ];
+  function typeName(k) {
+    for (var i = 0; i < TYPES.length; i++) if (TYPES[i].k === k) return TYPES[i].n;
+    return '인물';
+  }
+
   var DATA = null;
-  var STATE = { tab: 'all', q: '', period: 'all', shown: {}, open: {} };
+  var STATE = { tab: 'all', q: '', period: 'all', type: 'all', issue: '', shown: {}, open: {} };
 
   /* ── 날짜 ─────────────────────────────────────────── */
   function parse(iso) {
@@ -34,10 +46,6 @@
   function fmtCompact(iso) {
     var d = parse(iso);
     return d ? d.getFullYear() + '.' + pad(d.getMonth() + 1) + '.' + pad(d.getDate()) : '';
-  }
-  function fmtShort(iso) {
-    var d = parse(iso);
-    return d ? pad(d.getMonth() + 1) + '. ' + pad(d.getDate()) + '.' : '';
   }
   function pad(n) { return (n < 10 ? '0' : '') + n; }
   function days(a, b) { return Math.round((b - a) / 86400000); }
@@ -90,8 +98,9 @@
   function haystack(rec, cat) {
     var parts = [];
     if (cat === 'flip') {
-      parts.push(rec.subject, rec.role, rec.topic, rec.title, rec.summary, (rec.tags || []).join(' '));
-      (rec.statements || []).forEach(function (s) { parts.push(s.who, s.src, s.quote, s.step, s.note, s.source_label); });
+      parts.push(rec.subject, rec.role, rec.topic, rec.issue, rec.title, rec.summary, rec.context, (rec.tags || []).join(' '));
+      (rec.statements || []).forEach(function (s) { parts.push(s.who, s.src, s.headline, s.quote, s.step, s.note, s.source_label); });
+      (rec.sides || []).forEach(function (s) { parts.push(s.headline, s.quote, s.note, s.src); });
       (rec.upcoming || []).forEach(function (s) { parts.push(s.who, s.quote); });
     } else if (cat === 'track') {
       parts.push(rec.title, rec.lane_name, rec.status);
@@ -112,13 +121,46 @@
     return n;
   }
 
-  /* ── 그리기 ───────────────────────────────────────── */
+  /* ── 그리기: 말 바꾸기 ─────────────────────────────── */
+  function badge(r) {
+    var st = r.subject_type || 'person';
+    var out = '<span class="subj ' + st + '">' + esc(typeName(st)) + '</span>';
+    if (r.issue) {
+      var on = STATE.issue === r.issue;
+      out += '<button type="button" class="issue' + (on ? ' on' : '') + '" data-issue="' + esc(r.issue) + '"' +
+        ' aria-pressed="' + (on ? 'true' : 'false') + '">' + esc(r.issue) + '</button>';
+    }
+    out += '<span class="badge ' + (r.auto ? 'auto' : 'seed') + '">' + (r.auto ? '제목만 대조' : '원문 대조') + '</span>';
+    return '<div class="badges">' + out + '</div>';
+  }
+
+  function sideHTML(s, rel) {
+    var head = s.headline
+      ? (s.url
+        ? '<a class="c2-t" href="' + esc(s.url) + '" target="_blank" rel="noopener">' + hl(s.headline) + svg('external') + '</a>'
+        : '<p class="c2-t">' + hl(s.headline) + '</p>')
+      : '';
+    var quote = (s.quote_html || s.quote)
+      ? '<blockquote class="c2-q">' + quoteText(s) + '</blockquote>'
+      : '';
+    var note = s.note ? '<p class="c2-n">' + hl(s.note) + '</p>' : '';
+    var src = [s.src, s.bureau].filter(Boolean).join(' · ');
+    var link = (s.url && s.headline) ? '' :
+      (s.url ? '<a href="' + esc(s.url) + '" target="_blank" rel="noopener">원문 ' + svg('external') + '</a>' : '');
+    return '<div class="c2-s">' +
+      '<p class="c2-h"><span class="c2-rel">' + esc(rel) + '</span><time datetime="' + esc(s.date) + '">' + esc(fmt(s.date)) + '</time></p>' +
+      head + quote + note +
+      '<p class="c2-src">' + esc(src) + (link ? ' ' + link : '') + '</p></div>';
+  }
+
   function flipHTML(r) {
     var first = parse(r.first), last = parse(r.last);
-    var span = first && last ? elapsed(first, last) : '';
+    var span = first && last && r.first !== r.last ? elapsed(first, last) : '';
+    var meta = [r.role, (r.first && r.last ? fmt(r.first) + ' → ' + fmt(r.last) : ''), span].filter(Boolean).map(esc).join(' · ');
+
     var figs = '';
     if (r.changes) figs += '<div class="fig"><b>' + esc(r.changes) + '회</b><span>말 바뀐 횟수</span></div>';
-    if (span && r.first !== r.last) figs += '<div class="fig"><b>' + esc(span) + '</b><span>경과</span></div>';
+    if (span) figs += '<div class="fig"><b>' + esc(span) + '</b><span>경과</span></div>';
 
     var summary = '';
     if (r.summary) {
@@ -126,7 +168,21 @@
         .join('<span class="arw">→</span>') + '</p>';
     }
 
-    var marks = (r.statements || []).map(function (s) {
+    var ctx = '';
+    if (r.context) {
+      ctx = '<p class="ctx">' + hl(r.context) +
+        (r.context_url ? ' <a href="' + esc(r.context_url) + '" target="_blank" rel="noopener">' +
+          esc(r.context_label || '관련 보도') + svg('external') + '</a>' : '') + '</p>';
+    }
+
+    var sides = (r.sides || []).filter(function (s) { return s && (s.headline || s.quote_html || s.quote); });
+    var cmp = (r.kind !== 'gantt' && sides.length === 2)
+      ? '<div class="c2" role="group" aria-label="이전과 이후 비교">' + sideHTML(sides[0], '이전') + sideHTML(sides[1], '이후') + '</div>'
+      : '';
+
+    var stmts = r.statements || [];
+    var showMarks = r.kind === 'gantt' || stmts.length > 2;
+    var marks = showMarks ? '<ol class="marks">' + stmts.map(function (s) {
       var tone = s.tone || 'ok';
       var src = s.url
         ? '<a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.source_label || s.src || '원문') + ' ' + svg('external') + '</a>'
@@ -136,10 +192,11 @@
         '<span class="mk-rail" aria-hidden="true"><span class="mk-dot"></span></span>' +
         '<div class="mk-body"><p class="mk-who">' + hl(s.who || s.src || '') +
           (s.step ? '<span class="step">' + hl(s.step) + '</span>' : '') + '</p>' +
+          (s.headline ? '<p class="mk-h">' + hl(s.headline) + '</p>' : '') +
           '<p class="mk-q">' + quoteText(s) + '</p>' +
           (s.note ? '<p class="mk-note">' + hl(s.note) + '</p>' : '') + '</div>' +
         '<p class="mk-src">' + src + '</p></li>';
-    }).join('');
+    }).join('') + '</ol>' : '';
 
     var up = '';
     var nx = (r.upcoming || [])[0];
@@ -150,12 +207,12 @@
         (r.next.sub ? ' — ' + hl(r.next.sub) : '') + '</p>';
     }
 
-    return '<article class="rec" id="rec-flip-' + esc(r.id) + '">' +
+    return '<article class="rec" id="rec-flip-' + esc(r.id) + '" data-type="' + esc(r.subject_type || 'person') + '">' +
+      badge(r) +
       '<div class="rec-h"><div><h3>' + hl(r.title || r.subject) + '</h3>' +
-        '<p class="rec-sub">' + [hl(r.role || r.subject), (r.first ? esc(fmt(r.first)) + ' → ' + esc(fmt(r.last)) : ''),
-          (r.auto ? '제목에 인용된 발언' : '원문 대조')].filter(Boolean).join(' · ') + '</p></div>' +
+        (meta ? '<p class="rec-sub">' + meta + '</p>' : '') + '</div>' +
         (figs ? '<div class="rec-figs">' + figs + '</div>' : '') + '</div>' +
-      summary + '<ol class="marks">' + marks + '</ol>' + up + '</article>';
+      summary + ctx + cmp + marks + up + '</article>';
   }
 
   function trackHTML(r) {
@@ -229,6 +286,10 @@
   function filtered(cat) {
     var cut = periodCutoff();
     return (DATA[cat] || []).filter(function (r) {
+      if (cat === 'flip') {
+        if (STATE.type !== 'all' && (r.subject_type || 'person') !== STATE.type) return false;
+        if (STATE.issue && r.issue !== STATE.issue) return false;
+      }
       if (!match(haystack(r, cat))) return false;
       if (cut) {
         var last = parse(lastDate(r, cat));
@@ -257,18 +318,20 @@
           : '') +
         '</section>';
     });
-    document.getElementById('countline').innerHTML = tokens().length || cutLabel()
+    var narrowed = tokens().length || cutLabel() || STATE.type !== 'all' || STATE.issue;
+    document.getElementById('countline').innerHTML = narrowed
       ? '<span><b>' + total + '</b>건 찾음' + (cutLabel() ? ' · ' + cutLabel() : '') + '</span><button type="button" class="chip" id="reset">조건 지우기</button>'
       : '<span><b>' + total + '</b>건 · 쌓인 기록 전체</span><span>최근 것이 위에 옵니다</span>';
     if (!html) {
       html = '<div class="empty"><h2>' + (DATA.counts && (DATA.counts.flip + DATA.counts.track + DATA.counts.frame) ? '조건에 맞는 기록이 없습니다' : '아직 쌓인 기록이 없습니다') + '</h2>' +
         '<p>' + (DATA.counts && (DATA.counts.flip + DATA.counts.track + DATA.counts.frame)
-          ? '검색어를 줄이거나 기간을 넓혀 보세요.' 
+          ? '검색어를 줄이거나 기간·주체·쟁점 조건을 넓혀 보세요.'
           : '아카이브는 매일 아침 홈에 실린 말 바꾸기·끝까지 추적·프레임 대조를 날짜별로 쌓습니다. 첫 수집이 끝나면 여기에 나타납니다.') + '</p></div>';
     }
     root.innerHTML = html;
+    paintFilters();
     var r = document.getElementById('reset');
-    if (r) r.addEventListener('click', function () { setQuery(''); setPeriod('all'); });
+    if (r) r.addEventListener('click', function () { setQuery(''); setPeriod('all'); setType('all'); setIssue(''); });
     Array.prototype.forEach.call(root.querySelectorAll('[data-more]'), function (b) {
       b.addEventListener('click', function () {
         var k = b.getAttribute('data-more');
@@ -284,12 +347,70 @@
         render();
       });
     });
+    Array.prototype.forEach.call(root.querySelectorAll('[data-issue]'), function (b) {
+      b.addEventListener('click', function () { setIssue(b.getAttribute('data-issue')); });
+    });
   }
   function cutLabel() {
     return { '1m': '최근 1개월', '3m': '최근 3개월', '6m': '최근 6개월', '1y': '최근 1년' }[STATE.period] || '';
   }
 
-  /* ── 탭·검색·기간 ─────────────────────────────────── */
+  /* ── 주체·쟁점 필터 ───────────────────────────────── */
+  function typeCounts() {
+    var out = { all: 0, person: 0, press: 0, org: 0 };
+    (DATA.flip || []).forEach(function (r) {
+      var st = r.subject_type || 'person';
+      out.all += 1;
+      out[st] = (out[st] || 0) + 1;
+    });
+    return out;
+  }
+  function issueCounts() {
+    var counts = {};
+    (DATA.flip || []).forEach(function (r) {
+      var k = String(r.issue || '').trim();
+      if (k) counts[k] = (counts[k] || 0) + 1;
+    });
+    return counts;
+  }
+  function paintFilters() {
+    var box = document.getElementById('types');
+    var flipOn = STATE.tab === 'all' || STATE.tab === 'flip';
+    if (box) {
+      if (!flipOn) { box.innerHTML = ''; box.hidden = true; }
+      else {
+        var c = typeCounts();
+        box.hidden = false;
+        box.innerHTML = '<span class="fl-l">주체</span>' + TYPES.map(function (t) {
+          var on = STATE.type === t.k;
+          return '<button type="button" class="chip' + (on ? ' on' : '') + '" data-type="' + t.k + '"' +
+            ' aria-pressed="' + (on ? 'true' : 'false') + '">' + t.n + '<small>' + (c[t.k] || 0) + '</small></button>';
+        }).join('');
+        Array.prototype.forEach.call(box.querySelectorAll('[data-type]'), function (b) {
+          b.addEventListener('click', function () { setType(b.getAttribute('data-type')); });
+        });
+      }
+    }
+    var issueBox = document.getElementById('chips');
+    if (issueBox) {
+      if (!flipOn) { issueBox.innerHTML = ''; issueBox.hidden = true; return; }
+      var ic = issueCounts();
+      var keys = Object.keys(ic).sort(function (a, b) { return ic[b] - ic[a]; }).slice(0, 10);
+      issueBox.hidden = !keys.length;
+      issueBox.innerHTML = keys.length
+        ? '<span class="fl-l">쟁점</span>' + keys.map(function (k) {
+          var on = STATE.issue === k;
+          return '<button type="button" class="chip' + (on ? ' on' : '') + '" data-q-issue="' + esc(k) + '"' +
+            ' aria-pressed="' + (on ? 'true' : 'false') + '">' + esc(k) + '</button>';
+        }).join('')
+        : '';
+      Array.prototype.forEach.call(issueBox.querySelectorAll('[data-q-issue]'), function (b) {
+        b.addEventListener('click', function () { setIssue(b.getAttribute('data-q-issue')); });
+      });
+    }
+  }
+
+  /* ── 탭·검색·기간·주체·쟁점 ───────────────────────── */
   function paintTabs() {
     Array.prototype.forEach.call(document.querySelectorAll('.tab'), function (t) {
       var on = t.getAttribute('data-tab') === STATE.tab;
@@ -328,10 +449,24 @@
     render();
     syncURL();
   }
+  function setType(t) {
+    STATE.type = t || 'all';
+    STATE.shown = {};
+    render();
+    syncURL();
+  }
+  function setIssue(i) {
+    STATE.issue = STATE.issue === i ? '' : (i || '');
+    STATE.shown = {};
+    render();
+    syncURL();
+  }
   function syncURL() {
     var qs = [];
     if (STATE.q) qs.push('q=' + encodeURIComponent(STATE.q));
     if (STATE.period !== 'all') qs.push('p=' + STATE.period);
+    if (STATE.type !== 'all') qs.push('t=' + STATE.type);
+    if (STATE.issue) qs.push('i=' + encodeURIComponent(STATE.issue));
     var h = '#' + STATE.tab + (qs.length ? '?' + qs.join('&') : '');
     history.replaceState(null, '', h);
   }
@@ -358,32 +493,9 @@
     });
   }
 
-  function chips() {
-    var out = [];
-    var seen = {};
-    function add(x) {
-      var k = String(x || '').trim();
-      if (!k || k.length < 2 || seen[k]) return;
-      seen[k] = 1; out.push(k);
-    }
-    (DATA.flip || []).forEach(function (r) { add(r.subject); });
-    var counts = {};
-    (DATA.frame || []).slice(0, 60).forEach(function (r) {
-      (r.table || []).slice(0, 3).forEach(function (row) { counts[row.issue] = (counts[row.issue] || 0) + 1; });
-    });
-    Object.keys(counts).sort(function (a, b) { return counts[b] - counts[a]; }).slice(0, 6).forEach(add);
-    var box = document.getElementById('chips');
-    if (!out.length) { box.innerHTML = ''; return; }
-    box.innerHTML = '<span class="grp-h" style="border:0;padding:0 6px 0 0;font-size:11.5px;font-weight:800;color:var(--c-ink-4)">자주 나온 말</span>' +
-      out.slice(0, 10).map(function (x) { return '<button type="button" class="chip" data-q="' + esc(x) + '">' + esc(x) + '</button>'; }).join('');
-    Array.prototype.forEach.call(box.querySelectorAll('[data-q]'), function (b) {
-      b.addEventListener('click', function () { setQuery(b.getAttribute('data-q')); });
-    });
-  }
-
   function init(d) {
     DATA = d;
-    summary(); chips();
+    summary();
     var input = document.getElementById('q');
     input.addEventListener('input', function () {
       clearTimeout(qTimer);
@@ -396,7 +508,6 @@
     });
     readURL();
     paintTabs();
-    if (STATE.tab === 'all' && !STATE.q) { /* 그대로 */ }
     render();
     if (/^#rec-/.test(location.hash)) {
       var el = document.getElementById(location.hash.slice(1));
@@ -408,12 +519,14 @@
     var h = decodeURIComponent(location.hash.slice(1));
     var parts = h.split('?');
     var tab = parts[0];
-    if (['flip', 'track', 'frame', 'all'].indexOf(tab) >= 0) STATE.tab = tab === 'frame' ? 'frame' : tab;
+    if (['flip', 'track', 'frame', 'all'].indexOf(tab) >= 0) STATE.tab = tab;
     if (parts[1]) {
       parts[1].split('&').forEach(function (kv) {
         var p = kv.split('=');
         if (p[0] === 'q' && p[1]) STATE.q = p[1];
         if (p[0] === 'p' && p[1]) STATE.period = p[1];
+        if (p[0] === 't' && p[1]) STATE.type = p[1];
+        if (p[0] === 'i' && p[1]) STATE.issue = p[1];
       });
     }
     if (STATE.q) {

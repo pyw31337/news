@@ -196,51 +196,82 @@
         '<p class="reg-q">' + (q.quote_html || '') + '</p>' +
         '<span class="reg-g">' + link + '</span></article>';
     }).join('');
-    return '<h3 class="sub-t">' + esc(s.heading) + '</h3>' +
+    return '<div class="sub-block"><div class="badges"><span class="subj ' + attr(s.subject_type || 'person') + '">' + esc(SUBJ[s.subject_type || 'person'] || '인물') + '</span>' +
+        (s.issue ? '<span class="issue">' + esc(s.issue) + '</span>' : '') + '</div>' +
+      '<h3 class="sub-t">' + esc(s.heading) + '</h3>' +
       '<div class="gantt" role="list" aria-label="진술의 시간 위치">' +
         '<div class="gantt-ax" aria-hidden="true">' + axis + '</div>' + rows + '</div>' +
       '<p class="gantt-key">' +
         '<span><i></i>‘합격’ 계열</span><span><i class="fail"></i>‘실패’ 계열</span><span><i class="mixed"></i>1차만 합격</span></p>' +
-      '<div class="reg-l">' + quotes + '</div>';
+      '<div class="reg-l">' + quotes + '</div></div>';
   }
 
   function pairHTML(p) {
-    function side(x, now) {
-      var rel = x.iso ? '<span data-rel="' + attr(x.iso) + '">' + esc(x.rel) + '</span>' : esc(x.rel);
-      var elapsed = '';
-      if (p.old.iso && p.new.iso) {
-        elapsed = '<span class="pair-elapsed" data-elapsed="' + attr(p.old.iso) + '" data-until="' + attr(p.new.iso) + '">' + esc(p.old.elapsed || '') + '</span>';
+    function side(x, isNow) {
+      var head = '';
+      if (x.headline) {
+        head = x.url
+          ? '<a class="pair-t" href="' + attr(x.url) + '" target="_blank" rel="noopener">' + esc(x.headline) + svg('external') + '</a>'
+          : '<p class="pair-t">' + esc(x.headline) + '</p>';
       }
-      if (now) {
+      var src = esc(x.src) + (x.bureau ? ' · ' + esc(x.bureau) : '');
+      if (isNow) {
         return '<div class="pair-side is-now">' +
-          '<p class="pair-rel"><b>오늘</b><span>' + esc(x.date) + '</span></p>' +
-          '<p class="pair-src">' + svg(x.src_icon) + esc(x.src) + '</p>' +
-          '<blockquote>' + (x.quote_html || '') + '</blockquote>' +
+          '<p class="pair-rel"><b>지금</b><span>' + esc(x.date) + '</span></p>' +
+          '<p class="pair-src">' + svg(x.src_icon) + src + '</p>' +
+          head +
+          (x.quote_html ? '<blockquote>' + x.quote_html + '</blockquote>' : '') +
           (x.note ? '<p class="pair-note">' + esc(x.note) + '</p>' : '') + '</div>';
       }
       return '<div class="pair-side is-neg">' +
-        '<p class="pair-rel"><b>' + rel + '</b><span>' + esc(x.date) + '</span></p>' +
-        '<p class="pair-src">' + svg(x.src_icon) + esc(x.src) + '</p>' +
-        '<blockquote>' + (x.quote_html || '') + '</blockquote>' +
+        '<p class="pair-rel"><b>이전</b><span>' + esc(x.date) + '</span></p>' +
+        '<p class="pair-src">' + svg(x.src_icon) + src + '</p>' +
+        head +
+        (x.quote_html ? '<blockquote>' + x.quote_html + '</blockquote>' : '') +
         (x.note ? '<p class="pair-note">' + esc(x.note) + '</p>' : '') + '</div>';
     }
-    return '<div class="sub-block"><h3 class="sub-t">' + esc(p.heading) + '</h3>' +
+    var st = p.subject_type || 'person';
+    var badges = '<div class="badges"><span class="subj ' + attr(st) + '">' + esc(SUBJ[st] || '인물') + '</span>' +
+      (p.issue ? '<span class="issue">' + esc(p.issue) + '</span>' : '') +
+      '<span class="basis">' + (p.auto ? '제목만 대조' : '원문 대조') + '</span></div>';
+    var head = p.auto
+      ? '<h3 class="sub-t">' + esc(p.heading) + '</h3>'
+      : '<h3 class="sub-t">' + esc(p.heading) + (p.role ? '<small>' + esc(p.role) + '</small>' : '') + '</h3>';
+    var ctx = '';
+    if (p.context) {
+      ctx = '<p class="pair-ctx">' + esc(p.context) +
+        (p.context_url ? ' <a href="' + attr(p.context_url) + '" target="_blank" rel="noopener">' + esc(p.context_label || '관련 보도') + svg('external') + '</a>' : '') + '</p>';
+    }
+    return '<article class="fl" data-stype="' + attr(st) + '">' + badges + head +
       '<div class="pair">' + side(p.old, false) +
         '<div class="pair-gap" aria-hidden="true">' +
           '<span class="pair-elapsed">+' + esc(p.old.elapsed || '') + '</span>' +
           '<span class="pair-rule">' + svg('swap') + '</span>' + svg('arrowDown', 'pair-down') + '</div>' +
-        side(p.new, true) + '</div></div>';
+        side(p.new, true) + '</div>' + ctx + '</article>';
   }
 
+  var SUBJ = { person: '인물', press: '언론사', org: '단체' };
+  var TYPE_ORDER = ['person', 'press', 'org'];
+
   function flipHTML(d, counts) {
-    var stories = d.storylines || [];
+    var stories = (d.storylines || []).filter(function (s) { return s.home !== false; });
     if (!stories.length) return '';
-    var head = '<div class="sh"><h2 class="sh-t">' + svg('swap') + ' 말 바꾸기 <span class="sh-n">' + counts.flip + '건</span></h2>' +
-      '<div class="sh-a"><a class="sh-more" href="archive/#flip">' + esc('말 바꾸기 전체보기') + svg('external') + '</a></div></div>';
+    var all = d.storylines || [];
+    var tally = { person: 0, press: 0, org: 0 };
+    stories.forEach(function (s) { var t = s.subject_type || 'person'; tally[t] = (tally[t] || 0) + 1; });
+    var chips = '<div class="fchips" role="group" aria-label="주체별 보기">' +
+      '<button type="button" class="fchip on" data-f="all">전체' + stories.length + '</button>' +
+      TYPE_ORDER.filter(function (t) { return tally[t]; }).map(function (t) {
+        return '<button type="button" class="fchip" data-f="' + t + '">' + SUBJ[t] + tally[t] + '</button>';
+      }).join('') + '</div>';
+    var more = Math.max(0, (counts.flip_all || all.length) - stories.length);
+    var head = '<div class="sh"><h2 class="sh-t">' + svg('swap') + ' 말 바꾸기 <span class="sh-n">' + stories.length + '건</span></h2>' +
+      '<div class="sh-a"><a class="sh-more" href="archive/#flip">' + esc(more ? '아카이브에 ' + more + '건 더' : '말 바꾸기 전체보기') + svg('external') + '</a></div></div>';
     var body = stories.map(function (s) {
-      return s.kind === 'gantt' ? ganttHTML(s) : pairHTML(s);
+      return s.kind === 'gantt' ? '<article class="fl" data-stype="' + attr(s.subject_type || 'person') + '">' + ganttHTML(s) + '</article>' : pairHTML(s);
     }).join('');
-    return '<section class="sec" id="flip">' + head + body + '</section>';
+    return '<section class="sec" id="flip">' + head + chips + body +
+      '<p class="fl-key">' + esc('두 시점의 제목·발언 원문·날짜·출처를 그대로 나란히 둡니다. 같은 팩트라도 시점과 상황이 다를 수 있으니 판단은 원문을 보고 해 주세요.') + '</p></section>';
   }
 
   /* ── ② 프레임 대조 ───────────────────────────────────── */
@@ -474,6 +505,23 @@
         });
       });
     });
+
+    // 말 바꾸기 — 주체(인물·언론사·단체)별로 카드를 거른다.
+    var flipSec = document.getElementById('flip');
+    if (flipSec) {
+      var fchips = Array.prototype.slice.call(flipSec.querySelectorAll('.fchip'));
+      fchips.forEach(function (b) {
+        b.addEventListener('click', function () {
+          var f = b.dataset.f;
+          flipSec.setAttribute('data-filter', f);
+          fchips.forEach(function (x) {
+            var on = x === b;
+            x.classList.toggle('on', on);
+            x.setAttribute('aria-pressed', on ? 'true' : 'false');
+          });
+        });
+      });
+    }
 
     // 자정·캐시된 화면: 10분마다 상대 시간 다시 계산
     if (clockTimer) clearInterval(clockTimer);

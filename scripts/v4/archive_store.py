@@ -99,6 +99,7 @@ def statements_from_editorial(st):
             "step": s.get("step") or s.get("label") or "",
             "who": s.get("who") or s.get("src") or "",
             "src": s.get("src") or "",
+            "headline": s.get("headline") or "",
             "quote": strip_tags(s.get("quote")),
             "quote_html": s.get("quote") or "",
             "note": s.get("note") or "",
@@ -110,7 +111,8 @@ def statements_from_editorial(st):
         src = b.get("source") or {}
         out.append({
             "date": iso(b.get("date")), "step": b.get("step") or b.get("label") or "",
-            "who": b.get("who") or "", "src": "", "quote": strip_tags(b.get("quote")),
+            "who": b.get("who") or "", "src": "", "headline": b.get("headline") or "",
+            "quote": strip_tags(b.get("quote")),
             "quote_html": b.get("quote") or "", "note": b.get("note") or "",
             "tone": b.get("tone") or "", "url": src.get("url") or "",
             "source_label": src.get("label") or "", "next": True,
@@ -121,6 +123,7 @@ def statements_from_editorial(st):
         out.append({
             "date": iso(o.get("date")), "step": "이전" if o is st.get("old") else "지금",
             "who": o.get("src") or "", "src": o.get("src") or "",
+            "headline": o.get("headline") or "", "bureau": o.get("bureau") or "",
             "quote": strip_tags(o.get("quote")), "quote_html": o.get("quote") or "",
             "note": o.get("note") or "", "tone": "ok" if o is st.get("old") else "mixed",
             "url": o.get("url") or "", "source_label": o.get("src") or "",
@@ -129,8 +132,30 @@ def statements_from_editorial(st):
     return out
 
 
+def _side_from_stmt(s):
+    """아카이브 진술 → 카드 앞·뒤 비교용 문장."""
+    return {
+        "date": s.get("date") or "", "headline": s.get("headline") or "",
+        "bureau": s.get("bureau") or "", "quote": s.get("quote") or "",
+        "quote_html": s.get("quote_html") or "", "note": s.get("note") or "",
+        "src": s.get("src") or s.get("who") or "", "url": s.get("url") or "",
+    }
+
+
+def build_sides(stmts):
+    """처음과 마지막 시점만 골라 나란히 비교할 두 문장으로."""
+    dates = sorted({s.get("date") for s in stmts if s.get("date")})
+    if len(dates) < 2:
+        return []
+    first = next(s for s in stmts if s.get("date") == dates[0])
+    last = next(s for s in reversed(stmts) if s.get("date") == dates[-1])
+    return [_side_from_stmt(first), _side_from_stmt(last)]
+
+
 def flip_record(*, rid, kind, subject, topic, title, role="", summary="", changes=0,
-                statements=None, next_=None, auto=False, updated="", tags=None):
+                statements=None, next_=None, auto=False, updated="", tags=None,
+                subject_type="person", issue="", context="", context_url="", context_label="",
+                basis="", sides=None):
     stmts = [s for s in (statements or []) if s.get("date") and not s.get("next")]
     stmts.sort(key=lambda s: (s["date"], s.get("quote", "")))
     upcoming = [s for s in (statements or []) if s.get("date") and s.get("next")]
@@ -139,10 +164,14 @@ def flip_record(*, rid, kind, subject, topic, title, role="", summary="", change
         changes = len(set(dates)) - 1
     return {
         "id": rid, "kind": kind, "subject": subject, "role": role, "topic": topic,
+        "subject_type": subject_type or "person", "issue": issue or "",
         "title": title or f"{subject} · {topic}".strip(" ·"),
         "summary": summary, "changes": changes,
         "first": dates[0] if dates else "", "last": dates[-1] if dates else "",
         "statements": stmts,
+        "sides": sides if sides is not None else build_sides(stmts),
+        "context": context or "", "context_url": context_url or "", "context_label": context_label or "",
+        "basis": basis or ("title" if auto else "editorial"),
         "upcoming": upcoming or None,
         "tags": [t for t in (tags or []) if t],
         "next": next_ or None,
@@ -158,9 +187,16 @@ def flip_from_built(s, ed, updated):
     entity = seed.get("entity") or ""
     if entity and entity not in subject:
         subject = entity
+    subject = s.get("subject") or subject
     topic = topic or " · ".join(seed.get("topic") or [])
     tags = list(seed.get("topic") or [])
-    role = seed.get("role") or ""
+    role = seed.get("role") or s.get("role") or ""
+    subject_type = s.get("subject_type") or seed.get("subject_type") or "person"
+    issue = s.get("issue") or seed.get("issue") or (tags[0] if tags else "")
+    context = seed.get("context") or s.get("context") or ""
+    context_url = seed.get("context_url") or s.get("context_url") or ""
+    context_label = seed.get("context_label") or s.get("context_label") or ""
+    sides = None
 
     if seed.get("statements") or seed.get("old"):
         stmts = statements_from_editorial(seed)
@@ -176,11 +212,18 @@ def flip_from_built(s, ed, updated):
             stmts.append({
                 "date": iso(side.get("iso")) or short_to_iso(side.get("date")),
                 "step": step, "who": side.get("src") or "", "src": side.get("src") or "",
+                "headline": side.get("headline") or "", "bureau": side.get("bureau") or "",
                 "quote": strip_tags(side.get("quote_html") or side.get("quote")),
                 "quote_html": side.get("quote_html") or side.get("quote") or "",
                 "note": side.get("note") or "", "tone": tone,
                 "url": side.get("url") or "", "source_label": side.get("src") or "",
             })
+        sides = [
+            {"date": x["date"], "headline": x["headline"], "bureau": x["bureau"],
+             "quote": x["quote"], "quote_html": x["quote_html"], "note": x["note"],
+             "src": x["src"], "url": x["url"]}
+            for x in stmts[:1] + stmts[-1:]
+        ] if len(stmts) >= 2 else None
         head = s.get("heading") or ""
         if "제목에 드러난 말 바꾸기" in head:
             subject = head.split("·")[0].strip() or subject
@@ -202,6 +245,9 @@ def flip_from_built(s, ed, updated):
         title=subject + (" · " + topic if topic else ""),
         role=role, summary=summary, changes=changes, statements=stmts, next_=nxt,
         auto=rid not in ed, updated=updated, tags=tags,
+        subject_type=subject_type, issue=issue, context=context,
+        context_url=context_url, context_label=context_label,
+        basis=s.get("basis") or ("title" if rid not in ed else "editorial"), sides=sides,
     )
 
 
@@ -210,6 +256,7 @@ def flip_from_editorial(st, updated):
     entity = st.get("entity") or ""
     if entity and entity not in subject:
         subject = entity
+    subject = st.get("subject") or subject
     tags = list(st.get("topic") or [])
     return flip_record(
         rid=st.get("id") or norm(st.get("heading")), kind=st.get("kind") or "pair",
@@ -220,6 +267,10 @@ def flip_from_editorial(st, updated):
         changes=int((st.get("changed") or {}).get("value") or 0),
         statements=statements_from_editorial(st), next_=st.get("next"),
         auto=False, updated=updated, tags=tags,
+        subject_type=st.get("subject_type") or "person",
+        issue=st.get("issue") or (tags[0] if tags else ""),
+        context=st.get("context") or "", context_url=st.get("context_url") or "",
+        context_label=st.get("context_label") or "", basis="editorial",
     )
 
 
@@ -320,6 +371,12 @@ def merge_flip(old, new):
     merged["next"] = new.get("next") or old.get("next")
     merged["auto"] = bool(old.get("auto") and new.get("auto"))
     merged["updated"] = new.get("updated") or old.get("updated")
+    # 주체 유형·쟁점·맥락은 한 번 정해지면 유지한다(필터가 흔들리지 않게).
+    for f in ("subject_type", "subject", "issue", "role", "context", "context_url", "context_label", "basis", "kind"):
+        merged[f] = new.get(f) or old.get(f) or ""
+    if merged.get("subject_type") == "" and old.get("subject_type"):
+        merged["subject_type"] = old["subject_type"]
+    merged["sides"] = build_sides(stmts)
     return merged
 
 

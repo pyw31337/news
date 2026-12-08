@@ -24,6 +24,18 @@ KST = timezone(timedelta(hours=9))
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 EDITORIAL = os.environ.get("V4_EDITORIAL") or os.path.join(ROOT, "scripts", "v4", "editorial.json")
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+try:
+    from stance import detect_stance_stories  # 언론사·단체 '바뀐 말' 자동 후보
+    from stance import ISSUES as STANCE_ISSUES
+except Exception:  # 단독 실행·구버전 환경에서도 홈 생성은 계속된다.
+    detect_stance_stories = None
+    STANCE_ISSUES = []
+
+HOME_PAIRS = 4   # 홈에 바로 그리는 대조 카드 수(나머지는 아카이브로)
+HOME_QUOTA = {"press": 2, "org": 1, "person": 1}  # 주체별로 골고루 보여 준다
+MAX_STORY = 10   # v4_home.json에 실어 아카이브에 넘기는 말바꾸기 카드 상한
+
 LANES = [
     {"id": "announce", "name": "발표·공약", "icon": "mega"},
     {"id": "investigate", "name": "수사·청문", "icon": "search"},
@@ -264,6 +276,9 @@ def build_gantt(st, today, num):
                      "sub": st["next"].get("sub", ""), "date": n.isoformat()})
     return {
         "kind": "gantt", "id": st["id"], "heading": st.get("heading", ""),
+        "subject_type": st.get("subject_type") or "person",
+        "subject": st.get("subject") or "", "issue": st.get("issue") or "",
+        "role": st.get("role") or "",
         "axis": ticks, "rows": rows, "quotes": quotes, "steps": steps, "kpis": kpis,
         "next_date": st.get("next", {}).get("date"),
     }
@@ -275,14 +290,44 @@ def build_pair(st, today):
         return {
             "date": short_date(dt, True), "iso": dt.isoformat(), "rel": "오늘" if is_now else f"{elapsed_text(dt, today)} 전",
             "src_icon": side.get("src_icon", "quote"), "src": side.get("src", ""),
+            "headline": side.get("headline", ""), "bureau": side.get("bureau", ""),
             "quote_html": side.get("quote", ""), "note": side.get("note", ""),
             "url": side.get("url", ""), "elapsed": elapsed_text(dt, d(st["new"]["date"])),
         }
     return {
         "kind": "pair", "id": st["id"], "heading": st.get("heading", ""),
+        "subject_type": st.get("subject_type") or "person",
+        "subject": st.get("subject") or "", "issue": st.get("issue") or "",
+        "role": st.get("role") or "",
+        "context": st.get("context") or "", "context_url": st.get("context_url") or "",
+        "context_label": st.get("context_label") or "",
+        "auto": bool(st.get("auto")), "basis": st.get("basis") or ("title" if st.get("auto") else "editorial"),
         "from": st.get("old", {}).get("date", ""), "to": st.get("new", {}).get("date", ""),
         "old": side(st["old"], False), "new": side(st["new"], True),
     }
+
+
+def write_stance_queue(data_dir, today, cands):
+    """검수용 후보 원장 — 화면에 올리지 않은 후보(mid)까지 날짜별로 남겨 둔다.
+    수집 데이터가 쌓일수록 후보도 늘어나므로, 편집 앵커로 승격할지 여기서 본다.
+    (없는 후보를 만들지 않는다. 이 파일은 발견된 제목·날짜·링크만 담는다.)"""
+    path = os.path.join(data_dir, "v4_stance_candidates.json")
+    prev = load_json(path, {}) or {}
+    rows = {r["id"]: r for r in (prev.get("candidates") or []) if r.get("id")}
+    for c in cands or []:
+        if c.get("id"):
+            rows[c["id"]] = c
+    out = {
+        "updated": datetime.now(KST).isoformat(timespec="seconds"),
+        "date": today.isoformat(),
+        "counts": {"all": len(rows), "high": sum(1 for r in rows.values() if r.get("confidence") == "high")},
+        "candidates": sorted(rows.values(), key=lambda r: r.get("new", {}).get("date", ""), reverse=True)[:80],
+    }
+    try:
+        with open(path, "w", encoding="utf-8") as f:
+            json.dump(out, f, ensure_ascii=False, separators=(",", ":"))
+    except Exception as ex:
+        print(f"[v4] 후보 원장 쓰기 실패: {ex}", file=sys.stderr)
 
 
 def detect_flip_stories(items, today, limit=2):
@@ -954,13 +999,41 @@ def main():
             seed_pairs.append(st)
     if seed_gantt:
         stories["gantt"] = build_gantt(seed_gantt, today, 0)
+    seed_pairs.sort(key=lambda p: (int(p.get("weight") or 50), str((p.get("new") or {}).get("date") or "")), reverse=True)
     built_pairs = [build_pair(p, today) for p in seed_pairs]
-    need = 3 - (1 if stories["gantt"] else 0) - len(built_pairs)
+    have = (1 if stories["gantt"] else 0) + len(built_pairs)
+    # 언론사·단체 후보: 같은 이름이 같은 쟁점을 다룬 두 제목을 그대로 나란히(판단 없음)
+    if detect_stance_stories and have < MAX_STORY:
+        try:
+            # 언론사·단체의 입장 변화는 분기·연 단위로 드러나므로 더 긴 기간을 본다(수집된 날짜 파일만).
+            long_items = items + archive_items(load_archive(os.path.join(data_dir, "archive"), 400, today))
+            cands = detect_stance_stories(long_items, today, limit_press=8, limit_org=4, min_confidence="mid")
+            write_stance_queue(data_dir, today, cands)
+            for auto in [c for c in cands if c.get("confidence") == "high"][:3]:
+                built_pairs.append(build_pair(auto, today))
+        except Exception as ex:
+            print(f"[v4] 언론사·단체 후보 추출 실패: {ex}", file=sys.stderr)
+    # 인물 자동 후보(기존 규칙) — 편집 앵커가 적을 때만 보충한다.
+    need = 3 - have
     if need > 0:
         for auto in detect_flip_stories(items, today, limit=need):
             built_pairs.append(build_pair(auto, today))
+    built_pairs = built_pairs[:MAX_STORY]
+    # 홈에는 주체 유형별로 골고루(언론사 2 · 단체 1 · 인물 1) 싣고, 나머지는 아카이브로 넘긴다.
+    picked = []
+    for stype, n in HOME_QUOTA.items():
+        rows = [p for p in built_pairs if (p.get("subject_type") or "person") == stype and p not in picked]
+        picked += rows[:n]
+    home_pairs = [p for p in built_pairs if any(p is q for q in picked)]
+    rest_pairs = [p for p in built_pairs if not any(p is q for q in picked)]
+    built_pairs = home_pairs + rest_pairs
+    for i, p in enumerate(built_pairs):
+        p["home"] = i < len(home_pairs)
+    if stories["gantt"]:
+        stories["gantt"]["home"] = True
     stories["pairs"] = built_pairs
     storylines_out = ([stories["gantt"]] if stories["gantt"] else []) + built_pairs
+    shown_flip = (1 if stories["gantt"] else 0) + len([p for p in built_pairs if p.get("home")])
 
     issues = issue_level(today_doc, today)
     cases = build_cases(ed.get("cases", []), items, today, issues)
@@ -1016,8 +1089,12 @@ def main():
         "sources": sources,
         "foot": foot,
         "counts": {
-            "flip": len(storylines_out),
-            "pairs": len(storylines_out) - (1 if stories["gantt"] else 0),
+            "flip": shown_flip,
+            "flip_all": len(storylines_out),
+            "pairs": shown_flip - (1 if stories["gantt"] else 0),
+            "press": sum(1 for s in storylines_out if s.get("subject_type") == "press"),
+            "org": sum(1 for s in storylines_out if s.get("subject_type") == "org"),
+            "person": sum(1 for s in storylines_out if (s.get("subject_type") or "person") == "person"),
             "presses": len(frames["presses"]) if frames else 0,
             "tracked": len(cases),
             "money": money_count,
@@ -1032,6 +1109,8 @@ def main():
         out["warnings"].append("시세 데이터 없음")
     if need > 0 and len(built_pairs) < need:
         out["warnings"].append("말 바꾸기 자동 후보 부족(편집 앵커 만료)")
+    issues_on = sorted({s.get("issue") for s in storylines_out if s.get("issue")})
+    out["issues"] = issues_on
 
     os.makedirs(data_dir, exist_ok=True)
     out_path = os.path.join(data_dir, "v4_home.json")
