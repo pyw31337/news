@@ -71,6 +71,15 @@
   var KIND_W = { '분야': 1.0, '키워드': 0.6, '인물': 0.65, '언론사': 0.2 };
   var pool = [];
 
+  /* 데일리 로테이션 — 한국 시간 날짜 시드. 같은 날은 같고, 자정이 지나면 새 추천 묶음. */
+  function dayKey() { return new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10); }
+  function hash32(str) {
+    var h = 2166136261;
+    for (var i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+    return h >>> 0;
+  }
+  function dailyNoise(id) { return (hash32(dayKey() + '|news|' + id) % 1000) / 1000; }
+
   function facetsOf(it) {
     var f = [];
     if (it.cat) f.push('분야:' + it.cat);
@@ -164,7 +173,7 @@
     if (sum) sum.innerHTML = likes.length ? '<b>' + likes.length + '</b>개 관심 이슈' : (signed ? '관심 0개' : '로그인 전');
 
     if (!likes.length) {
-      var newest = pool.slice().sort(function (a, b) { return String(b.date || '').localeCompare(String(a.date || '')) || (a.rank || 99) - (b.rank || 99); }).slice(0, 8);
+      var newest = pool.slice().sort(function (a, b) { return String(b.date || '').localeCompare(String(a.date || '')) || (dailyNoise(a.id) - dailyNoise(b.id)); }).slice(0, 8);
       root.innerHTML = '<div class="nb-empty"><h2>관심 이슈로 취향을 만듭니다</h2>' +
         '<p>이슈 카드의 <b>♥</b>를 누르면 분야·키워드·인물이 겹쳐지고, 그 위에 이유가 붙은 맞춤 이슈가 나옵니다. 아래 최신 이슈의 ♥로 바로 시작해도 됩니다.</p>' +
         (A && !signed ? '<button type="button" class="nb-cta" data-lauth="login">로그인하고 이어서 보기</button>' : '') + '</div>' +
@@ -180,7 +189,7 @@
       var recency = 0;
       var days = (Date.now() - Date.parse(p.date || '')) / 86400000;
       if (isFinite(days)) recency = Math.max(0, 1 - days / 21) * 0.08;
-      return { it: p, s: r.s + recency, reasons: r.reasons };
+      return { it: p, s: r.s + recency + dailyNoise(p.id) * 0.32, reasons: r.reasons };
     }).filter(function (x) { return x.s > 0.1; }).sort(function (a, b) { return b.s - a.s; });
     var recs = diversify(scored, function (x) { return x.it.cat || ''; }, 4, 12);
 
@@ -188,7 +197,7 @@
       '<section class="nb-sec"><div class="nb-sech"><h2>취향 요소</h2><span>' + t.total + '개 관심 · ' + t.weights.length + '개 축</span></div>' + bars(t) +
       '<div class="nb-chips"><span class="nb-chips-k">관심 키워드</span>' + (chips(t, '키워드') || '<span class="nb-quiet">아직 없습니다</span>') + '</div>' +
       '<div class="nb-chips"><span class="nb-chips-k">관심 인물</span>' + (chips(t, '인물') || '<span class="nb-quiet">아직 없습니다</span>') + '</div></section>' +
-      '<section class="nb-sec"><div class="nb-sech"><h2>이런 이슈는 어떠세요</h2><span>분야·키워드·인물을 겹쳐 골랐습니다</span></div>' +
+      '<section class="nb-sec"><div class="nb-sech"><h2>오늘의 맞춤 이슈</h2><span>' + dayKey().replace(/-/g, '.') + ' · 매일 0시 새로 골라집니다</span></div>' +
       (recs.length ? '<div class="nb-grid">' + recs.map(function (x) { return card(x.it, x); }).join('') + '</div>' : '<p class="nb-quiet">추천할 이슈가 아직 없습니다. 관심 이슈를 더 담아 보세요.</p>') +
       '</section>' +
       '<p class="nb-fine">♥ 좋아요는 렛츠 통합 계정에 저장됩니다. 뉴스보드는 기사 원문을 그대로 연결하고 판단을 대신하지 않습니다.</p>';
