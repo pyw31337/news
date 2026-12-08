@@ -216,3 +216,36 @@ for v, t in (('my', '내 서재'), ('my/home', '내 홈 꾸미기'), ('menu', '�
     n += page(v, t, '')
 open(os.path.join(SITE, '404.html'), 'w', encoding='utf-8').write(T)
 print('static pages', n)
+
+# ── 공통 검색 색인: 머리말 [검색](lets-auth.js)이 읽는 search-index.json ──
+def _build_search_index(site):
+    from urllib.parse import quote
+    try:
+        d = json.load(open(os.path.join(site, 'data', 'today.json'), encoding='utf-8'))
+    except Exception as ex:
+        print('  [search] today.json 없음:', ex); return
+    date = d.get('date', '')
+    items = []
+    for iss in d.get('issues', []):
+        items.append({'t': iss.get('title'), 'u': '?issue=' + quote(str(iss.get('id'))),
+                      'd': ' · '.join(x for x in ['오늘의 이슈', iss.get('press'), date] if x), 'k': '이슈'})
+    for name, rows in (d.get('sections') or {}).items():
+        for r in rows or []:
+            if r.get('title'):
+                items.append({'t': r['title'], 'u': r.get('url') or './',
+                              'd': ' · '.join(x for x in [name, '뉴스', date] if x), 'k': name})
+    for r in d.get('more') or []:
+        if r.get('title'):
+            items.append({'t': r['title'], 'u': r.get('url') or './', 'd': '더 읽을 기사 · ' + date})
+    for e in d.get('entities') or []:
+        items.append({'t': e.get('name'), 'u': 'v2/persons/?q=' + quote(e.get('name') or ''),
+                      'd': '오늘 뉴스 인물·기관', 'k': e.get('type', '')})
+    for r in d.get('reporters') or []:
+        items.append({'t': r.get('name'), 'u': r.get('profile') or './',
+                      'd': ' · '.join(x for x in [r.get('press'), '기자'] if x), 'k': r.get('press', '')})
+    doc = {'app': 'news', 'label': '이슈·기사', 'updated': date, 'count': len(items), 'items': items}
+    open(os.path.join(site, 'search-index.json'), 'w', encoding='utf-8').write(
+        json.dumps(doc, ensure_ascii=False, separators=(',', ':')))
+    print('  search-index', len(items))
+
+_build_search_index(SITE)
