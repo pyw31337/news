@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-07T19:40+09:00",
+  "updated": "2026-12-08T09:09+09:00",
   "purpose": "개인 학습·검토용 법률정보 아카이브",
   "categories": {
     "court_precedent": {
@@ -37,7 +37,7 @@
     },
     "news_cases": {
       "label": "판결 보도 구조화",
-      "current": 3695,
+      "current": 3727,
       "official_catalog": null,
       "status": "supplemental",
       "coverage_pct": null,
@@ -45,7 +45,7 @@
     },
     "judges_from_news": {
       "label": "판사·재판관 색인",
-      "current": 358,
+      "current": 359,
       "official_catalog": null,
       "status": "supplemental",
       "coverage_pct": null,
@@ -55,8 +55,8 @@
   "official_source": {
     "owner": "pyw31337/law",
     "branch": "legal",
-    "revision": "91edbe027b839ac3353c051a9176c5f0bf3d04cd",
-    "updated": "2026-12-07T11:54:00+09:00",
+    "revision": "74d055c43a01b1cc11031acbc5d490b194420a66",
+    "updated": "2026-12-07T23:17:00+09:00",
     "counts": {
       "prec": 15553,
       "detc": 34923,
@@ -104,7 +104,7 @@
   ],
   "local_counts": {
     "lawgo_files": 62788,
-    "news_case_files": 3695,
+    "news_case_files": 3727,
     "press_items": 68
   },
   "quality_rules": [
