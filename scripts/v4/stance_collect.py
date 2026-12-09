@@ -380,7 +380,7 @@ def load_pool(path):
     return p
 
 
-def pool_add(pool, items, body_sleep=0.8, want_body=True, cap_per_group=2, body_limit=5):
+def pool_add(pool, items, body_sleep=0.8, want_body=True, cap_per_group=2, body_limit=5, lookup_title=False):
     """새 항목만 풀에 넣는다. 같은 (언론사·쟁점·연도)에 본문을 몇 건까지만 받아 속도를 지킨다."""
     have = {it["id"] for it in pool["items"]}
     by_url = {it.get("url") for it in pool["items"] if it.get("url")}
@@ -404,11 +404,16 @@ def pool_add(pool, items, body_sleep=0.8, want_body=True, cap_per_group=2, body_
             "id": it["id"], "issue": it["issue"], "subject_type": subject_type,
             "subject": subject, "press": it["press"] or it.get("org", ""),
             "date": it["date"], "title": it["title"], "url": it.get("url") or it.get("naver_url") or "",
-            "naver_url": it.get("naver_url") or "", "snippet": it.get("snippet") or "",
+            "naver_url": it.get("naver_url") or "", "snippet": "",
             "body": "", "bureau": "", "stamp": "",
         }
         g = (subject_type, subject, it["issue"], it["date"][:4])
         if want_body and fetched < body_limit and groups.get(g, 0) < cap_per_group:
+            if lookup_title and not it.get("naver_url"):
+                nu = naver_lookup(it.get("title") or "", it.get("press") or "")
+                if nu:
+                    it["naver_url"] = nu
+                    time.sleep(0.4)
             body, bureau, stamp = fetch_body(it, budget_sleep=body_sleep)
             fetched += 1
             if body:
@@ -459,7 +464,7 @@ def plan_pair_bodies(pool, today=None, max_pairs=220):
     return picks
 
 
-def fetch_bodies(pool, picks, deadline, body_sleep=0.5, log=print, save=None, limit=0):
+def fetch_bodies(pool, picks, deadline, body_sleep=0.5, log=print, save=None, limit=0, lookup_title=False):
     """고른 기사들의 본문만 받아 풀에 채운다."""
     n = 0
     for it in picks:
@@ -468,6 +473,11 @@ def fetch_bodies(pool, picks, deadline, body_sleep=0.5, log=print, save=None, li
             break
         if it.get("body"):
             continue
+        if lookup_title and not it.get("naver_url"):
+            nu = naver_lookup(it.get("title") or "", it.get("press") or "")
+            if nu:
+                it["naver_url"] = nu
+                time.sleep(0.4)
         body, bureau, stamp = fetch_body(it, budget_sleep=body_sleep)
         it["body"], it["bureau"], it["stamp"] = body, bureau, stamp
         n += 1
@@ -514,6 +524,24 @@ def gnews_search(query, ds, de, issue_id, org=None, today=None):
                     "press": press or "", "date": day, "title": title, "url": link,
                     "naver_url": "", "snippet": "", "org": org or ""})
     return out
+
+
+def naver_lookup(title, press):
+    """제목으로 네이버 뉴스 기사 주소를 찾는다(구글 뉴스에서 온 기사의 본문을 읽기 위해)."""
+    if not title:
+        return ""
+    try:
+        raw = http_get(naver_search_url('"%s"' % title[:60], (date.today() - timedelta(days=365 * 6)).isoformat(),
+                                        date.today().isoformat()), timeout=15, tries=1)
+    except Exception:
+        return ""
+    for m in re.finditer(r"https://n\.news\.naver\.com/(?:mnews/)?article/(\d+)/(\d+)", raw):
+        u = m.group(0)
+        # 같은 제목의 기사가 맞는지 한 번 더 확인한다
+        seg = raw[max(0, m.start() - 2500):m.start() + 300]
+        if norm(title)[:24] in norm(strip_tags(seg)):
+            return u
+    return ""
 
 
 def resolve_gnews(link):
@@ -727,6 +755,7 @@ def main():
     ap.add_argument("--daily", action="store_true")
     ap.add_argument("--bodies", action="store_true", help="본문만 따로 받는 단계")
     ap.add_argument("--pair-bodies", action="store_true", help="제목 단계 후보 짝의 본문만 받는다")
+    ap.add_argument("--no-lookup", action="store_true", help="본문 수집 때 네이버 제목검색을 쓰지 않는다")
     ap.add_argument("--resolve-links", action="store_true", help="구글 뉴스 중계 링크를 언론사 원문 주소로 바꾼다")
     ap.add_argument("--groups", type=int, default=140, help="--bodies에서 볼 (주체·쟁점) 그룹 수")
     ap.add_argument("--fetch-limit", type=int, default=0, help="--bodies에서 이번에 받을 최대 건수(0=무제한)")
@@ -792,7 +821,7 @@ def main():
             picks = [p for k, p in enumerate(picks) if k % n == i]
         print(f"[pool] 본문 대기 {len(picks)}건")
         n = fetch_bodies(pool, picks, deadline, body_sleep=a.sleep, limit=a.fetch_limit,
-                         save=lambda p: write_json(a.out, p))
+                         lookup_title=not a.no_lookup, save=lambda p: write_json(a.out, p))
         pool["updated"] = now_iso()
         write_json(a.out, pool)
         print(f"[pool] 본문 {n}건 받음")
