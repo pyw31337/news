@@ -1,0 +1,344 @@
+{
+  "schema": "newsboard.editorial-queue.v2",
+  "date": "2026-12-10",
+  "generated_at": "2026-12-10T03:54:55+09:00",
+  "handoff": {
+    "state": "brief_ready",
+    "owner": "unassigned",
+    "daily_minimum": "Select one highest-priority reviewed candidate for a bespoke visual asset. Other candidates may use the safe fallback.",
+    "daily_caps": {
+      "comics": 3,
+      "card_news": 3
+    },
+    "providers": [
+      "Claude",
+      "Gemini",
+      "Grok",
+      "local Apple model",
+      "human editor"
+    ],
+    "next_action": "Select one item, check every story beat against linked sources, create or reuse an asset that satisfies visual_contract, then register it in assets/editorial-art.json.",
+    "resume_commands": [
+      "python scripts/editorial_queue.py --validate",
+      "FUN_DATA=data FUN_AI_SEC=0 python scripts/fun.py",
+      "npm run validate"
+    ],
+    "completion_definition": "A comic/card item has four evidence-backed beats, a registered visual asset or safe fallback, and passes the no-filler validator."
+  },
+  "candidates": [
+    {
+      "issue_id": "i78cd876e",
+      "title": "[속보] 철도 노사, 잠정 합의...파업 유보·열차 정상 운행",
+      "category": "경제",
+      "rank": 9,
+      "priority_score": 37,
+      "production_types": [
+        "comic",
+        "card_news"
+      ],
+      "status": "needs_fact_review",
+      "facts": [
+        "철도 노사, 막판 교섭에서 잠정 합의…총파업 유보 KTX·일반열차·수도권 광역전철 전 노선 정상 운행 ▷ 자세한 뉴스 곧 이어집니다.",
+        "[속보] 철도노조·코레일 협상 타결…10일 총파업 철회",
+        "[속보] 철도 노사, 잠정 합의...파업 유보·열차 정상 운행",
+        "철도 노사, 인력충원 등 쟁점 합의‥총파업 유보·열차 정상운행",
+        "총파업 약 9시간 전 철도노조와 한국철도공사(코레일)가 2026년도 임금·단체협약에 잠정 합의함에 따라 10일 모든 열차는 정상 운행된다."
+      ],
+      "sources": [
+        {
+          "press": "뉴스1",
+          "title": "[속보] 철도노조·코레일 협상 타결…10일 총파업 철회",
+          "url": "https://n.news.naver.com/article/421/0009336397"
+        },
+        {
+          "press": "YTN",
+          "title": "[속보] 철도 노사, 잠정 합의...파업 유보·열차 정상 운행",
+          "url": "https://n.news.naver.com/article/052/0002444626"
+        },
+        {
+          "press": "MBC",
+          "title": "철도 노사, 인력충원 등 쟁점 합의‥총파업 유보·열차 정상운행",
+          "url": "https://n.news.naver.com/article/214/0001541106"
+        },
+        {
+          "press": "livebiz.today",
+          "title": "철도 노사, 총파업 9시간 앞두고 쟁점 합의...안전인력 충원·승진제도...",
+          "url": "https://www.livebiz.today/news/articleView.html?idxno=207444"
+        }
+      ],
+      "story_beats": [
+        {
+          "panel": 1,
+          "purpose": "무슨 일이 있었나",
+          "evidence": "철도 노사, 막판 교섭에서 잠정 합의…총파업 유보 KTX·일반열차·수도권 광역전철 전 노선 정상 운행 ▷ 자세한 뉴스 곧 이어집니다."
+        },
+        {
+          "panel": 2,
+          "purpose": "왜 이 일이 생겼나",
+          "evidence": "[속보] 철도노조·코레일 협상 타결…10일 총파업 철회"
+        },
+        {
+          "panel": 3,
+          "purpose": "핵심 수치·근거",
+          "evidence": "총파업 약 9시간 전 철도노조와 한국철도공사(코레일)가 2026년도 임금·단체협약에 잠정 합의함에 따라 10일 모든 열차는 정상 운행된다."
+        },
+        {
+          "panel": 4,
+          "purpose": "다음에 검증할 지표·조건",
+          "evidence": "다음 발표에서 원인이 된 조건과 핵심 수치의 변화를 확인"
+        }
+      ],
+      "visual_brief": {
+        "scene": "industry",
+        "direction": "공장 동선·안전 표지·가동 보드를 이용, 캐릭터 행동을 컷마다 바꿀 것",
+        "comic": "세로 4컷: 상단 가로 와이드 1컷 → 가운데 좌·우 분할 2컷 → 하단 가로 와이드 1컷. 같은 보리·누리 캐릭터의 의상·비율을 유지하되, 네 컷의 카메라·행동·실제 사물은 모두 달리한다. 이미지 안에는 읽을 한글, 말풍선, 회사 로고, 실존 인물 얼굴을 넣지 않는다. 말풍선과 대사는 웹 오버레이로 제공한다.",
+        "card_news": "표지 1장 + 사건·원인·근거·다음 신호를 독립 카드로. 각 카드에는 해당 사실을 설명하는 고유한 도표·물체·공간을 쓰며, 근거 없는 장식 문구와 같은 배경 재사용을 금지한다."
+      },
+      "visual_contract": {
+        "layout": "comic: 1-wide / 2-split / 1-wide, card: one visual idea per card",
+        "continuity": "Bori is warm orange; Nuri is navy. Keep silhouette and costume consistent across the four panels.",
+        "composition": "Leave clean upper-side negative space for two HTML speech bubbles. Do not place essential evidence behind bubble zones.",
+        "evidence": "Every panel must visibly support its assigned story beat; panel 2 is the cause, panel 3 is the named number or evidence, panel 4 is a concrete next signal.",
+        "forbid": [
+          "read-the-original CTA",
+          "generic city sunset",
+          "generic classroom chalkboard",
+          "copied panel composition",
+          "invented chart number",
+          "real-person likeness"
+        ],
+        "acceptance": [
+          "four distinct panel scenes",
+          "no rasterized text or speech bubbles",
+          "source beats checked",
+          "asset registered in assets/editorial-art.json"
+        ]
+      },
+      "asset": {
+        "existing": "",
+        "action": "generate_after_human_fact_check"
+      },
+      "quality_gate": {
+        "cause_grounded": true,
+        "numeric_or_specific_evidence": true,
+        "sources": 4,
+        "continuity_quality": 0.84,
+        "continuity_gaps": [
+          "발단·의혹",
+          "입장·공방",
+          "수사·대응"
+        ],
+        "no_generic_closing": true
+      }
+    },
+    {
+      "issue_id": "ic8e4c71b",
+      "title": "日 히로시마 치과서 총격으로 2명 사망…용의자는 85세 한국인 남성",
+      "category": "세계",
+      "rank": 2,
+      "priority_score": 37,
+      "production_types": [
+        "comic",
+        "card_news"
+      ],
+      "status": "ready_for_editorial_review",
+      "facts": [
+        "일본 히로시마시의 한 치과의원에서 9일 오전 9시 15분께 총격 사건이 발생해 치과의사와 85세 한국인 용의자가 현장에서 숨졌다.",
+        "\"용의자 85세 한국 남성\"...日 치과 총격 사건, 2명 사망",
+        "일본 히로시마시의 한 치과 의원에서 총격 사고가 일어나 용의자로 추정되는 한국 남성을 포함해 2명이 현장에서 숨졌습니다.",
+        "교도통신과 NHK에 따르면 오늘 오전 9시 15분쯤 히로시마시 아사미나미구의 한 치과 의원에서...",
+        "9일 일본 히로시마시 한 치과에서 총격 사건이 발생해 60대 일본인 치과 원장, 80대 한국인 용의자 등 남성 2명이 현장에서 사망했다."
+      ],
+      "sources": [
+        {
+          "press": "머니투데이",
+          "title": "\"용의자 85세 한국 남성\"...日 치과 총격 사건, 2명 사망",
+          "url": "https://n.news.naver.com/article/008/0005453213"
+        },
+        {
+          "press": "ytn.co.kr",
+          "title": "일본 치과서 총격에 2명 사망...\"용의자는 85살 한국 남성\"",
+          "url": "https://n.news.naver.com/mnews/article/052/0002444639?sid=104"
+        },
+        {
+          "press": "chosun.com",
+          "title": "日 치과서 총격, 2명 사망... “용의자는 85세 한국인 남성”",
+          "url": "https://n.news.naver.com/mnews/article/023/0004014418?sid=104"
+        },
+        {
+          "press": "뉴스1",
+          "title": "日히로시마 치과서 2명 총격 사망…용의자는 85세 한국인 남성",
+          "url": "https://n.news.naver.com/article/421/0009336350"
+        }
+      ],
+      "story_beats": [
+        {
+          "panel": 1,
+          "purpose": "무슨 일이 있었나",
+          "evidence": "일본 히로시마시의 한 치과의원에서 9일 오전 9시 15분께 총격 사건이 발생해 치과의사와 85세 한국인 용의자가 현장에서 숨졌다."
+        },
+        {
+          "panel": 2,
+          "purpose": "왜 이 일이 생겼나",
+          "evidence": "[현장영상] '탕' 총기 규제 엄격한 일본에서…\"2명 사망\" 치과 총격 '미스터리'"
+        },
+        {
+          "panel": 3,
+          "purpose": "핵심 수치·근거",
+          "evidence": "\"용의자 85세 한국 남성\"...日 치과 총격 사건, 2명 사망"
+        },
+        {
+          "panel": 4,
+          "purpose": "다음에 검증할 지표·조건",
+          "evidence": "다음 발표에서 원인이 된 조건과 핵심 수치의 변화를 확인"
+        }
+      ],
+      "visual_brief": {
+        "scene": "reportage",
+        "direction": "사건을 설명하는 실제 사물·공간을 쓰고 도시 배경·노을 반복을 피할 것",
+        "comic": "세로 4컷: 상단 가로 와이드 1컷 → 가운데 좌·우 분할 2컷 → 하단 가로 와이드 1컷. 같은 보리·누리 캐릭터의 의상·비율을 유지하되, 네 컷의 카메라·행동·실제 사물은 모두 달리한다. 이미지 안에는 읽을 한글, 말풍선, 회사 로고, 실존 인물 얼굴을 넣지 않는다. 말풍선과 대사는 웹 오버레이로 제공한다.",
+        "card_news": "표지 1장 + 사건·원인·근거·다음 신호를 독립 카드로. 각 카드에는 해당 사실을 설명하는 고유한 도표·물체·공간을 쓰며, 근거 없는 장식 문구와 같은 배경 재사용을 금지한다."
+      },
+      "visual_contract": {
+        "layout": "comic: 1-wide / 2-split / 1-wide, card: one visual idea per card",
+        "continuity": "Bori is warm orange; Nuri is navy. Keep silhouette and costume consistent across the four panels.",
+        "composition": "Leave clean upper-side negative space for two HTML speech bubbles. Do not place essential evidence behind bubble zones.",
+        "evidence": "Every panel must visibly support its assigned story beat; panel 2 is the cause, panel 3 is the named number or evidence, panel 4 is a concrete next signal.",
+        "forbid": [
+          "read-the-original CTA",
+          "generic city sunset",
+          "generic classroom chalkboard",
+          "copied panel composition",
+          "invented chart number",
+          "real-person likeness"
+        ],
+        "acceptance": [
+          "four distinct panel scenes",
+          "no rasterized text or speech bubbles",
+          "source beats checked",
+          "asset registered in assets/editorial-art.json"
+        ]
+      },
+      "asset": {
+        "existing": "",
+        "action": "generate_after_human_fact_check"
+      },
+      "quality_gate": {
+        "cause_grounded": true,
+        "numeric_or_specific_evidence": true,
+        "sources": 4,
+        "continuity_quality": 0.92,
+        "continuity_gaps": [
+          "입장·공방",
+          "파장·후속"
+        ],
+        "no_generic_closing": true
+      }
+    },
+    {
+      "issue_id": "i8865c00c",
+      "title": "네타냐후 실각 초읽기…이스라엘, 내일 아이젠코트 내각 표결(종합)",
+      "category": "세계",
+      "rank": 4,
+      "priority_score": 37,
+      "production_types": [
+        "comic",
+        "card_news"
+      ],
+      "status": "needs_fact_review",
+      "facts": [
+        "이스라엘 야권 수장 가디 아이젠코트 대표가 이끄는 야샤르당이 정권 교체에 필요한 의석 수를 확보했다고 현지 언론들이 9일(현지시간) 보도했다.",
+        "오랫동안 베냐민 네타냐후 총리의 우군이었던 UTJ가 합류함에 따라, 아이젠코트는 10일 오후에 열리는 크네세트 즉, 이스라엘 의회 내각 신임 투표에서 승리할 가능성을 크게 높였습니다.",
+        "전체 120석 규모의 크네세트에서...",
+        "[사진=UTJ, 연합] 이스라엘 차기 총리 후보인 가디 아이젠코트 야샤르당 대표가 내각 신임투표를 하루 앞두고 초정통파 유대교 정당과 연립정부 구성에 합의했다.",
+        "베냐민 네타냐후 총리의 오랜 우군이 새 연정에..."
+      ],
+      "sources": [
+        {
+          "press": "kbs.co.kr",
+          "title": "네타냐후 축출 ‘청신호’…이스라엘 차기 총리 후보, 연정 합의",
+          "url": "https://n.news.naver.com/mnews/article/056/0012310310?sid=104"
+        },
+        {
+          "press": "joongangenews.com",
+          "title": "\"네타냐후 오랜 우군 돌아섰다\"...아이젠코트, 초정통파 정당과 연정 합...",
+          "url": "https://www.joongangenews.com/news/articleView.html?idxno=570060"
+        },
+        {
+          "press": "mt.co.kr",
+          "title": "이스라엘 15년 권력 붕괴 초읽기…핵심 우군까지 야권연정 합류",
+          "url": "https://n.news.naver.com/mnews/article/008/0005453223?sid=104"
+        },
+        {
+          "press": "fnnews.com",
+          "title": "이스라엘 아이젠코트, 초정통파와 막판 연정 합의…10일 새 정부 출범·...",
+          "url": "https://n.news.naver.com/mnews/article/014/0005616937?sid=104"
+        }
+      ],
+      "story_beats": [
+        {
+          "panel": 1,
+          "purpose": "무슨 일이 있었나",
+          "evidence": "이스라엘 야권 수장 가디 아이젠코트 대표가 이끄는 야샤르당이 정권 교체에 필요한 의석 수를 확보했다고 현지 언론들이 9일(현지시간) 보도했다."
+        },
+        {
+          "panel": 2,
+          "purpose": "왜 이 일이 생겼나",
+          "evidence": "사법 개혁안 폐지는 아이젠코트 진영의 핵심 선거 공약이자 최우선 입법 과제 중 하나였다."
+        },
+        {
+          "panel": 3,
+          "purpose": "핵심 수치·근거",
+          "evidence": "오랫동안 베냐민 네타냐후 총리의 우군이었던 UTJ가 합류함에 따라, 아이젠코트는 10일 오후에 열리는 크네세트 즉, 이스라엘 의회 내각 신임 투표에서 승리할 가능성을 크게 높였습니다."
+        },
+        {
+          "panel": 4,
+          "purpose": "다음에 검증할 지표·조건",
+          "evidence": "다음 발표에서 원인이 된 조건과 핵심 수치의 변화를 확인"
+        }
+      ],
+      "visual_brief": {
+        "scene": "reportage",
+        "direction": "사건을 설명하는 실제 사물·공간을 쓰고 도시 배경·노을 반복을 피할 것",
+        "comic": "세로 4컷: 상단 가로 와이드 1컷 → 가운데 좌·우 분할 2컷 → 하단 가로 와이드 1컷. 같은 보리·누리 캐릭터의 의상·비율을 유지하되, 네 컷의 카메라·행동·실제 사물은 모두 달리한다. 이미지 안에는 읽을 한글, 말풍선, 회사 로고, 실존 인물 얼굴을 넣지 않는다. 말풍선과 대사는 웹 오버레이로 제공한다.",
+        "card_news": "표지 1장 + 사건·원인·근거·다음 신호를 독립 카드로. 각 카드에는 해당 사실을 설명하는 고유한 도표·물체·공간을 쓰며, 근거 없는 장식 문구와 같은 배경 재사용을 금지한다."
+      },
+      "visual_contract": {
+        "layout": "comic: 1-wide / 2-split / 1-wide, card: one visual idea per card",
+        "continuity": "Bori is warm orange; Nuri is navy. Keep silhouette and costume consistent across the four panels.",
+        "composition": "Leave clean upper-side negative space for two HTML speech bubbles. Do not place essential evidence behind bubble zones.",
+        "evidence": "Every panel must visibly support its assigned story beat; panel 2 is the cause, panel 3 is the named number or evidence, panel 4 is a concrete next signal.",
+        "forbid": [
+          "read-the-original CTA",
+          "generic city sunset",
+          "generic classroom chalkboard",
+          "copied panel composition",
+          "invented chart number",
+          "real-person likeness"
+        ],
+        "acceptance": [
+          "four distinct panel scenes",
+          "no rasterized text or speech bubbles",
+          "source beats checked",
+          "asset registered in assets/editorial-art.json"
+        ]
+      },
+      "asset": {
+        "existing": "",
+        "action": "generate_after_human_fact_check"
+      },
+      "quality_gate": {
+        "cause_grounded": true,
+        "numeric_or_specific_evidence": true,
+        "sources": 4,
+        "continuity_quality": 0.76,
+        "continuity_gaps": [
+          "발단·의혹",
+          "입장·공방",
+          "수사·대응"
+        ],
+        "no_generic_closing": true
+      }
+    }
+  ]
+}
