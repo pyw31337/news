@@ -1,7 +1,7 @@
 {
-  "run_id": "48377010875",
-  "observed_at": "2026-12-09T18:55:31+00:00",
-  "observed_at_kst": "2026-12-10T03:55:31+09:00",
+  "run_id": "48383034452",
+  "observed_at": "2026-12-09T19:25:25+00:00",
+  "observed_at_kst": "2026-12-10T04:25:25+09:00",
   "source": "github_actions",
   "workflow": "collect-news",
   "commit": "5fddad532cdcd7ad2ab1355cf88cbf3bd8518b03",
@@ -9,16 +9,16 @@
   "stages": {
     "collect": {
       "status": "degraded",
-      "ok": 287,
-      "fail": 5,
-      "errors": 5,
+      "ok": 300,
+      "fail": 3,
+      "errors": 3,
       "artifact": true
     },
     "analyze": {
       "status": "degraded",
-      "ok": 496,
-      "fail": 13,
-      "errors": 13,
+      "ok": 513,
+      "fail": 6,
+      "errors": 6,
       "artifact": true
     },
     "quality": {
@@ -26,216 +26,165 @@
       "quality_issue_count": 10,
       "event_quality_present": true,
       "detail": {
-        "low_score": 7,
+        "low_score": 9,
         "low_photo": 8,
         "low_source": 5,
         "missing_event_stages": 10
       }
     },
     "publish": {
-      "status": "success",
-      "published_at": "2026-12-09T18:55:55+00:00",
-      "data_commit": "ba5d4d9b65731db72c59e0f9e6e4351b87ba8d2c",
-      "note": "data 브랜치 커밋 이후 게시 확인"
+      "status": "pending",
+      "note": "기록 시점에는 data 브랜치 커밋 전"
     }
   },
   "counts": {
     "issues": 10,
-    "sources": 193,
+    "sources": 195,
     "entities": 36,
     "global_issues": 12,
     "quality_issues": 10
   },
   "artifacts": {
-    "today": "636ef42bf33e97f4fedfde9b40280b8866b5d99b5e3f755eb7bb5043762fa6f5",
-    "global": "571b919e709884a6b3c058dd4c19af8c44484391340a91b3b92a321db11dda11",
-    "quality": "f7b7682f8e5f8df4e6476185499b60940cffb535e981ddab2582bed8844e05f3",
-    "status": "c2542f9556ada0456bb625d7b5656a3faeb6ddb016b2246a0f2b1c82d2881e5e",
-    "event_quality": "4d37e7d7a63e3ff50ef926a0d3c27ce834730af1fa01daa734ba5b33ab0ef229"
+    "today": "e01097f88de97e705de2cab4b9995f9e73758e8565475773a901a626dc33b697",
+    "global": "b70a5b336f8d5985dca1991f7c2327b2d94a17e700973a8a867d980b35b0965d",
+    "quality": "8492ec0aa99564f6738b183f6df12f926bba3c548124749e4bfd41516f6aa6f0",
+    "status": "60b2a930ac16070c927dc1a907833fa61a2ba0bd16d8c7cf735e7d9f75409d08",
+    "event_quality": "1c8ace68f7f73be56c633e6eef55db78fd5c6190d2bd1092c01d113d7c7a92cd"
   },
   "diagnostics": {
     "collect": {
       "by_kind": {
-        "timeout": 5
+        "timeout": 3
       },
       "by_host": {
-        "rss.donga.com": 1,
-        "n.news.naver.com": 4
+        "n.news.naver.com": 3
       },
       "surface": {
-        "core": 1,
-        "auxiliary": 4
+        "core": 0,
+        "auxiliary": 3
       },
       "expected_missing": {
-        "ko.wikipedia.org": 10
+        "ko.wikipedia.org": 6
       },
       "examples": [
         {
-          "t": "03:43:57",
-          "host": "rss.donga.com",
-          "path": "/total.xml",
-          "err": "The read operation timed out"
-        },
-        {
-          "t": "03:44:27",
+          "t": "04:13:42",
           "host": "n.news.naver.com",
-          "path": "/article/082/0001411102",
+          "path": "/article/006/0000139185",
           "err": "reporter: The read operation timed out"
         },
         {
-          "t": "03:44:27",
+          "t": "04:14:04",
           "host": "n.news.naver.com",
-          "path": "/article/008/0005452795",
+          "path": "/article/417/0001167314",
           "err": "reporter: The read operation timed out"
         },
         {
-          "t": "03:45:05",
+          "t": "04:14:11",
           "host": "n.news.naver.com",
-          "path": "/article/449/0000370188",
-          "err": "reporter: The read operation timed out"
-        },
-        {
-          "t": "03:45:14",
-          "host": "n.news.naver.com",
-          "path": "/article/584/0000040528",
+          "path": "/article/015/0005363586",
           "err": "reporter: The read operation timed out"
         }
       ]
     },
     "analyze": {
       "by_kind": {
-        "timeout": 13
+        "timeout": 6
       },
       "by_host": {
-        "n.news.naver.com": 13
+        "n.news.naver.com": 6
       },
       "surface": {
-        "core": 13,
+        "core": 6,
         "auxiliary": 0
       },
       "expected_missing": {
-        "ko.wikipedia.org": 13
+        "ko.wikipedia.org": 19
       },
       "examples": [
         {
-          "t": "03:46:21",
+          "t": "04:15:46",
           "host": "n.news.naver.com",
-          "path": "/article/449/0000370188",
+          "path": "/article/003/0014373925",
           "err": "The read operation timed out"
         },
         {
-          "t": "03:46:21",
+          "t": "04:15:58",
           "host": "n.news.naver.com",
-          "path": "/article/053/0000063720",
+          "path": "/article/052/0002444626",
           "err": "The read operation timed out"
         },
         {
-          "t": "03:46:21",
+          "t": "04:16:21",
           "host": "n.news.naver.com",
-          "path": "/article/654/0000216032",
+          "path": "/article/659/0000049421",
           "err": "The read operation timed out"
         },
         {
-          "t": "03:46:54",
+          "t": "04:16:21",
           "host": "n.news.naver.com",
-          "path": "/article/654/0000216032",
+          "path": "/article/052/0002444602",
           "err": "The read operation timed out"
         },
         {
-          "t": "03:46:54",
+          "t": "04:16:21",
           "host": "n.news.naver.com",
-          "path": "/article/053/0000063720",
+          "path": "/article/024/0000110187",
           "err": "The read operation timed out"
         },
         {
-          "t": "03:46:54",
+          "t": "04:16:57",
           "host": "n.news.naver.com",
-          "path": "/article/449/0000370188",
-          "err": "The read operation timed out"
-        },
-        {
-          "t": "03:46:54",
-          "host": "n.news.naver.com",
-          "path": "/article/079/0004218724",
-          "err": "The read operation timed out"
-        },
-        {
-          "t": "03:47:05",
-          "host": "n.news.naver.com",
-          "path": "/article/584/0000040528",
+          "path": "/article/016/0002734472",
           "err": "The read operation timed out"
         }
       ]
     },
     "global": {
       "by_kind": {
-        "other": 9,
-        "rate_limit": 1
+        "other": 5
       },
       "by_host": {
-        "www.aljazeera.com": 1,
-        "www.forbes.com": 2,
-        "thehill.com": 1,
-        "www.nytimes.com": 1,
-        "news.sky.com": 1,
-        "www.streetinsider.com": 1,
-        "www.reuters.com": 1,
-        "www.wkyc.com": 1,
-        "steelersdepot.com": 1
+        "www.forbes.com": 1,
+        "www.squawka.com": 1,
+        "www.reuters.com": 2,
+        "www.nytimes.com": 1
       },
       "surface": {
-        "core": 10,
+        "core": 5,
         "auxiliary": 0
       },
       "expected_missing": {},
       "examples": [
         {
-          "t": "03:47:53",
-          "host": "thehill.com",
-          "path": "/homenews/media/6266694-dana-white-ufc-obama-apology/",
+          "t": "04:17:31",
+          "host": "www.forbes.com",
+          "path": "/sites/conormurray/2026/12/09/why-gold-could-rally-even-if-f",
           "err": "HTTP Error 403: Forbidden"
         },
         {
-          "t": "03:47:53",
-          "host": "www.nytimes.com",
-          "path": "/2026/12/05/us/politics/ratcliffe-cia-alice-huang-chinese-in",
+          "t": "04:17:31",
+          "host": "www.squawka.com",
+          "path": "/en/news/preston-vs-portsmouth-bet-builder-tips-tonight-09-1",
           "err": "HTTP Error 403: Forbidden"
         },
         {
-          "t": "03:47:53",
-          "host": "news.sky.com",
-          "path": "/story/cold-health-alerts-issued-as-temperatures-set-to-drop",
-          "err": "HTTP Error 403: Forbidden"
-        },
-        {
-          "t": "03:47:55",
-          "host": "www.streetinsider.com",
-          "path": "/PRNewswire/Canada+Announces+CAD+6+Million+to+Accelerate+Cou",
-          "err": "HTTP Error 403: Forbidden"
-        },
-        {
-          "t": "03:47:55",
+          "t": "04:17:35",
           "host": "www.reuters.com",
-          "path": "/legal/litigation/us-coal-fired-pollution-rebounds-record-lo",
+          "path": "/business/media-telecom/nbc-news-working-restore-an-isolated",
           "err": "HTTP Error 401: HTTP Forbidden"
         },
         {
-          "t": "03:47:55",
-          "host": "www.wkyc.com",
-          "path": "/video/news/crime/sheffield-village-mayor-i-think-theres-a-c",
+          "t": "04:17:35",
+          "host": "www.nytimes.com",
+          "path": "/athletic/7848440/2026/12/09/nfl-week-14-fantasy-football-ra",
           "err": "HTTP Error 403: Forbidden"
         },
         {
-          "t": "03:47:55",
-          "host": "www.forbes.com",
-          "path": "/sites/paultassi/2026/12/09/listen-to-the-gta-6-creepy-radio",
-          "err": "HTTP Error 403: Forbidden"
-        },
-        {
-          "t": "03:47:55",
-          "host": "steelersdepot.com",
-          "path": "/2026/12/cam-heyward-credits-phenomenal-offensive-coaching-f",
-          "err": "HTTP Error 403: Forbidden"
+          "t": "04:17:35",
+          "host": "www.reuters.com",
+          "path": "/legal/transactional/us-giants-eat-further-into-europes-inve",
+          "err": "HTTP Error 401: HTTP Forbidden"
         }
       ]
     },
@@ -275,8 +224,7 @@
     }
   },
   "status_snapshot": {
-    "updated": "2026-12-10T03:54:55.904878+09:00",
-    "error_count": 28
-  },
-  "publish_verified_at": "2026-12-09T18:55:55+00:00"
+    "updated": "2026-12-10T04:24:45.668393+09:00",
+    "error_count": 14
+  }
 }
