@@ -19,6 +19,43 @@
   var ESC = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
   function esc(v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) { return ESC[c]; }); }
 
+
+  /* ── LDS §18: 언론사 이름은 항상 [심볼 + 텍스트] ─────────────────────
+     assets/press/index.json(이름→파일)과 assets/press/*.webp(309곳)를 쓴다.
+     로고가 없으면 첫 글자 모노그램. 심볼 단독·텍스트 단독으로 두지 않는다. */
+  var PRESS = {}, PRESS_READY = null;
+  function pressIndex() {
+    if (PRESS_READY) return PRESS_READY;
+    PRESS_READY = fetch(BASE + 'assets/press/index.json?v=2')
+      .then(function (r) { return r.json(); })
+      .then(function (d) { PRESS = d || {}; return PRESS; })
+      .catch(function () { return {}; });
+    return PRESS_READY;
+  }
+  function pressFile(name) {
+    var n = String(name || '').trim();
+    if (!n) return null;
+    if (PRESS[n]) return PRESS[n];
+    if (PRESS[n.toLowerCase()]) return PRESS[n.toLowerCase()];
+    var clean = n.replace(/^(www\.|m\.)/, '').replace(/\s*(뉴스|신문|일보|닷컴|인터넷신문)$/, '').trim();
+    if (clean && PRESS[clean]) return PRESS[clean];
+    return null;
+  }
+  function pbrand(name, opts) {
+    var n = String(name || '').trim();
+    if (!n) return '';
+    var f = pressFile(n);
+    var cls = 'pbrand' + (opts && opts.cls ? ' ' + opts.cls : '');
+    var tone = opts && opts.tone ? opts.tone : '';
+    if (f) {
+      return '<span class="' + cls + '"><img src="' + BASE + 'assets/press/' + esc(f) + '" alt="" loading="lazy" width="14" height="14"'
+        + ' onerror="this.style.display=\'none\'"><span class="pbrand__n"' + (tone ? ' style="color:' + tone + '"' : '') + '>' + hl(n) + '</span></span>';
+    }
+    var ch = String(n).replace(/^[\s\[(\'"“‘]+/, '').charAt(0) || '?';
+    return '<span class="' + cls + '"><i class="pbrand__mono" aria-hidden="true" style="--h:' + (n.split('').reduce(function (a, c) { return a + c.charCodeAt(0); }, 0) % 360) + '">' + esc(ch) + '</i>'
+      + '<span class="pbrand__n"' + (tone ? ' style="color:' + tone + '"' : '') + '>' + hl(n) + '</span></span>';
+  }
+
   var TYPES = [
     { k: 'all', n: '전체' },
     { k: 'person', n: '인물' },
@@ -146,13 +183,14 @@
       ? '<blockquote class="c2-q">' + quoteText(s) + '</blockquote>'
       : '';
     var note = s.note ? '<p class="c2-n">' + hl(s.note) + '</p>' : '';
-    var src = [s.src, s.bureau].filter(Boolean).join(' · ');
+    var src = s.src ? pbrand(s.src) : '';
+    if (s.bureau) src += (src ? ' · ' : '') + esc(s.bureau);
     var link = (s.url && s.headline) ? '' :
       (s.url ? '<a href="' + esc(s.url) + '" target="_blank" rel="noopener">원문 ' + svg('external') + '</a>' : '');
     return '<div class="c2-s">' +
       '<p class="c2-h"><span class="c2-rel">' + esc(rel) + '</span><time datetime="' + esc(s.date) + '">' + esc(fmt(s.date)) + '</time></p>' +
       head + quote + note +
-      '<p class="c2-src">' + esc(src) + (link ? ' ' + link : '') + '</p></div>';
+      '<p class="c2-src">' + src + (link ? ' ' + link : '') + '</p></div>';
   }
 
   function flipHTML(r) {
@@ -187,12 +225,12 @@
     var marks = showMarks ? '<ol class="marks">' + stmts.map(function (s) {
       var tone = s.tone || 'ok';
       var src = s.url
-        ? '<a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.source_label || s.src || '원문') + ' ' + svg('external') + '</a>'
-        : esc(s.source_label || s.src || '');
+        ? '<a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + (s.src ? pbrand(s.src) : esc(s.source_label || '원문')) + ' ' + svg('external') + '</a>'
+        : (s.src ? pbrand(s.src) : esc(s.source_label || ''));
       return '<li class="mk ' + esc(tone) + '">' +
         '<p class="mk-d">' + esc(fmtCompact(s.date)) + '</p>' +
         '<span class="mk-rail" aria-hidden="true"><span class="mk-dot"></span></span>' +
-        '<div class="mk-body"><p class="mk-who">' + hl(s.who || s.src || '') +
+        '<div class="mk-body"><p class="mk-who">' + (s.who ? hl(s.who) : (s.src ? pbrand(s.src) : '')) +
           (s.step ? '<span class="step">' + hl(s.step) + '</span>' : '') + '</p>' +
           (s.headline ? '<p class="mk-h">' + hl(s.headline) + '</p>' : '') +
           '<p class="mk-q">' + quoteText(s) + '</p>' +
@@ -553,7 +591,7 @@
       if (i >= SOURCES.length) { fail(); return; }
       fetch(SOURCES[i++], { cache: 'no-cache' })
         .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-        .then(function (d) { init(d); })
+        .then(function (d) { return pressIndex().then(function () { init(d); }); })
         .catch(next);
     }
     next();
