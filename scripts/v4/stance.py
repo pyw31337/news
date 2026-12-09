@@ -146,17 +146,35 @@ def _slug(s):
 
 
 def _evals(title):
-    return set(EVAL.findall(title or ""))
+    return _hits(EVAL, title)
 
 
 def _polarity(title):
-    """제목의 평가 방향: 호의(+) / 비판(−) / 0."""
-    pos, neg = len(POS.findall(title or "")), len(NEG.findall(title or ""))
+    """제목의 평가 방향: 호의(+) / 비판(−) / 0.
+
+    '개선되지 못한', '회복이 지연된'처럼 부정된 평가어는 평가로 세지 않는다.
+    """
+    pos, neg = len(_hits(POS, title)), len(_hits(NEG, title))
     return (pos > neg) - (pos < neg)
 
 
 def _tokens(title):
     return {t for t in re.findall(r"[가-힣]{2,}", title or "") if t not in STOP}
+
+
+# 평가어 뒤에 오는 부정·유보 표현 — '개선되지 못한', '회복이 지연된'은 개선이 아니다.
+NEGATED = re.compile(r"\s?(?:지\s?않|되지|못하|못한|못해|않|아니|지연|둔화|부진|미미|불구|어렵)")
+
+
+def _hits(pattern, text):
+    """평가어 중 실제로 그 뜻으로 쓰인 것만 — 바로 뒤가 부정·유보면 빼다."""
+    text = text or ""
+    out = set()
+    for m in pattern.finditer(text):
+        if NEGATED.search(text[m.end():m.end() + 14]):
+            continue
+        out.add(m.group(0))
+    return out
 
 
 def _topic_tokens(title, issue, names=()):
@@ -245,7 +263,10 @@ def detect_stance_stories(items, today=None, limit_press=2, limit_org=1, min_gap
             continue
         p_old, p_new = _polarity(t_old), _polarity(t_new)
         polar_flip = p_old * p_new == -1
-        confidence = "high" if (shared or opposite_dir or (kind == "press" and polar_flip)) else "mid"
+        same_sub, _why = _subissue(t_old, t_new, issue, names)
+        # 하위 사안이 어긋난 짝은 화면(high)에 올리지 않고 검수용(mid)으로만 남긴다.
+        confidence = ("high" if same_sub and (shared or opposite_dir or (kind == "press" and polar_flip))
+                      else "mid")
         if min_confidence == "high" and confidence != "high":
             continue
 
@@ -326,7 +347,7 @@ def _stance_sentence(body, keys):
 
 
 def _words(text):
-    return set(EVAL.findall(text or "")) | set(DIRECTION.findall(text or ""))
+    return _hits(EVAL, text) | set(DIRECTION.findall(text or ""))
 
 
 def _flagged(sentence, words):
@@ -377,6 +398,144 @@ def _same_topic(x, y):
     return False
 
 
+# ── 하위 사안(같은 쟁점 안의 다른 사건) 걸러내기 ─────────────────────
+# 쟁점 이름만 같고 실제로는 다른 사안을 다룬 두 기사(예: 한겨레 근로시간 =
+# 헌재 판결 ↔ KDI 제언, 연합뉴스 물가 = 전국 최고가격제 ↔ 충북 지역 물가,
+# 중앙일보 최저임금 = 대통령 발언 ↔ 소상공인 영향)를 제목 단계에서 걸러낸다.
+# 규칙은 결정적이다 — 두 제목이 '쟁점 밖의 구체 명사(고유명사·수치·정책명)'를
+# 실제로 나눠 가져야 같은 하위 사안으로 보고, 아니면 같은 지표를 정면으로
+# 반대로 쓴 경우(동결↔인상)만 남긴다.
+PARTICLES = tuple(sorted("""
+은 는 이 가 을 를 의 에 게 로 서 도 와 과 만 부터 까지 에는 에서 으로 로는
+라는 이라는 라도 에도 에서는 이라며 라며 이라고 라고 데 대한 위해 통해 위한
+이란 그런 이런 듯 이나 나 며 지만 면서 어서 아서
+""".split(), key=len, reverse=True))
+VERB_END = re.compile(r"(?:한다|된다|이다|있다|없다|같다|많다|다|요|며|지만|면서|어서|아서)$")
+# 지역·범위가 한쪽에만 있으면 전국 지표와 지역 지표를 나란히 놓는 오매칭이 된다.
+# '경기'는 '경기 침체'와 겹치므로 도(道) 이름으로만 본다.
+SCOPE_REGION = re.compile(r"서울|부산|대구|인천|광주|대전|울산|세종|경기도|강원도|충북|충남|전북|전남|경북|경남|제주|수도권")
+# 이름이 드러나는 기관 — 서로 다른 기관이면 같은 쟁점이라도 다른 사건이다(헌재 ↔ KDI).
+INSTITUTION = re.compile(
+    r"헌법재판소|헌재|대법원|법원|국회|정부|기획재정부|재정경제부|금융위원회|금융위|금융감독원|금감원|"
+    r"공정거래위원회|공정위|한국은행|한은|금통위|통계청|고용노동부|보건복지부|국토교통부|"
+    r"산업통상자원부|교육부|국세청|검찰|경찰청")
+INSTITUTION_ALIAS = {"헌재": "헌법재판소", "한은": "한국은행", "금통위": "한국은행",
+                     "금융위": "금융위원회", "금감원": "금융감독원", "공정위": "공정거래위원회"}
+ORG_ALIAS = {"KDI": "한국개발연구원", "IMF": "국제통화기금", "OECD": "경제협력개발기구",
+             "경제협력개발기구(OECD)": "경제협력개발기구", "국제통화기금(IMF)": "국제통화기금"}
+# 여러 기사에 늘 붙는 이해관계자 말 — '같은 사안'의 근거로 세지 않는다.
+STAKEHOLDER = set("""
+소상공인 자영업자 직장가입자 가입자 가계 기업 업체 노동자 근로자 소비자 국민 서민 청년
+중산층 투자자 주주 세입자 임차인 집주인 대상자들 관계자 전문가들
+""".split())
+# '…' 뒤 부연까지 방향으로 읽지 않게, 다른 수치의 효과·전망 꼬리는 _dirs가 걸러낸다.
+NUM_NOISE = re.compile(r"\d+[년월일분기개월주]?$")
+TIME_WORD = set("만에 이달 지난달 올해 내년 최근 지난해 작년 오늘 내일 어제".split())
+# '0.6%p 하락 효과'처럼 다른 수치의 효과를 말하는 방향어는 그 지표의 움직임이 아니다.
+EFFECT_TAIL = re.compile(r"\s?(효과|탈피|반사|기대|전망)")
+
+
+def _dirs(text):
+    """방향어 중 그 지표 자체의 움직임을 말한 것만 — 뒤가 '효과·전망'이면 빼다."""
+    text = text or ""
+    out = set()
+    for m in DIRECTION.finditer(text):
+        if EFFECT_TAIL.match(text[m.end():m.end() + 4]):
+            continue
+        out.add(m.group(0))
+    return out
+
+
+def _stem(t):
+    """조사가 붙은 말을 같은 말로 — '경기가' → '경기', '부진에' → '부진'."""
+    for p in PARTICLES:
+        if len(t) - len(p) >= 2 and t.endswith(p):
+            return t[:-len(p)]
+    return t
+
+
+def _particle(word, kind):
+    """받침에 맞는 조사 — '경향신문이 / 한겨레가', '근로시간을 / 금리를'."""
+    ch = (word or "").strip()[-1:] or ""
+    if not ("가" <= ch <= "힣"):
+        return "가" if kind == "이가" else "를"
+    has_batchim = (ord(ch) - 0xAC00) % 28 != 0
+    if kind == "이가":
+        return "이" if has_batchim else "가"
+    return "을" if has_batchim else "를"
+
+
+def _anchors(text, issue, names=()):
+    """'하위 사안'을 특정하는 말 — 쟁점 이름·평가어·방향어·이해관계자·기간을 뺀 구체 명사."""
+    keys = list(issue.get("keys") or [])
+    out = set()
+    for raw in _distinctive(text, keys, names):
+        # 쟁점 이름이 붙은 변형(52시간제·건강보험료율·소비자물가)은 쟁점 그 자체다.
+        if any(len(k) >= 2 and k in raw for k in keys):
+            continue
+        if any(len(raw) >= 3 and raw in k for k in keys):
+            continue
+        t = _stem(raw)
+        if len(t) < 2 or VERB_END.search(t):
+            continue
+        if t in GENERIC or t in STOP or t in STAKEHOLDER or t in TIME_WORD:
+            continue
+        if EVAL.fullmatch(t) or DIRECTION.fullmatch(t):
+            continue
+        if NUM_NOISE.fullmatch(t):
+            continue
+        out.add(t)
+    return out
+
+
+def _actors(text):
+    """제목에 이름이 드러난 기관 — 표기 차이(한은/한국은행·KDI/한국개발연구원)는 합친다."""
+    text = text or ""
+    out = {INSTITUTION_ALIAS.get(m, m) for m in INSTITUTION.findall(text)}
+    for name in ORGS:
+        if name in text:
+            out.add(ORG_ALIAS.get(name, re.sub(r"\(.*?\)", "", name)))
+    return {a for a in out if a}
+
+
+def _subissue(t_old, t_new, issue, names=(), s_old="", s_new=""):
+    """두 기사가 같은 쟁점 안의 '같은 하위 사안'인가. (통과 여부, 근거)
+
+    통과
+      · anchor — 쟁점 밖의 구체 명사(고유명사·정책명·수치)를 실제로 나눠 가짐
+      · indicator — 같은 지표를 정면으로 반대로 씀(동결↔인상)
+      · indicator-polarity — 같은 지표를 한쪽은 호의·다른 쪽은 비판으로 씀
+    탈락
+      · actor — 서로 다른 기관을 주어로 씀(헌재 판결 ↔ KDI 제언)
+      · scope — 지역·범위가 한쪽에만 있음(전국 물가 ↔ 충북 물가)
+      · no-anchor — 쟁점 이름만 같고 구체 명사가 겹치지 않음(다른 하위 사안)
+    """
+    a_all, b_all = f"{t_old} {s_old}".strip(), f"{t_new} {s_new}".strip()
+    act_a, act_b = _actors(t_old), _actors(t_new)
+    if act_a and act_b and not (act_a & act_b):
+        return False, "actor"
+    A, B = _anchors(a_all, issue, names), _anchors(b_all, issue, names)
+    shared = set()
+    for x in A:
+        for y in B:
+            if _same_topic(x, y):
+                shared.add(min((x, y), key=len))
+    reg_a, reg_b = set(SCOPE_REGION.findall(t_old or "")), set(SCOPE_REGION.findall(t_new or ""))
+    if reg_a ^ reg_b and not any(len(x) >= 4 for x in shared):
+        return False, "scope"
+    if shared:
+        return True, "anchor"
+    keys = list(issue.get("keys") or [])
+    if (any(k in (t_old or "") for k in keys) and any(k in (t_new or "") for k in keys)
+            and _opposed(_dirs(t_old), _dirs(t_new))):
+        return True, "indicator"
+    # 같은 지표를 한쪽은 호의·다른 쪽은 비판으로 쓴 경우(집값 폭등 축하 ↔ 집값 폭락 절규)
+    if (any(k in (t_old or "") for k in keys) and any(k in (t_new or "") for k in keys)
+            and _polarity(t_old) * _polarity(t_new) == -1):
+        return True, "indicator-polarity"
+    return False, "no-anchor"
+
+
 def _pair_score(a, b, issue, today):
     """두 기사가 '같은 쟁점을 다르게 쓴' 정도를 점수로만 매긴다(판단은 화면이 하지 않는다)."""
     keys = issue["keys"]
@@ -422,20 +581,30 @@ def _pair_score(a, b, issue, today):
 
 def _pick_summary(w_old, s_old, p_old, w_new, s_new, p_new):
     """양쪽 본문에 실제로 등장한 말 중, 서로 겹치지 않는 대표어 한 쌍."""
+    def first(cands, text):
+        """제목·문장 앞쪽에 나온 말을 고른다(같은 길이면 긴 말) — 실행할 때마다 달라지지 않게."""
+        def key(w):
+            i = (text or "").find(w)
+            return (i if i >= 0 else 10 ** 6, -len(w), w)
+        return sorted(cands, key=key)[0]
+
     def take(words, dirs, text, prefer_neg):
         if not words:
-            return sorted(dirs, key=len, reverse=True)[0] if dirs else ""
+            return first(dirs, text) if dirs else ""
         neg = [w for w in words if NEG.search(w)]
         pos = [w for w in words if POS.search(w)]
         pick = (neg or pos) if prefer_neg else (pos or neg)
         if pick:
-            return sorted(pick, key=len, reverse=True)[0]
+            return first(pick, text)
         if dirs:
-            return sorted(dirs, key=len, reverse=True)[0]
-        return sorted(words, key=len, reverse=True)[0]
+            return first(dirs, text)
+        return first(words, text)
 
     d_old = set(DIRECTION.findall(s_old)) - set(DIRECTION.findall(s_new))
     d_new = set(DIRECTION.findall(s_new)) - set(DIRECTION.findall(s_old))
+    # 방향어가 한쪽에 하나씩이고 서로 반대면 그것이 바뀐 말이다(동결→인상, 완화→강화).
+    if len(d_old) == 1 and len(d_new) == 1 and _opposed(d_old, d_new):
+        return f"“{next(iter(d_old))}” → “{next(iter(d_new))}”"
     x = take(w_old - w_new, d_old, s_old, p_old < 0)
     y = take(w_new - w_old, d_new, s_new, p_new < 0)
     if not x or not y or x == y:
@@ -467,6 +636,8 @@ def title_pair_candidates(items, today=None, min_gap=None, min_gap_days=None):
         t = it.get("title") or ""
         if not t or not it.get("date"):
             continue
+        if BLOCK.search(t):
+            continue  # 시세·증시 일일 기사는 '입장'이 아니라 '오늘의 숫자'다
         issue = table.get(it.get("issue") or "")
         if not issue or not any(k in t for k in issue["keys"]):
             continue
@@ -522,6 +693,9 @@ def _title_score(t_old, t_new, issue, d_new, d_old, subject=""):
         return 0.0  # 칼럼·기고는 필자의 주장이지 그 신문의 보도가 아니다
     if set(COUNTRY.findall(t_old)) != set(COUNTRY.findall(t_new)):
         return 0.0  # 미국 금리와 일본 금리를 나란히 놓는 식의 혼동을 막는다
+    same_sub, _why = _subissue(t_old, t_new, issue, (subject,))
+    if not same_sub:
+        return 0.0  # 같은 쟁점의 다른 하위 사안은 짝으로 만들지 않는다
     shared = set()
     for x in _distinctive(t_old, keys, (subject,)):
         for y in _distinctive(t_new, keys, (subject,)):
@@ -577,6 +751,12 @@ def detect_from_pool(items, today=None, min_gap=None, min_score=3.0, max_cases=2
         s_new = (_stance_sentence(bodies[1], issue["keys"]) if have_body else "") or b["title"]
         if not s_old or not s_new:
             continue
+        # 같은 쟁점 안의 다른 하위 사안(헌재 판결 ↔ KDI 제언, 전국 물가 ↔ 충북 물가)은 버린다.
+        same_sub, why = _subissue(a["title"], b["title"], issue,
+                                  (c["subject"],) if c["kind"] == "org" else (),
+                                  s_old if have_body else "", s_new if have_body else "")
+        if not same_sub:
+            continue
         if c["kind"] == "org":
             al = _org_aliases(c["subject"])
             if not any(x in s_old or x in a["title"] or x in bodies[0][:200] for x in al):
@@ -620,14 +800,21 @@ def detect_from_pool(items, today=None, min_gap=None, min_score=3.0, max_cases=2
         d_old, d_new = a["d"] if isinstance(a.get("d"), date) else date.fromisoformat(a["date"][:10]), \
             b["d"] if isinstance(b.get("d"), date) else date.fromisoformat(b["date"][:10])
         months = max(0, (d_new.year - d_old.year) * 12 + (d_new.month - d_old.month))
-        span = f"{months // 12}년 {months % 12}개월" if months >= 12 else f"{max(1, months)}개월"
+        if months >= 12 and months % 12 == 0:
+            span = f"{months // 12}년"
+        elif months >= 12:
+            span = f"{months // 12}년 {months % 12}개월"
+        else:
+            span = f"{max(1, months)}개월"
         who = "언론사" if c["kind"] == "press" else "단체·기관"
+        who_s = f"{c['subject']}{_particle(c['subject'], '이가')}"
+        iss_s = f"{issue['name']}{_particle(issue['name'], '을를')}"
         if have_body:
-            context = (f"{c['subject']}가 {issue['name']}을(를) 다룬 {d_old.isoformat()}·{d_new.isoformat()} 기사입니다. "
-                       f"{span} 사이 두 기사 본문에서 {issue['name']}을(를) 다룬 문장을 그대로 옮겼고, "
+            context = (f"{who_s} {iss_s} 다룬 {d_old.isoformat()}·{d_new.isoformat()} 기사입니다. "
+                       f"{span} 사이 두 기사 본문에서 {iss_s} 다룬 문장을 그대로 옮겼고, "
                        f"방향어·평가어가 달라 자동으로 골랐습니다({who}·본문 대조).")
         else:
-            context = (f"{c['subject']}가 {issue['name']}을(를) 다룬 {d_old.isoformat()}·{d_new.isoformat()} 기사입니다. "
+            context = (f"{who_s} {iss_s} 다룬 {d_old.isoformat()}·{d_new.isoformat()} 기사입니다. "
                        f"{span} 사이 같은 쟁점을 다룬 두 제목을 그대로 놓았고, 방향어·평가어가 달라 "
                        f"자동으로 골랐습니다({who}·제목 대조, 본문은 원문에서 확인).")
         cases.append({
@@ -637,10 +824,11 @@ def detect_from_pool(items, today=None, min_gap=None, min_score=3.0, max_cases=2
             "subject_type": "press" if c["kind"] == "press" else "org",
             "subject": c["subject"], "issue": issue["name"],
             "role": "", "heading": f"{c['subject']} · {issue['name']}",
-            # 요약(‘A’ → ‘B’)은 방향어·평가 방향이 실제로 뒤집혔을 때만 붙인다(기계적 대비 금지).
+            # 요약(‘A’ → ‘B’)은 방향·평가가 실제로 달라졌을 때만 붙인다(기계적 대비 금지).
             "context": context,
             "summary": (_pick_summary(w_old, s_old, p_old, w_new, s_new, p_new)
-                        if (flipped_dir or flipped_pol) else ""),
+                        if (flipped_dir or flipped_pol
+                            or (e_old and e_new and not (e_old & e_new))) else ""),
             "score": round(score, 1),
             "old": side(a, s_old, w_old_only), "new": side(b, s_new, w_new_only),
         })

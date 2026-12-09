@@ -67,6 +67,54 @@ CASES = [
 ]
 
 
+# ── 하위 사안 필터 (수집 풀 경로) ─────────────────────────
+# 쟁점 이름만 같고 실제로는 다른 사건을 다룬 짝은 카드가 되지 않는다.
+# 아래 제목은 2026-12-09 실제 수집 풀(data/stance_pool.json)에서 오매칭으로 확인된 것이다.
+def pool_item(day, title, press, issue):
+    return {"date": day, "title": title, "press": press, "subject_type": "press",
+            "subject": press, "issue": issue, "url": "https://example.test/" + day, "body": ""}
+
+
+SUBISSUE_CASES = [
+    ("같은 쟁점·다른 하위 사안 — 헌재 판결 ↔ KDI 제언", "workhours", "한겨레", [
+        ("2024-03-04", "헌재 “노사자율 맡기면 장시간 노동 우려”…주 52시간제 합헌"),
+        ("2026-12-07", "KDI “주 52시간제 완화보다…유연근로제 개선 우선해야”"),
+    ], 0),
+    ("같은 쟁점·다른 범위 — 전국 물가 ↔ 충북 물가", "inflation", "연합뉴스", [
+        ("2026-06-02", "중동전쟁 여파 5월 물가 3%대↑…\"최고가격제 0.6%p 하락 효과\"(종합2보)"),
+        ("2026-12-02", "충북 11월 소비자물가 3.2% 상승…7개월 연속 3%대"),
+    ], 0),
+    ("같은 쟁점·다른 사안 — 대통령 발언 ↔ 소상공인 영향", "minwage", "중앙일보", [
+        ("2022-04-25", "문 대통령 “최저임금 인상, 고통받았던 소상공인, 자영업자에게는 미안한 마음”"),
+        ("2023-07-19", "\"서빙로봇 문의 3배 늘었다\"…최저임금 인상에 소상공인 한숨"),
+    ], 0),
+    ("같은 지표를 반대로 — 건강보험료율 동결 ↔ 인상", "health", "경향신문", [
+        ("2023-09-26", "내년 건강보험료율 ‘동결’···2017년 이후 7년만"),
+        ("2025-08-28", "건강보험료율 3년만에 소폭 인상··· 직장가입자 한달 2235원 더 낸다"),
+    ], 1),
+    ("같은 지역·같은 지표 — 집값 상승 주도 ↔ 하락 확산", "housing", "중앙일보", [
+        ("2025-09-18", "서울 집값 다시 꿈틀…성동·마포·광진 등, 강북 한강벨트 상승 주도"),
+        ("2026-11-26", "광진·영등포구도 꺾였다…강남 이어 한강벨트로 집값 하락 확산"),
+    ], 1),
+    ("같은 법안·같은 조항 — 논란 ↔ 통과", "workhours", "경향신문", [
+        ("2024-11-14", "[어떻게 생각하십니까] 개발자는 주 52시간제 예외해야 삼성이 잘된다?···여당 ‘반도체특별법’ 논란"),
+        ("2025-12-04", "‘주 52시간 예외조항’ 뺀 반도체특별법, 여야 합의로 국회 산자위 통과"),
+    ], 1),
+]
+
+
+def test_subissue():
+    failed = 0
+    for name, issue, press, rows, want in SUBISSUE_CASES:
+        items = [pool_item(d, t, press, issue) for d, t in rows]
+        today = max(date.fromisoformat(d) for d, _ in rows)
+        cases = S.detect_from_pool(items, today, max_cases=5, limit_per_press=5, limit_per_org=5)
+        ok = len(cases) == want
+        failed += 0 if ok else 1
+        print(("PASS " if ok else "FAIL ") + name + f" → 카드 {len(cases)}건(기대 {want})")
+    return failed
+
+
 def main():
     failed = 0
     for name, items, want_high, want_all in CASES:
@@ -80,6 +128,8 @@ def main():
         for r in everything:
             print(f"      [{r['confidence']}] {r['subject_type']} {r['subject']} · {r['issue']}:"
                   f" {r['old']['date']} → {r['new']['date']}")
+    print("── 하위 사안 필터")
+    failed += test_subissue()
     print("실패", failed)
     return 1 if failed else 0
 
