@@ -565,25 +565,47 @@
   function fail(msg) {
     var main = document.getElementById('main');
     if (!main) return;
-    main.innerHTML = '<div class="wrap" style="padding:80px 0;text-align:center">' +
-      '<p style="font-size:15px;color:var(--c-ink-2)">' + esc(msg) + '</p>' +
+    var last = '';
+    try { last = localStorage.getItem('news.lastData') || ''; } catch (e) { /* ignore */ }
+    var offline = typeof navigator !== 'undefined' && navigator.onLine === false;
+    main.innerHTML = '<div class="wrap" role="alert" style="box-sizing:border-box;padding:80px 20px;text-align:center;word-break:keep-all">' +
+      '<p style="font-size:16px;font-weight:700;color:var(--c-ink)">' + esc(msg) + '</p>' +
+      '<p style="margin-top:8px;font-size:14px;color:var(--c-ink-2)">' + (offline ? '인터넷 연결이 끊겨 있습니다. 연결을 확인한 뒤 다시 시도해 주세요.' : '일시적인 네트워크 문제일 수 있습니다. 잠시 후 다시 시도해 주세요.') + '</p>' +
+      (last ? '<p style="margin-top:6px;font-size:13px;color:var(--c-ink-3,var(--c-ink-2))">마지막으로 확인된 판: ' + esc(last.replace(/-/g, '.')) + '</p>' : '') +
+      '<p style="margin-top:18px"><button type="button" id="homeRetry" style="min-height:44px;padding:0 22px;border-radius:999px;border:0;background:var(--c-accent);color:#fff;font:inherit;font-weight:700;cursor:pointer">다시 시도</button></p>' +
       '<p style="margin-top:12px;font-size:13px"><a href="v2/live/" style="color:var(--c-accent)">지난 흐름 보기</a></p></div>';
+    var b = document.getElementById('homeRetry');
+    if (b) b.addEventListener('click', function () {
+      main.innerHTML = '<div class="wrap" role="status" style="padding:80px 20px;text-align:center;color:var(--c-ink-2)">다시 불러오는 중…</div>';
+      start();
+    });
+  }
+
+  /* 12초 제한 — 응답이 없으면 끝나지 않는 로딩 대신 오류 화면으로 */
+  function getJSON(url, opts) {
+    var ac = typeof AbortController === 'function' ? new AbortController() : null;
+    var t = ac ? setTimeout(function () { ac.abort(); }, 12000) : 0;
+    var o = opts || {};
+    if (ac) o.signal = ac.signal;
+    return fetch(url, o)
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function (d) { clearTimeout(t); return d; }, function (e) { clearTimeout(t); throw e; });
+  }
+  function ok(d) {
+    if (!d || !d.counts) throw new Error('empty');
+    try { if (d.date) localStorage.setItem('news.lastData', d.date); } catch (e) { /* ignore */ }
+    render(d);
   }
 
   function start() {
     var url = BASE + 'data/v4_home.json?ts=' + Date.now();
-    fetch(url, { cache: 'no-store' })
-      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-      .then(function (d) {
-        if (!d || !d.counts) throw new Error('empty');
-        render(d);
-      })
-      .catch(function (err) {
+    getJSON(url, { cache: 'no-store' })
+      .then(ok)
+      .catch(function () {
         // 한 번은 캐시된 판본으로 시도한다(방금 배포가 반영되기 전 등)
-        fetch(BASE + 'data/v4_home.json')
-          .then(function (r) { return r.json(); })
-          .then(render)
-          .catch(function () { fail('오늘 화면을 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.'); });
+        getJSON(BASE + 'data/v4_home.json')
+          .then(ok)
+          .catch(function () { fail('오늘 화면을 불러오지 못했습니다'); });
       });
   }
 
