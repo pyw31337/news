@@ -214,7 +214,10 @@ if FN:
     for x in FN.get('decks', []): n += page('cards/' + x['id'], x['title'] + ' — 카드뉴스', x['cards'][0].get('text', ''), ORIGIN + 'og/cards/%s.png' % x['id'])
 for v, t in (('my', '내 서재'), ('my/home', '내 홈 꾸미기'), ('menu', '메뉴'), ('alerts', '알림'), ('alerts/settings', '알림 설정')):
     n += page(v, t, '')
-open(os.path.join(SITE, '404.html'), 'w', encoding='utf-8').write(T)
+# 404: 홈 셸을 그대로 복사하면 깊은 주소(/news/a/b)에서 상대 자산이 깨져 '불러오는 중…'에 멈춘다.
+# 자산 없이 혼자 그려지는 저장소의 404.html(브랜드 안내 + 예전 issue/person 주소 이동)을 쓴다.
+_nf = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '404.html')
+open(os.path.join(SITE, '404.html'), 'w', encoding='utf-8').write(open(_nf, encoding='utf-8').read() if os.path.exists(_nf) else T)
 print('static pages', n)
 
 # ── 공통 검색 색인: 머리말 [검색](lets-auth.js)이 읽는 search-index.json ──
