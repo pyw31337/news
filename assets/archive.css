@@ -238,6 +238,7 @@ mark{background:rgba(36,80,224,.14);color:inherit;padding:0 1px;border-radius:2p
   .tab{padding:0 8px}
   /* 좁은 화면의 밀집 필터 칩: 높이 36px 은 그대로, 좌우 여백·글자만 줄여 10개가 두 줄에 들어가게 한다 */
   .chip{padding:0 8px;font-size:10.5px}
+  .chip small{font-size:10px}
 }
 @media (max-width:420px){
   .top nav{gap:8px;font-size:12px}
