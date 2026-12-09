@@ -38,6 +38,6 @@ sh=Image.new('L',og.size,0); sh.paste(o.split()[3].point(lambda v:v*170//255),(x
 og.paste(o,(x,y),o); d=ImageDraw.Draw(og)
 F=lambda s:ImageFont.truetype('/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc',s,index=1)
 OR=(255,77,46); d.rounded_rectangle((96,168,156,176),4,fill=OR)
-d.text((92,300),'NewsBoard',font=F(100),fill='white',anchor='ls'); d.text((96,385),'뉴스를 타임라인으로',font=F(50),fill=OR,anchor='ls')
+d.text((92,300),'렛츠뉴스',font=F(100),fill='white',anchor='ls'); d.text((96,385),'뉴스를 타임라인으로',font=F(50),fill=OR,anchor='ls')
 d.text((96,470),'pyw31337.github.io/news',font=F(24),fill=(150,165,200),anchor='ls')
 og.save(os.path.join(R,'og-image.png')); print('ok')

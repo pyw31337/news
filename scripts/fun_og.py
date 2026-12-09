@@ -39,7 +39,7 @@ def og(path, tag, title, sub):
     for ln in wrap(d, title, Fn(68), 700)[:3]: d.text((70, y), ln, font=Fn(68), fill='white'); y += 88
     for ln in wrap(d, sub, Fn(32), 700)[:2]: d.text((70, y + 10), ln, font=Fn(32), fill=(190, 200, 230)); y += 44
     mascots(d, 880, 340)
-    d.text((70, 595), 'NewsBoard', font=Fn(32), fill='white', anchor='lm'); d.text((270, 595), '뉴스를 타임라인으로', font=Fn(28), fill=OR, anchor='lm')
+    d.text((70, 595), '렛츠뉴스', font=Fn(32), fill='white', anchor='lm'); d.text((70 + d.textlength('렛츠뉴스', font=Fn(32)) + 28, 595), '뉴스를 타임라인으로', font=Fn(28), fill=OR, anchor='lm')
     os.makedirs(os.path.dirname(path), exist_ok=True); im.save(path, optimize=True)
 n = 0
 for x in F.get('decks', []):

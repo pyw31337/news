@@ -138,7 +138,7 @@ _build_v4_home(SITE)
 _build_v4_archive(SITE)
 _build_taste(SITE)
 T = open(os.path.join(SITE, 'index.html'), encoding='utf-8').read()
-DEF_IMG = ORIGIN + 'og-image.png?v=11'
+DEF_IMG = ORIGIN + 'og-image.png?v=12'
 def load(p):
     try: return json.load(open(p, encoding='utf-8'))
     except Exception: return {}
