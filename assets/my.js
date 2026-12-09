@@ -108,7 +108,7 @@ function nav(){const tb=document.querySelector('.tabbar');if(!tb)return;
 }
 addEventListener('nb:region-changed',nav);
 const VMAP={'':'today',issue:'today',kw:'today',g:'today',gt:'today',entity:'today',people:'today',market:'market',timeline:'timeline',my:'my',alerts:'my',learn:'learn',quiz:'learn',comic:'learn',cards:'learn'};
-function hl(){const v=decodeURIComponent(location.pathname.slice(BASEP.length)).split('/')[0];const t=VMAP[v]??'menu';document.querySelectorAll('.tabbar [data-v],.topnav [data-v],.tmenu').forEach(x=>x.classList.toggle('on',x.dataset.v===t))}
+function hl(){const v=decodeURIComponent(location.pathname.slice((typeof BASEP==='string'?BASEP:'/news/').length)).split('/')[0];const t=VMAP[v]??'menu';document.querySelectorAll('.tabbar [data-v],.topnav [data-v],.tmenu').forEach(x=>x.classList.toggle('on',x.dataset.v===t))}
 const _ps=history.pushState;history.pushState=function(){const r=_ps.apply(this,arguments);setTimeout(()=>{hl();after()},0);return r};
 addEventListener('popstate',()=>setTimeout(()=>{hl();after()},0));
 /* ---------- 섹션 묶기(내 홈 순서·숨김) ---------- */
@@ -173,7 +173,7 @@ document.addEventListener('click',e=>{
 function openNote(t,id){const s=st(t,id);const sh=document.createElement('div');sh.className='mysheet';sh.innerHTML=`<div class="msb"><h3>${SV(P.plus)}내 메모</h3><p class="fine">${E((itemOf(t,id)||{}).title||id)}</p><textarea id="mnt" rows="5" placeholder="생각, 기억할 점, 연결하고 싶은 사건을 적어 보세요">${E(s.note||'')}</textarea><label class="fine">태그 (쉼표로 구분)</label><input id="mtg" value="${E((s.tags||[]).join(', '))}" placeholder="예: 부동산, 금리"><label class="fine">컬렉션</label><select id="mcl"><option value="">없음</option>${M.cols.map(c=>`<option value="${c.id}" ${s.col===c.id?'selected':''}>${E(c.name)}</option>`).join('')}</select><div class="mbr"><button class="ghost" data-x>닫기</button><button class="pri" data-ok>저장</button></div></div>`;document.body.appendChild(sh);
   sh.onclick=ev=>{if(ev.target===sh||ev.target.closest('[data-x]'))sh.remove();if(ev.target.closest('[data-ok]')){const k=key(t,id);const o=M.saves[k]||(M.saves[k]=Object.assign({t,id,at:Date.now(),like:0,scrap:1},itemOf(t,id)||{}));o.note=sh.querySelector('#mnt').value.trim();o.tags=sh.querySelector('#mtg').value.split(',').map(x=>x.trim()).filter(Boolean);o.col=sh.querySelector('#mcl').value||null;o.u=Date.now();save();sh.remove();toast('메모를 저장했어요');after()}}}
 /* ---------- 화면 후처리 ---------- */
-function curV(){const h=decodeURIComponent(location.pathname.slice(BASEP.length)).replace(/\/+$/,'');return[h.split('/')[0],h.split('/').slice(1).join('/')]}
+function curV(){const h=decodeURIComponent(location.pathname.slice((typeof BASEP==='string'?BASEP:'/news/').length)).replace(/\/+$/,'');return[h.split('/')[0],h.split('/').slice(1).join('/')]}
 function after(){if(!(typeof D!=='undefined'&&D))return;const[v,a]=curV();document.body.classList.toggle('nobias',!!(S.nobias));
   if(v===''&&!(S.region==='en'&&typeof G!=='undefined'&&G)){
     if(!document.getElementById('hotl')){
