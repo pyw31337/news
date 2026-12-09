@@ -230,7 +230,7 @@
       return '<li class="mk ' + esc(tone) + '">' +
         '<p class="mk-d">' + esc(fmtCompact(s.date)) + '</p>' +
         '<span class="mk-rail" aria-hidden="true"><span class="mk-dot"></span></span>' +
-        '<div class="mk-body"><p class="mk-who">' + (s.who ? hl(s.who) : (s.src ? pbrand(s.src) : '')) +
+        '<div class="mk-body"><p class="mk-who">' + (s.who && !pressFile(s.who) ? hl(s.who) : (s.who || s.src ? pbrand(s.who || s.src) : '')) +
           (s.step ? '<span class="step">' + hl(s.step) + '</span>' : '') + '</p>' +
           (s.headline ? '<p class="mk-h">' + hl(s.headline) + '</p>' : '') +
           '<p class="mk-q">' + quoteText(s) + '</p>' +
