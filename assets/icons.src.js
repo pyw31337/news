@@ -1,4 +1,4 @@
-/* NewsBoard 아이콘 v1 · Tabler Icons(MIT) 스프라이트를 문서에 한 번 넣고 <use href="#i-…">로 씀. 생성: scripts/build_icons.py · 안내: docs/icons.md */
+/* 렛츠뉴스 아이콘 v1 · Tabler Icons(MIT) 스프라이트를 문서에 한 번 넣고 <use href="#i-…">로 씀. 생성: scripts/build_icons.py · 안내: docs/icons.md */
 (function(){var S=__SPRITE__;function put(){if(document.getElementById('nb-sprite'))return;var d=document.createElement('div');d.id='nb-sprite';d.setAttribute('aria-hidden','true');d.style.cssText='position:absolute;width:0;height:0;overflow:hidden';d.innerHTML=S;document.body.insertBefore(d,document.body.firstChild)}
 if(document.body)put();else document.addEventListener('DOMContentLoaded',put);
 /* NBI('bell') → 외곽선 하나 · NBI('bell',1) → 꺼짐(외곽선)/켜짐(채움) 한 쌍: 부모나 svg에 .on 이 붙으면 채움으로 바뀜 */

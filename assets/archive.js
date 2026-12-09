@@ -1,4 +1,4 @@
-/* 뉴스보드 — 누적 아카이브 (assets/archive.js)
+/* 렛츠뉴스 — 누적 아카이브 (assets/archive.js)
    data/v4_archive/index.json 하나를 읽어 브라우저에서 거른다.
    말 바꾸기 · 끝까지 추적 · 프레임 대조를 한 화면에서 탭·검색·기간·주체·쟁점으로 찾는다.
    말 바꾸기의 주체는 인물·언론사·단체를 함께 다룬다(특정 정파나 의도를 단정하지 않는다). */
@@ -581,7 +581,7 @@
   function fail() {
     document.getElementById('archive-root').innerHTML =
       '<div class="empty"><h2>아카이브를 불러오지 못했습니다</h2>' +
-      '<p>수집된 기록 파일(data/v4_archive/index.json)을 읽지 못했습니다. 잠시 뒤 새로고침하거나 <a href="/news/" style="text-decoration:underline">오늘의 뉴스보드</a>에서 지금 상황을 볼 수 있습니다.</p></div>';
+      '<p>수집된 기록 파일(data/v4_archive/index.json)을 읽지 못했습니다. 잠시 뒤 새로고침하거나 <a href="/news/" style="text-decoration:underline">오늘의 렛츠뉴스</a>에서 지금 상황을 볼 수 있습니다.</p></div>';
     document.getElementById('sumline').innerHTML = '<span>기록 파일 없음</span>';
   }
 

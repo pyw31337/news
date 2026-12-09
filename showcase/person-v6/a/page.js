@@ -79,7 +79,7 @@
       <div style="margin-top:var(--s-8)">${NB.agroup(D.articles.slice(0, 8), X.dc)}
       ${NB.exp('이전 보도', (D.articles.length - 8) + '건', NB.agroup(D.articles.slice(8), X.dc))}</div>
     </div></section>`);
-  s.push(`<footer class="foot"><a class="brand" href="../../../"><b>News</b>Board<i>.</i></a><a href="../../../terms/">이용약관</a><a href="../../../privacy/">개인정보처리방침</a></footer>`);
+  s.push(`<footer class="foot"><a class="brand" href="../../../"><b>렛츠</b>뉴스<i>.</i></a><a href="../../../terms/">이용약관</a><a href="../../../privacy/">개인정보처리방침</a></footer>`);
   document.getElementById('app').innerHTML = s.join('');
   NB.bind();
   document.addEventListener('seg', e => { if (e.detail.name !== 'tl') return; const f = NB.FILTERS[e.detail.i][1]; document.querySelectorAll('.tl-i').forEach((li, i) => li.hidden = !f(D.events[i])); });

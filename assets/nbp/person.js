@@ -16,7 +16,7 @@
     if (!id && qs.get('n')) id = (await NB.load(B0 + 'data/p/names.json'))[qs.get('n')];
     if (!id) return fail();
     var B = (await NB.load(`${B0}data/p/x/${String(await shard(id, 256)).padStart(3, '0')}.json`))[id];
-    /* 인물 원장은 렛츠피플이 관리한다: 렛츠피플 공개 묶음(people/data/p/x)의 값이 우선하고, 모임 링크 키·사진 규격처럼 뉴스보드가 가진 부가 정보는 보존한다. */
+    /* 인물 원장은 렛츠피플이 관리한다: 렛츠피플 공개 묶음(people/data/p/x)의 값이 우선하고, 모임 링크 키·사진 규격처럼 렛츠뉴스가 가진 부가 정보는 보존한다. */
     const canonicalPeopleId = /^wd:Q[1-9]\d*$/.test(id || '') ? id.replace(':', '-') : '';
     if (!window.NB_BUNDLE && canonicalPeopleId && B?.id === id) try {
       const PL = (await loadOwner(`https://pyw31337.github.io/people/data/p/x/${String(await shard(id, 256)).padStart(3, '0')}.json`))[id];
@@ -29,8 +29,8 @@
           else if (k === 'car') {
             const old = B.car || {};
             B.car = Object.fromEntries(Object.entries(v).map(([t, rows]) => {
-              /* 렛츠피플 원장에는 연도가 없고 뉴스보드 수집본에는 있는 경우가 있다.
-                 이름이 같으면 뉴스보드의 값(연도·딥링크)을 잃지 않는다. */
+              /* 렛츠피플 원장에는 연도가 없고 렛츠뉴스 수집본에는 있는 경우가 있다.
+                 이름이 같으면 렛츠뉴스의 값(연도·딥링크)을 잃지 않는다. */
               const keep = new Map((old[t] || []).map(r => [r[0], [r[1], r[3]]]));
               return [t, rows.map(r => { const k2 = keep.get(r[0]) || ['', '']; return [r[0], r[1] ?? k2[0] ?? null, r[2], r[3] || k2[1] || '']; })];
             }));
@@ -39,7 +39,7 @@
         }
         peopleSource = `https://pyw31337.github.io/people/person.html?id=${canonicalPeopleId}`;
       }
-    } catch (e) { /* 렛츠피플 묶음이 없으면 뉴스보드 값을 그대로 쓴다 */ }
+    } catch (e) { /* 렛츠피플 묶음이 없으면 렛츠뉴스 값을 그대로 쓴다 */ }
   } catch (e) { return fail(); }
   if (!B) return fail();
   const nm = B.n, car = B.car || {}, L = B.L || {};
@@ -55,7 +55,7 @@
         && /^(?:[이가은는]\s|\s*[,，:：·“"])/.test(title.slice(subject.length));
     });
   };
-  document.title = `${nm} · NewsBoard`;
+  document.title = `${nm} · 렛츠뉴스`;
   const officialSpeechId = 'wd-Q12612463';
   const [Pj, H, Voice, SpeechBoard] = await Promise.all([
     B.pol ? NB.load(`${B0}data/pol/people/${B.pol}.json`).catch(() => null) : null,

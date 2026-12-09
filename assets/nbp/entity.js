@@ -38,7 +38,7 @@
   }
   if (!G) return fail();
   const [tl, ti] = TY[G.t] || ['분류', 'category'];
-  document.title = `${G.n} · NewsBoard`;
+  document.title = `${G.n} · 렛츠뉴스`;
   const E = G.ea ? await NB.load(`${RAW}data/db/entities/${G.ea}.json`).catch(() => null) : null;
   const photo = u => !u ? null : /^https?:/.test(u) ? u : B0 + u;
   const M = G.m.filter(m => m[3] <= 2);

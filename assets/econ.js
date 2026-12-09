@@ -1,4 +1,4 @@
-/* NewsBoard · 마켓 경제지표(추이 차트·초보자 설명·경기선행지수) */
+/* 렛츠뉴스 · 마켓 경제지표(추이 차트·초보자 설명·경기선행지수) */
 (function(){
 let ES=null,esP=null;
 const loadES=()=>esP||(esP=fetch('data/ecos_series.json?'+Date.now()).then(r=>r.ok?r.json():null).catch(()=>null).then(j=>ES=j));

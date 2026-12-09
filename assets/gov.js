@@ -1,4 +1,4 @@
-/* NewsBoard · 공공데이터포털 연동(맥미니 수집): 서울 아파트 실거래 추이, 주요 종목 시세, 지진·기상특보 신호 + 글로벌 이상기후 */
+/* 렛츠뉴스 · 공공데이터포털 연동(맥미니 수집): 서울 아파트 실거래 추이, 주요 종목 시세, 지진·기상특보 신호 + 글로벌 이상기후 */
 (function(){
 const J=u=>fetch(u+'?'+Date.now()).then(r=>r.ok?r.json():null).catch(()=>null);
 let APT=null,STK=null,AL=null,WX=null,GW=null,P=null;

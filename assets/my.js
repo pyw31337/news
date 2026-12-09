@@ -1,4 +1,4 @@
-/* NewsBoard v7 · 5탭 내비 + 메뉴 사이트맵 + 내 서재(게스트·IndexedDB, 나중에 Supabase 동기화) + 알림 센터 */
+/* 렛츠뉴스 v7 · 5탭 내비 + 메뉴 사이트맵 + 내 서재(게스트·IndexedDB, 나중에 Supabase 동기화) + 알림 센터 */
 (function(){
 /* 하단 탭 가운데 '오늘' 버튼 스타일
    라이브 시계형(윗줄 날짜 '10.29 (목)', 아랫줄 지금 시각 'HH:MM', 1분마다 갱신):
@@ -222,7 +222,7 @@ const MENU=[
  ['쉽게 배우기','learn',[['오늘의 단어 퀴즈','quiz','OX로 맞히며 어려운 말 익히기','quiz'],['4컷 만평','learn','핫이슈를 만화로 쉽게','comic'],['카드뉴스','learn','반복되는 사건을 카드로 정리','cards'],['뉴스 게임','games/','이슈 2048·뉴스 머지·팩트 새총','quiz'],['배지 모음','games/#badges','모을수록 빛나는 메달과 나의 커리어','star']]],
  ['나','my',[['내 서재','my','좋아요·스크랩·메모·팔로우','bm'],['알림','alerts','키워드·팔로우·지표·아파트 알림','bell'],['내 홈 꾸미기','my/home','오늘·마켓 섹션 순서와 관심 항목','gear']]]];
 function fsV(d){S.fs=d===0?100:Math.max(85,Math.min(130,S.fs+d));saveS()}
-function menu(){if(window.nbMenu)return nbMenu();setMeta('메뉴','NewsBoard 전체 메뉴');
+function menu(){if(window.nbMenu)return nbMenu();setMeta('메뉴','렛츠뉴스 전체 메뉴');
   app.innerHTML=`<div class="menu7"><div class="msrch">${SV(P.search)}<input id="mq" type="search" placeholder="메뉴·이슈·인물 검색" autocomplete="off"></div><div id="mres"></div>
   <div id="mgrp">${MENU.map(([g,c,L])=>`<section class="mg mg-${c}"><h3>${E(g)}</h3><div class="mgl">${L.map(([n,h,d,i])=>`<a class="mi" href="${h}" data-n="${E(n+' '+d)}"><span class="mic">${I(i)}</span><b>${E(n)}</b><small>${E(d)}</small></a>`).join('')}</div></section>`).join('')}
   <section class="mg mg-set" id="settings7"><h3>설정</h3>
@@ -232,7 +232,7 @@ function menu(){if(window.nbMenu)return nbMenu();setMeta('메뉴','NewsBoard 전
    <a class="srow" href="settings"><span>${I('user-search')}<b>나에게 맞춤 · 연령대</b><small>연령대·읽기 수준(쉽게/보통/자세히)·관심 분야 순서</small></span><em>${NBI('chevron-right')}</em></a>
    <a class="srow" href="settings"><span>${I('gear')}<b>카테고리 고르기</b><small>스포츠·연예 등 숨기기</small></span><em>${NBI('chevron-right')}</em></a>
    <a class="srow" href="alerts/settings"><span>${I('alert')}<b>알림 설정</b></span><em>${NBI('chevron-right')}</em></a>
-   <details class="srow ab"><summary><span>${I('spark')}<b>NewsBoard 소개</b></span></summary><p class="fine">여러 포털과 언론사 기사를 자동으로 모아 이슈별로 묶고, 사건의 흐름을 타임라인으로 보여주는 서비스예요. 내 서재 기록은 이 기기에만 저장되고, 개인정보는 받지 않아요.</p><p class="fine">아이콘: <a href="https://tabler.io/icons" target="_blank" rel="noopener">Tabler Icons</a> (MIT 라이선스, © Paweł Kuna) · 국회 아이콘 <a href="https://lucide.dev" target="_blank" rel="noopener">Lucide</a> (ISC). <a href="assets/icons.html">아이콘 모음 보기</a></p></details>
+   <details class="srow ab"><summary><span>${I('spark')}<b>렛츠뉴스 소개</b></span></summary><p class="fine">여러 포털과 언론사 기사를 자동으로 모아 이슈별로 묶고, 사건의 흐름을 타임라인으로 보여주는 서비스예요. 내 서재 기록은 이 기기에만 저장되고, 개인정보는 받지 않아요.</p><p class="fine">아이콘: <a href="https://tabler.io/icons" target="_blank" rel="noopener">Tabler Icons</a> (MIT 라이선스, © Paweł Kuna) · 국회 아이콘 <a href="https://lucide.dev" target="_blank" rel="noopener">Lucide</a> (ISC). <a href="assets/icons.html">아이콘 모음 보기</a></p></details>
   </section></div></div>`;
   const q=document.getElementById('mq');q.oninput=()=>{const s=q.value.trim();document.getElementById('mgrp').style.display=s?'none':'';if(!s){mres.innerHTML='';return}
     const mi=MENU.flatMap(g=>g[2]).filter(x=>(x[0]+x[2]).includes(s)).map(x=>`<a class="sr" href="${x[1]}">${I(x[3])}<b>${E(x[0])}</b><small>메뉴</small></a>`);
@@ -268,7 +268,7 @@ function alerts(sub){setMeta('알림','');if(sub==='settings')return alertSet();
 function alertSet(){const D2=()=>{app.innerHTML=`<div class="sec"><h2><small>Alert settings</small>${I('bell')}알림 설정</h2><a class="more" href="alerts">알림함 ${NBI('arrow-right')}</a></div>
   <div class="card setc"><h3>알림 키워드</h3><p class="fine">이 단어가 들어간 새 기사가 오면 알려드려요.</p><div class="kwin"><input id="kwi" placeholder="예: 금리, 반도체"><button class="pri" id="kwa">추가</button></div><div class="kwl">${M.keywords.map(k=>`<button data-k="${E(k)}">#${E(k)} ${SV(P.x)}</button>`).join('')}</div></div>
   <div class="card setc"><h3>받을 알림</h3>${TYP.map(([k,n,d,i])=>`<div class="srow"><span>${I(i)}<b>${n}</b><small>${d}</small></span>${k==='reply'?'<span class="soonb">로그인 이후</span>':`<label class="sw"><input type="checkbox" data-on="${k}" ${M.alerts.on[k]?'checked':''}><i></i></label>`}</div>`).join('')}</div>
-  <div class="card setc"><h3>휴대폰 푸시 알림</h3><p class="fine">지금은 사이트를 열 때 새 소식을 모아 보여드려요. 앱을 닫아도 오는 푸시 알림은 로그인 기능과 함께 준비 중이에요. 아이폰은 홈 화면에 NewsBoard를 추가해야 받을 수 있어요.</p><span class="soonb">준비 중</span></div>`;
+  <div class="card setc"><h3>휴대폰 푸시 알림</h3><p class="fine">지금은 사이트를 열 때 새 소식을 모아 보여드려요. 앱을 닫아도 오는 푸시 알림은 로그인 기능과 함께 준비 중이에요. 아이폰은 홈 화면에 렛츠뉴스를 추가해야 받을 수 있어요.</p><span class="soonb">준비 중</span></div>`;
   document.getElementById('kwa').onclick=()=>{const v=document.getElementById('kwi').value.trim();if(v&&!M.keywords.includes(v)){M.keywords.push(v);save()}D2()};
   document.getElementById('kwi').onkeydown=e=>{if(e.key==='Enter')document.getElementById('kwa').click()};
   app.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{M.keywords=M.keywords.filter(x=>x!==b.dataset.k);save();D2()});

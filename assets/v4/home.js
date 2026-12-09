@@ -1,4 +1,4 @@
-/* NewsBoard v4 홈 — data/v4_home.json 을 읽어 그린다.
+/* 렛츠뉴스 v4 홈 — data/v4_home.json 을 읽어 그린다.
    상대 시간(추적 N일째 · N년 N개월 전 · D-3)은 빌드 값이 아니라
    화면에서 날짜로 다시 계산한다(캐시된 화면·자정 넘김에도 맞게). */
 (function () {
@@ -418,7 +418,7 @@
       ['프레임 대조', d.sources.frames],
       ['끝까지 추적 · 생활 번역', d.sources.follow]
     ].filter(function (c) { return c[1] && c[1].length; });
-    return '<div class="foot-top"><p class="foot-brand"><b>News</b>Board<i>.</i><span>' + esc(d.foot.date) + '</span></p>' +
+    return '<div class="foot-top"><p class="foot-brand"><b>렛츠</b>뉴스<i>.</i><span>' + esc(d.foot.date) + '</span></p>' +
       '<p class="foot-fine">' + esc(d.foot.fine) + '</p></div>' +
       '<div class="sources">' + columns.map(function (c) {
         return '<div><p class="src-head">' + esc(c[0]) + '</p><ul>' + c[1].map(function (l) {
@@ -448,7 +448,7 @@
 
     var foot = document.getElementById('foot');
     if (foot) foot.innerHTML = footHTML(d);
-    document.title = (d.hero && d.hero.title ? d.hero.title.join(' ') : '오늘의 이슈') + ' · NewsBoard';
+    document.title = (d.hero && d.hero.title ? d.hero.title.join(' ') : '오늘의 이슈') + ' · 렛츠뉴스';
 
     initInteractions(toc);
     refreshTimes();

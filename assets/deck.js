@@ -1,4 +1,4 @@
-/* NewsBoard 카드 덱 · 사진 갤러리 · 라이트박스 · 섹션 앵커 (외부 라이브러리 없음) */
+/* 렛츠뉴스 카드 덱 · 사진 갤러리 · 라이트박스 · 섹션 앵커 (외부 라이브러리 없음) */
 (()=>{
 const RM=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));

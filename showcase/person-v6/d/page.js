@@ -133,7 +133,7 @@
       ${NB.exp('장기 기록', num(H.length) + '건', `<div class="hist-f">${NB.seg('hc', hcSeg)}</div><div id="hist"></div>`, false, 'x-hist')}</div>`);
 
   document.getElementById('app').innerHTML = head + `<div class="body"><aside>${NB.toc(SEC)}${NB.toc(SEC, 'toc--bar')}</aside><div class="main">${SEC.map(x => x.html).join('')}</div></div>
-    <footer class="foot"><a class="brand" href="../../../"><b>News</b>Board<i>.</i></a><a href="../../../terms/">이용약관</a><a href="../../../privacy/">개인정보처리방침</a></footer>`;
+    <footer class="foot"><a class="brand" href="../../../"><b>렛츠</b>뉴스<i>.</i></a><a href="../../../terms/">이용약관</a><a href="../../../privacy/">개인정보처리방침</a></footer>`;
   NB.bind();
 
   /* 경력 흐름 필터: 간트 + 등록 경력 */

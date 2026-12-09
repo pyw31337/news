@@ -1,4 +1,4 @@
-/* NewsBoard 디자인 시스템 v1 — 이슈 상세 화면 블록들. 규칙: docs/design-system.md · 스타일: assets/ds.css */
+/* 렛츠뉴스 디자인 시스템 v1 — 이슈 상세 화면 블록들. 규칙: docs/design-system.md · 스타일: assets/ds.css */
 (function(){
 const PN=n=>(((typeof PL!=='undefined'?PL:{})._n)||{})[n]||n;
 const E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -73,9 +73,9 @@ function past(i){const P=i.past||[];if(!P.length)return'';
 
 /* 이 사건의 흐름: 기간 필터 + 살아 움직이는 노드 타임라인 */
 function flow(i){const F=(i.flow||[]).map(f=>({...f,t:day(f.date)})).filter(f=>f.t);const P=(i.past||[]).map(p=>({...p,t:day(p.date)})).filter(p=>p.t);
-  if(!F.length)return`<section id="s-flow" class="ds-sec">${window.sec?sec('이 사건의 흐름','Issue flow','','clock'):''}<div class="note">흐름 데이터가 없어요.</div></section>`;
+  if(!F.length)return`<section id="s-flow" class="ds-sec">${window.sec?sec('이 사건의 타임라인','Issue timeline','','clock'):''}<div class="note">흐름 데이터가 없어요.</div></section>`;
   window.__dsFlow={F,P,terms:[...(i.entities||[]),...(i.keywords||[])],x:{presses:i.presses||0,comments:i.opinion?i.opinion.total:0}};
-  return`<section id="s-flow" class="ds-sec">${window.sec?sec('이 사건의 흐름','Issue flow','','clock'):''}
+  return`<section id="s-flow" class="ds-sec">${window.sec?sec('이 사건의 타임라인','Issue timeline','','clock'):''}
   <div class="ds-seg" role="tablist" aria-label="기간">${[['1m','1개월'],['6m','6개월'],['1y','1년'],['all','전체']].map(([v,l],k)=>`<button role="tab" data-r="${v}" aria-selected="${k===3}">${l}</button>`).join('')}</div>
   <div class="ds-river"><svg class="ds-rsv" preserveAspectRatio="none"></svg><div class="ds-nodes"></div></div>
   <div class="ds-fsum"></div><div class="ds-flist"></div></section>`}

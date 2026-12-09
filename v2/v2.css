@@ -1,4 +1,4 @@
-/* NewsBoard v2 시안 2 — 보고·넘기고·만지는 뉴스. 사진·얼굴·숫자·색이 먼저, 글은 최소 */
+/* 렛츠뉴스 v2 시안 2 — 보고·넘기고·만지는 뉴스. 사진·얼굴·숫자·색이 먼저, 글은 최소 */
 :root{--ink:#0f1630;--ink2:#3d4560;--mute:#8a91a8;--line:#eceef3;--bg:#f4f5f9;--card:#fff;--acc:#ff4d2e;--ok:#11a683}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:'Pretendard Variable',Pretendard,system-ui,sans-serif;line-height:1.45;padding-bottom:calc(66px + env(safe-area-inset-bottom))}

@@ -1,4 +1,4 @@
-/* NewsBoard nb2 · ① 디자인시스템 컨트롤(셀렉트·스위치 자동 교체) ② 실시간 티커 카테고리 ③ 메뉴(편집 인덱스) */
+/* 렛츠뉴스 nb2 · ① 디자인시스템 컨트롤(셀렉트·스위치 자동 교체) ② 실시간 티커 카테고리 ③ 메뉴(편집 인덱스) */
 (function(){
 const E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const gD=()=>typeof D!=='undefined'?D:null,gG=()=>typeof G!=='undefined'?G:null;
@@ -85,7 +85,7 @@ function live(k){const DD=gD();if(!DD)return'';try{
   if(k==='learn'){const w=(DD.words||[])[0];return w?`<span class="ix-live"><em>오늘의 단어</em>${E(w.word)}</span>`:''}
   }catch(e){}return''}
 function setRegion(m){S.region=m==='kr'?'kr':'en';if(m!=='kr')S.orig=false;saveS();typeof header2==='function'&&header2()}
-window.nbMenu=function(){setMeta('메뉴','NewsBoard 전체 메뉴');const app=document.getElementById('app');const DD=gD();
+window.nbMenu=function(){setMeta('메뉴','렛츠뉴스 전체 메뉴');const app=document.getElementById('app');const DD=gD();
   const now=new Date(),dd=`${now.getMonth()+1}.${now.getDate()} (${'일월화수목금토'[now.getDay()]})`;
   const open=JSON.parse(localStorage.getItem('nb-ix')||'["news"]');const MD=S.region==='kr'?'kr':'ko';
   app.innerHTML=`<div class="ix">
@@ -100,7 +100,7 @@ window.nbMenu=function(){setMeta('메뉴','NewsBoard 전체 메뉴');const app=d
    <div class="ix-row"><span class="ix-rl">${I('alert-triangle')}<b>편향 배지 표시</b></span><button type="button" class="ds-toggle${S.nobias?'':' on'}" role="switch" aria-checked="${!S.nobias}" id="mbias"><i></i></button></div>
    <a class="ix-row" href="settings"><span class="ix-rl">${I('settings')}<b>카테고리 고르기</b><small>스포츠·연예 등 숨기기</small></span>${I('chevron-right')}</a>
    <a class="ix-row" href="alerts/settings"><span class="ix-rl">${I('bell')}<b>알림 설정</b></span>${I('chevron-right')}</a>
-   <button type="button" class="ix-row ix-about" aria-expanded="false"><span class="ix-rl">${I('info-circle')}<b>NewsBoard 소개</b></span>${I('chevron-down')}</button>
+   <button type="button" class="ix-row ix-about" aria-expanded="false"><span class="ix-rl">${I('info-circle')}<b>렛츠뉴스 소개</b></span>${I('chevron-down')}</button>
    <div class="ix-aboutp" hidden><p>여러 포털과 언론사 기사를 자동으로 모아 이슈별로 묶고, 사건의 흐름을 타임라인으로 보여주는 서비스예요. 내 서재 기록은 이 기기에만 저장되고, 개인정보는 받지 않아요.</p><p>아이콘: <a href="https://tabler.io/icons" target="_blank" rel="noopener">Tabler Icons</a> (MIT) · 국회 아이콘 <a href="https://lucide.dev" target="_blank" rel="noopener">Lucide</a> (ISC) · <a href="assets/icons.html">아이콘 모음</a></p></div>
   </section></div>`;
   const segK=()=>{const s=document.getElementById('mreg'),b=s.querySelector('.on'),k=s.querySelector('.ds-segk');if(b){k.style.width=b.offsetWidth+'px';k.style.transform=`translateX(${b.offsetLeft-3}px)`}};requestAnimationFrame(segK);

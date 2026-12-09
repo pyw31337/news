@@ -1,4 +1,4 @@
-/* NewsBoard 게이미피케이션 v1 — 디자인 시스템 토큰(ds.css)만 사용. 문서: docs/GAMIFICATION.md */
+/* 렛츠뉴스 게이미피케이션 v1 — 디자인 시스템 토큰(ds.css)만 사용. 문서: docs/GAMIFICATION.md */
 .gm-today{margin:var(--ds-6) 0;padding:var(--ds-5);border-radius:var(--ds-r-l);background:linear-gradient(135deg,#0f1630 0%,#1d2a5c 60%,#3a2a7a 100%);color:#fff;box-shadow:var(--ds-sh-2);position:relative;overflow:hidden}
 .gm-today:before{content:"";position:absolute;right:-60px;top:-80px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(255,176,32,.35),transparent 70%)}
 .gm-th{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:var(--ds-4);position:relative}

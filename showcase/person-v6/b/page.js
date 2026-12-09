@@ -70,7 +70,7 @@
   </div></section>`);
   if (D.quotes.length) s.push(`<section class="sec">${NB.sh('발언', { icon: 'quote', count: D.quotes.length + '건' })}
     <div class="quotes">${D.quotes.slice(0, 6).map(NB.quote).join('')}</div>${NB.exp('발언 전체', D.quotes.length + '건', `<div class="quotes">${D.quotes.slice(6).map(NB.quote).join('')}</div>`)}</section>`);
-  s.push(`<footer class="foot"><a class="brand" href="../../../"><b>News</b>Board<i>.</i></a><a href="../../../terms/">이용약관</a><a href="../../../privacy/">개인정보처리방침</a></footer>`);
+  s.push(`<footer class="foot"><a class="brand" href="../../../"><b>렛츠</b>뉴스<i>.</i></a><a href="../../../terms/">이용약관</a><a href="../../../privacy/">개인정보처리방침</a></footer>`);
   document.getElementById('app').innerHTML = s.join('');
   NB.bind();
   const gt = i => { const show = i === 0 ? new Set(pol) : null; document.querySelectorAll('#gt .gantt-r').forEach((r, k) => r.hidden = show ? !show.has(D.events[k]) : false); };

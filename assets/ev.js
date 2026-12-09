@@ -10,7 +10,7 @@ const push=x=>{Q.push(x);clearTimeout(tm);tm=setTimeout(flush,4000)};
 addEventListener('pagehide',flush);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')flush()});
 const once=(store,k,ms)=>{try{const S=store,m=JSON.parse(S.getItem('nb-ev')||'{}'),t=Date.now();for(const x in m)if(t-m[x]>ms)delete m[x];if(m[k])return false;m[k]=t;S.setItem('nb-ev',JSON.stringify(m));return true}catch(e){return true}};
 const path=()=>{let p=decodeURIComponent(location.pathname);if(p.startsWith(BP))p=p.slice(BP.length);p=p.replace(/\/+$/,'').replace(/index\.html$/,'');return p||'home'};
-const title=()=>document.title.replace(/\s*·\s*NewsBoard.*$/,'').slice(0,140);
+const title=()=>document.title.replace(/\s*·\s*(?:렛츠뉴스|NewsBoard).*$/,'').slice(0,140);
 const cat=p=>{try{const m=p.match(/^issue\/(.+)$/);if(m&&typeof D!=='undefined'&&D&&D.issues){const i=D.issues.find(x=>x.id===m[1]);return i&&i.category}}catch(e){}return null};
 const h=s=>{let a=5381;for(let i=0;i<s.length;i++)a=(a*33^s.charCodeAt(i))>>>0;return a.toString(36)};
 // 화면 보기

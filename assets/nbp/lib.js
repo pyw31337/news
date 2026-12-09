@@ -1,4 +1,4 @@
-/* NewsBoard 인물·엔티티 디자인 시스템(v2) 공통 모듈: 실제 데이터 → 컴포넌트(HTML 문자열). 문서: docs/design-system.md 「인물 페이지 v2」
+/* 렛츠뉴스 인물·엔티티 디자인 시스템(v2) 공통 모듈: 실제 데이터 → 컴포넌트(HTML 문자열). 문서: docs/design-system.md 「인물 페이지 v2」
    컴포넌트 클래스: .sh(섹션 헤더) .facts(사실 목록) .stat(수치) .tl(연대기) .era(생애 단계) .bars/.stack/.spark(차트)
    .pchip(인물 칩) .arow(기사 행) .acard(썸네일 기사) .quote(발언) .exp(펼치기) .seg(세그먼트 필터) */
 const NB = (() => {

@@ -1,4 +1,4 @@
-/* NewsBoard 기록 보관소: 인물 블랙박스 · 이슈 연표 · 연도별 사건 (데이터: history 브랜치 정적 파일) */
+/* 렛츠뉴스 기록 보관소: 인물 블랙박스 · 이슈 연표 · 연도별 사건 (데이터: history 브랜치 정적 파일) */
 (function(){
 const B='https://raw.githubusercontent.com/pyw31337/news/history/h/';
 const $=s=>document.querySelector(s),E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));

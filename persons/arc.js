@@ -1,4 +1,4 @@
-/* NewsBoard 인물 아카이브 — 목록(/persons/), 인물(?id=), 관계도(?graph=) */
+/* 렛츠뉴스 인물 아카이브 — 목록(/persons/), 인물(?id=), 관계도(?graph=) */
 const $=s=>document.querySelector(s),app=$('#app'),API='https://newsboard-sync.pyw213.workers.dev/archive/';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const PC={'더불어민주당':'#1f5bd8','국민의힘':'#e5243b','조국혁신당':'#0a7cc1','개혁신당':'#ff7a00','진보당':'#d6001c','기본소득당':'#00b6b0','사회민주당':'#f2a900','무소속':'#8189a3'};
@@ -308,7 +308,7 @@ function enrichArcDetail(aDetail, personName, polId, bioDb){
 }
 
 async function list(){
-  document.title='인물 아카이브 · NewsBoard';
+  document.title='인물 아카이브 · 렛츠뉴스';
   const [P,S,T]=await Promise.all([j('people?n=60'),j('stats').catch(()=>({})),j('onthisday').catch(()=>[])]);
   const md=new Date(Date.now()+9*36e5).toISOString().slice(5,10).replace('-','월 ')+'일';
   app.innerHTML=`<section class="ahero"><small>Person Archive</small><h1>인물 아카이브</h1><p>한 사람의 일생을 사건으로 잇고, 누구와 어떻게 연결됐는지 한눈에 보여줘요.</p>
@@ -333,7 +333,7 @@ async function person(id){
     return;
   }
   if(!p) return;
-  document.title=p.name+' 인물 아카이브 · NewsBoard';
+  document.title=p.name+' 인물 아카이브 · 렛츠뉴스';
   fetch('https://raw.githubusercontent.com/pyw31337/news/history/h/index.json').then(r=>r.json()).then(X=>{const v=X['a'+id],el=document.getElementById('abb');if(!el)return;if(v&&v.c)el.querySelector('small').textContent=`${v.y[0]}년부터 ${v.c.toLocaleString()}건의 기록`;else el.querySelector('small').textContent='기록을 모으는 중이에요'}).catch(()=>{});
   const d=p.data||{},E=p.events||[],c=pc(p.party);
   const types=[...new Set(E.map(e=>e.typ))];

@@ -1,4 +1,4 @@
-/* 뉴스보드 — 좋아요(♥)와 취향(👍/👎) (assets/taste.js)
+/* 렛츠뉴스 — 좋아요(♥)와 취향(👍/👎) (assets/taste.js)
    두 가지는 쓰임이 다르다.
      · 좋아요 ♥  — 마이페이지에 모으는 목록(스크랩). 서버 bookmarks(/me/likes).
      · 추천해요 👍 · 별로예요 👎 — 취향 표시. 분야·키워드·인물·언론사로 취향을 배워 맞춤 이슈를 고른다.
@@ -267,7 +267,7 @@
       (recs.length ? '<div class="nb-grid">' + recs.map(function (x) { return card(x.it, x); }).join('') + '</div>' : '<p class="nb-quiet">추천할 이슈가 아직 없습니다. 취향 표시를 더 남겨 보세요.</p>') +
       '</section>' +
       (likes.length ? '<section class="nb-sec"><div class="nb-sech"><h2>♥ 좋아요로 모은 이슈</h2><span><a href="https://pyw31337.github.io/lets/me.html">마이페이지에서 전체 보기</a></span></div><div class="nb-grid">' + likes.slice(0, 9).map(function (it) { return card(it); }).join('') + '</div></section>' : '') +
-      '<p class="nb-fine">♥ 좋아요는 마이페이지 목록에, 👍👎 취향 표시는 맞춤 추천에만 씁니다(공개하지 않습니다). 뉴스보드는 기사 원문을 그대로 연결하고 판단을 대신하지 않습니다.</p>';
+      '<p class="nb-fine">♥ 좋아요는 마이페이지 목록에, 👍👎 취향 표시는 맞춤 추천에만 씁니다(공개하지 않습니다). 렛츠뉴스는 기사 원문을 그대로 연결하고 판단을 대신하지 않습니다.</p>';
   }
 
   function boot() {

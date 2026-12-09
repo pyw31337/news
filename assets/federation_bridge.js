@@ -1,5 +1,5 @@
 /**
- * NewsBoard Federated Data Bridge (브라우저 연합 데이터 메시 클라이언트)
+ * 렛츠뉴스 Federated Data Bridge (브라우저 연합 데이터 메시 클라이언트)
  * - 렛츠로 (https://pyw31337.github.io/law/ 또는 ../law/)
  * - 렛츠인슈 (https://pyw31337.github.io/insu/ 또는 ../insu/)
  * - 렛츠에셋 (https://pyw31337.github.io/asset/ 또는 ../asset/)

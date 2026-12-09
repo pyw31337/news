@@ -1,4 +1,4 @@
-/* NewsBoard game-v2 — OX 덱 · 나중에 읽기 · 나의 성향 분석 · 배지 요구치/분석 (docs/GAMIFICATION.md)
+/* 렛츠뉴스 game-v2 — OX 덱 · 나중에 읽기 · 나의 성향 분석 · 배지 요구치/분석 (docs/GAMIFICATION.md)
    로컬 우선: 나중에 읽기·스크랩은 내 서재(NBMy) 한 줄 동기화에 실려 바뀔 때만 저장 */
 (function(){
 const E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));

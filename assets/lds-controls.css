@@ -314,7 +314,7 @@ input[type="number"].lds-num::-webkit-inner-spin-button { -webkit-appearance: no
 .lds-cal__f button { border: 0; border-radius: 7px; background: transparent; color: var(--lds-accent, #1b64da); font: inherit; font-size: 12px; font-weight: 600; padding: 5px 8px; cursor: pointer; }
 .lds-cal__f button:hover { background: color-mix(in srgb, var(--lds-accent, #1b64da) 8%, var(--lds-surface, #fff)); }
 
-/* ---- 뉴스보드 · 토큰 브리지 ---- */
+/* ---- 렛츠뉴스 · 토큰 브리지 ---- */
 :root {
   --lds-accent: var(--accent, #2450e0); --lds-accent-deep: var(--accent, #2450e0);
   --lds-ink: var(--ink, #16181d); --lds-ink-2: var(--ink2, #3d424c); --lds-ink-3: var(--muted, #6c717b);

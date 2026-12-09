@@ -1,4 +1,4 @@
-/* NewsBoard 게이미피케이션 v1 — XP·레벨(커리어)·연속 기록·배지(메달)·오늘의 도전 (기획: docs/GAMIFICATION.md)
+/* 렛츠뉴스 게이미피케이션 v1 — XP·레벨(커리어)·연속 기록·배지(메달)·오늘의 도전 (기획: docs/GAMIFICATION.md)
    로컬 우선: localStorage 'nb-game'. 로그인 시 내 서재 동기화(M.game, 한 줄)로 배지·레벨이 바뀔 때만 저장 → D1 쓰기 최소. */
 (function(){
 const K='nb-game',E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -26,7 +26,7 @@ const TIER_XP=[10,20,30,50,80,120,200,300,500,800];
 /* ---------- 배지 정의: id, 이름, 설명, 아이콘, 모양, 측정값, 등급별 기준 ---------- */
 const B=[
  // [id, 이름, 설명, Tabler 아이콘, 모양, 측정값, 등급별 기준, (스페셜 등급), 분류]
- ['hello','계정 개설 축하','NewsBoard에 첫 발을 내디뎠어요','user-plus','star','signup',[1],2,'start'],
+ ['hello','계정 개설 축하','렛츠뉴스에 첫 발을 내디뎠어요','user-plus','star','signup',[1],2,'start'],
  ['read','열독가','기사(이슈)를 읽은 수','news','circle','read',[1,40,150,400,1000,2500,5000,10000,20000,40000],null,'read'],
  ['streak','연속 출석','며칠 연속으로 뉴스를 봤는지','flame','shield','streak',[3,7,14,30,60,100,180,365,500,1000],null,'habit'],
  ['visit','개근상','뉴스를 읽은 날을 모두 더한 수','calendar-check','shield','visit',[7,30,60,100,180,365,500,730,1000],null,'habit'],

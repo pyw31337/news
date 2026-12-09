@@ -165,7 +165,7 @@ def page(path, title, desc, img=None):
     im = esc(img if img and img.startswith('http') else (ORIGIN + img) if img and img.startswith('media/') else DEF_IMG)
     og = f'''<!--OG-->
 <meta property="og:type" content="{'article' if path else 'website'}">
-<meta property="og:site_name" content="NewsBoard">
+<meta property="og:site_name" content="렛츠뉴스">
 <meta property="og:title" content="{t}">
 <meta property="og:description" content="{d}">
 <meta property="og:image" content="{im}">{'<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">' if im == DEF_IMG else ''}
@@ -175,7 +175,7 @@ def page(path, title, desc, img=None):
 <link rel="canonical" href="{esc(url)}">
 <!--/OG-->'''
     h = re.sub(r'<!--OG-->.*?<!--/OG-->', og, T, flags=re.S)
-    h = re.sub(r'<title>.*?</title>', '<title>%s</title>' % (t + (' · NewsBoard' if path else '')), h, flags=re.S)
+    h = re.sub(r'<title>.*?</title>', '<title>%s</title>' % (t + (' · 렛츠뉴스' if path else '')), h, flags=re.S)
     h = re.sub(r'(<meta name="description" content=")[^"]*', lambda m: m.group(1) + d, h)
     if path is None: return h
     h = rebase(h, '../' * (path.count('/') + 1))

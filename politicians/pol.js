@@ -1,4 +1,4 @@
-/* NewsBoard 정치인 DB — 목록(/politicians/)과 상세(/politicians/?id=코드) */
+/* 렛츠뉴스 정치인 DB — 목록(/politicians/)과 상세(/politicians/?id=코드) */
 const $=s=>document.querySelector(s),app=$('#app'),DATA='data/pol/';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const PC={'더불어민주당':'#1f5bd8','국민의힘':'#e5243b','조국혁신당':'#0a7cc1','개혁신당':'#ff7a00','진보당':'#d6001c','기본소득당':'#00b6b0','사회민주당':'#f2a900','무소속':'#8189a3'};
@@ -27,7 +27,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[data-pid]');if
 
 /* ---------- 목록 ---------- */
 function list(){
-  document.title='정치인 DB · NewsBoard';
+  document.title='정치인 DB · 렛츠뉴스';
   const P=IDX.people,cur=P.filter(p=>p.current);
   const parties={};cur.forEach(p=>parties[p.party||'무소속']=(parties[p.party||'무소속']||0)+1);
   const pe=Object.entries(parties).sort((a,b)=>b[1]-a[1]);
@@ -72,7 +72,7 @@ function months(obj,color){const E=Object.entries(obj||{}).filter(e=>e[0]).slice
   return`<div class="mbar">${E.map(([k,v])=>`<div title="${k} ${v}"><i style="height:${Math.max(3,v/m*100)}%;background:${color}"></i><span>${k.slice(2).replace('-','.')}</span></div>`).join('')}</div>`}
 async function detail(id){
   let p;try{p=await j(DATA+'people/'+encodeURIComponent(id)+'.json')}catch(e){app.innerHTML='<div class="note">인물을 찾을 수 없어요. <a href="politicians/" data-pid>목록으로</a></div>';return}
-  document.title=p.name+' — 정치인 DB · NewsBoard';const ie=IDX.people.find(x=>x.id===p.id);if(ie&&!p.photo_local)p.photo_local=ie.photo_local;const c=pc(p.party);
+  document.title=p.name+' — 정치인 DB · 렛츠뉴스';const ie=IDX.people.find(x=>x.id===p.id);if(ie&&!p.photo_local)p.photo_local=ie.photo_local;const c=pc(p.party);
   const terms=p.terms||[],swA=p.party_switches||[],sw=swA.filter(s=>s.kind!=='rename'),bl=p.bills,inc=(p.incidents||{}).items||[],md=p.media,news=p.news||[];
   const tl=[...terms.map(t=>({d:'',k:'term',t})),...news.slice(0,80).map(n=>({d:n.date,k:'news',n}))];
   app.innerHTML=`

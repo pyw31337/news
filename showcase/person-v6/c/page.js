@@ -51,7 +51,7 @@
       ${NB.facts([['정당', esc(P.party)], ['출생', `${NB.ymd(P.birth_official)}<small>${esc(P.birth_place)}</small>`], ['학력', esc(P.education)], ['법조', '제28회 사법시험'], ['국회', `제${P.ages.join('·')}대 · ${esc(P.district)}`]])}
       ${idx('')}</aside>
     ${idx('idx--m')}
-    <main class="main">${SEC.map(x => x.html).join('')}<footer class="foot"><a class="brand" href="../../../"><b>News</b>Board<i>.</i></a><a href="../../../terms/">이용약관</a><a href="../../../privacy/">개인정보처리방침</a></footer></main></div>`;
+    <main class="main">${SEC.map(x => x.html).join('')}<footer class="foot"><a class="brand" href="../../../"><b>렛츠</b>뉴스<i>.</i></a><a href="../../../terms/">이용약관</a><a href="../../../privacy/">개인정보처리방침</a></footer></main></div>`;
   NB.bind();
   /* 연대기 필터: 보이는 6건 + 펼침 영역 모두에 적용 */
   document.addEventListener('seg', e => { if (e.detail.name !== 'tl') return; const f = NB.FILTERS[e.detail.i][1]; const list = ev.filter(f); document.getElementById('tlv').innerHTML = NB.tl(list.slice(0, 6)); document.getElementById('tlr').innerHTML = NB.tl(list.slice(6)); const x = document.getElementById('tlx'); x.hidden = list.length <= 6; x.querySelector('.exp-n').textContent = (list.length - 6) + '건'; });

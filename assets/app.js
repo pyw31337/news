@@ -602,7 +602,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a|
   const h=a.getAttribute('href');if(h.startsWith('#')){e.preventDefault();window.nbAnchor?nbAnchor(h.slice(1)):document.getElementById(h.slice(1))?.scrollIntoView();return}
   const u=new URL(a.href);if(u.origin!==location.origin||!u.pathname.startsWith(BASEP)||/\.[a-z0-9]+$/i.test(u.pathname)||u.pathname.startsWith(BASEP+'admin')||u.pathname.startsWith(BASEP+'politicians')||u.pathname.startsWith(BASEP+'persons')||u.pathname.startsWith(BASEP+'history/')||/^(games|login|privacy|terms|person|e)\//.test(u.pathname.slice(BASEP.length)))return;e.preventDefault();go(u.pathname+u.hash)});
 const DTITLE=document.title,DDESC=document.querySelector('meta[name=description]').content;
-function setMeta(t,d){document.title=t?t+' · NewsBoard':DTITLE;document.querySelector('meta[name=description]').content=d||DDESC}
+function setMeta(t,d){document.title=t?t+' · 렛츠뉴스':DTITLE;document.querySelector('meta[name=description]').content=d||DDESC}
 function shareBtn(){return`<button class="share" type="button" data-share>${ic('link')}${S.region==='en'&&S.orig?'Share':'공유'}</button>`}
 function toast(m){let t=$('#toast');if(!t){t=document.createElement('div');t.id='toast';t.setAttribute('role','status');document.body.appendChild(t)}t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2200)}
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-share]');if(!b)return;const url=location.href.split('#')[0],title=document.title,text=document.querySelector('meta[name=description]').content;
@@ -730,7 +730,7 @@ function issue(id){
     <div class="chips">${entNames.map(n=>chipE(n)).join('')}${i.keywords.filter(k=>!seenEnt.has(k.replace(/[\s\-_.]+/g,'').toLowerCase())).slice(0,4).map(k=>`<span class="ds-tag">#${esc(k)}</span>`).join('')}</div></div></article>
   ${i.easy&&i.easy.length?`<details class="easyb card" ${S.read==='easy'?'open':''}><summary>${ic('spark')}쉽게 풀어 보기<small>처음 보는 분도 이해하기 쉬운 말로</small></summary><ul>${i.easy.map(t=>`<li>${glossWrap(esc(t),i)}</li>`).join('')}</ul></details>`:''}
   ${i.gloss&&Object.keys(i.gloss).length?`<div class="glb"><b>이 기사 속 용어</b>${Object.entries(i.gloss).map(([w,m])=>`<span tabindex="0" data-tip="${esc(m)}">${esc(w)}</span>`).join('')}</div>`:''}
-  <nav class="toc ds-tabs"><a href="#s-sum">${ic('news')}<span>요약</span></a><a href="#s-flow">${ic('clock')}<span>흐름</span></a><a href="#related">${ic('news')}<span>관련 기사</span></a><a href="#press">${ic('press')}<span>언론사</span></a><a href="#comments">${ic('chat')}<span>댓글</span></a></nav>
+  <nav class="toc ds-tabs"><a href="#s-sum">${ic('news')}<span>요약</span></a><a href="#s-flow">${ic('clock')}<span>타임라인</span></a><a href="#related">${ic('news')}<span>관련 기사</span></a><a href="#press">${ic('press')}<span>언론사</span></a><a href="#comments">${ic('chat')}<span>댓글</span></a></nav>
   <div class="two"><div>
    <section id="s-sum" class="ds-sec">${sec('한눈에 보기','Summary','','news')}<div class="summary ds-sum">${sumOf(i).map((s,k)=>`<div class="sl"><b>${k+1}</b><p class="${k===0?'ds-lead':''}">${DS.emph(s,terms)}</p></div>`).join('')||'<p>요약을 가져오지 못했어요.</p>'}</div></section>
    ${DS.deep(i)}
@@ -3081,7 +3081,7 @@ function enrichGraphDetail(g, name, polId, arc, pol){
           cat: 'political',
           typ: 'colleague',
           label: '주요 보도 연계',
-          desc: 'NewsBoard 실시간 뉴스에서 함께 언급된 인물',
+          desc: '렛츠뉴스 실시간 뉴스에서 함께 언급된 인물',
           src: '언론 보도 빅데이터',
           conf: 1
         });
@@ -5383,7 +5383,7 @@ function renderExecKpiStrip(e, pol, tl, pDetail){
       </div>
       <b class="ek-val" style="color:#ea580c">${trendScore}pt</b>
       <div class="ek-sub">
-        <span class="ek-tag">NewsBoard AI</span>
+        <span class="ek-tag">렛츠뉴스 AI</span>
         <span class="ek-desc">실시간 화제 랭킹</span>
       </div>
       <div class="ek-minibar">
@@ -5551,7 +5551,7 @@ function renderEntityDashboard(n, e, preloadedRes){
   const asideContent = `
     ${iss.length?sec('오늘 관련 이슈','Today','','fire')+`<div class="side">${iss.map(i=>`<a class="card mini" href="issue/${i.id}"><div class="n">${i.rank}</div>${th(i.image)}<div class="tx"><h3>${esc(i.title)}</h3></div></a>`).join('')}</div>`:''}
     ${(e.related||[]).length?sec('함께 언급된 인물','Related','','graph')+`<div class="chips">${(e.related||[]).map(r=>chipE(r.name)).join('')}</div>`:''}
-    ${(e.history||[]).length>1?sec('NewsBoard 누적 화제도','Daily score','','chart')+`<div class="card" style="padding:14px">${line(e.history.map(x=>x[1]),300,60,pTheme?pTheme.color:'#2f6bff')}</div>`:'<div class="note">매시간 수집이 누적되면 일자별 화제도 그래프가 이곳에 쌓입니다.</div>'}
+    ${(e.history||[]).length>1?sec('렛츠뉴스 누적 화제도','Daily score','','chart')+`<div class="card" style="padding:14px">${line(e.history.map(x=>x[1]),300,60,pTheme?pTheme.color:'#2f6bff')}</div>`:'<div class="note">매시간 수집이 누적되면 일자별 화제도 그래프가 이곳에 쌓입니다.</div>'}
   `;
 
   app.innerHTML=`

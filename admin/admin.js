@@ -1,4 +1,4 @@
-/* NewsBoard 관리자 — 브라우저 안에서만 확인하는 해시 잠금(공개 데이터만 표시) */
+/* 렛츠뉴스 관리자 — 브라우저 안에서만 확인하는 해시 잠금(공개 데이터만 표시) */
 const $=s=>document.querySelector(s),app=$('#app');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const DEF='1f3652dbb1e942b775ebd4c0a643352194ace7c82879b4e61402329fad281d89'; // sha256('nb-admin:'+초기값)

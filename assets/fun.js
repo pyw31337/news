@@ -1,4 +1,4 @@
-/* NewsBoard · 놀면서 배우기: 오늘의 단어 퀴즈(게임) · 4컷 설명 만화 · 카드뉴스 */
+/* 렛츠뉴스 · 놀면서 배우기: 오늘의 단어 퀴즈(게임) · 4컷 설명 만화 · 카드뉴스 */
 (function(){
 let F=null,fP=null,F0=null,IX=null,PAST='';
 /* 해외 탭에서는 해외 기사로 만든 학습판(fun.json world: 영어 원문 단어·카드뉴스·만화)을 씀. 기본 한국어, '영어 원문 보기'(body.en)면 영어 원문 */
@@ -232,7 +232,7 @@ function card(c,k,n,d){let b='',media=cardMedia(d,c,c.t==='timeline'||c.t==='wor
   else if(c.t==='bg'||c.t==='next')b=`<div class="dk ${c.t} has-media">${media}<span class="dlab">${c.t==='bg'?'배경':'앞으로'}</span><h3>${E(c.title)}</h3><p class="dbody">${E(c.text)}</p></div>`;
   else if(c.t==='fact')b=`<div class="dk fact has-media">${media}<span class="dlab">${E(c.label||'근거')}</span><h3>${E(c.title)}</h3><p class="dbody">${E(c.text)}</p></div>`;
   else if(c.t==='word')b=`<div class="dk word has-media">${media}<span class="dlab">용어</span><h3>${E(c.title)}</h3><div class="dword"><b>${E(c.word)}</b><p>${E(c.text)}</p></div><a class="qbtn sm" href="quiz">퀴즈로 익히기</a></div>`;
-  else if(c.t==='timeline')b=`<div class="dk tl has-media">${media}<span class="dlab">흐름</span><h3>${E(c.title)}</h3><ol class="dtl">${c.items.map(x=>`<li class="${x.dir||''}"><time>${E(x.d.slice(2).replace(/-/g,'.'))}</time><b>${E(x.text)}</b>${x.note?`<small>${E(x.note)}</small>`:''}</li>`).join('')}</ol></div>`;
+  else if(c.t==='timeline')b=`<div class="dk tl has-media">${media}<span class="dlab">타임라인</span><h3>${E(c.title)}</h3><ol class="dtl">${c.items.map(x=>`<li class="${x.dir||''}"><time>${E(x.d.slice(2).replace(/-/g,'.'))}</time><b>${E(x.text)}</b>${x.note?`<small>${E(x.note)}</small>`:''}</li>`).join('')}</ol></div>`;
   else if(c.t==='chart')b=`<div class="dk ch"><span class="dlab">추이</span><h3>${E(c.title)}</h3>${lineSvg(c.series,c.unit)}<p class="dnote">${E(c.note||'')}</p></div>`;
   else if(c.t==='bars')b=`<div class="dk ch"><span class="dlab">숫자</span><h3>${E(c.title)}</h3>${barSvg(c.series,c.unit)}<p class="dnote">${E(c.note||'')}</p></div>`;
   else if(c.t==='numbers')b=`<div class="dk num"><span class="dlab">숫자</span><h3>${E(c.title)}</h3><div class="dnums">${c.nums.map((x,i)=>`<div class="${i?'':'main'}"><b>${E(x.v)}</b><span>${E(x.l)}</span></div>`).join('')}</div></div>`;

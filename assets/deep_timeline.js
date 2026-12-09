@@ -1,5 +1,5 @@
 /**
- * NewsBoard Deep Timeline & Folded Source Component (10년~30년 장기 사건 타임라인 및 'i' 접이식 컴포넌트)
+ * 렛츠뉴스 Deep Timeline & Folded Source Component (10년~30년 장기 사건 타임라인 및 'i' 접이식 컴포넌트)
  * - Level 1: 핵심 쟁점 및 단계 1순위 노출
  * - Level 2: 출처, 법조문, 판결문 사건번호는 'i' 아이콘 및 접이식(Accordion) 처리
  */

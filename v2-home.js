@@ -737,7 +737,7 @@
       </div>
     `;
 
-    document.title = `NewsBoard v2 · ${short(i.title, 32)}`;
+    document.title = `렛츠뉴스 v2 · ${short(i.title, 32)}`;
 
     $('#app').innerHTML = `
       ${telemetryBanner}

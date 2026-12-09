@@ -63,7 +63,7 @@ for f in sorted(glob.glob(f'{N}/archive/20*.json'))[-120:]:
             if not CTX.search(t): continue
             for m in set(NAME_RE.findall(t)):
                 e = resolve(m, t)
-                if e: add(e['id'], {'date': day, 'title': t, 'url': a['url'], 'press': a.get('press'), 'img': a.get('img') or '', 'via': 'NewsBoard 수집', 'issue': i.get('id')})
+                if e: add(e['id'], {'date': day, 'title': t, 'url': a['url'], 'press': a.get('press'), 'img': a.get('img') or '', 'via': '렛츠뉴스 수집', 'issue': i.get('id')})
 
 # 2) 구글 뉴스 RSS 백필 (현역 우선 순환)
 state = load(f'{P}/_rotate.json', {'pos': 0})

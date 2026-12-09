@@ -678,10 +678,10 @@ async pipeline(el){const{E,N,K}=B();
       <div style="background:#f8faff;border:1px solid #c8d9fb;border-radius:10px;padding:12px;margin-bottom:12px">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;font-size:.8rem;margin-bottom:6px">
           <span><b>글로벌 크로스-보더 온톨로지망:</b> SEC 등록 <b>${N(sec.total_sec_listed_companies)}사 전수 색인</b> · 글로벌 다국적 엘리트 <b>${leaders.length}명</b> · 핵심 공급망 에지 <b>${chains.length}건</b></span>
-          <span class="pill ok">뉴스보드 마켓 ➔ 글로벌 자산 인텔리전스(렛츠에셋) 독립 분화 원장</span>
+          <span class="pill ok">렛츠뉴스 마켓 ➔ 글로벌 자산 인텔리전스(렛츠에셋) 독립 분화 원장</span>
         </div>
         <p style="font-size:.76rem;color:var(--mute);margin:0">
-          * 뉴스보드의 국내 정무·사회 이슈 집중을 위해, 주식·채권·선물 자산 시장은 글로벌 기업·인물·서플라이체인 및 매크로 지표를 포괄하는 독립 서비스 '렛츠에셋'으로 분리 구축합니다.
+          * 렛츠뉴스의 국내 정무·사회 이슈 집중을 위해, 주식·채권·선물 자산 시장은 글로벌 기업·인물·서플라이체인 및 매크로 지표를 포괄하는 독립 서비스 '렛츠에셋'으로 분리 구축합니다.
         </p>
       </div>
 

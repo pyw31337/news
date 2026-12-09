@@ -3,7 +3,7 @@ document.querySelectorAll('.main-nav').forEach(nav => {
   const here = location.pathname;
   const root = '/news/v2/';
   const isToday = here.endsWith('/v2/') || here.endsWith('/v2/index.html') || here === '/news/' || here === '/news/index.html';
-  nav.innerHTML = `<a href="${root}" class="${isToday ? 'is-on' : ''}">오늘</a><a href="${root}live/" class="${here.includes('/live/') ? 'is-on' : ''}">흐름</a><a href="${root}persons/" class="${here.includes('/persons/') ? 'is-on' : ''}">인물</a><a href="${root}market/" class="${here.includes('/market/') ? 'is-on' : ''}">마켓</a><a href="${root}archive/" class="${here.includes('/archive/') ? 'is-on' : ''}">아카이브</a>`;
+  nav.innerHTML = `<a href="${root}" class="${isToday ? 'is-on' : ''}">오늘</a><a href="${root}live/" class="${here.includes('/live/') ? 'is-on' : ''}">라이브</a><a href="${root}persons/" class="${here.includes('/persons/') ? 'is-on' : ''}">인물</a><a href="${root}market/" class="${here.includes('/market/') ? 'is-on' : ''}">마켓</a><a href="${root}archive/" class="${here.includes('/archive/') ? 'is-on' : ''}">아카이브</a>`;
 });
 
 // Ensure head-tools exist with SVG icons on all v2 subpages
