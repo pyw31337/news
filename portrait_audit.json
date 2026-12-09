@@ -3,8 +3,8 @@
   "policy": "Only provenance-verified political, Wikimedia, and archived entity portraits may render. Legacy filename-only images are retired.",
   "summary": {
     "current_person_entities": 6,
-    "approved": 6,
-    "withheld": 0,
+    "approved": 5,
+    "withheld": 1,
     "legacy_local_retired": 58,
     "entity_media_cache_issues": 0,
     "sanitized": 0
@@ -18,13 +18,6 @@
       "wiki_title": "이재명"
     },
     {
-      "name": "남경주",
-      "status": "approved",
-      "url": "media/ent/d5/d5860c565cdf0205.webp",
-      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Nam%20Kyung-Joo%20from%20acrofan.jpg?width=360",
-      "wiki_title": "남경주"
-    },
-    {
       "name": "트럼프",
       "status": "approved",
       "url": "media/ent/51/51d80b245f6cbf5e.webp",
@@ -32,25 +25,32 @@
       "wiki_title": "도널드 트럼프"
     },
     {
-      "name": "조희대",
+      "name": "나경원",
       "status": "approved",
-      "url": "media/ent/de/deac27e956f0f484.webp",
-      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Jo%20Heede%20in%20his%2017th%20Chief%20Justice%20inauguration%20ceremony.png?width=360",
-      "wiki_title": "조희대"
+      "url": "media/ent/1d/1d7270af80b536ed.webp",
+      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Na%20Kyung-won%202019.jpg?width=360",
+      "wiki_title": "나경원"
     },
     {
-      "name": "홍준표",
+      "name": "푸틴",
       "status": "approved",
-      "url": "data/pol/photos/NAL4555X.webp",
+      "url": "media/ent/fa/fab593ba1c73d1fa.webp",
+      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Putin%20V%202026%2008%2010.png?width=360",
+      "wiki_title": "블라디미르 푸틴"
+    },
+    {
+      "name": "김민석",
+      "status": "no_portrait",
+      "url": "",
       "source": "",
-      "wiki_title": "홍준표"
+      "wiki_title": ""
     },
     {
-      "name": "송승환",
+      "name": "추미애",
       "status": "approved",
-      "url": "media/ent/27/275d9425e71d3e43.webp",
-      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Song%20Seung-Hwan.jpg?width=360",
-      "wiki_title": "송승환"
+      "url": "data/pol/photos/URV1689Q.webp",
+      "source": "",
+      "wiki_title": "추미애"
     }
   ],
   "legacy_local_assets": [
