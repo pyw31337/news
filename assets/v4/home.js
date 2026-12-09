@@ -573,7 +573,7 @@
       '<p style="margin-top:8px;font-size:14px;color:var(--c-ink-2)">' + (offline ? '인터넷 연결이 끊겨 있습니다. 연결을 확인한 뒤 다시 시도해 주세요.' : '일시적인 네트워크 문제일 수 있습니다. 잠시 후 다시 시도해 주세요.') + '</p>' +
       (last ? '<p style="margin-top:6px;font-size:13px;color:var(--c-ink-3,var(--c-ink-2))">마지막으로 확인된 판: ' + esc(last.replace(/-/g, '.')) + '</p>' : '') +
       '<p style="margin-top:18px"><button type="button" id="homeRetry" style="min-height:44px;padding:0 22px;border-radius:999px;border:0;background:var(--c-accent);color:#fff;font:inherit;font-weight:700;cursor:pointer">다시 시도</button></p>' +
-      '<p style="margin-top:12px;font-size:13px"><a href="v2/live/" style="color:var(--c-accent)">지난 흐름 보기</a></p></div>';
+      '<p style="margin-top:12px;font-size:13px"><a href="v2/live/" style="color:var(--c-accent)">실시간 기사 보기</a></p></div>';
     var b = document.getElementById('homeRetry');
     if (b) b.addEventListener('click', function () {
       main.innerHTML = '<div class="wrap" role="status" style="padding:80px 20px;text-align:center;color:var(--c-ink-2)">다시 불러오는 중…</div>';

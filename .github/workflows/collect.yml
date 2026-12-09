@@ -316,6 +316,18 @@ jobs:
               sleep 5
             done
           fi
+      # 수집이 도는 동안 main에 새 코드가 올라오면, 시작 시점 코드로 배포해 최신 화면을 덮어쓰던 문제(2026-12-09)를 막는다.
+      # main에서 바뀐 파일만 최신으로 맞추고, 수집이 만든 데이터(data·media)는 그대로 둔다.
+      - name: 최신 main 코드로 맞추기
+        run: |
+          git fetch -q --depth=1 origin main || exit 0
+          if [ "$(git rev-parse FETCH_HEAD)" != "$(git rev-parse HEAD)" ]; then
+            changed=$(git diff --name-only --diff-filter=d HEAD FETCH_HEAD)
+            removed=$(git diff --name-only --diff-filter=D HEAD FETCH_HEAD)
+            [ -n "$changed" ] && echo "$changed" | xargs -d '\n' git checkout -q FETCH_HEAD --
+            [ -n "$removed" ] && echo "$removed" | xargs -d '\n' rm -f --
+            echo "::notice::main 최신 코드 $(git rev-parse --short FETCH_HEAD) 기준으로 배포"
+          fi
       - name: 사이트 묶기
         env:
           GITHUB_SHA: ${{ github.sha }}

@@ -13,6 +13,9 @@
     const path = location.pathname;
     const issue = path.match(/\/news\/issue\/([a-zA-Z0-9_\-]+)/);
     if (issue) { location.replace('/news/?issue=' + encodeURIComponent(issue[1])); return; }
+    // 예전 v1 주소(/news/live/, /news/reports/)는 v2 화면으로 옮겨졌다
+    const legacy = path.match(/^\/news\/(live|reports)\/?$/);
+    if (legacy) { location.replace('/news/v2/' + legacy[1] + '/' + location.search); return; }
     const person = path.match(/\/news\/person\/([a-zA-Z0-9_\-]+)/);
     if (person) { location.replace('/news/e/?k=' + encodeURIComponent(person[1])); return; }
   })();
