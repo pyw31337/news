@@ -351,6 +351,7 @@ a.pair-t:hover{text-decoration:underline;text-underline-offset:3px}
 }
 @media (max-width:767px){
   .top nav{gap:12px;font-size:12.5px;min-width:0;overflow-x:auto;scrollbar-width:none}
+  .top nav a{padding:12px 2px}
   .top nav::-webkit-scrollbar{display:none}
   .hero{grid-template-columns:1fr;gap:var(--s-6);padding-block:var(--s-6)}
   .hero-ph{order:-1;justify-self:start;width:140px;max-width:140px}
