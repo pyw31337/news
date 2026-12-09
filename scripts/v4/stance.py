@@ -49,9 +49,11 @@ ANTONYMS = [("인상", "인하"), ("상향", "하향"), ("확대", "축소"), ("
 
 
 def _opposed(a_words, b_words):
-    """a·b의 방향어가 실제로 반대방향인가."""
+    """a·b의 방향어가 실제로 반대방향인가 — 한쪽에 두 방향이 다 있으면 반대가 아니다."""
     for x, y in ANTONYMS:
-        if (x in a_words and y in b_words) or (y in a_words and x in b_words):
+        if (x in a_words and y in b_words and y not in a_words and x not in b_words):
+            return True
+        if (y in a_words and x in b_words and x not in a_words and y not in b_words):
             return True
     return False
 # 평가의 방향(호의 ↔ 비판). 제목이 같은 사안을 반대 방향으로 평가했는지 보는 데만 쓴다.
@@ -85,7 +87,7 @@ MAJOR_PRESS = [
 ]
 
 COLUMN = re.compile(r"시론|칼럼|기고|[가-힣]{2,4}의 (이코노믹스|시선|눈)|기자수첩|취재수첩|오피니언|논객|사설\]|\[여명\]|\[마켓인\]")
-COUNTRY = re.compile(r"미국|연준|Fed|일본|중국|브라질|유럽|ECB|영국|인도|캐나다|호주|터키|아르헨티나|러시아|대만")
+COUNTRY = re.compile(r"미국|연준|Fed|일본|중국|브라질|유럽|ECB|영국|인도|캐나다|호주|터키|아르헨티나|러시아|대만|美 |日 |中 |英 |獨 |佛 ")
 
 MIN_GAP_DAYS = 45  # 같은 이름의 두 보도가 이만큼 떨어져 있어야 '시점 차이'로 본다
 
