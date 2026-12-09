@@ -1,24 +1,24 @@
 {
-  "run_id": "48383034452",
-  "observed_at": "2026-12-09T19:25:25+00:00",
-  "observed_at_kst": "2026-12-10T04:25:25+09:00",
+  "run_id": "46584874639",
+  "observed_at": "2026-12-01T05:58:32+00:00",
+  "observed_at_kst": "2026-12-01T14:58:32+09:00",
   "source": "github_actions",
   "workflow": "collect-news",
-  "commit": "5fddad532cdcd7ad2ab1355cf88cbf3bd8518b03",
+  "commit": "89cf7b6e489862fdf689289f0f1853e0196ff05d",
   "host": "github-actions",
   "stages": {
     "collect": {
       "status": "degraded",
-      "ok": 300,
-      "fail": 3,
-      "errors": 3,
+      "ok": 291,
+      "fail": 46,
+      "errors": 40,
       "artifact": true
     },
     "analyze": {
       "status": "degraded",
-      "ok": 513,
-      "fail": 6,
-      "errors": 6,
+      "ok": 509,
+      "fail": 37,
+      "errors": 37,
       "artifact": true
     },
     "quality": {
@@ -26,167 +26,230 @@
       "quality_issue_count": 10,
       "event_quality_present": true,
       "detail": {
-        "low_score": 9,
-        "low_photo": 8,
-        "low_source": 5,
-        "missing_event_stages": 10
+        "low_score": 7,
+        "low_photo": 2,
+        "low_source": 3,
+        "missing_event_stages": 9
       }
     },
     "publish": {
       "status": "success",
-      "published_at": "2026-12-09T19:26:21+00:00",
-      "data_commit": "4b9ab6cb7e5234562b391593a0247cfb4e85b74b",
+      "published_at": "2026-12-01T05:58:47+00:00",
+      "data_commit": "3f02a2a3972e7dd6bae6da3cc26394b22ef9d11c",
       "note": "data 브랜치 커밋 이후 게시 확인"
     }
   },
   "counts": {
     "issues": 10,
-    "sources": 195,
+    "sources": 197,
     "entities": 36,
     "global_issues": 12,
     "quality_issues": 10
   },
   "artifacts": {
-    "today": "e01097f88de97e705de2cab4b9995f9e73758e8565475773a901a626dc33b697",
-    "global": "b70a5b336f8d5985dca1991f7c2327b2d94a17e700973a8a867d980b35b0965d",
-    "quality": "8492ec0aa99564f6738b183f6df12f926bba3c548124749e4bfd41516f6aa6f0",
-    "status": "60b2a930ac16070c927dc1a907833fa61a2ba0bd16d8c7cf735e7d9f75409d08",
-    "event_quality": "1c8ace68f7f73be56c633e6eef55db78fd5c6190d2bd1092c01d113d7c7a92cd"
+    "today": "5b36343a5ad3c214f0035584f6ec0a6b40974140d8d4f75f7847a6313d0a1ee0",
+    "global": "eb7e6d4fd58cfe9b15fc505e572bc15d604850631554086f039ec3fb82165b1e",
+    "quality": "b52b16c318dd844070762ef8232d3e0a98902057f35adba03967ba076ce91aec",
+    "status": "fd2a1f825ebc8ce29c3194a63f5aa834d46f2e8115dbd00bb57372923a77a7cf",
+    "event_quality": "fb67b6297de946e3061441719414014ece733aa90c2de43f26186d829938dc71"
   },
   "diagnostics": {
     "collect": {
       "by_kind": {
-        "timeout": 3
+        "timeout": 28,
+        "not_found": 12
       },
       "by_host": {
-        "n.news.naver.com": 3
+        "n.news.naver.com": 26,
+        "m.news.naver.com": 8,
+        "ko.wikipedia.org": 12
       },
       "surface": {
-        "core": 0,
-        "auxiliary": 3
-      },
-      "expected_missing": {
-        "ko.wikipedia.org": 6
+        "core": 12,
+        "auxiliary": 28
       },
       "examples": [
         {
-          "t": "04:13:42",
-          "host": "n.news.naver.com",
-          "path": "/article/006/0000139185",
-          "err": "reporter: The read operation timed out"
+          "t": "14:46:08",
+          "host": "ko.wikipedia.org",
+          "path": "/api/rest_v1/page/summary/%EA%B9%80%EC%9A%B0%EB%A6%AC",
+          "err": "HTTP Error 404: Not Found"
         },
         {
-          "t": "04:14:04",
-          "host": "n.news.naver.com",
-          "path": "/article/417/0001167314",
-          "err": "reporter: The read operation timed out"
+          "t": "14:46:08",
+          "host": "ko.wikipedia.org",
+          "path": "/api/rest_v1/page/summary/%EC%9D%B4%EC%9E%84%EC%84%B1",
+          "err": "HTTP Error 404: Not Found"
         },
         {
-          "t": "04:14:11",
-          "host": "n.news.naver.com",
-          "path": "/article/015/0005363586",
-          "err": "reporter: The read operation timed out"
+          "t": "14:46:08",
+          "host": "ko.wikipedia.org",
+          "path": "/api/rest_v1/page/summary/%EB%B3%B4%EA%B1%B4%EA%B5%90%EC%82%",
+          "err": "HTTP Error 404: Not Found"
+        },
+        {
+          "t": "14:46:08",
+          "host": "ko.wikipedia.org",
+          "path": "/api/rest_v1/page/summary/%EC%BD%94%EC%9D%B8%EB%B8%8C%EB%A6%",
+          "err": "HTTP Error 404: Not Found"
+        },
+        {
+          "t": "14:46:08",
+          "host": "ko.wikipedia.org",
+          "path": "/api/rest_v1/page/summary/%EB%A6%AC%EC%84%9C%EC%B9%98%EB%B7%",
+          "err": "HTTP Error 404: Not Found"
+        },
+        {
+          "t": "14:46:08",
+          "host": "ko.wikipedia.org",
+          "path": "/api/rest_v1/page/summary/%EB%8F%84%EC%BF%84%EC%97%AD%EC%84%",
+          "err": "HTTP Error 404: Not Found"
+        },
+        {
+          "t": "14:46:08",
+          "host": "ko.wikipedia.org",
+          "path": "/api/rest_v1/page/summary/%ED%8A%B8%EB%9F%BC%ED%94%84%EB%AF%",
+          "err": "HTTP Error 404: Not Found"
+        },
+        {
+          "t": "14:46:08",
+          "host": "ko.wikipedia.org",
+          "path": "/api/rest_v1/page/summary/%EC%8A%A4%EC%8B%9C%EC%9E%90%EB%A1%",
+          "err": "HTTP Error 404: Not Found"
         }
       ]
     },
     "analyze": {
       "by_kind": {
-        "timeout": 6
+        "timeout": 12,
+        "rate_limit": 22,
+        "not_found": 3
       },
       "by_host": {
-        "n.news.naver.com": 6
+        "n.news.naver.com": 12,
+        "ko.wikipedia.org": 25
       },
       "surface": {
-        "core": 6,
+        "core": 37,
         "auxiliary": 0
-      },
-      "expected_missing": {
-        "ko.wikipedia.org": 19
       },
       "examples": [
         {
-          "t": "04:15:46",
-          "host": "n.news.naver.com",
-          "path": "/article/003/0014373925",
-          "err": "The read operation timed out"
+          "t": "14:50:49",
+          "host": "ko.wikipedia.org",
+          "path": "/api/rest_v1/page/summary/%EA%B8%B0%ED%9A%8D%EA%B0%90%EB%8F%",
+          "err": "HTTP Error 429: We suspect this request is automated: if so, please respect our robot policy. If you think you were inco"
         },
         {
-          "t": "04:15:58",
-          "host": "n.news.naver.com",
-          "path": "/article/052/0002444626",
-          "err": "The read operation timed out"
+          "t": "14:50:59",
+          "host": "ko.wikipedia.org",
+          "path": "/api/rest_v1/page/summary/%EB%8F%99%ED%96%89",
+          "err": "HTTP Error 429: We suspect this request is automated: if so, please respect our robot policy. If you think you were inco"
         },
         {
-          "t": "04:16:21",
-          "host": "n.news.naver.com",
-          "path": "/article/659/0000049421",
-          "err": "The read operation timed out"
+          "t": "14:51:02",
+          "host": "ko.wikipedia.org",
+          "path": "/api/rest_v1/page/summary/%EA%B7%BC%EB%A1%9C%EA%B0%90%EB%8F%",
+          "err": "HTTP Error 404: Not Found"
         },
         {
-          "t": "04:16:21",
-          "host": "n.news.naver.com",
-          "path": "/article/052/0002444602",
-          "err": "The read operation timed out"
+          "t": "14:51:02",
+          "host": "ko.wikipedia.org",
+          "path": "/api/rest_v1/page/summary/%EC%A3%BC%EB%B6%88",
+          "err": "HTTP Error 404: Not Found"
         },
         {
-          "t": "04:16:21",
-          "host": "n.news.naver.com",
-          "path": "/article/024/0000110187",
-          "err": "The read operation timed out"
+          "t": "14:51:07",
+          "host": "ko.wikipedia.org",
+          "path": "/api/rest_v1/page/summary/%EB%B3%B5%EA%B7%80",
+          "err": "HTTP Error 429: We suspect this request is automated: if so, please respect our robot policy. If you think you were inco"
         },
         {
-          "t": "04:16:57",
-          "host": "n.news.naver.com",
-          "path": "/article/016/0002734472",
-          "err": "The read operation timed out"
+          "t": "14:51:07",
+          "host": "ko.wikipedia.org",
+          "path": "/api/rest_v1/page/summary/%EC%98%81%EA%B5%AC%EA%B2%A9%EB%A6%",
+          "err": "HTTP Error 429: We suspect this request is automated: if so, please respect our robot policy. If you think you were inco"
+        },
+        {
+          "t": "14:51:21",
+          "host": "ko.wikipedia.org",
+          "path": "/api/rest_v1/page/summary/%EA%B8%B4%EA%B8%89",
+          "err": "HTTP Error 429: We suspect this request is automated: if so, please respect our robot policy. If you think you were inco"
+        },
+        {
+          "t": "14:51:25",
+          "host": "ko.wikipedia.org",
+          "path": "/api/rest_v1/page/summary/%EC%9B%90%EC%B9%99",
+          "err": "HTTP Error 429: We suspect this request is automated: if so, please respect our robot policy. If you think you were inco"
         }
       ]
     },
     "global": {
       "by_kind": {
-        "other": 5
+        "other": 16
       },
       "by_host": {
-        "www.forbes.com": 1,
-        "www.squawka.com": 1,
-        "www.reuters.com": 2,
-        "www.nytimes.com": 1
+        "www.ndtv.com": 2,
+        "www.axios.com": 1,
+        "apnews.com": 1,
+        "geneticliteracyproject.org": 1,
+        "www.ft.com": 1,
+        "translate.googleapis.com": 30,
+        "translate.google.com": 30,
+        "papago": 10
       },
       "surface": {
-        "core": 5,
+        "core": 16,
         "auxiliary": 0
       },
-      "expected_missing": {},
       "examples": [
         {
-          "t": "04:17:31",
-          "host": "www.forbes.com",
-          "path": "/sites/conormurray/2026/12/09/why-gold-could-rally-even-if-f",
-          "err": "HTTP Error 403: Forbidden"
+          "t": "14:52:26",
+          "host": "papago",
+          "path": "/nmt/v1/translation",
+          "err": "HTTP Error 401: Unauthorized"
         },
         {
-          "t": "04:17:31",
-          "host": "www.squawka.com",
-          "path": "/en/news/preston-vs-portsmouth-bet-builder-tips-tonight-09-1",
-          "err": "HTTP Error 403: Forbidden"
+          "t": "14:52:40",
+          "host": "papago",
+          "path": "/nmt/v1/translation",
+          "err": "HTTP Error 401: Unauthorized"
         },
         {
-          "t": "04:17:35",
-          "host": "www.reuters.com",
-          "path": "/business/media-telecom/nbc-news-working-restore-an-isolated",
-          "err": "HTTP Error 401: HTTP Forbidden"
+          "t": "14:52:55",
+          "host": "papago",
+          "path": "/nmt/v1/translation",
+          "err": "HTTP Error 401: Unauthorized"
         },
         {
-          "t": "04:17:35",
-          "host": "www.nytimes.com",
-          "path": "/athletic/7848440/2026/12/09/nfl-week-14-fantasy-football-ra",
-          "err": "HTTP Error 403: Forbidden"
+          "t": "14:53:09",
+          "host": "papago",
+          "path": "/nmt/v1/translation",
+          "err": "HTTP Error 401: Unauthorized"
         },
         {
-          "t": "04:17:35",
-          "host": "www.reuters.com",
-          "path": "/legal/transactional/us-giants-eat-further-into-europes-inve",
-          "err": "HTTP Error 401: HTTP Forbidden"
+          "t": "14:53:23",
+          "host": "papago",
+          "path": "/nmt/v1/translation",
+          "err": "HTTP Error 401: Unauthorized"
+        },
+        {
+          "t": "14:53:38",
+          "host": "papago",
+          "path": "/nmt/v1/translation",
+          "err": "HTTP Error 401: Unauthorized"
+        },
+        {
+          "t": "14:53:52",
+          "host": "papago",
+          "path": "/nmt/v1/translation",
+          "err": "HTTP Error 401: Unauthorized"
+        },
+        {
+          "t": "14:54:06",
+          "host": "papago",
+          "path": "/nmt/v1/translation",
+          "err": "HTTP Error 401: Unauthorized"
         }
       ]
     },
@@ -198,19 +261,15 @@
           "core": 0,
           "auxiliary": 0
         },
-        "expected_missing": {},
         "examples": []
       },
       "official": {
         "by_kind": {},
-        "by_host": {
-          "dart": 1
-        },
+        "by_host": {},
         "surface": {
           "core": 0,
           "auxiliary": 0
         },
-        "expected_missing": {},
         "examples": []
       },
       "naver": {
@@ -220,14 +279,13 @@
           "core": 0,
           "auxiliary": 0
         },
-        "expected_missing": {},
         "examples": []
       }
     }
   },
   "status_snapshot": {
-    "updated": "2026-12-10T04:24:45.668393+09:00",
-    "error_count": 14
+    "updated": "2026-12-01T14:58:05.594808+09:00",
+    "error_count": 60
   },
-  "publish_verified_at": "2026-12-09T19:26:21+00:00"
+  "publish_verified_at": "2026-12-01T05:58:47+00:00"
 }

@@ -1,108 +1,161 @@
 {
   "schema": "newsboard.event-quality.v2",
-  "updated_at": "2026-12-09 19:24:43",
-  "date": "2026-12-10",
+  "updated_at": "2026-12-01 05:58:04",
+  "date": "2026-12-01",
   "total_issues": 10,
-  "average_quality": 0.86,
+  "average_quality": 0.82,
   "issues": [
     {
-      "id": "id7550d43",
-      "title": "범여권 5당 공동발의 조희대 대법원장 탄핵소추안, 국회 보고…10~12일 표결처리 전망",
-      "episode": "episode:2dfb0fa13cb3a8",
-      "quality": 1.0,
+      "id": "id036aa94",
+      "title": "세종 중학교 피습에 교직원 사망…표창원이 경고한 위험",
+      "episode": "episode:3899d2fc192d04",
+      "quality": 0.92,
       "stages": [
         "파장·후속",
         "일반 보도",
-        "수사·대응",
         "사법·처분",
-        "발단·의혹"
-      ],
-      "gaps": [
-        "입장·공방"
-      ],
-      "duplicate_candidates": 40,
-      "event_count": 48,
-      "evidence_rate": 1.0
-    },
-    {
-      "id": "i01adb88c",
-      "title": "일본 치과서 총격, 2명 사망…용의자는 한국 국적 85세 남성",
-      "episode": "episode:3fa8f072f175f0",
-      "quality": 0.92,
-      "stages": [
-        "사법·처분",
-        "일반 보도",
-        "수사·대응",
-        "발단·의혹"
-      ],
-      "gaps": [
-        "입장·공방",
-        "파장·후속"
-      ],
-      "duplicate_candidates": 30,
-      "event_count": 31,
-      "evidence_rate": 1.0
-    },
-    {
-      "id": "ibd462b88",
-      "title": "한준호 임명 ‘반대 53.9% vs 찬성 24.5%’",
-      "episode": "episode:ae52e227774423",
-      "quality": 0.92,
-      "stages": [
-        "일반 보도",
-        "사법·처분",
-        "수사·대응",
-        "파장·후속"
+        "수사·대응"
       ],
       "gaps": [
         "발단·의혹",
         "입장·공방"
       ],
-      "duplicate_candidates": 26,
-      "event_count": 9,
-      "evidence_rate": 1.0
-    },
-    {
-      "id": "i753c6cbf",
-      "title": "중학교 교직원 흉기 살인 김건학, “파면 결정에 화가 치밀어 올라 범행했다”",
-      "episode": "episode:51bf39872f59ed",
-      "quality": 1.0,
-      "stages": [
-        "입장·공방",
-        "사법·처분",
-        "파장·후속",
-        "일반 보도",
-        "수사·대응"
-      ],
-      "gaps": [
-        "발단·의혹"
-      ],
-      "duplicate_candidates": 39,
+      "duplicate_candidates": 34,
       "event_count": 10,
       "evidence_rate": 1.0
     },
     {
-      "id": "i8a0bcff3",
-      "title": "[속보] 철도파업 유보…코레일 노사, 교섭서 잠정합의",
-      "episode": "episode:d6aabc32294b2a",
+      "id": "ib0d24c6c",
+      "title": "밑창 떨어진 이 대통령 등산화는 8년 전 제품?…청와대 “2007년 모델” 반박",
+      "episode": "episode:259e68780e999d",
       "quality": 0.76,
       "stages": [
         "일반 보도",
+        "입장·공방"
+      ],
+      "gaps": [
+        "발단·의혹",
+        "수사·대응",
         "사법·처분"
+      ],
+      "duplicate_candidates": 26,
+      "event_count": 17,
+      "evidence_rate": 1.0
+    },
+    {
+      "id": "iada1fa7b",
+      "title": "'남경주 선처 탄원서' 유준상, 결국 사과…\"피해자께 사죄\"",
+      "episode": "episode:e62b6565f01514",
+      "quality": 0.76,
+      "stages": [
+        "입장·공방",
+        "파장·후속"
+      ],
+      "gaps": [
+        "발단·의혹",
+        "수사·대응",
+        "사법·처분"
+      ],
+      "duplicate_candidates": 30,
+      "event_count": 6,
+      "evidence_rate": 1.0
+    },
+    {
+      "id": "ie72eb751",
+      "title": "이 대통령 \"흉악범 영구 격리… '가석방 없는 무기형' 신속 추진\"",
+      "episode": "episode:b1039a44146209",
+      "quality": 1.0,
+      "stages": [
+        "일반 보도",
+        "입장·공방",
+        "수사·대응",
+        "파장·후속",
+        "사법·처분",
+        "발단·의혹"
+      ],
+      "gaps": [],
+      "duplicate_candidates": 40,
+      "event_count": 130,
+      "evidence_rate": 1.0
+    },
+    {
+      "id": "i824b0381",
+      "title": "젠슨 황 돌아온 지 8일 만에…\"내년 3월 퇴진에 돈 건다\" 파격",
+      "episode": "episode:238e391e94643b",
+      "quality": 1.0,
+      "stages": [
+        "파장·후속",
+        "일반 보도",
+        "사법·처분",
+        "입장·공방",
+        "수사·대응"
+      ],
+      "gaps": [
+        "발단·의혹"
+      ],
+      "duplicate_candidates": 53,
+      "event_count": 28,
+      "evidence_rate": 1.0
+    },
+    {
+      "id": "i32983b4f",
+      "title": "경찰 '한양대 논술 부정행위' 수험생 구속영장 신청",
+      "episode": "episode:59c148d1390334",
+      "quality": 0.84,
+      "stages": [
+        "사법·처분",
+        "파장·후속",
+        "수사·대응"
+      ],
+      "gaps": [
+        "발단·의혹",
+        "입장·공방"
+      ],
+      "duplicate_candidates": 24,
+      "event_count": 16,
+      "evidence_rate": 1.0
+    },
+    {
+      "id": "i9d33129a",
+      "title": "김우리 종부세 ‘6056만원!’ 재산세까지 9000만원?…“낼 건 좀 내라” vs “집값 오른 게 내 책임이냐”",
+      "episode": "episode:ac5808ed28c325",
+      "quality": 0.66,
+      "stages": [
+        "일반 보도",
+        "수사·대응"
       ],
       "gaps": [
         "발단·의혹",
         "입장·공방",
-        "수사·대응"
+        "사법·처분"
       ],
-      "duplicate_candidates": 30,
-      "event_count": 7,
+      "duplicate_candidates": 25,
+      "event_count": 3,
       "evidence_rate": 1.0
     },
     {
-      "id": "i4a2663e2",
-      "title": "[속보]제2우주센터, 전남 고흥...1조 투입",
-      "episode": "episode:8bc1ade720b30f",
+      "id": "icc289dc7",
+      "title": "이해욱 회장 '한밤중 직원 호출' 후폭풍…  노동부, DL이앤씨 근로감독 착수",
+      "episode": "episode:f575ac68ad7f35",
+      "quality": 0.84,
+      "stages": [
+        "발단·의혹",
+        "일반 보도",
+        "수사·대응"
+      ],
+      "gaps": [
+        "입장·공방",
+        "사법·처분",
+        "파장·후속"
+      ],
+      "duplicate_candidates": 22,
+      "event_count": 8,
+      "evidence_rate": 1.0
+    },
+    {
+      "id": "i470cb336",
+      "title": "김정은, 이번에도 20시간 열차行 \"오후 3시 베이징 도착 예정\"",
+      "episode": "episode:842f4a26e63b6f",
       "quality": 0.68,
       "stages": [
         "일반 보도"
@@ -112,83 +165,26 @@
         "입장·공방",
         "수사·대응"
       ],
-      "duplicate_candidates": 26,
-      "event_count": 8,
+      "duplicate_candidates": 29,
+      "event_count": 18,
       "evidence_rate": 1.0
     },
     {
-      "id": "i3b4b0973",
-      "title": "\"군대 안 갑니다\" 환호한 이기혁, 병역특례 서류 제출",
-      "episode": "episode:0e3c926c6594f6",
-      "quality": 0.84,
-      "stages": [
-        "입장·공방",
-        "일반 보도",
-        "파장·후속"
-      ],
-      "gaps": [
-        "발단·의혹",
-        "수사·대응",
-        "사법·처분"
-      ],
-      "duplicate_candidates": 26,
-      "event_count": 6,
-      "evidence_rate": 1.0
-    },
-    {
-      "id": "ibaf503d9",
-      "title": "오늘 KTX·전철 정상 운행...노사 잠정합의에 총파업 유보",
-      "episode": "episode:2c03c7eea24f53",
+      "id": "ibf0dc781",
+      "title": "\"성인 서 있기도 힘들 정도\"…12월 강릉 산불 키운 강풍 정체는",
+      "episode": "episode:f72a4d85390d6b",
       "quality": 0.76,
       "stages": [
         "일반 보도",
-        "사법·처분"
-      ],
-      "gaps": [
-        "발단·의혹",
-        "입장·공방",
         "수사·대응"
       ],
-      "duplicate_candidates": 33,
-      "event_count": 11,
-      "evidence_rate": 1.0
-    },
-    {
-      "id": "id27d3f5f",
-      "title": "[속보] 먹는 임신중지약 판매 정식 허가…낙태죄 헌법불합치 7년만",
-      "episode": "episode:12cab3646e0f0f",
-      "quality": 0.84,
-      "stages": [
-        "일반 보도",
-        "발단·의혹",
-        "파장·후속"
-      ],
       "gaps": [
+        "발단·의혹",
         "입장·공방",
-        "수사·대응",
         "사법·처분"
       ],
-      "duplicate_candidates": 23,
-      "event_count": 10,
-      "evidence_rate": 1.0
-    },
-    {
-      "id": "i69b46dba",
-      "title": "\"13세부터 형사처벌?\" 민변·여변, 촉법소년 연령 하향에 잇단 반발",
-      "episode": "episode:0a294cd532335e",
-      "quality": 0.84,
-      "stages": [
-        "일반 보도",
-        "사법·처분",
-        "파장·후속"
-      ],
-      "gaps": [
-        "발단·의혹",
-        "입장·공방",
-        "수사·대응"
-      ],
-      "duplicate_candidates": 23,
-      "event_count": 9,
+      "duplicate_candidates": 22,
+      "event_count": 8,
       "evidence_rate": 1.0
     }
   ]
