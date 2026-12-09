@@ -33,8 +33,10 @@
       }
     },
     "publish": {
-      "status": "pending",
-      "note": "기록 시점에는 data 브랜치 커밋 전"
+      "status": "success",
+      "published_at": "2026-12-09T19:26:21+00:00",
+      "data_commit": "4b9ab6cb7e5234562b391593a0247cfb4e85b74b",
+      "note": "data 브랜치 커밋 이후 게시 확인"
     }
   },
   "counts": {
@@ -226,5 +228,6 @@
   "status_snapshot": {
     "updated": "2026-12-10T04:24:45.668393+09:00",
     "error_count": 14
-  }
+  },
+  "publish_verified_at": "2026-12-09T19:26:21+00:00"
 }
