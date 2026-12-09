@@ -233,13 +233,13 @@ mark{background:rgba(36,80,224,.14);color:inherit;padding:0 1px;border-radius:2p
   .pr:nth-child(n+2){border-top-width:1px}
 }
 @media (max-width:560px){
-  /* 40px 높이를 지키면서 네 탭이 390px 에서 잘리지 않게 좌우 여백만 줄인다 */
-  .tab{padding:0 10px}
+  /* 40px 높이와 8px 간격을 지키면서 네 탭이 390px 에서 잘리지 않게 좌우 여백만 줄인다 */
+  .tab{padding:0 8px}
 }
 @media (max-width:420px){
   .top nav{gap:8px;font-size:12px}
   .top .acct{margin-left:2px}
-  .tab{padding:0 10px;font-size:12px}
+  .tab{padding:0 8px;font-size:12px}
   .mk{grid-template-columns:58px 12px minmax(0,1fr)}
 }
 
