@@ -233,7 +233,7 @@
     var st = p.subject_type || 'person';
     var badges = '<div class="badges"><span class="subj ' + attr(st) + '">' + esc(SUBJ[st] || '인물') + '</span>' +
       (p.issue ? '<span class="issue">' + esc(p.issue) + '</span>' : '') +
-      '<span class="basis">' + (p.auto ? '제목만 대조' : '원문 대조') + '</span></div>';
+      '<span class="basis">' + ((p.basis === 'body') ? '본문 대조' : (p.auto ? '제목만 대조' : '원문 대조')) + '</span></div>';
     var head = p.auto
       ? '<h3 class="sub-t">' + esc(p.heading) + '</h3>'
       : '<h3 class="sub-t">' + esc(p.heading) + (p.role ? '<small>' + esc(p.role) + '</small>' : '') + '</h3>';

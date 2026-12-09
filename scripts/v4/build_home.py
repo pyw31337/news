@@ -26,15 +26,24 @@ EDITORIAL = os.environ.get("V4_EDITORIAL") or os.path.join(ROOT, "scripts", "v4"
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 try:
-    from stance import detect_stance_stories  # 언론사·단체 '바뀐 말' 자동 후보
+    from stance import detect_stance_stories  # 언론사·단체 '바뀐 말' 자동 후보(제목)
     from stance import ISSUES as STANCE_ISSUES
 except Exception:  # 단독 실행·구버전 환경에서도 홈 생성은 계속된다.
     detect_stance_stories = None
     STANCE_ISSUES = []
+try:
+    from stance import detect_from_pool as detect_pool_stance  # 본문 대조(수집 풀)
+except Exception:
+    detect_pool_stance = None
+
+# 수집기가 쟁점×시기×언론사로 모아 둔 기사 풀(제목·날짜·원문·본문 첫머리).
+# 워크플로에서는 data 브랜치가 저장소 루트의 data/ 에 있고, 배포본에는 data/ 에 함께 실린다.
+STANCE_POOL = (os.environ.get("V4_STANCE_POOL")
+               or os.path.join(ROOT, "data", "stance_pool.json"))
 
 HOME_PAIRS = 4   # 홈에 바로 그리는 대조 카드 수(나머지는 아카이브로)
 HOME_QUOTA = {"press": 2, "org": 1, "person": 1}  # 주체별로 골고루 보여 준다
-MAX_STORY = 10   # v4_home.json에 실어 아카이브에 넘기는 말바꾸기 카드 상한
+MAX_STORY = 40   # v4_home.json에 실어 아카이브에 넘기는 말바꾸기 카드 상한(자동 생성분 포함)
 
 LANES = [
     {"id": "announce", "name": "발표·공약", "icon": "mega"},
@@ -306,6 +315,7 @@ def build_pair(st, today):
         "role": st.get("role") or "",
         "context": st.get("context") or "", "context_url": st.get("context_url") or "",
         "context_label": st.get("context_label") or "",
+        "summary": st.get("summary") or "",
         "auto": bool(st.get("auto")), "basis": st.get("basis") or ("title" if st.get("auto") else "editorial"),
         "from": st.get("old", {}).get("date", ""), "to": st.get("new", {}).get("date", ""),
         "old": side(st["old"], False), "new": side(st["new"], True),
@@ -522,6 +532,11 @@ def build_cases(seed_cases, items, today, issue_items_=None, target=8):
 
 
 # ── 프레임 대조 ──────────────────────────────────────────────
+def nkey(s):
+    """비교용 키: 공백·구두점 제거(같은 카드가 두 번 실리지 않게)."""
+    return re.sub(r"[^0-9a-z가-힣]+", "", str(s or "").lower())
+
+
 def norm_press(p):
     p = str(p or "").strip()
     for m in MAJOR_PRESS:
@@ -1007,7 +1022,33 @@ def main():
     seed_pairs.sort(key=lambda p: (int(p.get("weight") or 50), str((p.get("new") or {}).get("date") or "")), reverse=True)
     built_pairs = [build_pair(p, today) for p in seed_pairs]
     have = (1 if stories["gantt"] else 0) + len(built_pairs)
-    # 언론사·단체 후보: 같은 이름이 같은 쟁점을 다룬 두 제목을 그대로 나란히(판단 없음)
+    # 언론사·단체 후보: ① 수집 풀의 본문 대조(자동) → ② 제목만 훑은 예비 후보
+    pool_state = {"updated": "", "items": 0, "auto": 0}
+    if detect_pool_stance and have < MAX_STORY:
+        try:
+            pool = load_json(STANCE_POOL, {}) or {}
+            pool_items = pool.get("items") or []
+            pool_state["updated"] = str(pool.get("updated") or "")
+            pool_state["items"] = len(pool_items)
+            if pool_items:
+                cases = detect_pool_stance(pool_items, today, max_cases=MAX_STORY - have,
+                                           limit_per_press=4, limit_per_org=3)
+                known = {p.get("id") for p in built_pairs}
+                # 편집 앵커가 이미 다룬 주체·쟁점은 자동 카드로 겹쳐 싣지 않는다(같은 카드 두 장 방지)
+                seeded = {(p.get("subject_type"), nkey(p.get("subject")), nkey(p.get("issue")))
+                          for p in built_pairs}
+                auto = [c for c in cases if c.get("id") not in known
+                        and (c.get("subject_type"), nkey(c.get("subject")), nkey(c.get("issue"))) not in seeded]
+                for c in auto:
+                    built_pairs.append(build_pair(c, today))
+                have += len(auto)
+                pool_state["auto"] = len(auto)
+                print(f"[v4] 본문 대조 자동 후보 {len(auto)}건 (풀 {len(pool_items)}건"
+                      f" · 풀 갱신 {str(pool.get('updated'))[:16]})")
+            else:
+                print(f"[v4] 수집 풀 없음: {STANCE_POOL}")
+        except Exception as ex:
+            print(f"[v4] 본문 대조 후보 추출 실패: {ex}", file=sys.stderr)
     if detect_stance_stories and have < MAX_STORY:
         try:
             # 언론사·단체의 입장 변화는 분기·연 단위로 드러나므로 더 긴 기간을 본다(수집된 날짜 파일만).
@@ -1024,11 +1065,21 @@ def main():
         for auto in detect_flip_stories(items, today, limit=need):
             built_pairs.append(build_pair(auto, today))
     built_pairs = built_pairs[:MAX_STORY]
-    # 홈에는 주체 유형별로 골고루(언론사 2 · 단체 1 · 인물 1) 싣고, 나머지는 아카이브로 넘긴다.
+    # 홈에는 주체 유형별로 골고루 싣고, 나머지는 아카이브로 넘긴다.
+    # 같은 유형 안에서는 '자동 본문 대조'를 먼저 한 장 보이고 편집 앵커를 번갈아 채운다
+    # — 매일 새로 뽑힌 사례가 홈에 실제로 보이게 하기 위해서다(오늘 5건이 모두 표본이면 안 된다).
     picked = []
     for stype, n in HOME_QUOTA.items():
         rows = [p for p in built_pairs if (p.get("subject_type") or "person") == stype and p not in picked]
-        picked += rows[:n]
+        autos = [p for p in rows if p.get("auto")]      # 자동 카드(본문 확인분이 앞)
+        seeds = [p for p in rows if not p.get("auto")]  # 편집 앵커
+        order = []
+        while len(order) < len(rows):
+            if autos:
+                order.append(autos.pop(0))
+            if seeds:
+                order.append(seeds.pop(0))
+        picked += order[:n]
     home_pairs = [p for p in built_pairs if any(p is q for q in picked)]
     rest_pairs = [p for p in built_pairs if not any(p is q for q in picked)]
     built_pairs = home_pairs + rest_pairs
@@ -1114,6 +1165,16 @@ def main():
         out["warnings"].append("시세 데이터 없음")
     if need > 0 and len(built_pairs) < need:
         out["warnings"].append("말 바꾸기 자동 후보 부족(편집 앵커 만료)")
+    # 수집이 멈추면 화면이 표본만 남는다 — 조용히 멈추지 않게 매 빌드마다 확인한다.
+    if not pool_state["items"]:
+        out["warnings"].append(f"말 바꾸기 수집 풀 없음({STANCE_POOL}) — 자동 생성 중단")
+    else:
+        try:
+            age = (datetime.now(KST).date() - datetime.fromisoformat(pool_state["updated"]).date()).days
+        except Exception:
+            age = -1
+        if age > 3:
+            out["warnings"].append(f"말 바꾸기 수집 풀 {age}일째 갱신 없음 — 수집 중단 확인 필요")
     issues_on = sorted({s.get("issue") for s in storylines_out if s.get("issue")})
     out["issues"] = issues_on
 

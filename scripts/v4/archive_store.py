@@ -155,7 +155,7 @@ def build_sides(stmts):
 def flip_record(*, rid, kind, subject, topic, title, role="", summary="", changes=0,
                 statements=None, next_=None, auto=False, updated="", tags=None,
                 subject_type="person", issue="", context="", context_url="", context_label="",
-                basis="", sides=None):
+                basis="", sides=None, summary_override=""):
     stmts = [s for s in (statements or []) if s.get("date") and not s.get("next")]
     stmts.sort(key=lambda s: (s["date"], s.get("quote", "")))
     upcoming = [s for s in (statements or []) if s.get("date") and s.get("next")]
@@ -166,7 +166,7 @@ def flip_record(*, rid, kind, subject, topic, title, role="", summary="", change
         "id": rid, "kind": kind, "subject": subject, "role": role, "topic": topic,
         "subject_type": subject_type or "person", "issue": issue or "",
         "title": title or f"{subject} · {topic}".strip(" ·"),
-        "summary": summary, "changes": changes,
+        "summary": summary_override or summary, "changes": changes,
         "first": dates[0] if dates else "", "last": dates[-1] if dates else "",
         "statements": stmts,
         "sides": sides if sides is not None else build_sides(stmts),
@@ -229,7 +229,8 @@ def flip_from_built(s, ed, updated):
             subject = head.split("·")[0].strip() or subject
             topic = "제목에 드러난 말 바꾸기"
             title = head
-        changes = max(0, len({x["date"] for x in stmts}) - 1)
+        # 두 시점짜리 자동 카드에 'N회 말 바뀜' 같은 횟수를 붙이지 않는다(판단은 독자가).
+        changes = 0 if s.get("kind") != "gantt" else max(0, len({x["date"] for x in stmts}) - 1)
 
     if s.get("kind") == "gantt":
         k = next((x for x in (s.get("kpis") or []) if x.get("label") == "말 바뀐 횟수"), None)
@@ -248,6 +249,7 @@ def flip_from_built(s, ed, updated):
         subject_type=subject_type, issue=issue, context=context,
         context_url=context_url, context_label=context_label,
         basis=s.get("basis") or ("title" if rid not in ed else "editorial"), sides=sides,
+        summary_override=s.get("summary") or "",
     )
 
 

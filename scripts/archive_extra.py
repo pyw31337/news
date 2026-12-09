@@ -37,3 +37,38 @@ if new:
         json.dump(new, g, ensure_ascii=False, separators=(',', ':'))
 print('archive_extra: global articles new', len(new))
 print('archive_extra:', day, 'global', len(A.get('global', [])), 'market', len(A.get('market', [])), 'ecos', len(A.get('ecos', [])))
+
+# ── 말 바꾸기 원천 수집(하루 한 번) ──────────────────────────────
+# 워크플로(.github/workflows)는 앱 권한(workflows)이 없어 고칠 수 없다. 그래서 매 회차
+# 이미 도는 이 단계에서, 그날 처음 한 번만 수집기를 불러 새 말 바꾸기를 쌓는다.
+#  1) --daily      : 최근 3주 + 과거 한 칸을 쟁점별로 훑어 풀에 넣는다
+#  2) --pair-bodies: 제목 단계에서 잡힌 후보 짝의 본문만 읽어 '본문 대조'로 올린다
+#  3) --resolve-links: 구글 뉴스 중계 링크를 언론사 원문 주소로 바꾼다
+try:
+    import datetime as _dt, subprocess, sys
+    _KST = _dt.timezone(_dt.timedelta(hours=9))
+    _pool = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data', 'stance_pool.json')
+    _pool = os.path.normpath(_pool)
+    _today = _dt.datetime.now(_KST).date().isoformat()
+    _due = True
+    try:
+        _prev = json.load(open(_pool, encoding='utf-8'))
+        _due = str(_prev.get('updated') or '')[:10] != _today
+    except Exception:
+        pass
+    if _due:
+        _script = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'v4', 'stance_collect.py')
+        for _args in (['--daily', '--seconds', '120'],
+                      ['--pair-bodies', '--groups', '60', '--seconds', '90'],
+                      ['--resolve-links', '--fetch-limit', '40', '--seconds', '70']):
+            try:
+                _r = subprocess.run([sys.executable, _script, '--out', _pool] + _args,
+                                    capture_output=True, text=True, timeout=200)
+                _tail = (_r.stdout or '').strip().splitlines()[-3:]
+                print('archive_extra: stance', ' '.join(_args[:1]), '->', ' | '.join(_tail))
+            except Exception as _ex:
+                print('archive_extra: stance step failed', _ex)
+    else:
+        print('archive_extra: stance pool already updated today')
+except Exception as _ex:
+    print('archive_extra: stance collect skipped', _ex)

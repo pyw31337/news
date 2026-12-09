@@ -130,7 +130,9 @@
       out += '<button type="button" class="issue' + (on ? ' on' : '') + '" data-issue="' + esc(r.issue) + '"' +
         ' aria-pressed="' + (on ? 'true' : 'false') + '">' + esc(r.issue) + '</button>';
     }
-    out += '<span class="badge ' + (r.auto ? 'auto' : 'seed') + '">' + (r.auto ? '제목만 대조' : '원문 대조') + '</span>';
+    var basis = r.basis || (r.auto ? 'title' : 'editorial');
+    out += '<span class="badge ' + (basis === 'editorial' ? 'seed' : 'auto') + '">' +
+      (basis === 'body' ? '본문 대조(자동)' : (basis === 'title' ? '제목만 대조' : '원문 대조')) + '</span>';
     return '<div class="badges">' + out + '</div>';
   }
 
