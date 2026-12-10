@@ -1,5 +1,5 @@
 /* 렛츠뉴스 인물 아카이브 — 목록(/persons/), 인물(?id=), 관계도(?graph=) */
-const $=s=>document.querySelector(s),app=$('#app'),API='https://newsboard-sync.pyw213.workers.dev/archive/';
+const $=s=>document.querySelector(s),app=$('#main'),API='https://newsboard-sync.pyw213.workers.dev/archive/';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const PC={'더불어민주당':'#1f5bd8','국민의힘':'#e5243b','조국혁신당':'#0a7cc1','개혁신당':'#ff7a00','진보당':'#d6001c','기본소득당':'#00b6b0','사회민주당':'#f2a900','무소속':'#8189a3'};
 const pc=p=>PC[p]||(/민주/.test(p||'')?'#2b5fbf':/한나라|새누리|자유한국|미래통합|신한국|민자|민정/.test(p||'')?'#d63a4a':'#6b7390');
@@ -244,7 +244,7 @@ async function ensurePeopleBio(){
   _peopleBioPromise = (async () => {
     try {
       if (typeof DecompressionStream !== 'undefined') {
-        const r = await fetch('data/people_bio.json.gz');
+        const r = await fetch('/news/data/people_bio.json.gz');
         if (r.ok) {
           const ds = r.body.pipeThrough(new DecompressionStream('gzip'));
           const text = await new Response(ds).text();
@@ -254,7 +254,7 @@ async function ensurePeopleBio(){
       }
     } catch (_) {}
     try {
-      const r = await fetch('data/people_bio.json');
+      const r = await fetch('/news/data/people_bio.json');
       if (r.ok) {
         _peopleBioCache = await r.json();
         return _peopleBioCache;
@@ -314,11 +314,11 @@ async function list(){
   app.innerHTML=`<section class="ahero"><small>Person Archive</small><h1>인물 아카이브</h1><p>한 사람의 일생을 사건으로 잇고, 누구와 어떻게 연결됐는지 한눈에 보여줘요.</p>
   <div class="astat"><div><b>${fmt(S.persons)}</b><span>정리된 인물</span></div><div><b>${fmt(S.events)}</b><span>쌓인 사건</span></div><div><b>${fmt(S.edges)}</b><span>찾아낸 관계</span></div></div>
   <div class="asrch"><input id="aq" type="search" placeholder="이름으로 찾기 (예: 김병기)" autocomplete="off"></div></section>
-  ${T.length?`<section class="asec"><h2><small>On This Day</small>${md}, 이날의 인물사</h2><div class="otd">${T.slice(0,8).map(e=>`<a href="persons/?id=${e.pid}" class="otdc"><em>${yr(e.d)}</em><b>${esc(e.name)}</b><span>${esc(e.title)}</span></a>`).join('')}</div></section>`:''}
+  ${T.length?`<section class="asec"><h2><small>On This Day</small>${md}, 이날의 인물사</h2><div class="otd">${T.slice(0,8).map(e=>`<a href="/news/persons/?id=${e.pid}" class="otdc"><em>${yr(e.d)}</em><b>${esc(e.name)}</b><span>${esc(e.title)}</span></a>`).join('')}</div></section>`:''}
   <section class="asec"><h2><small>Most Watched</small>요즘 주목받는 인물</h2><div class="agrid" id="agrid">${cards(P)}</div></section>`;
   let t;$('#aq').oninput=e=>{clearTimeout(t);t=setTimeout(async()=>{const u=$('#updated');if(u)u.textContent='매일 새벽 갱신';const q=e.target.value.trim();$('#agrid').innerHTML=cards(q?await j('people?q='+encodeURIComponent(q)):P)||'<p class="mute">아직 정리되지 않은 인물이에요. 매일 새 인물이 추가돼요.</p>'},250)};
 }
-const cards=L=>L.map(p=>`<a class="acard" href="persons/?id=${p.id}">${ph(p.photo,p.name,pc(p.party),'',p.id)}<div><b>${esc(p.name)}</b><span style="color:${pc(p.party)}">${esc(p.party||'')}</span><em><i>사건 ${fmt(p.ev)}</i><i>관계 ${fmt(p.ed)}</i></em></div></a>`).join('');
+const cards=L=>L.map(p=>`<a class="acard" href="/news/persons/?id=${p.id}">${ph(p.photo,p.name,pc(p.party),'',p.id)}<div><b>${esc(p.name)}</b><span style="color:${pc(p.party)}">${esc(p.party||'')}</span><em><i>사건 ${fmt(p.ev)}</i><i>관계 ${fmt(p.ed)}</i></em></div></a>`).join('');
 
 async function person(id){
   const [rawP,g,bioDb]=await Promise.all([
@@ -339,10 +339,10 @@ async function person(id){
   const types=[...new Set(E.map(e=>e.typ))];
   const undated=E.filter(e=>!e.d),dated=E.filter(e=>e.d);
   const roleDesc = p.role_title || p.party || '';
-  app.innerHTML=`<a class="back" href="persons/">← 인물 아카이브</a><a class="abb" id="abb" href="history/?t=p&id=a${encodeURIComponent(id)}">${window.NBI?NBI('message-report'):''}<span>블랙박스</span><small>과거 발언·행적 보기</small></a>
+  app.innerHTML=`<a class="back" href="/news/persons/">← 인물 아카이브</a><a class="abb" id="abb" href="/news/history/?t=p&id=a${encodeURIComponent(id)}">${window.NBI?NBI('message-report'):''}<span>블랙박스</span><small>과거 발언·행적 보기</small></a>
   <section class="aprof" style="--pc:${c}">${ph(d.photo||p.photo,p.name,c,'big',p.id)}<div><small>${esc(d.hanja||'')}</small><h1>${esc(p.name)}</h1>
    <p class="ameta"><i style="background:${c}"></i>${esc(roleDesc)}${p.birth?` · ${p.birth.slice(0,4)}년생`:''}${d.ages?.length?` · ${d.ages.map(a=>a+'대').join('·')} 국회의원`:''}</p>
-   <div class="achips"><a href="politicians/?id=${p.id}" class="chip">의정 활동 자세히</a><a href="#graph" class="chip">관계도 보기</a></div></div></section>
+   <div class="achips"><a href="/news/politicians/?id=${p.id}" class="chip">의정 활동 자세히</a><a href="#graph" class="chip">관계도 보기</a></div></div></section>
   ${d.wiki?`<section class="awiki"><p>${esc(d.wiki.text)}</p><small>출처: <a href="${esc(d.wiki.url)}" target="_blank" rel="noopener">한국어 위키백과 「${esc(d.wiki.title)}」</a> · ${esc(d.wiki.license)}</small></section>`:''}
   <section class="asec"><h2><small>Life Timeline</small>일생 타임라인 <em class="cnt">${fmt(E.length)}건</em></h2>
    <div class="legend"><span><i class="st fact"></i>확인된 기록</span><span><i class="st allegation"></i>의혹·보도 단계(사실 확정 아님)</span><span><i class="st confirmed"></i>판결 확정</span></div>
@@ -374,12 +374,12 @@ function graph(g){
   const show=new Set(Object.keys(pos));
   const lines=g.edges.filter(e=>show.has(e.a)&&show.has(e.b)).map(e=>{const[a,b]=[pos[e.a],pos[e.b]];const r=REL[e.typ]||['관계','#999'];const prim=e.a===C||e.b===C;
     return `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${r[1]}" stroke-width="${prim?2.4:1.2}" opacity="${prim?.9:.45}" ${e.typ==='schoolmate'||e.typ==='hometown'?'stroke-dasharray="5 4"':''}><title>${esc(e.label||r[0])} · 출처 ${esc(e.src||'')}</title></line>`}).join('');
-  const nd=[...show].map(id=>{const n=N[id]||{name:'?'};const[x,y]=pos[id];const c=id===C,r=c?34:ds.has(id)?22:15;const col=n.party?pc(n.party):'#9aa3b5';const link=id.startsWith('wd:')?'':`href="persons/?id=${id}"`;
+  const nd=[...show].map(id=>{const n=N[id]||{name:'?'};const[x,y]=pos[id];const c=id===C,r=c?34:ds.has(id)?22:15;const col=n.party?pc(n.party):'#9aa3b5';const link=id.startsWith('wd:')?'':`href="/news/persons/?id=${id}"`;
     const photo=portraitFor(n.photo,id);
     return `<a ${link} class="gn ${c?'c':''}" data-id="${esc(id)}"><circle cx="${x}" cy="${y}" r="${r}" fill="#fff" stroke="${col}" stroke-width="${c?4:2.5}"/>${photo?`<clipPath id="cp${esc(id).replace(/\W/g,'')}"><circle cx="${x}" cy="${y}" r="${r-2}"/></clipPath><image href="${esc(photo)}" x="${x-r}" y="${y-r}" width="${2*r}" height="${2*r}" clip-path="url(#cp${esc(id).replace(/\W/g,'')})" preserveAspectRatio="xMidYMin slice"/>`:`<text x="${x}" y="${y+5}" text-anchor="middle" class="gi">${esc((n.name||'?')[0])}</text>`}<text x="${x}" y="${y+r+15}" text-anchor="middle" class="gl">${esc(n.name||'')}</text></a>`}).join('');
   const xs=Object.values(pos).map(p=>p[0]),ys=Object.values(pos).map(p=>p[1]);const mx=Math.min(...xs)-60,my=Math.min(...ys)-50,vw=Math.max(...xs)-mx+60,vh=Math.max(...ys)-my+70;const vb=`${mx} ${my} ${vw} ${vh}`;
   const used=[...new Set(g.edges.filter(e=>show.has(e.a)&&show.has(e.b)).map(e=>e.typ))];
-  const rows=direct.map(([o,e])=>{const n=N[o]||{};const r=REL[e.typ]||['관계','#999'];return `<li style="--rc:${r[1]}"><i></i><b>${o.startsWith('wd:')?esc(n.name):`<a href="persons/?id=${o}">${esc(n.name)}</a>`}</b><span>${esc(e.label||r[0])}</span><small>${e.url?`<a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.src)}</a>`:esc(e.src||'')}${e.conf<0.8?' · 추정':''}</small></li>`}).join('');
+  const rows=direct.map(([o,e])=>{const n=N[o]||{};const r=REL[e.typ]||['관계','#999'];return `<li style="--rc:${r[1]}"><i></i><b>${o.startsWith('wd:')?esc(n.name):`<a href="/news/persons/?id=${o}">${esc(n.name)}</a>`}</b><span>${esc(e.label||r[0])}</span><small>${e.url?`<a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.src)}</a>`:esc(e.src||'')}${e.conf<0.8?' · 추정':''}</small></li>`}).join('');
   return `<div class="glegend">${used.map(t=>`<span style="--rc:${REL[t]?.[1]}"><i></i>${REL[t]?.[0]||t}</span>`).join('')}</div>
   <div class="gwrap"><svg viewBox="${vb}" class="gsvg" role="img" aria-label="관계도">${lines}${nd}</svg></div>
   <ul class="glist">${rows}</ul><p class="anote">점선은 같은 학교·같은 출생지처럼 배경이 겹치는 관계예요. 실제로 친분이 있다는 뜻은 아니에요.</p>`;

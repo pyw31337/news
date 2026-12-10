@@ -1,55 +1,103 @@
-<!DOCTYPE html>
-<html lang="ko">
+<!doctype html>
+<html lang="ko" data-lets-app="news">
 <head>
-<meta charset="UTF-8">
-<base href="/news/">
+<script>window.LETS_SEARCH={more:'/news/v2/archive/'};</script>
+<script defer src="https://pyw31337.github.io/lets/sdk/lets-auth.js?v=20261211d"></script>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>인물 아카이브 · 렛츠뉴스</title>
-<meta name="description" content="공인의 평생 타임라인과 인물 관계도를 출처와 함께 정리한 렛츠뉴스 인물 아카이브">
-<meta property="og:type" content="website"><meta property="og:site_name" content="렛츠뉴스"><meta property="og:title" content="인물 아카이브 — 평생 타임라인과 관계도"><meta property="og:description" content="출생부터 오늘까지, 그리고 누구와 어떻게 연결됐는지"><meta property="og:image" content="https://pyw31337.github.io/news/og-image.png?v=12"><meta property="og:url" content="https://pyw31337.github.io/news/persons/">
-<meta name="theme-color" content="#0f1630">
+<meta name="nb-base" content="../">
+<meta name="theme-color" content="#fbfbfa">
 <meta name="referrer" content="no-referrer">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="../favicon.ico?v=11" sizes="any"><link rel="icon" type="image/png" href="../icons/favicon-32.png?v=11" sizes="32x32"><link rel="icon" type="image/png" href="../icons/favicon-16.png?v=11" sizes="16x16"><link rel="icon" type="image/png" href="../icons/favicon-192.png?v=11" sizes="192x192">
-<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png?v=11">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="렛츠뉴스">
-<meta name="format-detection" content="telephone=no">
+<meta name="description" content="공인의 평생 타임라인과 인물 관계도를 출처와 함께 정리한 렛츠뉴스 인물 아카이브">
+<title>인물 아카이브 · 렛츠뉴스</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://pyw31337.github.io/lets/css/spacing.css">
+<link rel="stylesheet" href="../assets/nbp/tokens.css?v=20261209c">
+<link rel="stylesheet" href="../assets/v4/home.css?v=20261211b">
+<link rel="stylesheet" href="arc.css?v=4">
+<link rel="stylesheet" href="https://pyw31337.github.io/lets/css/lds-info.css">
+<script src="https://pyw31337.github.io/lets/js/lds-info.js" defer></script>
 
-<link rel="stylesheet" href="assets/style.css?v=13"><link rel="stylesheet" href="politicians/pol.css?v=6"><link rel="stylesheet" href="persons/arc.css?v=3">
-<link rel="stylesheet" href="assets/my.css?v=6"><link rel="stylesheet" href="assets/ds.css?v=2"><link rel="stylesheet" href="assets/nb2.css?v=1">
-<link rel="stylesheet" href="assets/ui4.css?v=1">
-<link rel="stylesheet" href="assets/common.css?v=12">
-<link rel="stylesheet" href="assets/lds-controls.css">
+<!-- brand:brand-2026-12-07 -->
+<link rel="icon" href="/news/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="16x16" href="/news/icons/favicon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/news/icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="/news/icons/favicon-48.png">
+<link rel="icon" type="image/svg+xml" href="/news/icons/favicon.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="/news/icons/apple-touch-icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="렛츠뉴스">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="인물 아카이브 — 평생 타임라인과 관계도">
+<meta property="og:description" content="출생부터 오늘까지, 그리고 누구와 어떻게 연결됐는지">
+<meta property="og:url" content="https://pyw31337.github.io/news/persons/">
+<meta property="og:image" content="https://pyw31337.github.io/news/og-image.png?v=12">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="렛츠뉴스 인물 아카이브 — 공인의 평생 타임라인과 관계도">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="인물 아카이브 · 렛츠뉴스">
+<meta name="twitter:description" content="출생부터 오늘까지, 그리고 누구와 어떻게 연결됐는지">
+<meta name="twitter:image" content="https://pyw31337.github.io/news/og-image.png?v=12">
+<link rel="manifest" href="../manifest.webmanifest">
+<!-- /brand:brand-2026-12-07 -->
 </head>
 <body>
-<header class="top">
-  <a class="brand" href="./"><img class="brand-sym" src="favicon-64.png" alt="" width="22" height="22" decoding="async"><b>렛츠</b>뉴스<i>.</i></a>
-  <nav class="topnav">
-    <a href="timeline">타임라인</a><a href="market">마켓</a><a href="./">오늘</a><a href="my">내 서재</a><a href="menu">메뉴</a>
-  </nav>
-  <div class="updated" id="updated">불러오는 중…</div>
-</header>
-<div class="ticker" id="ticker"></div>
-<main id="app"><div class="loading">인물 아카이브를 불러오고 있어요…</div></main>
-<footer class="foot min"><a class="brand" href="./"><img class="brand-sym" src="favicon-64.png" alt="" width="22" height="22" decoding="async"><b>렛츠</b>뉴스<i>.</i></a><nav class="flinks"><a href="terms/">이용약관</a><a href="privacy/">개인정보처리방침</a></nav></footer>
-<nav class="tabbar">
-  <a href="timeline"><svg class="tg" viewBox="0 0 24 24" aria-hidden="true"><use class="u0" href="#i-timeline-event"/><use class="u1" href="#i-timeline-event-f"/></svg>타임라인</a>
-  <a href="market"><svg class="tg" viewBox="0 0 24 24" aria-hidden="true"><use class="u0" href="#i-chart-candle"/><use class="u1" href="#i-chart-candle-f"/></svg>마켓</a>
-  <a href="./"><svg class="tg" viewBox="0 0 24 24" aria-hidden="true"><use class="u0" href="#i-file-text"/><use class="u1" href="#i-file-text-f"/></svg>오늘</a>
-  <a href="my"><svg class="tg" viewBox="0 0 24 24" aria-hidden="true"><use class="u0" href="#i-bookmarks"/><use class="u1" href="#i-bookmarks-f"/></svg>내 서재</a>
-  <a href="menu" class="on"><svg class="tg" viewBox="0 0 24 24" aria-hidden="true"><use class="u0" href="#i-menu-2"/><use class="u1" href="#i-menu-2-f"/></svg>메뉴</a>
-</nav>
-<script src="assets/tip.js?v=1"></script>
-<script src="assets/icons.js?v=1"></script>
-<script src="persons/arc.js?v=3"></script>
-<script src="assets/my.js?v=26"></script>
-<script src="assets/ev.js?v=1"></script>
-<script src="assets/nb2.js?v=1"></script>
-<script src="assets/ui4.js?v=1"></script>
-<script src="assets/lds-controls.js" defer></script>
+
+<svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;overflow:hidden">
+  <symbol id="i-briefcase" viewBox="0 0 24 24"><path d="M3 8.5h18v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M8 8.5V6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2.5"/><path d="M3 13.5a20 20 0 0 0 18 0"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 3v18M7 21h10M4 7h16"/><path d="M2 14a2.2 2.2 0 0 0 4.4 0L4 7.6 2 14ZM17.6 14a2.2 2.2 0 0 0 4.4 0L20 7.6 17.6 14Z"/></symbol>
+  <symbol id="i-quote" viewBox="0 0 24 24"><path d="M10 8H5v6h5v-2H8c0-1.5.7-2.6 2-3.2V8Z"/><path d="M19 8h-5v6h5v-2h-2c0-1.5.7-2.6 2-3.2V8Z"/></symbol>
+  <symbol id="i-news" viewBox="0 0 24 24"><path d="M4 5h12v15H6a2 2 0 0 1-2-2z"/><path d="M16 9h2a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2"/><path d="M7 9h6M7 12.5h6M7 16h4"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.4 15.4 21 21"/></symbol>
+  <symbol id="i-mega" viewBox="0 0 24 24"><path d="M3 10.5v3.5l13 5V5.5z"/><path d="M16 8.2a4 4 0 0 1 0 7.6"/><path d="M6 14.2v4a1.8 1.8 0 0 0 3.6 0v-2.6"/></symbol>
+  <symbol id="i-gavel" viewBox="0 0 24 24"><path d="M14.5 3.5l6 6-2.5 2.5-6-6z"/><path d="M12 6 6.5 11.5l6 6L18 12"/><path d="M7 14l-3.5 3.5a2.1 2.1 0 0 0 3 3L10 17"/><path d="M3 21h6"/></symbol>
+  <symbol id="i-mute" viewBox="0 0 24 24"><path d="M3.5 9.5v5h3.4L12 19V5L6.9 9.5z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.2V12l3.2 1.9"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 6.5 12 6.5 21.5 12 21.5 12 18 17.5 12 17.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.8"/></symbol>
+  <symbol id="i-swap" viewBox="0 0 24 24"><path d="M4 8h12.5a3 3 0 0 1 3 3v1"/><path d="M16.5 5.5 19.5 8l-3 2.5"/><path d="M20 16H7.5a3 3 0 0 1-3-3v-1"/><path d="M7.5 18.5 4.5 16l3-2.5"/></symbol>
+  <symbol id="i-hourglass" viewBox="0 0 24 24"><path d="M7 3.5h10M7 20.5h10"/><path d="M8 3.5v2.2c0 2.6 4 3.8 4 6.3 0-2.5 4-3.7 4-6.3V3.5"/><path d="M8 20.5v-2.2c0-2.6 4-3.8 4-6.3 0 2.5 4 3.7 4 6.3v2.2"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="i-external" viewBox="0 0 24 24"><path d="M13 5h6v6"/><path d="M19 5l-9 9"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></symbol>
+  <symbol id="i-won" viewBox="0 0 24 24"><path d="M4.5 6l3.3 12 4.2-8.4 4.2 8.4L19.5 6"/><path d="M6.3 10.3h11.4M6.3 13.7h11.4"/></symbol>
+  <symbol id="i-droplet" viewBox="0 0 24 24"><path d="M12 3.2s6 6.4 6 10.3a6 6 0 0 1-12 0c0-3.9 6-10.3 6-10.3Z"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 4v16h16"/><path d="M7.5 15.5l4-5 3 3 4.5-6"/></symbol>
+  <symbol id="i-percent" viewBox="0 0 24 24"><path d="M6 18 18 6"/><circle cx="7.5" cy="7.5" r="2.3"/><circle cx="16.5" cy="16.5" r="2.3"/></symbol>
+  <symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M10 8.2h3a2 2 0 0 1 0 4h-3m0 0h3.4a2 2 0 0 1 0 4H10M11 6.5v1.7M13 6.5v1.7M11 16.2v1.7M13 16.2v1.7M10 8.2v8"/></symbol>
+  <symbol id="i-basket" viewBox="0 0 24 24"><path d="M4 9h16l-1.6 10.5H5.6z"/><path d="M8.5 9 12 3.8 15.5 9"/><path d="M9.8 12.5V16M14.2 12.5V16"/></symbol>
+  <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 4v16M6 14l6 6 6-6"/></symbol>
+</svg>
+
+<a class="skip" href="#main">본문으로</a>
+
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="../"><img class="brand-sym" src="icons/favicon-64.png" alt="" width="22" height="22" decoding="async"><b>렛츠</b>뉴스<i>.</i></a>
+    <nav aria-label="주요 메뉴">
+      <a href="../timeline/">타임라인</a>
+      <a href="../market/">마켓</a>
+      <a href="../persons/" class="on" aria-current="page">인물</a>
+      <a href="../archive/">아카이브</a>
+      <button type="button" class="lds-info" id="dataInfo" data-info="공인의 공개 기록을 모아 정리한 아카이브입니다. 인물별 확인일은 각 인물 페이지에서 볼 수 있습니다." aria-label="데이터 기준일 안내"></button>
+    </nav>
+  </header>
+</div>
+
+<main id="main">
+  <div class="wrap" style="padding:96px 0 120px"><p class="load" style="font-size:14px;color:var(--c-ink-3)">인물 아카이브를 불러오는 중…</p></div>
+</main>
+
+<footer class="foot"><div class="wrap" id="foot"><div class="foot-top"><p class="foot-brand"><a class="brand" href="../"><b>렛츠</b>뉴스<i>.</i></a></p><p class="foot-fine"><a href="../terms/">이용약관</a> · <a href="../privacy/">개인정보처리방침</a></p></div></div></footer>
+
+<noscript>
+  <div class="wrap" style="padding:0 0 64px"><p style="font-size:14px;color:var(--c-ink-2)">이 화면은 자바스크립트로 인물 아카이브를 그립니다. <a href="../v2/persons/" style="color:var(--c-accent)">인물 목록 보기</a></p></div>
+</noscript>
+
+<script src="../assets/icons.js?v=1"></script>
+<script src="arc.js?v=4"></script>
+<script src="../assets/lds-controls.js" defer></script>
 </body>
 </html>
