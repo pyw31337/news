@@ -494,6 +494,286 @@
     });
   }
 
+  /* ── 페이지 라우팅 ──────────────────────────────────────── */
+  /* build_pages.py가 홈 셸을 복사해 timeline/·market/ 등을 만든다.
+     본문은 전부 같은 home.js가 그리므로, 경로를 보고 각 페이지에 맞는
+     보기를 그린다. 홈은 오늘의 대조, 타임라인은 시간 순 흐름,
+     마켓은 시세·지표, 마켓 아카이브는 장기 계열이다. */
+  function pageKind() {
+    var p = (location.pathname || '').replace(/\/+$/, '');
+    var seg = p.split('/').filter(function (s) { return !!s; });
+    var i = seg.indexOf('news');
+    var rest = i >= 0 ? seg.slice(i + 1) : seg.slice(-2);
+    if (rest.length === 1 && rest[0] === 'timeline') return 'timeline';
+    if (rest.length === 1 && rest[0] === 'market') return 'market';
+    if (rest.length === 2 && rest[0] === 'market' && rest[1] === 'archive') return 'market-archive';
+    return 'home';
+  }
+
+  function setActiveNav(kind) {
+    var map = { timeline: 'timeline/', market: 'market/', 'market-archive': 'market/' };
+    var want = map[kind] || '';
+    var links = document.querySelectorAll('header.top nav a[href]');
+    Array.prototype.forEach.call(links, function (a) {
+      var href = (a.getAttribute('href') || '').replace(/^(\.\.\/|\.\/)+/, '');
+      var on = !!want && href === want;
+      a.classList.toggle('on', on);
+      if (on) a.setAttribute('aria-current', 'page');
+      else a.removeAttribute('aria-current');
+    });
+  }
+
+  /* (i) 정보 마크 — freshInfoHTML과 같은 결. id는 접두사만 주면
+     <id>Mark / <id>Tip 으로 만든다. */
+  function infoMarkHTML(id, tip) {
+    return '<span class="info-mark-wrap">' +
+      '<button type="button" class="info-mark" id="' + attr(id) + 'Mark" aria-label="안내" aria-expanded="false">i</button>' +
+      '<span class="info-tip" id="' + attr(id) + 'Tip" role="tooltip" hidden>' + esc(tip) + '</span></span>';
+  }
+
+  /* 스파크라인 — 값 배열을 polyline으로 그린다. */
+  function sparkSVG(values, w, h) {
+    var vs = (values || []).filter(function (v) { return typeof v === 'number' && isFinite(v); });
+    if (vs.length < 2) return '';
+    var min = Math.min.apply(null, vs), max = Math.max.apply(null, vs);
+    var span = (max - min) || 1;
+    var pts = vs.map(function (v, i) {
+      var x = (i / (vs.length - 1)) * w;
+      var y = h - 2 - ((v - min) / span) * (h - 4);
+      return x.toFixed(1) + ',' + y.toFixed(1);
+    }).join(' ');
+    return '<svg class="mk-spark" viewBox="0 0 ' + w + ' ' + h + '" preserveAspectRatio="none" aria-hidden="true"><polyline points="' + pts + '" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
+  }
+
+  /* 꼬리말 — 홈의 footHTML은 v4_home 데이터가 필요해서, 다른 보기에서는
+     간략한 꼬리말을 쓴다. */
+  function footSimpleHTML(date) {
+    return '<div class="foot-top"><p class="foot-brand"><b>렛츠</b>뉴스<i>.</i>' +
+      (date ? '<span>' + esc(String(date).slice(0, 10).replace(/-/g, '.')) + '</span>' : '') + '</p>' +
+      '<p class="foot-fine"><a href="' + attr(BASE) + 'terms/">이용약관</a> · <a href="' + attr(BASE) + 'privacy/">개인정보처리방침</a></p></div>';
+  }
+
+  /* ── 타임라인 ───────────────────────────────────────────── */
+  /* 오늘 이슈에 딸린 보도를 시각 순으로 늘어놓는다. 날짜 칩을 고르면
+     그날 아카이브의 주요 이슈를 보여 준다. */
+  function renderTimeline(d) {
+    var main = document.getElementById('main');
+    var date = (d && d.date) || '';
+    var events = [];
+    (d.issues || []).forEach(function (iss) {
+      (iss.timeline || []).forEach(function (ev) {
+        if (!ev || !ev.t) return;
+        events.push({ t: ev.t, title: ev.title, url: ev.url, press: ev.press, issue: iss.title });
+      });
+    });
+    events.sort(function (a, b) { return new Date(b.t) - new Date(a.t); });
+    var groups = [], byDate = {};
+    events.forEach(function (ev) {
+      var day = String(ev.t).slice(0, 10);
+      if (!byDate[day]) { byDate[day] = []; groups.push(day); }
+      byDate[day].push(ev);
+    });
+    var feed = groups.map(function (day) {
+      var items = byDate[day].map(function (ev) {
+        var time = String(ev.t).slice(11, 16);
+        var link = ev.url ? '<a href="' + attr(ev.url) + '" target="_blank" rel="noopener">' + esc(ev.title) + '</a>' : esc(ev.title);
+        return '<li class="tl-ev"><span class="tl-time">' + esc(time) + '</span>' +
+          '<span class="tl-dot" aria-hidden="true"></span>' +
+          '<div><p class="tl-t">' + link + '</p>' +
+          '<p class="tl-s">' + esc(ev.press || '') + ' · ' + esc(ev.issue || '') + '</p></div></li>';
+      }).join('');
+      var label = day.replace(/-/g, '.');
+      return '<section class="tl-day"><h2 class="tl-date">' + esc(label) + ' <small>' + esc(relLabel(day)) + '</small></h2><ol class="tl-list">' + items + '</ol></section>';
+    }).join('');
+    if (!feed) feed = '<p class="tl-empty">오늘 시간 순으로 모은 보도가 아직 없습니다.</p>';
+
+    var infoTip = '오늘 이슈에 딸린 보도를 시각 순으로 모았습니다. ' +
+      '날짜를 고르면 그날의 주요 이슈를 볼 수 있습니다.' +
+      (date ? ' 오늘 기준일 ' + String(date).slice(0, 10).replace(/-/g, '.') + '.' : '');
+    main.innerHTML =
+      '<div class="wrap data-fresh-row">' + infoMarkHTML('tlInfo', infoTip) + '</div>' +
+      '<div class="wrap"><header class="page-head"><h1>타임라인</h1>' +
+      '<p>오늘의 이슈가 시간 순으로 어떻게 흘렀는지 봅니다.</p></header>' +
+      '<div class="tl-days" id="tlDays" role="group" aria-label="날짜 고르기"></div>' +
+      '<div id="tlDayList"></div>' +
+      '<div class="tl-feed">' + feed + '</div></div>';
+    var foot = document.getElementById('foot');
+    if (foot) foot.innerHTML = footSimpleHTML(date);
+    document.title = '타임라인 · 렛츠뉴스';
+    setActiveNav('timeline');
+    wireInfoMark('tlInfoMark', 'tlInfoTip');
+    renderDayList(d, null);
+    loadDayStrip(d);
+  }
+
+  function renderDayList(dd, day) {
+    var box = document.getElementById('tlDayList');
+    if (!box) return;
+    if (!dd || !(dd.issues || []).length) {
+      box.innerHTML = '<p class="tl-empty">' + esc(day ? day + ' 자료를 불러오지 못했습니다.' : '오늘의 주요 이슈가 아직 없습니다.') + '</p>';
+      return;
+    }
+    var label = String(dd.date || day || '').slice(0, 10).replace(/-/g, '.');
+    var items = (dd.issues || []).slice(0, 10).map(function (iss, idx) {
+      var link = iss.url ? '<a href="' + attr(iss.url) + '" target="_blank" rel="noopener">' + esc(iss.title) + '</a>' : esc(iss.title);
+      return '<li><span class="tl-rank">' + (idx + 1) + '</span><div><p class="tl-t">' + link + '</p>' +
+        '<p class="tl-s">' + esc(iss.press || '') + ' · 언급 ' + esc(iss.mentions || '') + '건</p></div></li>';
+    }).join('');
+    box.innerHTML = '<section class="tl-daylist"><h2>' + esc(label) + ' 주요 이슈</h2><ol class="tl-list">' + items + '</ol></section>';
+  }
+
+  function loadDayStrip(todayData) {
+    var box = document.getElementById('tlDays');
+    if (!box) return;
+    var todayDate = (todayData && todayData.date) || '';
+    getJSON(BASE + 'data/archive/index.json')
+      .then(function (dates) {
+        var list = (dates || []).slice(0, 14);
+        if (!list.length) return;
+        box.innerHTML = '<button type="button" class="tl-chip on" data-day="">오늘</button>' +
+          list.filter(function (dt) { return dt !== todayDate; }).map(function (dt) {
+            return '<button type="button" class="tl-chip" data-day="' + attr(dt) + '">' + esc(String(dt).slice(5).replace('-', '.')) + '</button>';
+          }).join('');
+        Array.prototype.forEach.call(box.querySelectorAll('.tl-chip'), function (btn) {
+          btn.addEventListener('click', function () {
+            Array.prototype.forEach.call(box.querySelectorAll('.tl-chip'), function (b) { b.classList.toggle('on', b === btn); });
+            var day = btn.getAttribute('data-day');
+            if (!day) { renderDayList(todayData, null); return; }
+            getJSON(BASE + 'data/archive/' + day + '.json')
+              .then(function (dd) { renderDayList(dd, day); })
+              .catch(function () { renderDayList(null, day); });
+          });
+        });
+      })
+      .catch(function () { /* 날짜 목록이 없으면 칩을 두지 않는다 */ });
+  }
+
+  /* ── 마켓 ───────────────────────────────────────────────── */
+  /* 오늘 수집 기준의 지수·환율·원자재와 시가총액 상위 종목, 경제 뉴스.
+     장기 계열은 마켓 아카이브에서 본다. */
+  function renderMarket(d) {
+    var main = document.getElementById('main');
+    var items = d.market || [];
+    var byKind = function (k) { return items.filter(function (m) { return m.kind === k; }); };
+    var idx = byKind('index'), fx = byKind('fx'), com = byKind('commodity');
+    function rateText(m) {
+      var r = (m.rate != null ? (Number(m.rate) > 0 ? '+' : '') + m.rate + '%' : '');
+      return r;
+    }
+    function card(m) {
+      var dir = m.dir === 'FALLING' ? 'down' : 'up';
+      var sign = m.dir === 'FALLING' ? '▼' : '▲';
+      return '<article class="mk-card"><p class="mk-name">' + esc(m.name) + '</p>' +
+        '<p class="mk-price">' + esc(m.price) + '</p>' +
+        '<p class="mk-rate ' + dir + '">' + esc(sign + ' ' + (m.diff || '') + ' (' + rateText(m) + ')') + '</p>' +
+        sparkSVG(m.series, 220, 44) + '</article>';
+    }
+    function tile(m) {
+      var dir = m.dir === 'FALLING' ? 'down' : 'up';
+      var sign = m.dir === 'FALLING' ? '▼' : '▲';
+      return '<div class="mk-tile"><p class="mk-name">' + esc(m.name) + '</p>' +
+        '<p class="mk-price sm">' + esc(m.price) + '</p>' +
+        '<p class="mk-rate ' + dir + '">' + esc(sign + ' ' + rateText(m)) + '</p></div>';
+    }
+    var stocks = (d.stocks || []).slice().sort(function (a, b) { return (b.cap || 0) - (a.cap || 0); }).slice(0, 10);
+    var stockRows = stocks.map(function (s) {
+      var dir = (s.rate || 0) < 0 ? 'down' : 'up';
+      var rate = (s.rate != null ? (s.rate > 0 ? '+' : '') + s.rate + '%' : '');
+      var link = s.url ? '<a href="' + attr(s.url) + '" target="_blank" rel="noopener">' + esc(s.name) + '</a>' : esc(s.name);
+      return '<tr><td>' + link + '</td><td class="num">' + esc(s.price) + '</td>' +
+        '<td class="num mk-rate ' + dir + '">' + esc(rate) + '</td>' +
+        '<td class="num">' + esc(s.per != null ? s.per : '-') + '</td>' +
+        '<td class="num">' + esc(s.pbr != null ? s.pbr : '-') + '</td></tr>';
+    }).join('');
+    var econ = ((d.sections || {}).경제 || []).slice(0, 8).map(function (a) {
+      var t = a.time ? String(a.time).slice(11, 16) : '';
+      var link = a.url ? '<a href="' + attr(a.url) + '" target="_blank" rel="noopener">' + esc(a.title) + '</a>' : esc(a.title);
+      return '<li><span class="tl-time">' + esc(t) + '</span><div><p class="tl-t">' + link + '</p>' +
+        '<p class="tl-s">' + esc(a.press || '') + '</p></div></li>';
+    }).join('');
+    var date = (d && d.date) || '';
+    var infoTip = '지수·환율·원자재는 오늘 수집 기준이며, 시세는 지연될 수 있습니다. 투자 권유가 아닙니다.' +
+      (date ? ' 오늘 기준일 ' + String(date).slice(0, 10).replace(/-/g, '.') + '.' : '');
+    main.innerHTML =
+      '<div class="wrap data-fresh-row">' + infoMarkHTML('mkInfo', infoTip) + '</div>' +
+      '<div class="wrap"><header class="page-head"><h1>마켓</h1>' +
+      '<p>오늘의 지수·환율·원자재와 시가총액 상위 종목을 한눈에 봅니다.</p></header>' +
+      '<section class="sec" id="mk-idx"><div class="sh"><h2 class="sh-t">' + svg('chart') + ' 주요 지수</h2></div>' +
+      '<div class="mk-grid">' + idx.map(card).join('') + '</div></section>' +
+      '<section class="sec"><div class="sh"><h2 class="sh-t">' + svg('coin') + ' 환율 · 원자재</h2></div>' +
+      '<div class="mk-tiles">' + fx.concat(com).map(tile).join('') + '</div></section>' +
+      '<section class="sec"><div class="sh"><h2 class="sh-t">' + svg('basket') + ' 시가총액 상위 종목</h2></div>' +
+      '<div class="tbl-w"><table class="tbl mk-tbl"><thead><tr><th scope="col">종목</th><th scope="col" class="num">현재가</th><th scope="col" class="num">등락률</th><th scope="col" class="num">PER</th><th scope="col" class="num">PBR</th></tr></thead><tbody>' + stockRows + '</tbody></table></div></section>' +
+      '<section class="sec"><div class="sh"><h2 class="sh-t">' + svg('news') + ' 경제 뉴스</h2><div class="sh-a"><a class="sh-more" href="archive/">마켓 아카이브' + svg('external') + '</a></div></div>' +
+      '<ol class="tl-list mk-news">' + econ + '</ol></section></div>';
+    var foot = document.getElementById('foot');
+    if (foot) foot.innerHTML = footSimpleHTML(date);
+    document.title = '마켓 · 렛츠뉴스';
+    setActiveNav('market');
+    wireInfoMark('mkInfoMark', 'mkInfoTip');
+  }
+
+  /* ── 마켓 아카이브 ──────────────────────────────────────── */
+  /* market_detail.json(일별 종가)과 ecos_series.json(금리·물가 등)의
+     장기 계열을 본다. */
+  function renderMarketArchive(md, eco) {
+    var main = document.getElementById('main');
+    var items = (md && md.items) || {};
+    var names = Object.keys(items);
+    function changePct(closes, days) {
+      if (!closes || closes.length <= days) return null;
+      var now = closes[closes.length - 1], prev = closes[closes.length - 1 - days];
+      if (!prev) return null;
+      return ((now - prev) / prev) * 100;
+    }
+    function pct(v) { return v == null ? '-' : (v > 0 ? '+' : '') + v.toFixed(2) + '%'; }
+    var rows = names.map(function (name) {
+      var day = items[name].day || {};
+      var closes = day.c || [];
+      var dates = day.d || [];
+      var last = closes.length ? closes[closes.length - 1] : null;
+      var lastDate = dates.length ? dates[dates.length - 1] : '';
+      var c30 = changePct(closes, 30);
+      var c90 = changePct(closes, 90);
+      return '<article class="mk-card"><div class="mka-top"><p class="mk-name">' + esc(name) + '</p>' +
+        '<p class="mk-price">' + (last != null ? esc(Number(last).toLocaleString('ko-KR')) : '-') + '</p>' +
+        '<p class="mka-sub">' + esc(lastDate) + ' 종가</p></div>' +
+        sparkSVG(closes.slice(-90), 220, 44) +
+        '<p class="mka-chg"><span>30일 <b class="' + (c30 != null && c30 < 0 ? 'down' : 'up') + '">' + pct(c30) + '</b></span>' +
+        '<span>90일 <b class="' + (c90 != null && c90 < 0 ? 'down' : 'up') + '">' + pct(c90) + '</b></span></p></article>';
+    }).join('');
+    var ecoRows = '';
+    if (eco && eco.series) {
+      ecoRows = Object.keys(eco.series).map(function (k) {
+        var s = eco.series[k];
+        var pts = s.data || [];
+        var last = pts.length ? pts[pts.length - 1] : null;
+        if (!last) return '';
+        return '<tr><td>' + esc(s.name || k) + '</td><td class="num">' + esc(last[1]) + '</td>' +
+          '<td>' + esc(s.unit || '') + '</td><td class="num">' + esc(last[0]) + '</td></tr>';
+      }).join('');
+    }
+    var upd = (md && md.updated) || (eco && eco.updated) || '';
+    var infoTip = '장기 흐름은 일별 종가 기준입니다. 계열 마지막 갱신 ' +
+      (upd ? String(upd).slice(0, 10).replace(/-/g, '.') + '.' : '확인할 수 없습니다.') +
+      ' 투자 권유가 아닙니다.';
+    main.innerHTML =
+      '<div class="wrap data-fresh-row">' + infoMarkHTML('mkaInfo', infoTip) + '</div>' +
+      '<div class="wrap"><header class="page-head"><h1>마켓 아카이브</h1>' +
+      '<p>지수·환율·원자재·금리의 긴 흐름을 종가 기준으로 봅니다.</p>' +
+      '<p><a class="sh-more" href="../">← 마켓으로 돌아가기</a></p></header>' +
+      '<section class="sec"><div class="sh"><h2 class="sh-t">' + svg('chart') + ' 계열별 장기 흐름</h2></div>' +
+      '<div class="mk-grid">' + rows + '</div></section>' +
+      (ecoRows ? '<section class="sec"><div class="sh"><h2 class="sh-t">' + svg('scale') + ' 주요 경제 지표</h2></div>' +
+      '<div class="tbl-w"><table class="tbl mk-tbl"><thead><tr><th scope="col">지표</th><th scope="col" class="num">최근 값</th><th scope="col">단위</th><th scope="col" class="num">기준</th></tr></thead><tbody>' + ecoRows + '</tbody></table></div></section>' : '') +
+      '</div>';
+    var foot = document.getElementById('foot');
+    if (foot) foot.innerHTML = footSimpleHTML('');
+    document.title = '마켓 아카이브 · 렛츠뉴스';
+    setActiveNav('market-archive');
+    wireInfoMark('mkaInfoMark', 'mkaInfoTip');
+  }
+
   /* ── 렌더 ─────────────────────────────────────────────── */
   function render(d) {
     var main = document.getElementById('main');
@@ -675,6 +955,28 @@
   }
 
   function start() {
+    var kind = pageKind();
+    setActiveNav(kind);
+    if (kind === 'timeline') {
+      getJSON(BASE + 'data/today.json?ts=' + Date.now(), { cache: 'no-store' })
+        .then(function (d) { renderTimeline(d); })
+        .catch(function () { fail('타임라인을 불러오지 못했습니다'); });
+      return;
+    }
+    if (kind === 'market') {
+      getJSON(BASE + 'data/today.json?ts=' + Date.now(), { cache: 'no-store' })
+        .then(function (d) { renderMarket(d); })
+        .catch(function () { fail('마켓 화면을 불러오지 못했습니다'); });
+      return;
+    }
+    if (kind === 'market-archive') {
+      Promise.all([
+        getJSON(BASE + 'data/market_detail.json').catch(function () { return null; }),
+        getJSON(BASE + 'data/ecos_series.json').catch(function () { return null; })
+      ]).then(function (r) { renderMarketArchive(r[0], r[1]); })
+        .catch(function () { fail('마켓 아카이브를 불러오지 못했습니다'); });
+      return;
+    }
     var url = BASE + 'data/v4_home.json?ts=' + Date.now();
     getJSON(url, { cache: 'no-store' })
       .then(ok)

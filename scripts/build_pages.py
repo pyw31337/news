@@ -187,6 +187,7 @@ n = 0
 # /news/archive/ 는 이제 말 바꾸기·추적·프레임 누적 아카이브 화면이다(_build_v4_archive).
 # 홈 셸 복사본으로 덮어쓰지 않도록 이 목록에서 뺀다(날짜 아카이브는 v2: /news/v2/archive/).
 for v, t in (('market', '마켓·정책'), ('weather', '전국 기상특보'), ('people', '화제 — 인물·기자·기업·장소'), ('timeline', '타임라인 비교'), ('map', '관계로 보는 오늘'), ('voice', '민심·영상'), ('settings', '설정')):
+    n += page('market/archive', '마켓 아카이브', '')
     n += page(v, t, '')
 for i in D.get('issues', []):
     sm = i.get('summary'); sm = ' '.join(sm) if isinstance(sm, list) else (sm or '')
