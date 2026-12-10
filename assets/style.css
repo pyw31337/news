@@ -1064,7 +1064,7 @@ a.mk{color:inherit;text-decoration:none;cursor:pointer;transition:transform .15s
   position:absolute;top:-28px;left:50%;transform:translateX(-50%) translateY(4px);
   background:#0f172a;color:#ffffff;padding:4px 8px;border-radius:6px;
   font-size:0.72rem;font-weight:700;white-space:nowrap;box-shadow:0 4px 12px rgba(0,0,0,0.25);
-  opacity:0;visibility:hidden;transition:opacity .15s ease, transform .15s ease;
+  opacity:0;visibility:hidden;transition:opacity .15s ease .15s, transform .15s ease .15s, visibility 0s linear .15s;
   pointer-events:none;z-index:20;
 }
 .pm-tooltip::after{
@@ -1083,7 +1083,7 @@ a.mk{color:inherit;text-decoration:none;cursor:pointer;transition:transform .15s
   color:#0f172a;font-weight:900;
 }
 .pm-col:hover .pm-tooltip, .pm-col:focus-visible .pm-tooltip{
-  opacity:1;visibility:visible;transform:translateX(-50%) translateY(0);
+  opacity:1;visibility:visible;transform:translateX(-50%) translateY(0);transition:opacity .15s ease, transform .15s ease, visibility 0s;
 }
 
 .pm-col.on .pm-bar{
@@ -1412,10 +1412,11 @@ a.mk{color:inherit;text-decoration:none;cursor:pointer;transition:transform .15s
 .pol-info-tip-wrap{position:relative;display:inline-flex;align-items:center;vertical-align:middle;margin-left:6px}
 .pol-info-btn{width:18px;height:18px;border-radius:50%;border:1.5px solid #94a3b8;background:#fff;color:#64748b;font-family:serif;font-style:italic;font-weight:800;font-size:11px;line-height:1;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:all .15s ease;padding:0}
 .pol-info-btn:hover, .pol-info-tip-wrap.open .pol-info-btn{background:#0f172a;color:#fff;border-color:#0f172a;transform:scale(1.08)}
-.pol-info-popover{position:absolute;top:calc(100% + 8px);left:0;width:290px;padding:10px 12px;background:#1e293b;color:#f8fafc;font-size:.74rem;line-height:1.5;border-radius:10px;box-shadow:0 10px 25px -5px rgba(0,0,0,0.3);z-index:50;opacity:0;visibility:hidden;transition:all .18s ease;pointer-events:none}
+.pol-info-popover{position:absolute;top:100%;left:0;width:290px;padding:10px 12px;background:#1e293b;color:#f8fafc;font-size:.74rem;line-height:1.5;border-radius:10px;box-shadow:0 10px 25px -5px rgba(0,0,0,0.3);z-index:50;opacity:0;visibility:hidden;transition:opacity .18s ease .15s,visibility 0s linear .15s;pointer-events:none}
 .pol-info-popover::before{content:'';position:absolute;top:-5px;left:9px;border-width:0 5px 5px 5px;border-style:solid;border-color:transparent transparent #1e293b transparent}
 .pol-info-popover b{display:block;color:#38bdf8;margin-bottom:3px;font-size:.76rem}
-.pol-info-tip-wrap:hover .pol-info-popover, .pol-info-tip-wrap:focus-within .pol-info-popover, .pol-info-tip-wrap.open .pol-info-popover{opacity:1;visibility:visible;pointer-events:auto}
+.pol-info-tip-wrap:hover .pol-info-popover, .pol-info-tip-wrap:focus-within .pol-info-popover{opacity:1;visibility:visible;pointer-events:none;transition:opacity .18s ease,visibility 0s}
+.pol-info-tip-wrap.open .pol-info-popover{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .18s ease,visibility 0s}
 
 .pol-seg-tabs{display:inline-flex;background:#f1f5f9;padding:3px;border-radius:10px;gap:3px;margin-bottom:12px;flex-wrap:wrap}
 .pol-seg-btn{border:none;background:transparent;padding:5px 11px;border-radius:8px;font-size:.78rem;font-weight:700;color:#64748b;cursor:pointer;display:inline-flex;align-items:center;gap:4px;transition:all .15s ease}
@@ -1621,9 +1622,9 @@ a.mk{color:inherit;text-decoration:none;cursor:pointer;transition:transform .15s
 .press-sym-pill{ line-height:1; position:relative;display:inline-flex;align-items:center;justify-content:center;width:24px;min-height:24px;border-radius:50%;background:#ffffff;border:1px solid #e2e8f0;box-shadow:0 1px 2px rgba(0,0,0,0.04);cursor:pointer;transition:transform .15s ease,border-color .15s ease;flex:none}
 .press-sym-pill:hover, .press-sym-pill:focus-visible{transform:scale(1.2);border-color:#3b82f6;z-index:20;outline:none}
 .press-sym-pill .press-sym-img, .press-sym-pill img{width:16px;height:16px;border-radius:50%;object-fit:cover;display:block}
-.press-sym-pill .press-tooltip{position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);background:#0f172a;color:#f8fafc;padding:4px 8px;border-radius:6px;font-size:.72rem;font-weight:700;white-space:nowrap;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .15s ease,visibility .15s ease;box-shadow:0 4px 12px rgba(0,0,0,0.25);z-index:99}
+.press-sym-pill .press-tooltip{position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);background:#0f172a;color:#f8fafc;padding:4px 8px;border-radius:6px;font-size:.72rem;font-weight:700;white-space:nowrap;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .15s ease .15s,visibility 0s linear .15s;box-shadow:0 4px 12px rgba(0,0,0,0.25);z-index:99}
 .press-sym-pill .press-tooltip::after{content:'';position:absolute;top:100%;left:50%;transform:translateX(-50%);border-width:4px;border-style:solid;border-color:#0f172a transparent transparent transparent}
-.press-sym-pill:hover .press-tooltip, .press-sym-pill:focus-visible .press-tooltip{opacity:1;visibility:visible}
+.press-sym-pill:hover .press-tooltip, .press-sym-pill:focus-visible .press-tooltip{opacity:1;visibility:visible;transition:opacity .15s ease,visibility 0s}
 
 /* 시대별 보도량 차트 (플로우 라인 + 가로 그리드선 + 인터랙션) */
 .era-chart-container{display:flex;flex-direction:column;gap:10px;width:100%}
