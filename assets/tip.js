@@ -16,7 +16,7 @@ function place(x,y,anchorTop){box.hidden=false;const w=box.offsetWidth,h=box.off
   let l=Math.min(vw-w-8,Math.max(8,x-w/2)),t=(anchorTop??y)-h-12,below=false;if(t<6){t=(anchorTop??y)+18;below=true}
   box.style.transform=`translate(${l|0}px,${t|0}px)`;box.style.setProperty('--ax',(Math.max(10,Math.min(w-10,x-l))|0)+'px');box.classList.toggle('below',below)}
 function show(html,x,y,top){mk();clearTimeout(hideT);box.innerHTML=html;place(x,y,top)}
-function hide(){clearTimeout(hideT);hideT=setTimeout(()=>{if(box){box.hidden=true;dot.hidden=true}cur=null},60)}
+function hide(){clearTimeout(hideT);hideT=setTimeout(()=>{if(box){box.hidden=true;dot.hidden=true}cur=null},150)}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // 선 그래프: 가리킨 x 위치의 점
 function series(el,e){mk();const v=String(el.dataset.series).split(',').map(Number).filter(x=>!isNaN(x));if(v.length<2)return false;
@@ -39,7 +39,9 @@ function find(t){if(!t||!t.closest)return null;
   return null}
 function onMove(e){mk();const f=find(e.target);if(!f){if(cur)hide();return}
   if(f.kind==='s'){cur=f.el;series(f.el,e);return}
-  if(cur===f.el&&f.kind!=='s')return;cur=f.el;dot.hidden=true;
+  if(cur===f.el&&f.kind!=='s')return;
+  if(box&&!box.hidden&&cur&&cur!==f.el){const b=box.getBoundingClientRect();if(e.clientX>=b.left&&e.clientX<=b.right&&e.clientY>=b.top&&e.clientY<=b.bottom)return}
+  cur=f.el;dot.hidden=true;
   const r=f.el.getBoundingClientRect(),txt=f.kind==='t'?f.el.dataset.tip:f.txt;if(!txt)return;
   const isHtml = f.el.dataset.tipHtml || txt.startsWith('<');
   const x=e.pointerType==='mouse'&&r.width>160?e.clientX:r.left+r.width/2;
