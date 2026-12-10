@@ -67,7 +67,7 @@ window.NBD={E,N,K,AGO,LV,bars,stackBars,multiples,stack,prog,spark,trend,tipper,
 let S0=null;
 window.renderDash=async function(el){if(!el)return;
   if(!S0){el.innerHTML='<p class="mute">수집 현황을 불러오는 중…</p>';
-    try{S0=await (await fetch('../data/stats.json',{cache:'no-store'})).json()}catch(e){el.innerHTML='<p class="err">수집 현황 파일이 아직 없어요. 다음 수집(30분 안) 뒤에 채워져요.</p>';return}}
+    try{S0=await (await fetch('https://pyw31337.github.io/news/data/stats.json',{cache:'no-store'})).json()}catch(e){el.innerHTML='<p class="err">수집 현황 파일이 아직 없어요. 다음 수집(30분 안) 뒤에 채워져요.</p>';return}}
   const S=S0,src=S.sources||[],T=S.totals||{},sp=S.speed||{},P=S.problems||[],A=S.ai||{},C=S.categories||{};
   const groups=[...new Set(src.map(s=>s.group))];
   const bad=P.filter(p=>p.level==='bad').length,warn=P.filter(p=>p.level==='warn').length;

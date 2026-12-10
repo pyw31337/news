@@ -3,7 +3,7 @@
 (function(){
 const B=()=>window.NBD;const EVS='https://newsboard-sync.pyw213.workers.dev/ev/stats';
 let SD=null,ST=null;
-const get=async()=>{if(!SD)SD=await (await fetch('../data/stats_detail.json',{cache:'no-store'})).json();if(!ST)try{ST=await (await fetch('../data/stats.json',{cache:'no-store'})).json()}catch(e){ST={}}return SD};
+const get=async()=>{if(!SD)SD=await (await fetch('https://pyw31337.github.io/news/data/stats_detail.json',{cache:'no-store'})).json();if(!ST)try{ST=await (await fetch('https://pyw31337.github.io/news/data/stats.json',{cache:'no-store'})).json()}catch(e){ST={}}return SD};
 // 가로 막대 순위 목록
 function hl(rows,o={}){const{E,N}=B();if(!rows||!rows.length)return'<p class="mute">기록 없음</p>';const mx=Math.max(1,...rows.map(r=>+r[1]||0));
   return`<ol class="hl">${rows.slice(0,o.n||15).map((r,i)=>`<li><span class="r">${i+1}</span><span class="t" title="${E(r[0])}">${o.link&&r[2]?`<a href="${E(r[2])}" target="_blank" rel="noopener">${E(r[0])}</a>`:E(r[0])}${o.sub&&r[3]?`<small>${E(r[3])}</small>`:''}</span><i style="width:${(+r[1]||0)/mx*100}%;${o.col?`background:${o.col}`:''}"></i><b>${N(r[1])}</b></li>`).join('')}</ol>`}
@@ -44,7 +44,7 @@ async news(el){const{E,N,K,bars,stackBars,stack,tog}=B();const S=await get(),n=S
    <section class="card"><h3>오늘 매체별</h3>${hl(g.press_today,{col:'#7a4dff'})}</section><section class="card"><h3>오늘 분류</h3>${stack(g.cat_today)}<p class="fine">해외 이슈 ${N(g.issues)}개 · 번역 ${N(g.translated)}개 · 해외 검색어 ${N(g.trends)}개</p></section></div>
   ${sec('오늘의 이슈별 처리 내역','● 완료 ○ 아직')}
   <section class="card scroll"><table class="tbl iss"><thead><tr><th>#</th><th>이슈</th><th>분류</th><th class="n">언론사</th><th class="n">출처</th><th class="n">날짜별 보도</th><th class="n">언급</th><th class="n">사진</th><th class="n">흐름</th><th class="n">연결</th><th>요약</th><th>AI</th><th>깊게</th><th>여론</th><th>출처 구성</th></tr></thead><tbody>
-   ${n.issues.map(i=>`<tr><td class="n">${i.rank}</td><td class="w"><a href="../issue/${E(i.id)}" target="_blank" rel="noopener">${E(i.title)}</a></td><td>${E(i.cat)}<small class="mute">${i.conf!=null?Math.round(i.conf*100)+'%':''}</small></td><td class="n">${N(i.presses)}</td><td class="n">${N(i.sources)}</td><td class="n">${N(i.timeline)}</td><td class="n">${N(i.mentions)}</td><td class="n">${N(i.gallery)}</td><td class="n">${N(i.flow)}</td><td class="n">${N(i.ents+i.past)}</td><td>${ck(i.summary)}</td><td>${ck(i.ai)}</td><td>${ck(i.deep)}</td><td>${ck(i.opinion)}</td><td style="min-width:110px">${stack(i.kinds,8).replace(/<div class="lg">[\s\S]*$/,'')}</td></tr>`).join('')}</tbody></table></section>
+   ${n.issues.map(i=>`<tr><td class="n">${i.rank}</td><td class="w"><a href="https://pyw31337.github.io/news/issue/${E(i.id)}" target="_blank" rel="noopener">${E(i.title)}</a></td><td>${E(i.cat)}<small class="mute">${i.conf!=null?Math.round(i.conf*100)+'%':''}</small></td><td class="n">${N(i.presses)}</td><td class="n">${N(i.sources)}</td><td class="n">${N(i.timeline)}</td><td class="n">${N(i.mentions)}</td><td class="n">${N(i.gallery)}</td><td class="n">${N(i.flow)}</td><td class="n">${N(i.ents+i.past)}</td><td>${ck(i.summary)}</td><td>${ck(i.ai)}</td><td>${ck(i.deep)}</td><td>${ck(i.opinion)}</td><td style="min-width:110px">${stack(i.kinds,8).replace(/<div class="lg">[\s\S]*$/,'')}</td></tr>`).join('')}</tbody></table></section>
   ${sec('지난 30일 TOP 10 처리',tog())}<section class="card"><h3>날짜별 AI가 분석한 이슈 수 <small>회색 = 과거 복원 날짜(실시간 수집 전)</small></h3>${bars(n.archive.map(([d,,a])=>[d,a]),{h:90,unit:'개',col:'#ff4d2e',avg:false})}
    <h3 style="margin-top:12px">날짜별 이슈에 붙인 출처 기사 수</h3>${bars(n.archive.map(([d,,,s])=>[d,s]),{h:90,unit:'건',avg:false})}</section>`},
 async people(el){const{E,N,K,bars,stack,tog}=B();const S=await get(),P=S.people;
@@ -113,24 +113,24 @@ async sched(el){const{E,N,bars,tog,md}=B();const S=await get(),C=S.schedule,R=C.
    <p class="fine">${E((w.desc||'').slice(0,140))}</p></div>`).join('')}</div>`},
 async pipeline(el){const{E,N,K}=B();
   let cd=null,cs=null,st={},og=null,cidx=null,seren=null,lawdb=null,insudb=null,cbuzz=null,cmat=null,cdaemon=null,cprog=null,assetdb=null,secidx=null,gpplroster=null,expRadar=null,lifeMatrix=null,qaReport=null;
-  try{cd=await(await fetch('../data/corporate_dossier.json',{cache:'no-store'})).json()}catch(e){}
-  try{cs=await(await fetch('../data/community_sentiment.json',{cache:'no-store'})).json()}catch(e){}
-  try{st=await(await fetch('../data/status.json',{cache:'no-store'})).json()}catch(e){}
-  try{og=await(await fetch('../data/ontology_graph.json',{cache:'no-store'})).json()}catch(e){}
-  try{cidx=await(await fetch('../data/db/corps/index.json',{cache:'no-store'})).json()}catch(e){}
-  try{seren=await(await fetch('../data/serendipity_insights.json',{cache:'no-store'})).json()}catch(e){}
-  try{lawdb=await(await fetch('../data/lawtech/precedents_db.json',{cache:'no-store'})).json()}catch(e){}
-  try{insudb=await(await fetch('../data/insu/policy_terms_db.json',{cache:'no-store'})).json()}catch(e){}
-  try{cbuzz=await(await fetch('../data/community/buzz_index.json',{cache:'no-store'})).json()}catch(e){}
-  try{cmat=await(await fetch('../data/community/sentiment_matrix.json',{cache:'no-store'})).json()}catch(e){}
-  try{cdaemon=await(await fetch('../data/db/corps/batch_status.json',{cache:'no-store'})).json()}catch(e){}
-  try{cprog=await(await fetch('../data/db/corps/progressive_crawl_status.json',{cache:'no-store'})).json()}catch(e){}
-  try{assetdb=await(await fetch('../data/market/asset_ontology.json',{cache:'no-store'})).json()}catch(e){}
-  try{secidx=await(await fetch('../data/market/sec_tickers_index.json',{cache:'no-store'})).json()}catch(e){}
-  try{gpplroster=await(await fetch('../data/market/global_people_roster.json',{cache:'no-store'})).json()}catch(e){}
-  try{expRadar=await(await fetch('../data/db/system/global_expansion_radar.json',{cache:'no-store'})).json()}catch(e){}
-  try{lifeMatrix=await(await fetch('../data/db/system/collection_lifecycle_matrix.json',{cache:'no-store'})).json()}catch(e){}
-  try{qaReport=await(await fetch('../data/db/system/data_quality_report.json',{cache:'no-store'})).json()}catch(e){}
+  try{cd=await(await fetch('https://pyw31337.github.io/news/data/corporate_dossier.json',{cache:'no-store'})).json()}catch(e){}
+  try{cs=await(await fetch('https://pyw31337.github.io/news/data/community_sentiment.json',{cache:'no-store'})).json()}catch(e){}
+  try{st=await(await fetch('https://pyw31337.github.io/news/data/status.json',{cache:'no-store'})).json()}catch(e){}
+  try{og=await(await fetch('https://pyw31337.github.io/news/data/ontology_graph.json',{cache:'no-store'})).json()}catch(e){}
+  try{cidx=await(await fetch('https://pyw31337.github.io/news/data/db/corps/index.json',{cache:'no-store'})).json()}catch(e){}
+  try{seren=await(await fetch('https://pyw31337.github.io/news/data/serendipity_insights.json',{cache:'no-store'})).json()}catch(e){}
+  try{lawdb=await(await fetch('https://pyw31337.github.io/news/data/lawtech/precedents_db.json',{cache:'no-store'})).json()}catch(e){}
+  try{insudb=await(await fetch('https://pyw31337.github.io/news/data/insu/policy_terms_db.json',{cache:'no-store'})).json()}catch(e){}
+  try{cbuzz=await(await fetch('https://pyw31337.github.io/news/data/community/buzz_index.json',{cache:'no-store'})).json()}catch(e){}
+  try{cmat=await(await fetch('https://pyw31337.github.io/news/data/community/sentiment_matrix.json',{cache:'no-store'})).json()}catch(e){}
+  try{cdaemon=await(await fetch('https://pyw31337.github.io/news/data/db/corps/batch_status.json',{cache:'no-store'})).json()}catch(e){}
+  try{cprog=await(await fetch('https://pyw31337.github.io/news/data/db/corps/progressive_crawl_status.json',{cache:'no-store'})).json()}catch(e){}
+  try{assetdb=await(await fetch('https://pyw31337.github.io/news/data/market/asset_ontology.json',{cache:'no-store'})).json()}catch(e){}
+  try{secidx=await(await fetch('https://pyw31337.github.io/news/data/market/sec_tickers_index.json',{cache:'no-store'})).json()}catch(e){}
+  try{gpplroster=await(await fetch('https://pyw31337.github.io/news/data/market/global_people_roster.json',{cache:'no-store'})).json()}catch(e){}
+  try{expRadar=await(await fetch('https://pyw31337.github.io/news/data/db/system/global_expansion_radar.json',{cache:'no-store'})).json()}catch(e){}
+  try{lifeMatrix=await(await fetch('https://pyw31337.github.io/news/data/db/system/collection_lifecycle_matrix.json',{cache:'no-store'})).json()}catch(e){}
+  try{qaReport=await(await fetch('https://pyw31337.github.io/news/data/db/system/data_quality_report.json',{cache:'no-store'})).json()}catch(e){}
 
   const Harvesters=[
     {id:'h-news',name:'종합 뉴스 하베스터',code:'News Harvester',period:'30분 주기 (매시 07분/37분)',src:'네이버 뉴스 (80개 언론사) · 구글 뉴스 RSS · 주요 외신',obj:'국내외 1보·속보·종합 기사, 포토 썸네일, 댓글 지표',load:'일 2,400+ 건 / 누적 18.3만 건',st:'정상 가동',ok:true,desc:'언론사 랭킹·섹션별 기사 수집 및 해상도 높은 썸네일 검증 적재'},
@@ -1203,7 +1203,7 @@ async pipeline(el){const{E,N,K}=B();
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px">
         <h3 style="margin:0;font-size:.95rem">⚖️ 법률서비스 '렛츠로(Let’s Law)' 판례 데이터베이스 & 실전 리딩케이스</h3>
         <div style="display:flex;gap:6px;align-items:center">
-          <a href="../lawtech/" target="_blank" class="pill ok" style="text-decoration:none;cursor:pointer">🔗 독립 서비스 열기 ↗</a>
+          <a href="https://pyw31337.github.io/news/lawtech/" target="_blank" class="pill ok" style="text-decoration:none;cursor:pointer">🔗 독립 서비스 열기 ↗</a>
           <span class="pill ok">형사·기업·선거 6대 판례 온톨로지</span>
         </div>
       </div>
@@ -1214,7 +1214,7 @@ async pipeline(el){const{E,N,K}=B();
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px">
         <h3 style="margin:0;font-size:.95rem">🛡️ 보험상담 '렛츠인슈(Let’s Insu)' 약관 온톨로지 & 부지급 방어 관제</h3>
         <div style="display:flex;gap:6px;align-items:center">
-          <a href="../insu/" target="_blank" class="pill ok" style="text-decoration:none;cursor:pointer">🔗 독립 서비스 열기 ↗</a>
+          <a href="https://pyw31337.github.io/news/insu/" target="_blank" class="pill ok" style="text-decoration:none;cursor:pointer">🔗 독립 서비스 열기 ↗</a>
           <span class="pill ok">실손·암·뇌혈관·일배책 분쟁조정 매핑</span>
         </div>
       </div>
@@ -1225,7 +1225,7 @@ async pipeline(el){const{E,N,K}=B();
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px">
         <h3 style="margin:0;font-size:.95rem">📈 독립 자산시장 인텔리전스 '렛츠에셋(Let’s Asset)' 글로벌 공급망 & 멀티자산 관제</h3>
         <div style="display:flex;gap:6px;align-items:center">
-          <a href="../market/" target="_blank" class="pill ok" style="text-decoration:none;cursor:pointer">🔗 독립 서비스 열기 ↗</a>
+          <a href="https://pyw31337.github.io/news/market/" target="_blank" class="pill ok" style="text-decoration:none;cursor:pointer">🔗 독립 서비스 열기 ↗</a>
           <span class="pill ok">빅테크 7사 · 크로스보더 공급망 7선 · 매크로 4종</span>
         </div>
       </div>
@@ -1266,7 +1266,7 @@ async reader(el){const{E,N,K,stackBars}=B();let X;try{X=await (await fetch(EVS,{
   const used=((X.budget||[]).find(b=>b.day===X.day)||{}).rows||0;
   let W=sessionStorage.getItem('nb-rw')||'d7';
   const PT={issue:'이슈',home:'첫 화면',market:'마켓',article:'원문 기사',person:'인물',word:'단어',archive:'아카이브',fun:'놀이',my:'내 서재',chart:'차트'};
-  const lst=k=>{const L=((X.top||{})[W]||{})[k]||[];return L.length?hl(L.map(r=>[r.t||r.id,r.n,r.u||(r.id&&!r.id.startsWith('u:')?'../'+r.id:null),[PT[r.p]||r.p,r.c].filter(Boolean).join(' · ')]),{link:1,sub:1,col:KC[k]}):'<p class="mute">아직 기록이 없어요</p>'};
+  const lst=k=>{const L=((X.top||{})[W]||{})[k]||[];return L.length?hl(L.map(r=>[r.t||r.id,r.n,r.u||(r.id&&!r.id.startsWith('u:')?'https://pyw31337.github.io/news/'+r.id:null),[PT[r.p]||r.p,r.c].filter(Boolean).join(' · ')]),{link:1,sub:1,col:KC[k]}):'<p class="mute">아직 기록이 없어요</p>'};
   const draw=()=>`<div class="rg wsel">${[['d1','오늘'],['d7','7일'],['d30','30일']].map(([k,l])=>`<button type="button" data-w="${k}" class="${W===k?'on':''}">${l}</button>`).join('')}</div>
    <div class="grid2">${['view','click','like','scrap','share'].map(k=>`<section class="card"><h3>${{view:'많이 본 화면',click:'많이 읽힌 원문 기사',like:'좋아요 많은',scrap:'스크랩 많은',share:'많이 공유된'}[k]}</h3>${lst(k)}</section>`).join('')}</div>`;
   const by={};(X.by_type||[]).forEach(r=>{const p=PT[r.p]||r.p||'기타';by[p]=(by[p]||0)+(r.k==='view'?r.n:0)});
