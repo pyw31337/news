@@ -375,6 +375,72 @@ function spark(daily,w=120,h=28,col='#ff4d2e'){const now=new Date();const bins=A
   if(!base)return;const sc=document.createElement('script');
   sc.src=new URL('tip.js',base).href;sc.setAttribute('data-nbtip','');sc.defer=true;
   document.head.appendChild(sc)})();
+/* (i) 정보 마크 — 출처·기준 같은 안내는 화면에 직접 쓰지 않고 (i) 뒤 툴팁에 둔다.
+   hover / click / touch 모두로 열리고, 바깥 클릭·Esc로 닫힌다. 숨김 지연 150ms.
+   news 공용 말풍선(tip.js)과 같은 짙은 말풍선. 템플릿이 다시 그려져도 document 위임이라 유지된다. */
+const INFO_MARK_CSS = ".fine-info{display:flex;justify-content:flex-end;margin:10px 0 0}"
+  + ".info-mark-wrap{position:relative;display:inline-flex}"
+  + ".info-mark{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;min-width:20px;border-radius:50%;border:1px solid #d8d8d8;background:#f7f7f5;color:#64748b;font-size:12px;font-weight:700;font-style:italic;font-family:Georgia,'Times New Roman',serif;line-height:1;cursor:pointer;padding:0}"
+  + ".info-mark:hover,.info-mark:focus-visible{border-color:#334155;color:#0f172a}"
+  + ".info-tip{position:absolute;top:calc(100% + 8px);right:0;z-index:60;width:max-content;max-width:min(280px,calc(100vw - 32px));padding:10px 14px;border-radius:12px;background:rgba(25,31,40,.96);color:#fff;font-size:13px;line-height:1.45;box-shadow:0 12px 28px rgba(0,0,0,.3);white-space:normal;text-align:left}"
+  + ".info-tip[hidden]{display:none}";
+function infoMark(tip) {
+  return '<span class="info-mark-wrap"><button type="button" class="info-mark" aria-label="출처 및 기준 안내" aria-expanded="false">i</button>'
+    + '<span class="info-tip" role="tooltip" hidden>' + esc(tip) + '</span></span>';
+}
+(function ensureInfoMarkAssets() {
+  if (document.getElementById('info-mark-css')) return;
+  const st = document.createElement('style');
+  st.id = 'info-mark-css';
+  st.textContent = INFO_MARK_CSS;
+  document.head.appendChild(st);
+  const HIDE_MS = 150;
+  let hideTimer = null, pinned = null;
+  const markOf = t => (t && t.closest) ? t.closest('.info-mark') : null;
+  const tipOf = m => (m && m.parentElement) ? m.parentElement.querySelector('.info-tip') : null;
+  function show(m) {
+    const tip = tipOf(m);
+    if (!tip) return;
+    if (pinned && pinned !== m) hideNow(pinned);
+    clearTimeout(hideTimer);
+    tip.hidden = false;
+    m.setAttribute('aria-expanded', 'true');
+  }
+  function hide(m) {
+    const tip = tipOf(m);
+    if (!tip) return;
+    clearTimeout(hideTimer);
+    hideTimer = setTimeout(function () {
+      if (pinned === m) return;
+      tip.hidden = true;
+      m.setAttribute('aria-expanded', 'false');
+    }, HIDE_MS);
+  }
+  function hideNow(m) {
+    const tip = tipOf(m);
+    if (!tip) return;
+    clearTimeout(hideTimer);
+    if (pinned === m) pinned = null;
+    tip.hidden = true;
+    m.setAttribute('aria-expanded', 'false');
+  }
+  document.addEventListener('mouseover', e => { const m = markOf(e.target); if (m) show(m); });
+  document.addEventListener('mouseout', e => { const m = markOf(e.target); if (m && !m.contains(e.relatedTarget)) hide(m); });
+  document.addEventListener('focusin', e => { const m = markOf(e.target); if (m) show(m); });
+  document.addEventListener('focusout', e => { const m = markOf(e.target); if (m) hide(m); });
+  document.addEventListener('click', e => {
+    const m = markOf(e.target);
+    if (m) {
+      const tip = tipOf(m);
+      if (tip && !tip.hidden && pinned === m) { hideNow(m); return; }
+      pinned = m;
+      show(m);
+      return;
+    }
+    if (pinned) hideNow(pinned);
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && pinned) hideNow(pinned); });
+})();
 function line(v,w=120,h=28,col='#ff4d2e',meta={}){if(!v||v.length<2)return'';const mn=Math.min(...v),mx=Math.max(...v),r=mx-mn||1;
   const pts=v.map((x,i)=>`${(i/(v.length-1)*w).toFixed(1)},${(h-2-(x-mn)/r*(h-4)).toFixed(1)}`).join(' ');
   return`<svg class="spark" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" data-series="${v.map(x=>+(+x).toFixed(4)).join(',')}" data-h="${h}" data-col="${col}"${meta.step?` data-step="${esc(meta.step)}"`:''}${meta.name?` data-name="${esc(meta.name)}"`:''}${meta.unit?` data-unit="${esc(meta.unit)}"`:''}${meta.labels?` data-labels='${esc(JSON.stringify(meta.labels))}'`:''}><polyline class="spark-area" points="0,${h} ${pts} ${w},${h}" fill="${col}22" stroke="none"/><polyline class="spark-draw" points="${pts}" fill="none" stroke="${col}" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>`}
@@ -775,7 +841,7 @@ function kw(k){
   ${sec('과거에는 무슨 일이?','Past timeline','','history')}
   ${ai.context?`<div class="mean">${AIB}<p>${esc(ai.context)}</p></div>`:''}
   <div class="flow">${Object.entries(g).sort((a,b)=>b[0]-a[0]).map(([y,a])=>`<div class="fg"><div class="fd"><b>${y===now?'올해':y+'년'}</b>${cnt(a.length,'news','기사 수')}</div>${a.slice(0,6).map((x,j)=>`<a class="fe ${j===0?'first':''}" href="${esc(x.url)}" target="_blank" rel="noopener">${th(x.img,'fi')}<div><h5>${esc(x.title)}</h5>${x.body&&j===0?`<p>${esc(x.body.slice(0,100))}…</p>`:''}${meta(x)}</div></a>`).join('')}</div>`).join('')}</div>
-  <p class="fine">네이버 뉴스 검색(기간별 관련도순)에서 수집했습니다.</p>`;
+`;
 }
 
 /* ---------- 마켓·정책 섹터 ---------- */
@@ -789,8 +855,7 @@ function market(){
   const hc=r=>r>=3?'#d93025':r>=1?'#ef6c5a':r>0?'#f5aaa0':r===0?'#c9cede':r>-1?'#a9c1f5':r>-3?'#5d8ef0':'#1f5fd6';
   const low=ST.filter(x=>x.pbr&&x.pbr>0).sort((a,b)=>a.pbr-b.pbr).slice(0,12);
   const at=idx[0]?.at;
-  app.innerHTML=`${sec('마켓·정책','Market & Policy',`<span class="more">${at?ago(at)+' 기준':''}</span>`,'chart')}
-  <p class="lede">주식·부동산·금리, 그리고 이를 움직이는 정치·정책 뉴스를 한곳에 모았어요.</p>
+  app.innerHTML=`${sec('마켓·정책','Market & Policy','','chart')}
   <h3 class="sub">${ic('chart')}주요 지수</h3><div class="mkrow wide">${idx.map(m=>mcard(m,1)).join('')}</div>
   <h3 class="sub">${ic('coin')}환율</h3><div class="mkrow">${fx.map(m=>mcard(m)).join('')}</div>
   ${cm.length?`<h3 class="sub">${ic('spark')}원자재·금리·코인 <small>3개월</small></h3><div class="mkrow">${cm.map(m=>mcard(m)).join('')}</div>`:''}
@@ -798,10 +863,10 @@ function market(){
   <div class="legend"><span style="--c:#d93025">+3%↑</span><span style="--c:#f5aaa0">상승</span><span style="--c:#a9c1f5">하락</span><span style="--c:#1f5fd6">-3%↓</span></div>`:''}
   ${low.length?`<h3 class="sub">${ic('coin')}PBR 낮은 종목 <small>코스피 시총 상위 60 중 · 저평가 지표 참고용</small></h3>
   <p class="lede sm">PBR이 1보다 낮으면 회사가 가진 순자산보다 주가가 싸게 거래된다는 뜻이에요. 막대가 짧을수록 더 ‘싸게’ 평가받는 중이에요.</p><div class="pbrb card">${low.map(x=>`<a href="${esc(x.url)}" target="_blank" rel="noopener"><span class="nm">${esc(x.name)}</span><span class="bar"><i style="width:${Math.min(100,x.pbr/1.5*100).toFixed(0)}%"></i><em style="left:${(1/1.5*100).toFixed(1)}%"></em></span><b>${x.pbr.toFixed(2)}</b><span class="dchg ${x.rate>0?'up':x.rate<0?'down':'flat'}">${x.rate>0?'+':''}${x.rate.toFixed(2)}%</span></a>`).join('')}<div class="pbrl"><span>0</span><span style="left:${(1/1.5*100).toFixed(1)}%">PBR 1</span></div></div>
-  <p class="fine">PBR·PER·배당수익률은 네이버 증권 표시값이며 투자 권유가 아닙니다.</p>`:''}
+  <p class="fine-info">${infoMark('PBR·PER·배당수익률은 네이버 증권 표시값이며 투자 권유가 아닙니다.')}</p>`:''}
   ${rel.length?sec('오늘의 경제·정책 이슈','Policy issues','','fire')+`<div class="side">${rel.map(i=>`<a class="card mini" href="issue/${i.id}"><div class="n">${i.rank}</div>${th(i.image)}<div class="tx"><span class="cat ${i.category}">${ic(i.category)}${i.category}</span><h3>${esc(i.title)}</h3></div></a>`).join('')}</div>`:''}
   ${news.length?sec('금리·부동산·증시 헤드라인','Headlines','','news')+`<div class="srcl2">${news.map(x=>`<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title)}<span class="meta">${pp(x.press,x.url)}${ts(x.time,1)}</span></a>`).join('')}</div>`:''}
-  <p class="fine">지수·환율: 네이버 증권, 원자재·미국채·비트코인: Yahoo Finance. 지연 시세일 수 있습니다.</p>`;
+  <p class="fine-info">${infoMark('지수·환율: 네이버 증권, 원자재·미국채·비트코인: Yahoo Finance. 지연 시세일 수 있습니다.')}</p>`;
 }
 
 /* ---------- 세로 타임라인 (줌) ---------- */
@@ -6145,7 +6210,6 @@ function mixFeed(es){const seen=new Set(),out=[];
 function timeline(){
   let sel=D.entities.slice(0,5).map(e=>e.name),z='month';
   app.innerHTML=`${sec('타임라인 비교','Swimlane','','clock')}
-  <p class="lede">인물·장소·기관을 골라 같은 시간축 위에 겹쳐 보세요. 원이 클수록 그 시기에 기사가 많았습니다.</p>
   <div class="chips" id="pick" style="margin:14px 0"></div>
   <div class="zoom" id="lz"><button data-z="day">최근 60일</button><button data-z="month" class="on">월(2년)</button><button data-z="year">시대(연)</button></div>
   <div class="card era" id="lanes" style="margin-top:12px;padding:16px"></div>
@@ -6203,7 +6267,7 @@ function reportersPreview(){const L=reporters().slice(0,4);if(!L.length)return''
 function homeTrending(){return''}
 function people(){
   let f=sessionStorage.getItem('nb-sub')||'person';
-  app.innerHTML=`${sec('화제','Trending people · companies · places','','fire')}<p class="lede">지금 뉴스에 오르내리는 대상들을 분류별로 모았어요. 인물·기자 카드는 보도 기록과 연도별 흐름을 함께 보여줍니다.</p><div class="filters subt" id="f">${SUB.map(([k,v,icn])=>`<button data-f="${k}" class="${k===f?'on':''}">${ic(icn)}${v}${k==='reporter'&&reporters().length?`<em>${reporters().length}</em>`:''}</button>`).join('')}</div><div id="pg"></div>`;
+  app.innerHTML=`${sec('화제','Trending people · companies · places','','fire')}<div class="filters subt" id="f">${SUB.map(([k,v,icn])=>`<button data-f="${k}" class="${k===f?'on':''}">${ic(icn)}${v}${k==='reporter'&&reporters().length?`<em>${reporters().length}</em>`:''}</button>`).join('')}</div><div id="pg"></div>`;
   const draw=()=>{sessionStorage.setItem('nb-sub',f);
     if(f==='issue'){$('#pg').innerHTML=`<div class="plist">${D.issues.filter(vis).map(i=>`<a class="card pcard" href="issue/${i.id}"><div class="ph">${th(i.image,'av')}<div><span class="cat ${i.category}">${ic(i.category)}${i.category}</span><b>${esc(i.title)}</b><span class="meta">${cnt(i.presses,'press','언론사')}${cnt(i.mentions,'news','기사')}</span></div></div>
       <ol class="mtl">${(i.flow||[]).slice(0,5).map(fl=>`<li><time class="ts">${fmtDay(fl.date)}</time><span>${esc(fl.items[0]?.title||'')}</span></li>`).join('')}</ol><span class="ft">사건의 흐름 보기 ${NBI('arrow-right')}</span></a>`).join('')}</div>`;return}
@@ -6271,7 +6335,7 @@ reporter=function(id){const r=reporterById(id);if(!r)return people();const issue
 
 /* ---------- 관계맵 ---------- */
 function map(){
-  app.innerHTML=`${sec('키워드 관계맵','Relation map','','graph')}<p class="lede">오늘의 이슈(사각형)와 인물·장소·기관(원)이 같은 기사에 함께 등장하면 선으로 이어집니다. 노드를 끌어보고, 눌러서 상세로 이동하세요.</p>
+  app.innerHTML=`${sec('키워드 관계맵','Relation map','','graph')}
   <div class="legend"><span style="--c:#ff4d2e">인물</span><span style="--c:#11a683">장소</span><span style="--c:#7a4dff">기관·기업</span><span style="--c:#ffb020">키워드</span><span style="--c:#0f1630">이슈</span></div>
   <div class="card mapwrap" id="mapbig"></div>
   ${sec('노드는 왜 여기에?','Why each node','','search')}
@@ -6526,7 +6590,7 @@ function gtoday(){
    <div class="meter"><div>${ic('news')}<b>${L.mentions}</b><span>${gt('stories','관련 기사')}</span></div><div>${ic('user')}<b>${L.presses}</b><span>${gt('publishers','매체')}</span></div><div>${ic('spark')}<b>${(L.keywords||[]).length}</b><span>${gt('key terms','핵심어')}</span></div></div></div></a>
    <div class="side">${I.slice(1,5).map(i=>`<a class="card mini" href="g/${i.id}"><div class="n">${i.rank}</div>${th(i.image)}<div class="tx"><span class="cat ${i.category}">${esc(gcat(i.category))}</span><h3>${esc(T_(i,'title'))}</h3><div class="m">${esc(i.press)} · ${gt(`${i.presses} publishers`,`외 ${Math.max(0,i.presses-1)}곳`)}</div></div></a>`).join('')}</div></section>
   <div id="gsns"></div>
-  ${us.length?`${sec(gt('US stock market','미국 증시'),'Wall Street','<span class="more">'+gt('Daily close · 3-month trend','일별 종가 · 3개월 흐름')+'</span>','up')}<div class="mkrow">${us.map(gmk).join('')}</div>`:''}
+  ${us.length?`${sec(gt('US stock market','미국 증시'),'Wall Street','','up')}<div class="mkrow">${us.map(gmk).join('')}</div>`:''}
   ${ST.length?`${sec(gt('US market leaders','미국 대표 종목'),'Big Tech & leaders',`<span class="more">${gt('Top mover','오늘 가장 많이 오른 종목')}: ${esc(mv[0].name)} ${mv[0].rate>0?'+':''}${mv[0].rate}%</span>`,'chart')}
    <div class="gstk">${mv.map(x=>{const d=up(x);return`<div class="gs ${d}" data-tip="${esc(x.name)} (${esc(x.sym)}) · ${gt('52-week','52주')} ${x.lo52??'—'} ~ ${x.hi52??'—'}"><span class="n">${esc(x.name)}<small>${esc(x.sym)}</small></span>${line(x.series,90,24,d==='down'?'#2f6bff':'#ff4d2e',{name:x.name+' · '+gt('daily close','일별 종가'),step:gt(' trading days ago','거래일 전')})}<b>$${esc(x.price)}</b><em>${x.rate>0?'+':''}${x.rate}%</em></div>`}).join('')}</div>`:''}
   ${wo.length||ot.length?`${sec(gt('World markets · rates · FX','세계 증시·금리·환율'),'Global markets','','coin')}<div class="mkrow">${[...wo,...ot].map(gmk).join('')}</div>`:''}
@@ -6538,24 +6602,24 @@ function gtoday(){
   <div class="trends">${G.trends.slice(0,10).map((t,k)=>`<a class="tr" href="gt/${k}">${th(t.image,'tt','search')}<span class="n">${k+1}</span><b>${esc(T_(t,'keyword'))}</b>${t.news&&t.news[0]?`<span class="why">${esc(T_(t.news[0],'title'))}</span>`:''}<span class="tv" title="${TTIP}">${tlab(t)}</span></a>`).join('')}</div>
   ${secs.length?`${sec(gt('Latest by section','분야별 최신 헤드라인'),'By section','','news')}<div class="gsecs">${secs.map(([c,L])=>`<section class="card gsec"><h3><span class="cat ${c}">${ic(c)}${esc(gcat(c))}</span></h3>
    ${L.map(x=>`<a href="${esc(x.url)}" target="_blank" rel="noopener" class="gsr">${x.img?`<span class="gi" ${bg(x.img)}></span>`:`<span class="gi noimg">${ic(c)}</span>`}<span class="gt"><b>${esc(T_(x,'title'))}</b><small>${esc(x.press)} · ${ago(x.t)}</small></span></a>`).join('')}</section>`).join('')}</div>`:''}
-  <p class="fine">${gt('Market data: Yahoo Finance daily closes (may be delayed). Stories: international RSS feeds and Google News.','시세: 야후 파이낸스 일별 종가(지연될 수 있어요). 기사: 해외 언론 RSS·구글 뉴스. 번역은 자동 생성되어 어색하거나 틀릴 수 있어요.')}</p>`;
+  <p class="fine-info">${infoMark(gt('Market data: Yahoo Finance daily closes (may be delayed). Stories: international RSS feeds and Google News. Auto-translation may be awkward or wrong.','시세: 야후 파이낸스 일별 종가(지연될 수 있어요). 기사: 해외 언론 RSS·구글 뉴스. 번역은 자동 생성되어 어색하거나 틀릴 수 있어요.'))}</p>`;
   bindRegionControls(app);header2();heatIn(app);gvocab();gsocial();window.NBT?.bindHorizontalCarousels?.(app);window.nbLearnMain&&nbLearnMain();
 }
 /* 해외 탭 'SNS 라이브': 트럼프(트루스소셜 아카이브)·블루스카이 인물·언론(data/social.json). 원문/번역 전환을 따름 */
 let SOCJ=null;
 function gsocial(){const put=X=>{const el=$('#gsns');if(!el||!X||!(X.posts||[]).length)return;const P=X.posts.slice(0,14);
   const net={truth:['Truth Social','#5448ee'],bluesky:['Bluesky','#1185fe']};
-  el.innerHTML=`${sec(gt('Live from social media','지금 SNS에서'),'Live from social',`<span class="more"><i class="live"></i>${gt(`Updated ${ago(X.updated)}`,`${ago(X.updated)} 갱신`)}</span>`,'chat')}
+  el.innerHTML=`${sec(gt('Live from social media','지금 SNS에서'),'Live from social','','chat')}
   <div class="sns">${P.map(p=>`<a class="card sn" href="${esc(p.url)}" target="_blank" rel="noopener"><div class="snh">${p.avatar?`<span class="sav" ${bg(p.avatar)}></span>`:`<span class="sav ini">${esc(p.name.split(' ').map(w=>w[0]).join('').slice(0,2))}</span>`}<span class="snn"><b>${esc(p.name)}</b><small>${esc(p.handle)} · ${ago(p.t)}</small></span><em style="--c:${(net[p.net]||['',''])[1]}">${(net[p.net]||[p.net])[0]}</em></div>
    <p ${S.orig?'lang="en"':''}>${esc(S.orig||!p.text_ko?p.text:p.text_ko)}</p>${p.img?`<span class="sim" ${bg(p.img)}></span>`:''}${p.likes!=null?`<div class="snf"><span>♥ ${(p.likes||0).toLocaleString()}</span><span>↻ ${(p.reposts||0).toLocaleString()}</span></div>`:''}</a>`).join('')}</div>
-  <p class="fine">${gt('Truth Social via the public trumpstruth.org archive; Bluesky public API. X (Twitter) is not included because its API is paid.','트루스소셜은 공개 아카이브(trumpstruth.org), 블루스카이는 공개 API로 모아요. X(트위터)는 API가 유료라 넣지 않았어요.')}</p>`;
+  <p class="fine-info">${infoMark(gt('Truth Social via the public trumpstruth.org archive; Bluesky public API. X (Twitter) is not included because its API is paid.','트루스소셜은 공개 아카이브(trumpstruth.org), 블루스카이는 공개 API로 모아요. X(트위터)는 API가 유료라 넣지 않았어요.'))}</p>`;
   window.NBT?.bindHorizontalCarousels?.(el)};
   if(SOCJ)return put(SOCJ);fetch('data/social.json?'+Math.floor(Date.now()/3e5)).then(r=>r.ok?r.json():null).then(j=>{SOCJ=j;put(j)}).catch(()=>{})}
 /* 해외 탭 '오늘의 영어 표현': 오늘 영어 헤드라인에서 고른 단어(fun.json world.vocab). 원문 예문에 단어 강조 */
 let FUNJ=null;
 function gvocab(){const put=W=>{if(!W||!W.length||!app.querySelector('.gbar')||app.querySelector('.gvoc'))return;const at=app.querySelector('.trends');if(!at)return;
   const hi=(t,w)=>esc(t).replace(new RegExp('('+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','i'),'<mark>$1</mark>');
-  at.previousElementSibling.insertAdjacentHTML('beforebegin',`${sec(gt('Words from today’s stories','오늘의 영어 표현'),'Learn English with the news',`<span class="more">${gt('Picked from real headlines','실제 영어 헤드라인에서 골랐어요')}</span>`,'book')}
+  at.previousElementSibling.insertAdjacentHTML('beforebegin',`${sec(gt('Words from today’s stories','오늘의 영어 표현'),'Learn English with the news','','book')}
    <div class="gvoc">${W.map(w=>`<a class="card gv" href="${esc(w.url)}" target="_blank" rel="noopener"><div class="gvh"><b lang="en">${esc(w.word)}</b><i>${esc(w.pos)}</i></div>
     <p class="gvm">${S.orig?esc(w.mean_en):esc(w.mean_ko)}<small>${S.orig?esc(w.mean_ko):esc(w.mean_en)}</small></p><q lang="en">${hi(w.example,w.word)}</q>${!S.orig&&w.example_ko?`<small class="gvk">${esc(w.example_ko)}</small>`:''}<span class="gvs">${esc(w.press)}</span></a>`).join('')}</div>`)};
   if(FUNJ)return put((FUNJ.world||{}).vocab);fetch('data/fun.json?'+Math.floor(Date.now()/6e5)).then(r=>r.ok?r.json():null).then(j=>{FUNJ=j;put(((j||{}).world||{}).vocab)}).catch(()=>{})}
@@ -6579,11 +6643,11 @@ function gissue(id){const i=G.issues.find(x=>x.id===id);if(!i)return gtoday();co
   <section id="gsum" class="anc ds-sec">${sec(gt('Summary','한눈에 보기'),'Summary','','news')}
    ${A.bullets?`<ul class="gbul">${P(A.bullets).map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:`<p class="gp">${esc(T_(i,'summary')||T_(i,'title'))}</p>`}
    <p class="fine">${A.bullets?gt('AI summary based on the original articles','원문 기사를 바탕으로 AI가 정리했어요'):gt('Publisher’s summary','언론사 요약문')}</p></section>
-  ${(i.leads||[]).length?`<section id="gtext" class="anc ds-sec">${sec(gt('From the articles','기사 내용'),'From the articles',`<span class="more">${gt('Opening paragraphs of each report','각 기사의 첫 문단')}</span>`,'book')}
+  ${(i.leads||[]).length?`<section id="gtext" class="anc ds-sec">${sec(gt('From the articles','기사 내용'),'From the articles','','book')}
    ${i.leads.map(l=>`<div class="glead"><div class="glh"><b>${esc(l.press)}</b><a href="${esc(l.url)}" target="_blank" rel="noopener">${gt('Read original','원문 읽기')} ${NBI('external-link')}</a></div><p ${S.orig?'lang="en"':''}>${esc(S.orig?l.text:(l.text_ko||l.text))}</p>${S.orig?'':`<details class="gen"><summary>${gt('Original','영어 원문 보기')}</summary><p lang="en">${esc(l.text)}</p></details>`}</div>`).join('')}</section>`:''}
   ${A.background||A.why?`<section id="gdeep" class="anc ds-sec">${sec(gt('Analysis','깊게 보기'),'Analysis','','spark')}<div class="gdeep">
    ${P(A.background)?`<div><h4>${gt('Background','배경')}</h4><p>${esc(P(A.background))}</p></div>`:''}${P(A.why)?`<div><h4>${gt('Why it matters','왜 중요한가')}</h4><p>${esc(P(A.why))}</p></div>`:''}${P(A.watch)?`<div><h4>${gt('What to watch','앞으로 볼 점')}</h4><p>${esc(P(A.watch))}</p></div>`:''}</div></section>`:''}
-  ${(A.terms||[]).length?`<section id="gterm" class="anc ds-sec">${sec(gt('Key terms','핵심 용어'),'Key terms',`<span class="more">${gt('English in this story','이 기사 속 영어 표현')}</span>`,'quiz')}<div class="gterms">${A.terms.map(t=>`<div class="gt1"><b lang="en">${esc(t.en)}</b><span>${esc(S.orig?t.def_en:t.ko)}</span><small>${esc(S.orig?t.ko:t.def_en)}</small></div>`).join('')}</div></section>`:''}
+  ${(A.terms||[]).length?`<section id="gterm" class="anc ds-sec">${sec(gt('Key terms','핵심 용어'),'Key terms','','quiz')}<div class="gterms">${A.terms.map(t=>`<div class="gt1"><b lang="en">${esc(t.en)}</b><span>${esc(S.orig?t.def_en:t.ko)}</span><small>${esc(S.orig?t.ko:t.def_en)}</small></div>`).join('')}</div></section>`:''}
   ${(i.flow||[]).length?`<section id="gflow" class="anc ds-sec">${sec(gt('Timeline','보도 흐름'),'Timeline',`<span class="more">${gt(`${(i.flow||[]).length} day${(i.flow||[]).length>1?'s':''}`,`${(i.flow||[]).length}일`)}</span>`,'clock')}<div class="gflow">${i.flow.slice().reverse().map(f=>`<div class="gfd"><b>${esc(NBDate.date(f.date))}</b><ul>${f.items.slice().sort((a,b)=>(b.t||'').localeCompare(a.t||'')).map(x=>`<li><time>${esc(NBDate.compact(x.t||''))}</time><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(T_(x,'title'))}</a><em>${esc(x.press)}</em></li>`).join('')}</ul></div>`).join('')}</div></section>`:''}
   <section id="grel" class="anc ds-sec">${sec(gt('Coverage','관련 기사'),'Coverage',`<span class="more">${gt(`${(i.sources||[]).length} stories`,`${(i.sources||[]).length}건`)}${multi.length?gt(` · ${multi.length} shared`,` · 공통 보도 ${multi.length}묶음`):''}</span>`,'news')}
    ${multi.length?`<ul class="ds-rel">${multi.map(g=>{const ps=[g.s,...g.more];return`<li class="ds-grp"><details><summary><span class="ds-rt"><b class="ds-gn">${gt(`${ps.length} outlets`,`${ps.length}곳 공통 보도`)}</b>${esc(T_(g.s,'title'))}</span><span class="ds-rm"><em>${esc(ps.slice(0,3).map(x=>x.press).join(' · '))}</em>${NBI('chevron-down')}</span></summary><ul class="ds-gl">${ps.map(x=>`<li><a href="${esc(x.url)}" target="_blank" rel="noopener"><span>${esc(T_(x,'title'))}</span><em>${esc(x.press)}</em></a></li>`).join('')}</ul></details></li>`}).join('')}</ul>`:''}
@@ -6639,11 +6703,11 @@ if('serviceWorker' in navigator){
 var O=null,BR=null;
 function officialHTML(){let h='';
   const E=(O&&O.ecos)||[];
-  if(E.length)h+=`${sec('공식 경제지표','Bank of Korea ECOS','<span class="more">한국은행 100대 통계</span>','chart')}<div class="ecos">${E.map(x=>`<div class="ec"><small>${esc(x.group||'')}</small><b>${esc(x.name)}</b><span>${esc(x.value)}<i>${esc(x.unit||'')}</i></span><em>${esc(x.cycle||'')}</em></div>`).join('')}</div>`;
+  if(E.length)h+=`${sec('공식 경제지표','Bank of Korea ECOS','','chart')}<div class="ecos">${E.map(x=>`<div class="ec"><small>${esc(x.group||'')}</small><b>${esc(x.name)}</b><span>${esc(x.value)}<i>${esc(x.unit||'')}</i></span><em>${esc(x.cycle||'')}</em></div>`).join('')}</div>`;
   const B=(BR&&BR.items)||[];
-  if(B.length)h+=`${sec('재정경제부 보도자료','Press Releases','<span class="more">공공데이터포털</span>','book')}<div class="srcl2">${B.slice(0,10).map(x=>`<a href="${esc(x.url||'#')}" target="_blank" rel="noopener">${esc(x.title)}<span class="meta">${x.dept?`<span class="tag">${esc(x.dept)}</span>`:''}${x.date?`<time class="ts">${esc(NBDate.date(x.date))}</time>`:''}</span></a>`).join('')}</div>`;
+  if(B.length)h+=`${sec('재정경제부 보도자료','Press Releases','','book')}<div class="srcl2">${B.slice(0,10).map(x=>`<a href="${esc(x.url||'#')}" target="_blank" rel="noopener">${esc(x.title)}<span class="meta">${x.dept?`<span class="tag">${esc(x.dept)}</span>`:''}${x.date?`<time class="ts">${esc(NBDate.date(x.date))}</time>`:''}</span></a>`).join('')}</div>`;
   return h}
 function dartHTML(n){const L=(O&&O.dart_by_entity&&O.dart_by_entity[n])||[];if(!L.length)return'';
-  return`${sec('오늘의 공시','OpenDART','<span class="more">금융감독원 전자공시</span>','book')}<div class="srcl2">${L.map(x=>`<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title)}<span class="meta">${entc(x.corp,'company')}<time class="ts">${x.date.slice(0,4)}.${x.date.slice(4,6)}.${x.date.slice(6)}</time></span></a>`).join('')}</div>`}
+  return`${sec('오늘의 공시','OpenDART','','book')}<div class="srcl2">${L.map(x=>`<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title)}<span class="meta">${entc(x.corp,'company')}<time class="ts">${x.date.slice(0,4)}.${x.date.slice(4,6)}.${x.date.slice(6)}</time></span></a>`).join('')}</div>`}
 {const _mk=market;market=function(){const r=_mk.apply(this,arguments);try{app.insertAdjacentHTML('beforeend',officialHTML())}catch(e){}return r}}
 {const _en=entity;entity=function(n){const r=_en.apply(this,arguments);try{app.insertAdjacentHTML('beforeend',dartHTML(n))}catch(e){}return r}}
