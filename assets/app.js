@@ -366,9 +366,18 @@ function spark(daily,w=120,h=28,col='#ff4d2e'){const now=new Date();const bins=A
   const lab=bins.map((_,i)=>{const d=new Date(now.getFullYear(),now.getMonth()-(23-i),1);return`${d.getFullYear()}년 ${d.getMonth()+1}월`});
   return line(bins,w,h,col,{name:'관련 기사',unit:'건',labels:lab})}
 /* 작은 선 그래프. meta={name,unit,labels}: 말풍선(assets/tip.js)에 '무엇이 · 언제 · 얼마'를 보여 줌 */
+/* 차트 말풍선(tip.js) 로딩: 차트 SVG는 data-series/data-labels를 달고 있지만
+   tip.js가 없으면 말풍선이 안 뜬다. 이미 있으면 다시 안 불러오고, 없으면 이 파일과
+   같은 폴더(assets/)에서 tip.js를 한 번만 불러온다. */
+(function loadNBTip(){if(window.NBTip||document.querySelector('script[data-nbtip]'))return;
+  let base='';const cur=document.currentScript;if(cur&&cur.src)base=cur.src;
+  if(!base){const s=document.querySelector('script[src*="app.js"]');if(s)base=s.src}
+  if(!base)return;const sc=document.createElement('script');
+  sc.src=new URL('tip.js',base).href;sc.setAttribute('data-nbtip','');sc.defer=true;
+  document.head.appendChild(sc)})();
 function line(v,w=120,h=28,col='#ff4d2e',meta={}){if(!v||v.length<2)return'';const mn=Math.min(...v),mx=Math.max(...v),r=mx-mn||1;
   const pts=v.map((x,i)=>`${(i/(v.length-1)*w).toFixed(1)},${(h-2-(x-mn)/r*(h-4)).toFixed(1)}`).join(' ');
-  return`<svg class="spark" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" data-series="${v.map(x=>+(+x).toFixed(4)).join(',')}" data-h="${h}" data-col="${col}"${meta.step?` data-step="${esc(meta.step)}"`:''}${meta.name?` data-name="${esc(meta.name)}"`:''}${meta.unit?` data-unit="${esc(meta.unit)}"`:''}${meta.labels?` data-labels='${esc(JSON.stringify(meta.labels))}'`:''}><polyline points="0,${h} ${pts} ${w},${h}" fill="${col}22" stroke="none"/><polyline points="${pts}" fill="none" stroke="${col}" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>`}
+  return`<svg class="spark" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" data-series="${v.map(x=>+(+x).toFixed(4)).join(',')}" data-h="${h}" data-col="${col}"${meta.step?` data-step="${esc(meta.step)}"`:''}${meta.name?` data-name="${esc(meta.name)}"`:''}${meta.unit?` data-unit="${esc(meta.unit)}"`:''}${meta.labels?` data-labels='${esc(JSON.stringify(meta.labels))}'`:''}><polyline class="spark-area" points="0,${h} ${pts} ${w},${h}" fill="${col}22" stroke="none"/><polyline class="spark-draw" points="${pts}" fill="none" stroke="${col}" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>`}
 function sec(t,sub,more='',icon=''){return`<div class="sec"><h2><small>${sub}</small>${icon?ic(icon,'h'):''}${t}</h2>${more}</div>`}
 /* ---------- 타입별 UI 컴포넌트 ---------- */
 const host=u=>{try{return new URL(u).hostname}catch(x){return''}};
@@ -1752,7 +1761,7 @@ function polMonths(obj, color, chartType = 'bill'){
   const m = Math.max(...E.map(e => e[1]), 1);
   return `<div class="pol-mbar-scroll" data-drag-scroll="true" aria-label="월별 추이 막대 그래프 (좌우 스크롤 가능)">
     <div class="pol-mbar-track" role="group">
-      ${E.map(([k, v]) => {
+      ${E.map(([k, v], i) => {
         const [y, mo] = k.split('-');
         const label = `${y.slice(2)}.${mo}`;
         const barH = Math.max(5, Math.round((v / m) * 100));
@@ -1760,7 +1769,7 @@ function polMonths(obj, color, chartType = 'bill'){
           <span class="pm-tooltip">${y}.${mo} · <b>${v}건</b></span>
           <div class="pm-bar-wrap">
             <span class="pm-count-tag">${v > 0 ? v : ''}</span>
-            <i class="pm-bar" style="height:${barH}%;background:${color};"></i>
+            <i class="pm-bar" style="height:${barH}%;background:${color};--d:${i*25}ms"></i>
           </div>
           <span class="pm-lab">${label}</span>
         </div>`;
@@ -1768,6 +1777,16 @@ function polMonths(obj, color, chartType = 'bill'){
     </div>
   </div>`;
 }
+
+/* 연도별 막대(.pm-col, data-chart-type 없음) 탭: .on 토글 → CSS가 .pm-tooltip을 보여준다.
+   월별 막대는 이미 클릭 시 .on을 토글해 필터+툴팁이 되므로, 여기서는 연도별만 다룬다. */
+document.addEventListener('click',ev=>{
+  const c=ev.target.closest&&ev.target.closest('.pm-col:not([data-chart-type])');
+  if(!c)return;
+  const was=c.classList.contains('on');
+  c.closest('.pol-mbar-track')?.querySelectorAll('.pm-col').forEach(x=>x.classList.remove('on'));
+  if(!was)c.classList.add('on');
+});
 
 function initDragScrolls(container){
   const root = container || document;
@@ -3889,7 +3908,7 @@ function renderAssetsSection(p, c){
         <h3>연도별 신고 총액 추이</h3>
         <div class="pol-mbar-scroll" data-drag-scroll="true" style="padding-top:28px">
           <div class="pol-mbar-track" style="min-width:${Math.max(R.length*70, 260)}px;height:120px">
-            ${R.map(r=>{
+            ${R.map((r,i)=>{
               const wonStr = polWon(r.total);
               const y = r.date.slice(0,4);
               const barH = Math.max(5, Math.round((r.total||0)/m*100));
@@ -3897,7 +3916,7 @@ function renderAssetsSection(p, c){
                 <span class="pm-tooltip">${y}년 · <b>${wonStr}</b></span>
                 <div class="pm-bar-wrap">
                   <span class="pm-count-tag">${wonStr}</span>
-                  <i class="pm-bar" style="height:${barH}%;background:${c}"></i>
+                  <i class="pm-bar" style="height:${barH}%;background:${c};--d:${i*25}ms"></i>
                 </div>
                 <span class="pm-lab">${y}년${r.kind!=='정기재산변동신고'?'*':''}</span>
               </div>`;

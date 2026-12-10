@@ -3647,3 +3647,29 @@ body.view-entity .dossier-spec-card{
   box-sizing: border-box;
 }
 :where(.lds-chip, .lds-badge, .chip, .badge) { font-variant-numeric: tabular-nums; }
+
+/* ---- 차트 툴팁·애니메이션 (2026-12-10) ---- */
+/* 경제 차트(.ech) 라인 그리기: pathLength=1000 기준. dash는 키프레임 안에서만 걸어
+   애니메이션이 꺼져도 선이 그대로 보이게 한다. */
+.ech .ec-line{animation:ec-draw .9s ease-out both}
+.ech .ec-line2{animation:ec-draw .9s .15s ease-out both}
+.ech .ec-area{animation:ec-area-fade .6s .35s ease-out both}
+.ech .ec-dot{animation:ec-fade .4s .7s ease-out both}
+@keyframes ec-draw{from{stroke-dasharray:1000;stroke-dashoffset:1000}to{stroke-dasharray:1000;stroke-dashoffset:0}}
+@keyframes ec-area-fade{from{opacity:0}to{opacity:.08}}
+@keyframes ec-fade{from{opacity:0}to{opacity:1}}
+/* 대시보드 변화 막대(.ec-bar): 아래에서 자라기 */
+.ech .ec-bar{transform-box:fill-box;transform-origin:bottom;animation:ec-bar-grow .5s ease-out backwards;animation-delay:var(--d,0ms)}
+@keyframes ec-bar-grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+/* 스파크라인 그리기 + 영역 페이드 */
+.spark-draw{animation:spark-draw .7s ease-out both}
+.spark-area{animation:spark-fade .5s .3s ease-out both}
+@keyframes spark-draw{from{stroke-dasharray:1000;stroke-dashoffset:1000}to{stroke-dasharray:1000;stroke-dashoffset:0}}
+@keyframes spark-fade{from{opacity:0}to{opacity:1}}
+/* 월별/연별 막대(.pm-bar): 아래에서 자라기. backwards라 끝나면 호버 transform이 그대로 동작한다 */
+.pm-bar{transform-origin:bottom;animation:pm-grow .55s cubic-bezier(.16,1,.3,1) backwards;animation-delay:var(--d,0ms)}
+@keyframes pm-grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@media (prefers-reduced-motion:reduce){
+  .ech .ec-line,.ech .ec-line2,.ech .ec-area,.ech .ec-dot,.ech .ec-bar,
+  .spark-draw,.spark-area,.pm-bar{animation:none!important}
+}
