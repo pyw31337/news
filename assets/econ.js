@@ -1,6 +1,16 @@
 /* 렛츠뉴스 · 마켓 경제지표(추이 차트·초보자 설명·경기선행지수) */
 (function(){
 let ES=null,esP=null;
+/* 차트 말풍선(tip.js) 로딩: 차트 SVG는 data-series/data-labels를 달고 있지만
+   tip.js가 없으면 말풍선이 안 뜬다. 이미 있으면 다시 안 불러오고, 없으면 이 파일과
+   같은 폴더(assets/)에서 tip.js를 한 번만 불러온다. */
+(function loadNBTip(){if(window.NBTip||document.querySelector('script[data-nbtip]'))return;
+  let base='';const cur=document.currentScript;if(cur&&cur.src)base=cur.src;
+  if(!base){const s=document.querySelector('script[src*="econ.js"]');if(s)base=s.src}
+  if(!base)return;const sc=document.createElement('script');
+  sc.src=new URL('tip.js',base).href;sc.setAttribute('data-nbtip','');sc.defer=true;
+  document.head.appendChild(sc)})();
+
 const loadES=()=>esP||(esP=fetch('data/ecos_series.json?'+Date.now()).then(r=>r.ok?r.json():null).catch(()=>null).then(j=>ES=j));
 const e_=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 /* 지표별 설명: 무엇·왜 중요·오르면/내리면·생활과 투자 · good: 오르는 게 대체로 좋은 방향이면 1, 나쁘면 -1, 상황따라 0 */
@@ -58,7 +68,7 @@ function chart(d,{w=320,h=120,col='#ff4d2e',axis=false,c='M',ref=null,shade=null
   const rf=ref!=null&&ref>mn&&ref<mx?`<line x1="${L}" x2="${w-R}" y1="${Y(ref).toFixed(1)}" y2="${Y(ref).toFixed(1)}" stroke="#8189a3" stroke-dasharray="3 3"/>${axis?`<text x="${w-R}" y="${(Y(ref)-4).toFixed(1)}" text-anchor="end" class="rf">${ref===100?'기준선 100':'목표 '+ref+'%'}</text>`:''}`:'';
   const lx=X(d.length-1),ly=Y(d.at(-1)[1]);
   const tip=` data-series="${d.map(x=>x[1]).join(',')}" data-box="${L},${T},${W},${H},${w},${h},${mn},${mx}" data-col="${col}" data-labels='${e_(JSON.stringify(d.map(x=>lab(x[0],c))))}'`;
-  return`<svg class="ech" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" role="img"${tip}>${sh}${ax}${rf}<path d="${p}L${lx.toFixed(1)},${T+H}L${L},${T+H}Z" fill="${col}" opacity=".08"/>${p2?`<path d="${p2}" fill="none" stroke="${col2}" stroke-width="${axis?1.8:1.4}" stroke-dasharray="${axis?'':'0'}" vector-effect="non-scaling-stroke"/>`:''}<path d="${p}" fill="none" stroke="${col}" stroke-width="${axis?2.2:1.8}" vector-effect="non-scaling-stroke" stroke-linejoin="round"/>${axis?`<circle cx="${lx.toFixed(1)}" cy="${ly.toFixed(1)}" r="4" fill="${col}" stroke="#fff" stroke-width="2"/>`:''}</svg>`}
+  return`<svg class="ech" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" role="img"${tip}>${sh}${ax}${rf}<path class="ec-area" d="${p}L${lx.toFixed(1)},${T+H}L${L},${T+H}Z" fill="${col}" opacity=".08"/>${p2?`<path class="ec-line2" pathLength="1000" d="${p2}" fill="none" stroke="${col2}" stroke-width="${axis?1.8:1.4}" stroke-dasharray="${axis?'':'0'}" vector-effect="non-scaling-stroke"/>`:''}<path class="ec-line" pathLength="1000" d="${p}" fill="none" stroke="${col}" stroke-width="${axis?2.2:1.8}" vector-effect="non-scaling-stroke" stroke-linejoin="round"/>${axis?`<circle class="ec-dot" cx="${lx.toFixed(1)}" cy="${ly.toFixed(1)}" r="4" fill="${col}" stroke="#fff" stroke-width="2"/>`:''}</svg>`}
 const colOf=(dir,inf)=>dir==='flat'?'#8189a3':((dir==='up')===(inf.good!==-1))?(inf.good===0?(dir==='up'?'#e2321b':'#2f6bff'):'#11a683'):'#e2321b';
 function card(id){const s=ES.series[id];if(!s||!s.data||s.data.length<3)return'';const inf=INFO[id]||{t:s.name,dp:2};const st=stat(s),c=chg(st,s,inf);
   const col=c.dir==='up'?'#e2321b':c.dir==='down'?'#2f6bff':'#8189a3';
@@ -145,7 +155,7 @@ function wbody(w){const s=ES.series[w.id];if(!s||!s.data||s.data.length<3)return
   if(w.ty==='gauge'){const d5=cutP(s.data,s.cycle,'5y');const vs=d5.map(x=>x[1]),mn=Math.min(...vs),mx=Math.max(...vs),p=(st.L-mn)/((mx-mn)||1),a=Math.PI*(1-p),cx=60,cy=58,r=46;
     return head+`<div class="dw-g"><svg viewBox="0 0 120 66"><path d="M14 58A46 46 0 0 1 106 58" fill="none" stroke="#e6e8ef" stroke-width="10" stroke-linecap="round"/><path d="M14 58A46 46 0 0 1 106 58" fill="none" stroke="#ff4d2e" stroke-width="10" stroke-linecap="round" pathLength="100" stroke-dasharray="${(p*100).toFixed(1)} 100"/><circle cx="${(cx+r*Math.cos(a)).toFixed(1)}" cy="${(cy-r*Math.sin(a)).toFixed(1)}" r="6" fill="#0f1630" stroke="#fff" stroke-width="2"/></svg>${val}<div class="dw-mm"><span>5년 최저 ${fmt(mn,dp)}</span><span>최고 ${fmt(mx,dp)}</span></div></div>`}
   if(w.ty==='bar'){const d=s.data.slice(-13),ch=d.slice(1).map((x,i)=>[x[0],x[1]-d[i][1]]),m=Math.max(1e-9,...ch.map(x=>Math.abs(x[1]))),bw=W/ch.length;
-    return head+val+`<svg class="ech" viewBox="0 0 ${W} 70" preserveAspectRatio="none"><line x1="0" x2="${W}" y1="35" y2="35" stroke="#e6e8ef"/>${ch.map((x,i)=>{const hh=Math.abs(x[1])/m*32;return`<rect x="${(i*bw+2).toFixed(1)}" y="${(x[1]>=0?35-hh:35).toFixed(1)}" width="${(bw-4).toFixed(1)}" height="${Math.max(1,hh).toFixed(1)}" rx="2" fill="${x[1]>=0?'#e2321b':'#2f6bff'}"><title>${lab(x[0],s.cycle)} ${x[1]>=0?'+':''}${fmt(x[1],dp)}</title></rect>`}).join('')}</svg><div class="dw-mm"><span>최근 ${ch.length}번의 변화</span></div>`}
+    return head+val+`<svg class="ech" viewBox="0 0 ${W} 70" preserveAspectRatio="none"><line x1="0" x2="${W}" y1="35" y2="35" stroke="#e6e8ef"/>${ch.map((x,i)=>{const hh=Math.abs(x[1])/m*32;return`<rect class="ec-bar" style="--d:${i*30}ms" x="${(i*bw+2).toFixed(1)}" y="${(x[1]>=0?35-hh:35).toFixed(1)}" width="${(bw-4).toFixed(1)}" height="${Math.max(1,hh).toFixed(1)}" rx="2" fill="${x[1]>=0?'#e2321b':'#2f6bff'}"><title>${lab(x[0],s.cycle)} ${x[1]>=0?'+':''}${fmt(x[1],dp)}</title></rect>`}).join('')}</svg><div class="dw-mm"><span>최근 ${ch.length}번의 변화</span></div>`}
   return head+val}
 function dashHTML(){const W=dget();return`<section class="mydash" id="mydash">${sec('내 지표판','My dashboard',`<button type="button" class="dw-btn" id="dwedit">${NBI(dedit?'circle-check':'pencil')}${dedit?'완료':'꾸미기'}</button>`,'chart')}
   <p class="lede">보고 싶은 지표만 골라 원하는 모양과 순서로 놓아 보세요. ${my()&&localStorage.getItem('nb-tok')?'로그인한 모든 기기에 그대로 이어져요.':'이 기기에 저장되고, 로그인하면 모든 기기에 이어져요.'}</p>
