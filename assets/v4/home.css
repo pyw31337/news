@@ -37,8 +37,8 @@ button{font:inherit;color:inherit;letter-spacing:inherit;background:none;border:
 
 /* ── 헤더 ─────────────────────────────────────────────── */
 .top{display:flex;align-items:center;justify-content:space-between;height:56px;gap:var(--s-4)}
-.brand{display:inline-flex;align-items:center;gap:8px;font-size:17px;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
-.brand .brand-sym{display:block;flex:0 0 auto;border-radius:5px}
+.brand{display:inline-flex;align-items:center;font-size:17px;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+.brand .brand-sym{display:block;flex:0 0 auto;border-radius:5px;margin-right:7px}
 .brand b{font-weight:800}
 .brand i{color:var(--c-accent);font-style:normal}
 .top nav{display:flex;gap:var(--s-6);font-size:var(--fs-sm);font-weight:600;color:var(--c-ink-3);white-space:nowrap}
