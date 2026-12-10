@@ -2158,14 +2158,19 @@ function initArcGraphInteraction(wrap){
     window.removeEventListener('pointercancel', onPointerUp);
   };
 
+  // 노드 호버 하이라이트: mouseleave 때 바로 끄면 경계에서 깜빡이므로 120ms 지연 후 끈다.
+  let hoverTimer = null;
+  const clearHoverTimer = () => { if (hoverTimer) { clearTimeout(hoverTimer); hoverTimer = null; } };
+  const hideHoverSoon = () => { clearHoverTimer(); hoverTimer = setTimeout(() => { hoverTimer = null; if (!dragTarget) setHover(null); }, 120); };
+
   wrap.querySelectorAll('.gn').forEach(g => {
-    g.addEventListener('pointerdown', onPointerDown);
-    g.addEventListener('mouseenter', () => { if(!dragTarget) setHover(g.dataset.id); });
-    g.addEventListener('mouseleave', () => { if(!dragTarget) setHover(null); });
+    g.addEventListener('pointerdown', (e) => { clearHoverTimer(); onPointerDown(e); });
+    g.addEventListener('mouseenter', () => { clearHoverTimer(); if(!dragTarget) setHover(g.dataset.id); });
+    g.addEventListener('mouseleave', () => { hideHoverSoon(); });
   });
 
   wrap.addEventListener('mouseleave', () => {
-    if(!dragTarget) setHover(null);
+    hideHoverSoon();
   });
 }
 
