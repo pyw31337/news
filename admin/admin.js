@@ -1,27 +1,22 @@
-/* 렛츠뉴스 관리자 — 브라우저 안에서만 확인하는 해시 잠금(공개 데이터만 표시) */
+/* 렛츠뉴스 관리자 — Cloudflare Access(구글 로그인)로 보호되는 화면입니다. */
 const $=s=>document.querySelector(s),app=$('#app');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const DEF='1f3652dbb1e942b775ebd4c0a643352194ace7c82879b4e61402329fad281d89'; // sha256('nb-admin:'+초기값)
 const REPO='pyw31337/news';
-async function h(p){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('nb-admin:'+p));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
-const cur=()=>localStorage.getItem('nb-admin-hash')||DEF;
 const kst=t=>t?new Date(t).toLocaleString('ko-KR',{timeZone:'Asia/Seoul',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false})+' KST':'—';
 const ago=t=>{if(!t)return'—';const m=(Date.now()-new Date(t))/6e4;return m<60?(m|0)+'분 전':m<1440?(m/60|0)+'시간 전':(m/1440|0)+'일 전'};
 const bytes=n=>n==null?'—':n<1024?n+' B':n<1048576?(n/1024).toFixed(1)+' KB':(n/1048576).toFixed(2)+' MB';
 const num=n=>n==null?'—':Number(n).toLocaleString('ko-KR');
 async function j(u){const r=await fetch(u,{cache:'no-store'});if(!r.ok)throw new Error(r.status);return r.json()}
-$('#lf').onsubmit=async e=>{e.preventDefault();if(await h($('#pw').value)===cur()){sessionStorage.setItem('nb-admin-ok',cur());boot()}else{$('#lerr').textContent='비밀번호가 달라요.';$('#pw').select()}};
-$('#lockbtn').onclick=()=>{sessionStorage.removeItem('nb-admin-ok');location.reload()};
-if(sessionStorage.getItem('nb-admin-ok')===cur())boot();
+boot();
 
 async function boot(){
-  $('#lockbtn').hidden=false;app.innerHTML='<p class="mute">불러오는 중…</p>';
-  let S={};try{S=await j('../data/status.json')}catch(e){S={missing:true}}
+app.innerHTML='<p class="mute">불러오는 중…</p>';
+  let S={};try{S=await j('https://pyw31337.github.io/news/data/status.json')}catch(e){S={missing:true}}
   const c=S.counts||{},mm=S.macmini||{},L=S.llm||{},sz=S.sizes||{};
   const mmState=mm.age_h==null?['bad','기록 없음']:mm.age_h<30?['ok','정상']:mm.age_h<54?['warn','하루 넘게 갱신 없음']:['bad','멈춤 의심'];
   const tot=Object.values(sz).reduce((a,b)=>a+(b||0),0);
   const TABS=[['home','개요'],['news','뉴스 기사'],['people','인물'],['ents','장소·기업·사건'],['content','카드뉴스·놀이·민심'],['ai','AI·봇'],['sched','수집 일정'],['pipeline','수집·분석 장비 관제'],['reader','독자 반응'],['sys','시스템·도구']];
-  app.innerHTML=`<nav class="atabs" aria-label="현황판 메뉴">${TABS.map(([k,l])=>`<a href="#${k}" data-tab="${k}">${l}</a>`).join('')}<a href="../v2/" target="_blank" rel="noopener" style="background:#ff4d2e;color:#fff">v2 미리보기 ↗</a></nav>
+  app.innerHTML=`<nav class="atabs" aria-label="현황판 메뉴">${TABS.map(([k,l])=>`<a href="#${k}" data-tab="${k}">${l}</a>`).join('')}<a href="https://pyw31337.github.io/news/v2/" target="_blank" rel="noopener" style="background:#ff4d2e;color:#fff">v2 미리보기 ↗</a></nav>
   <div data-v="home"><div id="dash"></div></div>${TABS.slice(1,-1).map(([k])=>`<div data-v="${k}" hidden></div>`).join('')}
   <div data-v="sys" hidden>
   ${S.missing?'<p class="err">status.json이 아직 없어요. 다음 수집(매시 7분 UTC) 뒤에 채워져요.</p>':''}
@@ -49,16 +44,13 @@ async function boot(){
   <h2>오류 로그 <small>최근 60건</small></h2><div class="card scroll">${errTable(S.errors||[])}</div>
   <h2>저장소 용량</h2><div class="card scroll"><table class="tbl">${Object.entries(sz).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<tr><td>${esc(k)}</td><td class="n">${bytes(v)}</td><td style="width:40%"><div class="bar"><i style="width:${tot?Math.max(1,v/tot*100):0}%;background:#2f6bff"></i></div></td></tr>`).join('')}</table></div>
   <h2>데이터 탐색</h2><div class="card"><div class="row" style="margin-bottom:.6rem"><select id="dsel" aria-label="데이터 파일"><option value="data/today.json">today.json (오늘)</option><option value="data/global.json">global.json (해외)</option><option value="data/status.json">status.json (상태)</option><option value="data/archive/index.json">archive/index.json</option></select><input id="dq" placeholder="검색어(키·값)" aria-label="검색"></div><div class="json" id="dv"></div></div>
-  <h2>설정</h2><div class="card"><form id="pf" style="flex-wrap:wrap"><input type="password" id="p0" placeholder="현재 비밀번호" autocomplete="current-password" aria-label="현재 비밀번호"><input type="password" id="p1" placeholder="새 비밀번호(4자 이상)" autocomplete="new-password" aria-label="새 비밀번호"><input type="password" id="p2" placeholder="새 비밀번호 확인" autocomplete="new-password" aria-label="새 비밀번호 확인"><button>변경</button></form><p class="err" id="perr" role="status"></p>
-  <p class="fine">비밀번호는 이 기기 브라우저에만 저장돼요(다른 기기는 초기 비밀번호 그대로). 브라우저 데이터를 지우면 초기값으로 돌아가요.</p></div></div>`;
+</div>`;
   const show=()=>{const k=(location.hash.slice(1)||'home').split('/')[0],t=TABS.some(x=>x[0]===k)?k:'home';
     document.querySelectorAll('[data-tab]').forEach(a=>a.classList.toggle('on',a.dataset.tab===t));
     document.querySelectorAll('[data-v]').forEach(v=>{v.hidden=v.dataset.v!==t;if(!v.hidden&&!v.dataset.done&&window.renderTab&&t!=='home'&&t!=='sys'){v.dataset.done=1;renderTab(t,v)}});
     document.querySelector('.atabs .on')?.scrollIntoView({block:'nearest',inline:'center'})};
   addEventListener('hashchange',show);show();
   runs();explorer();window.renderDash&&renderDash(document.getElementById('dash'));
-  $('#pf').onsubmit=async e=>{e.preventDefault();const p=$('#perr');if(await h($('#p0').value)!==cur())return p.textContent='현재 비밀번호가 달라요.';if($('#p1').value.length<4)return p.textContent='4자 이상으로 정해주세요.';if($('#p1').value!==$('#p2').value)return p.textContent='새 비밀번호가 서로 달라요.';
-    const n=await h($('#p1').value);localStorage.setItem('nb-admin-hash',n);sessionStorage.setItem('nb-admin-ok',n);p.style.color='var(--ok)';p.textContent='바꿨어요. 이 기기에서만 적용돼요.';e.target.reset()};
 }
 function chart(d){if(!d.length)return'<p class="mute">아직 기록이 없어요. 실행이 쌓이면 그려져요.</p>';
   const W=Math.max(320,d.length*22),H=150,mx=Math.max(...d.map(x=>x.articles),1),bw=Math.min(W/d.length,48);
@@ -73,8 +65,8 @@ async function runs(){const el=$('#runs');try{const [a,c]=await Promise.all([j(`
     <h3 style="font-size:.85rem;margin:1rem 0 .3rem">data 브랜치 최근 커밋 <small class="mute">(맥미니 반영 확인용)</small></h3><table class="tbl">${(c||[]).map(x=>`<tr><td class="n">${kst(x.commit.author.date)}</td><td>${esc(x.commit.author.name)}</td><td class="w">${esc(x.commit.message.split('\n')[0])}</td></tr>`).join('')}</table>`}
   catch(e){el.innerHTML=`<p class="err">GitHub API를 불러오지 못했어요(${esc(e.message)}). 공개 API는 IP당 시간당 60회라 잠시 뒤 다시 열어보세요.</p><p><a href="https://github.com/${REPO}/actions" target="_blank" rel="noopener">Actions 페이지 열기 →</a></p>`}}
 async function explorer(){const sel=$('#dsel'),q=$('#dq'),v=$('#dv');
-  try{const ix=await j('../data/archive/index.json');const days=(Array.isArray(ix)?ix:(ix.days||Object.keys(ix))).map(x=>typeof x==='string'?x:x.date).filter(Boolean).slice(-60).reverse();days.forEach(d=>sel.insertAdjacentHTML('beforeend',`<option value="data/archive/${esc(d)}.json">archive/${esc(d)}.json</option>`))}catch(e){}
-  let data=null;const load=async()=>{v.textContent='불러오는 중…';try{data=await j('../'+sel.value);draw()}catch(e){v.textContent='불러오지 못했어요: '+e.message}};
+  try{const ix=await j('https://pyw31337.github.io/news/data/archive/index.json');const days=(Array.isArray(ix)?ix:(ix.days||Object.keys(ix))).map(x=>typeof x==='string'?x:x.date).filter(Boolean).slice(-60).reverse();days.forEach(d=>sel.insertAdjacentHTML('beforeend',`<option value="data/archive/${esc(d)}.json">archive/${esc(d)}.json</option>`))}catch(e){}
+  let data=null;const load=async()=>{v.textContent='불러오는 중…';try{data=await j('https://pyw31337.github.io/news/'+sel.value);draw()}catch(e){v.textContent='불러오지 못했어요: '+e.message}};
   const draw=()=>{const k=q.value.trim().toLowerCase();v.innerHTML=tree(data,k,0,'')};
   sel.onchange=load;let t;q.oninput=()=>{clearTimeout(t);t=setTimeout(draw,200)};load()}
 function hit(o,k){if(!k)return true;try{return JSON.stringify(o).toLowerCase().includes(k)}catch(e){return false}}
