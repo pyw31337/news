@@ -85,3 +85,20 @@ function hum(e){e=String(e||'');const c=(e.match(/^\s*(\d{3})\b/)||e.match(/"cod
  if(/timed? ?out/i.test(e))return '응답 시간 초과 · 다음 수집에서 재시도';
  if(c&&+c>=500)return '서버 일시 오류('+c+') · 다음 수집에서 재시도';
  const m=e.match(/"message":\s*"([^"]{1,120})/);return m?m[1]:e.slice(0,140)}
+
+
+/* ── 기기 작업 — 아이맥·맥미니가 이 서비스에서 한 일 ─────────────────────────────
+ * 공용 위젯(lets/js/lets-machine-widget.js)을 붙여 본문 아래에 두 기기의 오늘 작업과
+ * 일별 추이를 한 줄로 보여 줍니다. 위젯은 렛츠허브의 공개 집계 파일만 읽습니다. */
+(function () {
+  function boot() {
+    if (window.LetsMachineWidget) { window.LetsMachineWidget.mountSection('news'); return; }
+    var s = document.createElement('script');
+    s.src = 'https://pyw31337.github.io/lets/js/lets-machine-widget.js';
+    s.defer = true;
+    s.onload = function () { if (window.LetsMachineWidget) window.LetsMachineWidget.mountSection('news'); };
+    document.head.appendChild(s);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();
