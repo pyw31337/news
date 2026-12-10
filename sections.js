@@ -28,6 +28,67 @@ document.querySelectorAll('.main-nav').forEach(nav=>{if(nav.querySelectorAll('a'
 
 (() => {
   const $ = (s,r=document) => r.querySelector(s), esc = v => String(v ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  /* (i) 정보 마크 — 목록 기준 시각 같은 안내는 화면에 직접 쓰지 않고 (i) 뒤 툴팁에 둔다.
+     hover / click / touch 모두로 열리고, 바깥 클릭·Esc로 닫힌다. 숨김 지연 150ms.
+     news 공용 말풍선(tip.js)과 같은 짙은 말풍선. #app이 다시 그려져도 document 위임이라 유지된다. */
+  const INFO_CSS = ".info-mark-wrap{position:relative;display:inline-flex}.info-mark{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;min-width:20px;border-radius:50%;border:1px solid #d8d8d8;background:#f7f7f5;color:#64748b;font-size:12px;font-weight:700;font-style:italic;font-family:Georgia,'Times New Roman',serif;line-height:1;cursor:pointer;padding:0}.info-mark:hover,.info-mark:focus-visible{border-color:#334155;color:#0f172a}.info-tip{position:absolute;top:calc(100% + 8px);right:0;z-index:60;width:max-content;max-width:min(280px,calc(100vw - 32px));padding:10px 14px;border-radius:12px;background:rgba(25,31,40,.96);color:#fff;font-size:13px;line-height:1.45;box-shadow:0 12px 28px rgba(0,0,0,.3);white-space:normal;text-align:left}.info-tip[hidden]{display:none}";
+  function infoMark(tip) {
+    return '<span class="info-mark-wrap"><button type="button" class="info-mark" aria-label="목록 기준 안내" aria-expanded="false">i</button>' +
+      '<span class="info-tip" role="tooltip" hidden>' + esc(tip) + '</span></span>';
+  }
+  (function ensureInfoMarkAssets() {
+    if (document.getElementById('info-mark-css')) return;
+    const st = document.createElement('style');
+    st.id = 'info-mark-css';
+    st.textContent = INFO_CSS;
+    document.head.appendChild(st);
+    const HIDE_MS = 150;
+    let hideTimer = null, pinned = null;
+    const markOf = t => (t && t.closest) ? t.closest('.info-mark') : null;
+    const tipOf = m => (m && m.parentElement) ? m.parentElement.querySelector('.info-tip') : null;
+    function show(m) {
+      const tip = tipOf(m);
+      if (!tip) return;
+      if (pinned && pinned !== m) hideNow(pinned);
+      clearTimeout(hideTimer);
+      tip.hidden = false;
+      m.setAttribute('aria-expanded', 'true');
+    }
+    function hide(m) {
+      const tip = tipOf(m);
+      if (!tip) return;
+      clearTimeout(hideTimer);
+      hideTimer = setTimeout(function () {
+        if (pinned === m) return;
+        tip.hidden = true;
+        m.setAttribute('aria-expanded', 'false');
+      }, HIDE_MS);
+    }
+    function hideNow(m) {
+      const tip = tipOf(m);
+      if (!tip) return;
+      clearTimeout(hideTimer);
+      if (pinned === m) pinned = null;
+      tip.hidden = true;
+      m.setAttribute('aria-expanded', 'false');
+    }
+    document.addEventListener('mouseover', e => { const m = markOf(e.target); if (m) show(m); });
+    document.addEventListener('mouseout', e => { const m = markOf(e.target); if (m && !m.contains(e.relatedTarget)) hide(m); });
+    document.addEventListener('focusin', e => { const m = markOf(e.target); if (m) show(m); });
+    document.addEventListener('focusout', e => { const m = markOf(e.target); if (m) hide(m); });
+    document.addEventListener('click', e => {
+      const m = markOf(e.target);
+      if (m) {
+        const tip = tipOf(m);
+        if (tip && !tip.hidden && pinned === m) { hideNow(m); return; }
+        pinned = m;
+        show(m);
+        return;
+      }
+      if (pinned) hideNow(pinned);
+    });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && pinned) hideNow(pinned); });
+  })();
   const day = s => { if(!s)return ''; const d=new Date(s); return Number.isNaN(d.getTime())?String(s).slice(0,10).replaceAll('-','.'):d.toLocaleDateString('ko-KR',{year:'numeric',month:'2-digit',day:'2-digit'}).replaceAll(' ',''); };
   const root='../../', dataRoot=location.protocol==='file:'?'https://pyw31337.github.io/news/data/':'../../data/';
   let DATA=null, MODE='';
@@ -36,13 +97,15 @@ document.querySelectorAll('.main-nav').forEach(nav=>{if(nav.querySelectorAll('a'
   function header(){document.querySelectorAll('[data-region]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-region]').forEach(x=>x.classList.toggle('is-on',x===b));if(DATA){const d=b.dataset.region==='kr'?DATA.kr:DATA.global;MODE==='live'?live(d):reports(d);}}));}
   function live(D){
     const sections=Object.entries(D.sections||{}).filter(([k])=>k!=='주요');
-    $('#app').innerHTML=`<div class="title"><div><div class="eyebrow">LIVE NEWS</div><h1>라이브</h1></div><p>지금 각 분야에서 가장 빠르게 움직이는 주요 기사입니다. 분야별 10건씩 제공합니다.</p></div><div class="filters"><button class="is-on" data-filter="all">전체</button>${sections.map(([k])=>`<button data-filter="${esc(k)}">${esc(k)}</button>`).join('')}</div>${sections.map(([name,list])=>`<section class="sector" data-sector="${esc(name)}"><div class="sector-head"><h2>${esc(name)}</h2><small>상위 ${Math.min(10,list.length)}건 · ${esc(day(D.updated||D.date))}</small></div><div class="article-grid">${(list||[]).slice(0,10).map(x=>`<a class="article" href="${esc(link(x))}" target="_blank" rel="noopener"><span class="thumb"${img(x.img||x.image,name,x.press)}></span><span><b>${esc(x.title)}</b><small>${esc(x.press||'')} · ${esc(day(x.time||x.t))}</small></span></a>`).join('')}</div></section>`).join('')}`;
+    const dstr = day(D.updated||D.date);
+    const listTip = dstr ? '목록 기준: ' + dstr : '목록 기준일을 확인할 수 없습니다.';
+    $('#app').innerHTML=`<div class="title"><div><div class="eyebrow">LIVE NEWS</div><h1>라이브</h1></div>${infoMark(listTip)}</div><div class="filters"><button class="is-on" data-filter="all">전체</button>${sections.map(([k])=>`<button data-filter="${esc(k)}">${esc(k)}</button>`).join('')}</div>${sections.map(([name,list])=>`<section class="sector" data-sector="${esc(name)}"><div class="sector-head"><h2>${esc(name)}</h2><small>상위 ${Math.min(10,list.length)}건</small></div><div class="article-grid">${(list||[]).slice(0,10).map(x=>`<a class="article" href="${esc(link(x))}" target="_blank" rel="noopener"><span class="thumb"${img(x.img||x.image,name,x.press)}></span><span><b>${esc(x.title)}</b><small>${esc(x.press||'')} · ${esc(day(x.time||x.t))}</small></span></a>`).join('')}</div></section>`).join('')}`;
     document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-filter]').forEach(x=>x.classList.toggle('is-on',x===b)); const f=b.dataset.filter; document.querySelectorAll('[data-sector]').forEach(s=>s.hidden=f!=='all'&&s.dataset.sector!==f);}));
   }
   function months(a,b){if(!a||!b)return 0;const x=new Date(a),y=new Date(b);return Math.max(0,(y.getFullYear()-x.getFullYear())*12+y.getMonth()-x.getMonth());}
   function reports(D){
     const themes=(D.issues||[]).map(i=>{const flow=(i.flow||[]).filter(x=>x.date&&x.items?.length).sort((a,b)=>String(a.date).localeCompare(String(b.date)));const first=flow[0]?.date||i.first,last=flow.at(-1)?.date||D.date;return {...i,flow,first,last,span:months(first,last)}}).filter(i=>i.flow.length>=2).sort((a,b)=>b.span-a.span||b.flow.length-a.flow.length);
-    $('#app').innerHTML=`<div class="title"><div><div class="eyebrow">LONG-RUN REPORTS</div><h1>보도</h1></div><p>단발성 기사보다, 정책·사건·논쟁이 시간에 따라 이어지는 주제를 흐름으로 보여줍니다.</p></div><div class="filters"><button class="is-on" data-min="0">전체</button><button data-min="6">6개월 이상</button><button data-min="12">1년 이상</button><button data-min="36">3년 이상</button></div><div class="report-themes">${themes.slice(0,24).map(i=>`<article class="theme" data-span="${i.span}"><div class="theme-head"><h2>${esc(i.title)}</h2><span class="period">${esc(day(i.first))}–${esc(day(i.last))}</span></div><p>${esc((i.lead||i.summary?.[0]||'시간순으로 이어지는 보도와 쟁점을 묶어 보여드립니다.').slice(0,180))}</p><div class="theme-flow">${i.flow.slice(-4).map(x=>{const it=x.items?.[0]||{};return `<a class="theme-step" href="${esc(link(it))}" target="_blank" rel="noopener"><i></i><b>${esc(day(x.date))}</b><small>${esc((it.title||'관련 보도').slice(0,42))}</small></a>`}).join('')}</div><a class="more" href="${root}issue/${esc(i.id)}">전체 흐름과 원문 보기 →</a></article>`).join('')}</div>`;
+    $('#app').innerHTML=`<div class="title"><div><div class="eyebrow">LONG-RUN REPORTS</div><h1>보도</h1></div></div><div class="filters"><button class="is-on" data-min="0">전체</button><button data-min="6">6개월 이상</button><button data-min="12">1년 이상</button><button data-min="36">3년 이상</button></div><div class="report-themes">${themes.slice(0,24).map(i=>`<article class="theme" data-span="${i.span}"><div class="theme-head"><h2>${esc(i.title)}</h2><span class="period">${esc(day(i.first))}–${esc(day(i.last))}</span></div><p>${esc((i.lead||i.summary?.[0]||'시간순으로 이어지는 보도와 쟁점을 묶어 보여드립니다.').slice(0,180))}</p><div class="theme-flow">${i.flow.slice(-4).map(x=>{const it=x.items?.[0]||{};return `<a class="theme-step" href="${esc(link(it))}" target="_blank" rel="noopener"><i></i><b>${esc(day(x.date))}</b><small>${esc((it.title||'관련 보도').slice(0,42))}</small></a>`}).join('')}</div><a class="more" href="${root}issue/${esc(i.id)}">전체 흐름과 원문 보기 →</a></article>`).join('')}</div>`;
     document.querySelectorAll('[data-min]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-min]').forEach(x=>x.classList.toggle('is-on',x===b));const n=Number(b.dataset.min);document.querySelectorAll('.theme').forEach(x=>x.hidden=Number(x.dataset.span)<n);}));
   }
   header();

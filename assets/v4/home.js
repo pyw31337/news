@@ -203,24 +203,28 @@
         '<div class="gantt-ax" aria-hidden="true">' + axis + '</div>' + rows + '</div>' +
       '<p class="gantt-key">' +
         '<span><i></i>‘합격’ 계열</span><span><i class="fail"></i>‘실패’ 계열</span><span><i class="mixed"></i>1차만 합격</span></p>' +
-      '<details class="fl-more"><summary>인용 ' + (s.quotes || []).length + '건 상세 보기</summary>' +
-      '<div class="reg-l">' + quotes + '</div></details></div>';
+      '<div class="reg-l">' + quotes + '</div></div>';
   }
 
-  /* §22 — 한 항목은 덩어리: 무엇이 달라졌는지(이전/지금 제목)만 먼저 보이고,
-     언론사·기자명·인용 전문·부연은 '상세 보기'로 접는다. */
   function pairHTML(p) {
-    function side(x, isNow, detail) {
+    function side(x, isNow) {
       var head = '';
       if (x.headline) {
         head = x.url
           ? '<a class="pair-t" href="' + attr(x.url) + '" target="_blank" rel="noopener">' + esc(x.headline) + svg('external') + '</a>'
           : '<p class="pair-t">' + esc(x.headline) + '</p>';
       }
-      var rel = '<p class="pair-rel"><b>' + (isNow ? '지금' : '이전') + '</b><span>' + esc(x.date) + '</span></p>';
-      if (!detail) return '<div class="pair-side ' + (isNow ? 'is-now' : 'is-neg') + '">' + rel + head + '</div>';
       var src = esc(x.src) + (x.bureau ? ' · ' + esc(x.bureau) : '');
-      return '<div class="pair-side ' + (isNow ? 'is-now' : 'is-neg') + '">' + rel +
+      if (isNow) {
+        return '<div class="pair-side is-now">' +
+          '<p class="pair-rel"><b>지금</b><span>' + esc(x.date) + '</span></p>' +
+          '<p class="pair-src">' + svg(x.src_icon) + src + '</p>' +
+          head +
+          (x.quote_html ? '<blockquote>' + x.quote_html + '</blockquote>' : '') +
+          (x.note ? '<p class="pair-note">' + esc(x.note) + '</p>' : '') + '</div>';
+      }
+      return '<div class="pair-side is-neg">' +
+        '<p class="pair-rel"><b>이전</b><span>' + esc(x.date) + '</span></p>' +
         '<p class="pair-src">' + svg(x.src_icon) + src + '</p>' +
         head +
         (x.quote_html ? '<blockquote>' + x.quote_html + '</blockquote>' : '') +
@@ -233,16 +237,17 @@
     var head = p.auto
       ? '<h3 class="sub-t">' + esc(p.heading) + '</h3>'
       : '<h3 class="sub-t">' + esc(p.heading) + (p.role ? '<small>' + esc(p.role) + '</small>' : '') + '</h3>';
-    var gap = '<div class="pair-gap" aria-hidden="true">' +
-      '<span class="pair-elapsed">+' + esc(p.old.elapsed || '') + '</span>' +
-      '<span class="pair-rule">' + svg('swap') + '</span>' + svg('arrowDown', 'pair-down') + '</div>';
-    var core = '<div class="pair">' + side(p.old, false, false) + gap + side(p.new, true, false) + '</div>';
-    var detail = '<details class="fl-more"><summary>상세 보기</summary>' +
-      '<div class="pair is-detail">' + side(p.old, false, true) + gap + side(p.new, true, true) + '</div>' +
-      (p.context ? '<p class="pair-ctx">' + esc(p.context) +
-        (p.context_url ? ' <a href="' + attr(p.context_url) + '" target="_blank" rel="noopener">' + esc(p.context_label || '관련 보도') + svg('external') + '</a>' : '') + '</p>' : '') +
-      '</details>';
-    return '<article class="fl" data-stype="' + attr(st) + '">' + badges + head + core + detail + '</article>';
+    var ctx = '';
+    if (p.context) {
+      ctx = '<p class="pair-ctx">' + esc(p.context) +
+        (p.context_url ? ' <a href="' + attr(p.context_url) + '" target="_blank" rel="noopener">' + esc(p.context_label || '관련 보도') + svg('external') + '</a>' : '') + '</p>';
+    }
+    return '<article class="fl" data-stype="' + attr(st) + '">' + badges + head +
+      '<div class="pair">' + side(p.old, false) +
+        '<div class="pair-gap" aria-hidden="true">' +
+          '<span class="pair-elapsed">+' + esc(p.old.elapsed || '') + '</span>' +
+          '<span class="pair-rule">' + svg('swap') + '</span>' + svg('arrowDown', 'pair-down') + '</div>' +
+        side(p.new, true) + '</div>' + ctx + '</article>';
   }
 
   var SUBJ = { person: '인물', press: '언론사', org: '단체' };
@@ -299,7 +304,7 @@
       }).join('');
       table = '<div class="tbl-w"><table class="tbl"><caption class="sr-only">언론사별 보도 비교. ●는 있음, ○는 없음.</caption>' +
         '<thead><tr><th scope="col">쟁점</th>' + th + '</tr></thead><tbody>' + rows + '</tbody></table>' +
-        '</div>';
+        (f.table_note ? '<p class="tbl-note">' + esc(f.table_note) + '</p>' : '') + '</div>';
     }
 
     var other = '';
@@ -315,12 +320,9 @@
 
     return '<section class="sec" id="frames"><div class="sh"><h2 class="sh-t">' + svg('news') +
       ' 프레임 대조 <span class="sh-n">' + count + '개 신문</span></h2>' +
-      '<div class="sh-a">' +
-        (f.table_note || f.verdict ? '<button type="button" class="lds-info" data-info="' +
-          attr(String(f.table_note || f.verdict).replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim()) + '" aria-label="대조 방법 안내"></button>' : '') +
-        '<a class="sh-more" href="archive/#frame">' + esc('프레임 대조 전체보기') + svg('external') + '</a></div></div>' +
+      '<div class="sh-a"><a class="sh-more" href="archive/#frame">' + esc('프레임 대조 전체보기') + svg('external') + '</a></div></div>' +
       '<div class="press-grid">' + presses + '</div>' + table +
-      (f.verdict ? '<details class="fl-more"><summary>대조 해설 보기</summary><div class="verdict"><p>' + f.verdict + '</p></div></details>' : '') +
+      (f.verdict ? '<div class="verdict"><p>' + f.verdict + '</p></div>' : '') +
       other + '</section>';
   }
 
@@ -424,27 +426,72 @@
       }).join('') + '</div>';
   }
 
-  /* ── 데이터 기준일 — 화면에 늘 깔지 않고 머리말 ⓘ 로만 보여 준다(§21) ───────
-     기준일은 data/v4_home.json 의 date 필드(YYYY-MM-DD). 7일을 오래됨 기준으로 쓴다.
-     기준일을 못 읽거나 오래됐을 때만 경고 한 줄을 띄운다(경고는 화면의 내용이라 예외). */
+  /* ── 데이터 기준일 (i) 마크 ─────────────────────────── */
+  /* 기준일은 data/v4_home.json 의 date 필드(YYYY-MM-DD).
+     저장소 자체 SLA가 없어 7일(일주일)을 오래됨 기준으로 쓴다.
+     기준일은 화면에 직접 쓰지 않고 (i) 마크 뒤 툴팁에 둔다. */
   var FRESH_STALE_DAYS = 7;
-  function freshBannerHTML(d) {
+  function freshInfoHTML(d) {
     var iso = d && d.date;
     var dt = parse(iso);
-    var btn = document.getElementById('dataInfo');
+    var tip;
     if (!dt) {
-      return '<p class="wrap data-fresh is-warn" role="status" style="box-sizing:border-box;padding:10px 16px;margin:12px auto 0;border:1px solid #f0c7c2;border-radius:10px;background:#fff6f5;font-size:13px;color:#8f2b1f">' +
-        '데이터 기준일을 확인할 수 없습니다. 잠시 후 다시 확인해 주세요.</p>';
+      tip = '데이터 기준일을 확인할 수 없습니다. 잠시 후 다시 확인해 주세요.';
+    } else {
+      var gap = Math.max(0, daysBetween(dt, today()));
+      var label = String(iso).slice(0, 10).replace(/-/g, '.');
+      var text = gap === 0 ? '오늘 수집된 자료입니다' : gap + '일 전 자료입니다';
+      var stale = gap > FRESH_STALE_DAYS
+        ? ' 오래된 데이터입니다. 수집이 지연되고 있으니 잠시 후 다시 확인해 주세요.' : '';
+      tip = '데이터 기준일 ' + label + ' · ' + text + stale;
     }
-    var gap = Math.max(0, daysBetween(dt, today()));
-    var label = String(iso).slice(0, 10).replace(/-/g, '.');
-    var text = gap === 0 ? '오늘 수집된 자료' : gap + '일 전 자료';
-    if (btn) btn.setAttribute('data-info', '데이터 기준일 ' + label + ' · ' + text + ' · 같은 사건을 여러 신문이 어떻게 썼는지 원문으로 비교합니다');
-    if (gap > FRESH_STALE_DAYS) {
-      return '<p class="wrap data-fresh is-warn" role="status" style="box-sizing:border-box;padding:10px 16px;margin:12px auto 0;border:1px solid #f0c7c2;border-radius:10px;background:#fff6f5;font-size:13px;color:#8f2b1f">' +
-        '수집이 ' + gap + '일 늦어 ' + esc(label) + ' 자료입니다. 잠시 후 다시 확인해 주세요.</p>';
+    return '<div class="wrap data-fresh-row"><span class="info-mark-wrap">' +
+      '<button type="button" class="info-mark" id="freshInfoMark" aria-label="데이터 기준일 안내" aria-expanded="false">i</button>' +
+      '<span class="info-tip" id="freshInfoTip" role="tooltip" hidden>' + esc(tip) + '</span></span></div>';
+  }
+
+  /* (i) 정보 마크 — hover / click / touch 모두로 열리고, 바깥 클릭·Esc로 닫힌다.
+     숨김 지연 150ms(경계 떨림으로 깜빡이지 않게). news 공용 말풍선(tip.js)과 같은 결. */
+  function wireInfoMark(markId, tipId) {
+    var mark = document.getElementById(markId);
+    var tip = document.getElementById(tipId);
+    if (!mark || !tip) return;
+    var HIDE_MS = 150, hideTimer = null, pinned = false;
+    function show() {
+      clearTimeout(hideTimer);
+      tip.hidden = false;
+      mark.setAttribute('aria-expanded', 'true');
     }
-    return '';
+    function hide() {
+      clearTimeout(hideTimer);
+      hideTimer = setTimeout(function () {
+        if (pinned) return;
+        tip.hidden = true;
+        mark.setAttribute('aria-expanded', 'false');
+      }, HIDE_MS);
+    }
+    function hideNow() {
+      clearTimeout(hideTimer);
+      pinned = false;
+      tip.hidden = true;
+      mark.setAttribute('aria-expanded', 'false');
+    }
+    mark.addEventListener('mouseenter', show);
+    mark.addEventListener('mouseleave', hide);
+    mark.addEventListener('focus', show);
+    mark.addEventListener('blur', hide);
+    mark.addEventListener('click', function (e) {
+      e.stopPropagation();
+      if (!tip.hidden && pinned) { hideNow(); return; }
+      pinned = true;
+      show();
+    });
+    document.addEventListener('click', function (e) {
+      if (!tip.hidden && !mark.contains(e.target) && !tip.contains(e.target)) hideNow();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !tip.hidden) hideNow();
+    });
   }
 
   /* ── 렌더 ─────────────────────────────────────────────── */
@@ -469,7 +516,7 @@
         '<p style="margin-top:12px;font-size:13px"><a href="v2/live/" style="color:var(--c-accent)">실시간 기사 보기</a></p></div>';
     }
     main.innerHTML =
-      freshBannerHTML(d) +
+      freshInfoHTML(d) +
       heroHTML(d.hero, d.steps) +
       '<div class="wrap"><div class="body">' + tocHTML(toc) + '<div>' +
         sections +
@@ -481,6 +528,7 @@
 
     initInteractions(toc);
     refreshTimes();
+    wireInfoMark('freshInfoMark', 'freshInfoTip');
   }
 
   /* ── 상호작용 ─────────────────────────────────────────── */
