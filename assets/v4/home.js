@@ -131,6 +131,7 @@
         '<h1>' + title + '</h1>' +
         '<p class="hero-line">' + esc(h.line) + '</p>' +
         '<div class="hero-meta">' + meta + '</div>' +
+        '<p class="hero-next" style="margin-top:10px;font-size:14px;color:var(--c-ink-2)">지금 바로: 아래 ‘말 바꾸기’에서 오늘의 대조를 확인하고, 원문을 눌러 직접 비교해 보세요.</p>' +
       '</div>' + photo +
       '</section>' +
       (steps && steps.length ? '<ol class="steps wrap" aria-label="답이 바뀐 시점">' + steps.map(function (s, i) {
@@ -427,6 +428,26 @@
       }).join('') + '</div>';
   }
 
+  /* ── 데이터 신선도 배너 ─────────────────────────────── */
+  /* 기준일은 data/v4_home.json 의 date 필드(YYYY-MM-DD).
+     저장소 자체 SLA가 없어 7일(일주일)을 오래됨 기준으로 쓴다. */
+  var FRESH_STALE_DAYS = 7;
+  function freshBannerHTML(d) {
+    var iso = d && d.date;
+    var dt = parse(iso);
+    if (!dt) {
+      return '<p class="wrap data-fresh" role="status" style="box-sizing:border-box;padding:10px 16px;margin:12px auto 0;border:1px solid var(--c-line,#e5e5e5);border-radius:10px;background:var(--c-bg-2,#f7f7f5);font-size:13px;color:var(--c-ink-2)">' +
+        '데이터 기준일을 확인할 수 없습니다. 잠시 후 다시 확인해 주세요.</p>';
+    }
+    var gap = Math.max(0, daysBetween(dt, today()));
+    var label = String(iso).slice(0, 10).replace(/-/g, '.');
+    var text = gap === 0 ? '오늘 수집된 자료입니다' : gap + '일 전 자료입니다';
+    var stale = gap > FRESH_STALE_DAYS
+      ? ' · 오래된 데이터입니다. 수집이 지연되고 있으니 잠시 후 다시 확인해 주세요.' : '';
+    return '<p class="wrap data-fresh" role="status" style="box-sizing:border-box;padding:10px 16px;margin:12px auto 0;border:1px solid var(--c-line,#e5e5e5);border-radius:10px;background:var(--c-bg-2,#f7f7f5);font-size:13px;color:var(--c-ink-2)">' +
+      '데이터 기준일 ' + esc(label) + ' · ' + esc(text) + esc(stale) + '</p>';
+  }
+
   /* ── 렌더 ─────────────────────────────────────────────── */
   function render(d) {
     var main = document.getElementById('main');
@@ -437,13 +458,22 @@
     if (d.tracked && d.tracked.count) toc.push({ id: 'follow', icon: 'search', label: '끝까지 추적', count: d.tracked.count });
     if (d.money && d.money.length) toc.push({ id: 'money', icon: 'won', label: '내 생활 번역', count: d.money.length });
 
+    var sections = flipHTML(d, counts) +
+      framesHTML(d.frames, counts.presses || 0) +
+      followHTML(d.tracked, d.upcoming) +
+      moneyHTML(d, counts.money || 0);
+    if (!toc.length) {
+      /* 대조할 섹션이 하나도 없을 때: 비어 있는 이유와 다음 행동을 밝힌다. */
+      sections = '<div class="wrap" role="status" style="box-sizing:border-box;padding:32px 20px;text-align:center">' +
+        '<p style="font-size:15px;font-weight:700;color:var(--c-ink)">오늘 표시할 대조 자료가 아직 없습니다</p>' +
+        '<p style="margin-top:8px;font-size:14px;color:var(--c-ink-2)">오늘 수집된 말 바꾸기·프레임 대조·추적 자료가 없습니다. 수집이 끝나면 여기에 표시됩니다.</p>' +
+        '<p style="margin-top:12px;font-size:13px"><a href="v2/live/" style="color:var(--c-accent)">실시간 기사 보기</a></p></div>';
+    }
     main.innerHTML =
+      freshBannerHTML(d) +
       heroHTML(d.hero, d.steps) +
       '<div class="wrap"><div class="body">' + tocHTML(toc) + '<div>' +
-        flipHTML(d, counts) +
-        framesHTML(d.frames, counts.presses || 0) +
-        followHTML(d.tracked, d.upcoming) +
-        moneyHTML(d, counts.money || 0) +
+        sections +
       '</div></div></div>';
 
     var foot = document.getElementById('foot');
@@ -612,3 +642,4 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
   else start();
 })();
+
