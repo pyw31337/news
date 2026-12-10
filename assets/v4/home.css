@@ -37,7 +37,8 @@ button{font:inherit;color:inherit;letter-spacing:inherit;background:none;border:
 
 /* ── 헤더 ─────────────────────────────────────────────── */
 .top{display:flex;align-items:center;justify-content:space-between;height:56px;gap:var(--s-4)}
-.brand{font-size:17px;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+.brand{display:inline-flex;align-items:center;gap:8px;font-size:17px;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+.brand .brand-sym{display:block;flex:0 0 auto;border-radius:5px}
 .brand b{font-weight:800}
 .brand i{color:var(--c-accent);font-style:normal}
 .top nav{display:flex;gap:var(--s-6);font-size:var(--fs-sm);font-weight:600;color:var(--c-ink-3);white-space:nowrap}
@@ -175,7 +176,21 @@ a.pair-t:hover{text-decoration:underline;text-underline-offset:3px}
 .pair-ctx{margin:0 0 var(--s-6);font-size:var(--fs-sm);line-height:1.7;color:var(--c-ink-3);max-width:78ch}
 .pair-ctx a{display:inline-flex;align-items:center;gap:3px;color:var(--c-accent);font-weight:700;text-decoration:underline;text-underline-offset:3px}
 .pair-ctx .ic{width:11px;height:11px}
-.fl{margin-bottom:var(--s-7)}
+.fl{margin-bottom:0;padding:28px 0;border-top:1px solid var(--c-line,#e6e6e3)}
+#flip .fl:first-of-type{border-top:0;padding-top:8px}
+.fl:last-of-type{padding-bottom:8px}
+.fl .badges{margin-bottom:10px}
+.fl .sub-t{font-size:20px;font-weight:800;letter-spacing:-.03em;margin:0 0 14px}
+.fl .pair{margin-bottom:0}
+.fl .pair.is-detail{margin-top:6px}
+/* §22 — 상세는 접는다 */
+.fl-more{margin-top:12px;border-top:1px dashed var(--c-line,#e6e6e3);padding-top:10px}
+.fl-more>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--c-ink-3,#6b7280);padding:4px 0}
+.fl-more>summary::-webkit-details-marker{display:none}
+.fl-more>summary::before{content:"+";display:inline-grid;place-items:center;width:15px;height:15px;border-radius:50%;border:1px solid currentColor;font-size:11px;line-height:1}
+.fl-more[open]>summary::before{content:"−"}
+.fl-more>summary:hover,.fl-more>summary:focus-visible{color:var(--c-ink,#111)}
+.fl-more .pair-ctx{margin-top:10px;font-size:13.5px;color:var(--c-ink-2,#4b5563);line-height:1.65}
 .fl .sub-block{margin-bottom:0}
 .fl-key{margin:calc(-1 * var(--s-3)) 0 var(--s-6);font-size:var(--fs-xs);line-height:1.7;color:var(--c-ink-4)}
 .fchips{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2,8px);margin:calc(-1 * var(--s-1)) 0 var(--sp-6,24px)}

@@ -115,7 +115,7 @@ main{max-width:1240px;margin:0 auto;padding:16px}
 .vg-buzz-val{font-size:.76rem;font-variant-numeric:tabular-nums}
 .vg-tags{display:inline-flex;align-items:center;gap:5px;flex-wrap:wrap;margin-left:4px}
 .vg-tag{ align-items:center; justify-content:center; display:inline-flex;font-size:.72rem;font-weight:700;color:#2563eb;background:#eff6ff;border:1px solid #bfdbfe;border-radius:99px;padding:1px 8px;letter-spacing:-0.2px;line-height:1}
-[data-theme="dark"] .vg-tag{color:#93c5fd;background:rgba(37,99,235,.15);border-color:rgba(59,130,246,.3)}
+[data-lets-theme="dark"] .vg-tag{color:#93c5fd;background:rgba(37,99,235,.15);border-color:rgba(59,130,246,.3)}
 @keyframes peakBuzzPulse{0%,100%{transform:scale(1);box-shadow:0 2px 8px rgba(220,38,38,.45)}50%{transform:scale(1.06);box-shadow:0 3px 12px rgba(220,38,38,.65),0 0 14px rgba(255,69,0,.45)}}
 
 .vg-fold{border:none;margin:0;padding:0}
@@ -3507,53 +3507,53 @@ body.view-entity .dossier-spec-card{
 }
 
 /* 다크모드 대응 */
-[data-theme="dark"] .investigative-insight-box {
+[data-lets-theme="dark"] .investigative-insight-box {
   background: #1e293b;
   border-color: #334155;
   border-left-color: #3b82f6;
 }
-[data-theme="dark"] .iib-title {
+[data-lets-theme="dark"] .iib-title {
   color: #f1f5f9;
 }
-[data-theme="dark"] .iib-desc {
+[data-lets-theme="dark"] .iib-desc {
   color: #94a3b8;
 }
-[data-theme="dark"] .rel-cat-btn {
+[data-lets-theme="dark"] .rel-cat-btn {
   background: #1e293b;
   border-color: #334155;
   color: #94a3b8;
 }
-[data-theme="dark"] .rel-cat-btn:hover {
+[data-lets-theme="dark"] .rel-cat-btn:hover {
   background: #334155;
   color: #f8fafc;
 }
-[data-theme="dark"] .rel-cat-btn.on {
+[data-lets-theme="dark"] .rel-cat-btn.on {
   background: #3b82f6;
   border-color: #3b82f6;
   color: #ffffff;
 }
-[data-theme="dark"] .rel-investigative-card {
+[data-lets-theme="dark"] .rel-investigative-card {
   background: #1e293b;
   border-color: #334155;
   box-shadow: none;
 }
-[data-theme="dark"] .rel-investigative-card:hover {
+[data-lets-theme="dark"] .rel-investigative-card:hover {
   border-color: #475569;
 }
-[data-theme="dark"] .ric-name {
+[data-lets-theme="dark"] .ric-name {
   color: #f8fafc;
 }
-[data-theme="dark"] .ric-desc {
+[data-lets-theme="dark"] .ric-desc {
   color: #cbd5e1;
 }
-[data-theme="dark"] .ric-meta-row {
+[data-lets-theme="dark"] .ric-meta-row {
   border-top-color: #334155;
   color: #94a3b8;
 }
-[data-theme="dark"] .rgs-title {
+[data-lets-theme="dark"] .rgs-title {
   color: #f8fafc;
 }
-[data-theme="dark"] .rgs-desc {
+[data-lets-theme="dark"] .rgs-desc {
   color: #94a3b8;
 }
 
@@ -3613,16 +3613,16 @@ body.view-entity .dossier-spec-card{
   color: #ffffff;
 }
 
-[data-theme="dark"] .ms-tab-btn {
+[data-lets-theme="dark"] .ms-tab-btn {
   background: #1e293b;
   border-color: #334155;
   color: #94a3b8;
 }
-[data-theme="dark"] .ms-tab-btn:hover {
+[data-lets-theme="dark"] .ms-tab-btn:hover {
   background: #334155;
   color: #f8fafc;
 }
-[data-theme="dark"] .ms-tab-btn.on {
+[data-lets-theme="dark"] .ms-tab-btn.on {
   background: #3b82f6;
   border-color: #3b82f6;
   color: #ffffff;

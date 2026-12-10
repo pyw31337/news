@@ -256,7 +256,7 @@ mark{background:rgba(36,80,224,.14);color:inherit;padding:0 1px;border-radius:2p
 }
 
 /* 다크 모드 — 아카이브 도구줄·건수 표시 */
-html[data-theme="dark"] .tools small, html[data-theme="dark"] .tools .n { color: var(--c-ink-3); }
+html[data-lets-theme="dark"] .tools small, html[data-lets-theme="dark"] .tools .n { color: var(--c-ink-3); }
 
 /* ── LDS §18: 언론사 이름은 [심볼 + 텍스트] ─────────────────────────── */
 .pbrand { display: inline-flex; align-items: center; gap: 5px; min-width: 0; max-width: 100%; vertical-align: middle; }
@@ -265,4 +265,4 @@ html[data-theme="dark"] .tools small, html[data-theme="dark"] .tools .n { color:
 .pbrand__mono { width: 14px; height: 14px; flex: none; display: inline-grid; place-items: center; border-radius: 3px;
   background: hsl(var(--h, 220) 55% 92%); color: hsl(var(--h, 220) 45% 32%); font-size: 8px; font-style: normal; font-weight: 700; }
 .c2-src .pbrand__n { color: inherit; }
-html[data-theme="dark"] .pbrand img { background: #F4F4F5; padding: 1px; }
+html[data-lets-theme="dark"] .pbrand img { background: #F4F4F5; padding: 1px; }
