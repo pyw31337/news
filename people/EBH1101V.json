@@ -58,20 +58,15 @@
  ],
  "bills": {
   "ages": [
-   "17",
-   "18",
-   "19",
-   "20",
-   "21",
    "22"
   ],
   "lead_count": 105,
   "co_count": 1517,
-  "passed": 31,
+  "passed": 32,
   "by_result": {
-   "계류": 73,
+   "계류": 72,
+   "대안반영폐기": 25,
    "수정가결": 5,
-   "대안반영폐기": 24,
    "원안가결": 2,
    "철회": 1
   },
@@ -122,8 +117,8 @@
     "date": "2026-11-23",
     "age": 22,
     "committee": "교육위원회",
-    "result": "계류",
-    "proc_date": null,
+    "result": "대안반영폐기",
+    "proc_date": "2026-12-10",
     "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_1799BD52D51147FA9A48F605FEC1D8&ageFrom=22&ageTo=22",
     "proposer": "이연희의원 등 13인"
    },

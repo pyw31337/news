@@ -53,19 +53,14 @@
  ],
  "bills": {
   "ages": [
-   "17",
-   "18",
-   "19",
-   "20",
-   "21",
    "22"
   ],
-  "lead_count": 59,
+  "lead_count": 60,
   "co_count": 856,
-  "passed": 11,
+  "passed": 12,
   "by_result": {
    "계류": 48,
-   "대안반영폐기": 8,
+   "대안반영폐기": 9,
    "수정가결": 3
   },
   "by_month": {
@@ -91,9 +86,22 @@
    "2026-08": 1,
    "2026-09": 2,
    "2026-10": 1,
-   "2026-11": 3
+   "2026-11": 3,
+   "2026-12": 1
   },
   "recent": [
+   {
+    "id": "PRC_43F95AA02982499CA6C258054B3C53",
+    "no": "2223847",
+    "name": "예술인 복지법 일부개정법률안",
+    "date": "2026-12-10",
+    "age": 22,
+    "committee": null,
+    "result": "계류",
+    "proc_date": null,
+    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_43F95AA02982499CA6C258054B3C53&ageFrom=22&ageTo=22",
+    "proposer": "김준혁의원 등 10인"
+   },
    {
     "id": "PRC_E931300DE6E84855B9C8F5FD130F86",
     "no": "2223222",
@@ -173,8 +181,8 @@
     "date": "2026-08-05",
     "age": 22,
     "committee": "교육위원회",
-    "result": "계류",
-    "proc_date": null,
+    "result": "대안반영폐기",
+    "proc_date": "2026-12-10",
     "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_L2K6L0J7H2I8Q1Q5P4N3O2M9N0V6V7&ageFrom=22&ageTo=22",
     "proposer": "김준혁의원 등 11인"
    },
@@ -441,18 +449,6 @@
     "proc_date": null,
     "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_M2T5A0Z8Y0X7T1Q6P3Y1X5G6F4E3A8&ageFrom=22&ageTo=22",
     "proposer": "김대식의원ㆍ김준혁의원 등 13인"
-   },
-   {
-    "id": "PRC_U2P5O0N3L1M9U1T6R0S9R4Z7Y9W6X6",
-    "no": "2210215",
-    "name": "사립학교법 일부개정법률안",
-    "date": "2025-04-29",
-    "age": 22,
-    "committee": "교육위원회",
-    "result": "대안반영폐기",
-    "proc_date": "2025-07-23",
-    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_U2P5O0N3L1M9U1T6R0S9R4Z7Y9W6X6&ageFrom=22&ageTo=22",
-    "proposer": "김준혁의원 등 10인"
    }
   ],
   "source": {
