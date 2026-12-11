@@ -153,7 +153,7 @@ def rebase(h, prefix):
         h = h.replace(token, token.replace('"', '"' + prefix, 1))
     h = h.replace('<meta name="nb-base" content="./">', '<meta name="nb-base" content="' + prefix + '">')
     h = h.replace('href="./"', 'href="' + prefix + '"')
-    for link in ('timeline/', 'market/', 'persons/', 'taste/'):
+    for link in ('timeline/', 'market/', 'persons/', 'taste/', 'v2/live/'):
         h = h.replace('href="' + link + '"', 'href="' + prefix + link + '"')
     # '아카이브' 메뉴는 절대경로(/news/market/archive/)를 쓴다. 상대경로(archive/)로 두면
     # 타임라인 등 하위 페이지에서 /news/timeline/archive/ 로 꺾여 404가 된다(2026-12-11 검수).
@@ -252,8 +252,9 @@ def _build_search_index(site):
         if r.get('title'):
             items.append({'t': r['title'], 'u': r.get('url') or './', 'd': '더 읽을 기사 · ' + date})
     for e in d.get('entities') or []:
-        items.append({'t': e.get('name'), 'u': 'v2/persons/?q=' + quote(e.get('name') or ''),
-                      'd': '오늘 뉴스 인물·기관', 'k': e.get('type', '')})
+        # 인물 조회는 렛츠피플이 맡는다(렛츠뉴스에는 인물 메뉴를 두지 않는다).
+        items.append({'t': e.get('name'), 'u': 'https://pyw31337.github.io/people/people.html?q=' + quote(e.get('name') or ''),
+                      'd': '오늘 뉴스 인물·기관 · 렛츠피플', 'k': e.get('type', '')})
     for r in d.get('reporters') or []:
         items.append({'t': r.get('name'), 'u': r.get('profile') or './',
                       'd': ' · '.join(x for x in [r.get('press'), '기자'] if x), 'k': r.get('press', '')})

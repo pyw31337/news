@@ -1,0 +1,423 @@
+/* 렛츠뉴스 v5 — 오늘의 이슈를 '읽고 · 비교하고 · 추적'하는 3개 화면 + 이슈 상세.
+   데이터: data/today.json(이슈·기사·타임라인·반응) + data/v4_home.json(말 바꾸기·추적·프레임·일정).
+   인물은 렛츠피플, 시세는 렛츠에셋으로 보낸다(여기서 조회 메뉴를 두지 않는다).
+   모든 문자열은 esc()를 거치고, 링크는 http(s)만 허용한다. */
+(function () {
+  'use strict';
+
+  var BASE = (function () {
+    var m = document.querySelector('meta[name="nb-base"]');
+    var b = m && m.getAttribute('content');
+    return b ? b.replace(/\/?$/, '/') : './';
+  })();
+  var PEOPLE = 'https://pyw31337.github.io/people/people.html?q=';
+  var ASSET = 'https://pyw31337.github.io/asset/';
+  var PEOPLE_HOME = 'https://pyw31337.github.io/people/';
+
+  var $main = document.getElementById('main');
+  var $foot = document.getElementById('foot');
+  var D = null, V = null;
+
+  /* ── 유틸 ─────────────────────────────────────────────── */
+  var ESC = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+  function esc(v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) { return ESC[c]; }); }
+  function url(u) { return /^https?:\/\//i.test(u || '') ? esc(u) : '#'; }
+  function n(v) { return Number(v || 0).toLocaleString('ko-KR'); }
+  function ic(id) { return '<svg class="ic" aria-hidden="true"><use href="#' + id + '"/></svg>'; }
+  function arr(v) { return Array.isArray(v) ? v : []; }
+
+  var KST = { timeZone: 'Asia/Seoul' };
+  function hm(iso) {
+    var d = new Date(iso); if (isNaN(d)) return '';
+    return new Intl.DateTimeFormat('ko-KR', Object.assign({ hour: '2-digit', minute: '2-digit', hour12: false }, KST)).format(d);
+  }
+  function md(iso) {
+    var d = new Date(iso); if (isNaN(d)) return '';
+    return new Intl.DateTimeFormat('ko-KR', Object.assign({ month: 'numeric', day: 'numeric' }, KST)).format(d).replace(/\s/g, '');
+  }
+  function today() {
+    return new Intl.DateTimeFormat('en-CA', KST).format(new Date()); /* YYYY-MM-DD (KST) */
+  }
+  function daysFrom(iso) {
+    var a = Date.parse((iso || '').slice(0, 10) + 'T00:00:00+09:00'), b = Date.parse(today() + 'T00:00:00+09:00');
+    return isNaN(a) ? null : Math.round((b - a) / 86400000);
+  }
+  function ago(iso) {
+    var d = Date.parse(iso); if (isNaN(d)) return '';
+    var m = Math.max(0, Math.round((Date.now() - d) / 60000));
+    if (m < 1) return '방금';
+    if (m < 60) return m + '분 전';
+    if (m < 1440) return Math.floor(m / 60) + '시간 전';
+    return Math.floor(m / 1440) + '일 전';
+  }
+  function dateKo(s) {
+    var d = new Date((s || today()) + 'T00:00:00+09:00');
+    return new Intl.DateTimeFormat('ko-KR', Object.assign({ year: 'numeric', month: 'long', day: 'numeric', weekday: 'long' }, KST)).format(d);
+  }
+  function getJSON(path, opt) {
+    return fetch(BASE + path, opt || {}).then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    });
+  }
+  function img(src, alt) {
+    return src ? '<img src="' + url(src) + '" alt="' + esc(alt || '') + '" loading="lazy" decoding="async" referrerpolicy="no-referrer">' : '';
+  }
+  function info(text) {
+    return '<button type="button" class="lds-info" data-info="' + esc(text) + '" aria-label="안내"></button>';
+  }
+  function personType(name) {
+    var e = arr(D && D.entities).filter(function (x) { return x.name === name; })[0];
+    return e ? e.type : '';
+  }
+
+  /* ── 라우팅 ───────────────────────────────────────────── */
+  function route() {
+    var q = new URLSearchParams(location.search);
+    var seg = location.pathname.replace(/\/+$/, '').split('/').filter(Boolean);
+    var i = seg.indexOf('news');
+    var rest = i >= 0 ? seg.slice(i + 1) : seg.slice(-2);
+    var id = q.get('issue') || (rest[0] === 'issue' && rest[1]) || '';
+    if (id) return { name: 'issue', id: decodeURIComponent(id), tab: (location.hash.match(/^#(flow|press|context|voice)$/) || [])[1] || 'flow' };
+    if (rest[0] === 'market') return { name: 'moved', to: 'asset' };
+    if (rest[0] === 'persons' || rest[0] === 'person' || rest[0] === 'politicians') return { name: 'moved', to: 'people' };
+    if (rest[0] === 'archive' || rest[0] === 'timeline') return { name: 'home' };
+    var h = location.hash.replace(/^#\/?/, '');
+    if (h === 'compare') return { name: 'compare' };
+    if (h === 'track') return { name: 'track' };
+    return { name: 'home' };
+  }
+
+  function setNav(r) {
+    var on = r.name === 'compare' ? 'compare' : r.name === 'track' ? 'track' : 'home';
+    document.querySelectorAll('header.top nav a[data-nav]').forEach(function (a) {
+      var is = a.getAttribute('data-nav') === on;
+      if (is) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+  }
+
+  /* ── 공통 조각 ────────────────────────────────────────── */
+  function freshness() {
+    var up = D && D.updated, stale = up && (Date.now() - Date.parse(up) > 3 * 3600 * 1000);
+    if (!up) return '';
+    return '<span class="fresh' + (stale ? ' stale' : '') + '"><span class="dot"></span>' + esc(ago(up)) + ' 갱신' +
+      info(stale ? '수집이 3시간 넘게 멈췄을 수 있어요. 아래 내용은 마지막으로 모은 기준입니다.' : '약 30분마다 포털·언론사 기사를 새로 모읍니다.') + '</span>';
+  }
+  function issueHref(id) { return '?issue=' + encodeURIComponent(id); }
+
+  function rowHTML(it) {
+    var last = arr(it.timeline).slice(-1)[0] || arr(it.timeline)[0];
+    var lastLine = last ? '최근 ' + hm(last.t) + ' ' + (last.press || '') + ' · ' + last.title : '';
+    return '<a class="row" href="' + issueHref(it.id) + '" data-cat="' + esc(it.category) + '">' +
+      '<span class="row-n num" aria-hidden="true">' + it.rank + '</span>' +
+      '<span class="row-img">' + img(it.image, '') + '</span>' +
+      '<span class="row-b"><span class="row-top"><span class="cat">' + esc(it.category) + '</span>' +
+      '<span>언론사 <b class="num">' + n(it.presses) + '</b>곳 · 기사 <b class="num">' + n(it.mentions) + '</b>건</span></span>' +
+      '<h3>' + esc(it.title) + '</h3>' +
+      (lastLine ? '<span class="last">' + esc(lastLine) + '</span>' : '') + '</span></a>';
+  }
+
+  /* ── 이슈 (홈) ────────────────────────────────────────── */
+  function viewHome() {
+    var iss = arr(D.issues), lead = iss[0], st = D.stats || {};
+    if (!lead) return empty('아직 모은 이슈가 없어요', '수집이 끝나면 이곳에 오늘의 이슈가 나타납니다.');
+    var cats = {}; iss.forEach(function (x) { cats[x.category] = (cats[x.category] || 0) + 1; });
+    var catKeys = Object.keys(cats);
+    var total = (st.naver || 0) + (st.daum || 0) + (st.rss || 0) + (st.google || 0);
+    var more = arr(D.more);
+    var s = '<div class="view">';
+    s += '<div class="phead"><h1>오늘의 이슈</h1><p>수천 건의 기사를 같은 사건끼리 묶어, 가장 많이 다뤄진 순서로 보여드립니다.</p>' +
+      '<div class="meta"><b>' + esc(dateKo(D.date)) + '</b>' +
+      (total ? '<span>기사 <b class="num">' + n(total) + '</b>건 · 언론사 <b class="num">' + n(st.presses) + '</b>곳</span>' : '') + freshness() + '</div></div>';
+
+    s += '<a class="lead" href="' + issueHref(lead.id) + '"><span class="lead-img">' + img(lead.image, '') + '</span>' +
+      '<span class="lead-body"><span class="badge">오늘 가장 많이 다뤄진 이슈 · ' + esc(lead.category) + '</span>' +
+      '<h2>' + esc(lead.title) + '</h2>' +
+      '<p>' + esc(arr(lead.summary)[0] || lead.lead || '') + '</p>' +
+      '<span class="stat"><span>언론사 <b class="num">' + n(lead.presses) + '</b>곳</span><span>기사 <b class="num">' + n(lead.mentions) + '</b>건</span>' +
+      (lead.opinion && lead.opinion.total ? '<span>댓글 <b class="num">' + n(lead.opinion.total) + '</b>개</span>' : '') + '</span></span></a>';
+
+    s += '<section class="sec" aria-labelledby="h-list"><div class="sec-h"><h2 id="h-list">이슈 TOP ' + iss.length + '</h2><small class="num">' + iss.length + '개</small></div>';
+    if (catKeys.length > 1) {
+      s += '<div class="chips" role="group" aria-label="분야">' +
+        '<button type="button" class="chip" data-cat="" aria-pressed="true">전체 <small class="num">' + iss.length + '</small></button>' +
+        catKeys.map(function (k) { return '<button type="button" class="chip" data-cat="' + esc(k) + '" aria-pressed="false">' + esc(k) + ' <small class="num">' + cats[k] + '</small></button>'; }).join('') + '</div>';
+    }
+    s += '<div class="list" id="list" style="margin-top:12px">' + iss.slice(1).map(rowHTML).join('') + '</div></section>';
+
+    var fr = V && V.frames, trk = V && V.tracked;
+    s += '<section class="sec" aria-labelledby="h-go"><div class="sec-h"><h2 id="h-go">이어서 보기</h2></div><div class="teasers">' +
+      '<a class="tz" href="#/compare"><h3>' + ic('i-news') + '같은 사건, 다른 제목</h3><p>' + esc(fr && fr.verdict ? fr.verdict : '신문마다 어떤 말을 앞세웠는지 나란히 비교합니다.') + '</p><span class="go">언론사별로 비교하기 →</span></a>' +
+      '<a class="tz" href="#/track"><h3>' + ic('i-search') + '끝까지 따라가는 사건</h3><p>' + (trk && trk.count ? '지금 ' + n(trk.count) + '건을 추적 중입니다. ' : '') + '유야무야 넘어간 사건도 날짜로 기록합니다.</p><span class="go">추적 현황 보기 →</span></a></div></section>';
+
+    var tr = arr(D.trends).slice(0, 10);
+    if (tr.length) {
+      s += '<section class="sec" aria-labelledby="h-tr"><div class="sec-h"><h2 id="h-tr">지금 많이 검색되는 말</h2></div><div class="chips">' +
+        tr.map(function (t) {
+          var nw = arr(t.news)[0];
+          var tag = nw && /^https?:/.test(nw.url || '') ? 'a' : 'span';
+          return '<' + tag + ' class="chip"' + (tag === 'a' ? ' href="' + url(nw.url) + '" target="_blank" rel="noopener noreferrer"' : '') + '>' + esc(t.keyword) + (t.traffic ? ' <small class="num">' + esc(t.traffic) + '</small>' : '') + '</' + tag + '>';
+        }).join('') + '</div></section>';
+    }
+
+    if (more.length) {
+      s += '<section class="sec" aria-labelledby="h-more"><div class="sec-h"><h2 id="h-more">이슈 밖에서 읽을 만한 기사</h2><small class="num">' + more.length + '건</small></div>' +
+        '<ul class="plain" id="more">' + more.map(function (m, i) {
+          return '<li' + (i >= 6 ? ' class="fold"' : '') + '><a href="' + issueHref(m.id) + '"><span class="t">' + esc(m.title) + '</span><span class="s">' + esc(m.press) + ' · 언론사 ' + n(m.presses) + '곳 · 기사 ' + n(m.mentions) + '건</span></a></li>';
+        }).join('') + '</ul>' + (more.length > 6 ? '<button type="button" class="btn" id="moreBtn" aria-expanded="false">' + (more.length - 6) + '건 더 보기</button>' : '') + '</section>';
+    }
+    return s + '</div>';
+  }
+
+  /* ── 비교 ─────────────────────────────────────────────── */
+  function pressRows(it, max) {
+    var seen = {}, out = [];
+    arr(it.sources).forEach(function (x) {
+      if (!x.press || seen[x.press] || !x.title) return; seen[x.press] = 1; out.push(x);
+    });
+    return out.slice(0, max);
+  }
+  function viewCompare() {
+    var s = '<div class="view"><div class="phead"><h1>같은 사건, 다른 제목</h1><p>한 사건을 신문마다 어떤 말로 올렸는지 나란히 놓았습니다. 제목에 고른 단어가 곧 앞세운 쟁점입니다.</p>' +
+      '<div class="meta"><b>' + esc(dateKo(D.date)) + '</b>' + freshness() + '</div></div>';
+    var fr = V && V.frames;
+    if (fr && arr(fr.presses).length > 1) {
+      s += '<section class="sec"><div class="sec-h"><h2>오늘의 대조</h2><small>자동 비교</small></div><div class="card"><h3>' + esc(fr.issue_title) + '</h3>' +
+        '<div class="prs">' + fr.presses.map(function (p) {
+          return '<div class="pr"><span class="p">' + esc(p.press) + '</span><div><a href="' + url(p.url) + '" target="_blank" rel="noopener noreferrer">' + esc(p.headline) + '</a>' +
+            '<div class="w">' + arr(p.plus).map(function (w) { return '<span class="pl">+ ' + esc(w) + '</span>'; }).join('') + arr(p.minus).map(function (w) { return '<span class="mi">− ' + esc(w) + '</span>'; }).join('') + '</div></div></div>';
+        }).join('') + '</div>' +
+        (fr.verdict ? '<p class="verdict">' + esc(fr.verdict) + '</p>' : '') +
+        (arr(fr.table).length ? '<div class="mxw"><table class="mx"><caption class="sr-only">언론사별 제목 단어 비교</caption><thead><tr><th scope="col">단어</th>' + fr.presses.map(function (p) { return '<th scope="col">' + esc(p.press) + '</th>'; }).join('') + '</tr></thead><tbody>' +
+          fr.table.map(function (r) { return '<tr><th scope="row">' + esc(r.issue) + '</th>' + arr(r.yes).map(function (y) { return '<td class="' + (y ? 'y' : 'n') + '" aria-label="' + (y ? '있음' : '없음') + '">' + (y ? '●' : '○') + '</td>'; }).join('') + '</tr>'; }).join('') +
+          '</tbody></table></div>' : '') +
+        (fr.table_note ? '<p class="sub" style="margin-top:12px">' + esc(fr.table_note) + '</p>' : '') + '</div></section>';
+    }
+    var cmp = arr(D.issues).map(function (it) { return { it: it, rows: pressRows(it, 6) }; }).filter(function (x) { return x.rows.length >= 2; });
+    s += '<section class="sec"><div class="sec-h"><h2>이슈별 신문 제목</h2><small class="num">' + cmp.length + '개 이슈</small></div><div class="cmp" id="cmp">';
+    cmp.forEach(function (x, i) {
+      s += '<article class="card' + (i >= 3 ? ' fold-c' : '') + '"' + (i >= 3 ? ' hidden' : '') + '><h3><a href="' + issueHref(x.it.id) + '">' + esc(x.it.title) + '</a></h3>' +
+        '<p class="sub">' + esc(x.it.category) + ' · 언론사 ' + n(x.it.presses) + '곳이 보도</p><div class="prs">' +
+        x.rows.map(function (r) { return '<div class="pr"><span class="p">' + esc(r.press) + '</span><a href="' + url(r.url) + '" target="_blank" rel="noopener noreferrer">' + esc(r.title) + '</a></div>'; }).join('') + '</div></article>';
+    });
+    s += '</div>' + (cmp.length > 3 ? '<button type="button" class="btn" id="cmpBtn" aria-expanded="false">' + (cmp.length - 3) + '개 이슈 더 보기</button>' : '') + '</section></div>';
+    return s;
+  }
+
+  /* ── 추적 ─────────────────────────────────────────────── */
+  function viewTrack() {
+    var trk = V && V.tracked, cases = arr(trk && trk.cases), lanes = arr(trk && trk.lanes);
+    var story = arr(V && V.storylines), up = arr(V && V.upcoming);
+    if (!V) return empty('추적 데이터를 불러오지 못했어요', '잠시 후 다시 시도해 주세요.');
+    var s = '<div class="view"><div class="phead"><h1>끝까지 추적</h1><p>한 번 터지고 사라진 사건도 날짜로 이어 붙이고, 말이 바뀐 지점은 원문과 함께 남깁니다.</p>' +
+      '<div class="meta"><b>' + esc(dateKo(V.date)) + '</b>' + freshness() + '</div></div>';
+
+    if (up.length) {
+      s += '<section class="sec"><div class="sec-h"><h2>앞으로 일정</h2></div><ul class="sched">' + up.map(function (u) {
+        var d = daysFrom(u.date), dd = d == null ? '' : d === 0 ? '오늘' : d < 0 ? '' : 'D-' + (-d);
+        var dn = d == null ? 0 : -d;
+        return '<li><span class="d num">' + esc(md(u.date + 'T00:00:00+09:00')) + (dn > 0 ? ' · D-' + dn : dn === 0 ? ' · 오늘' : '') + '</span><div><div class="t">' + esc(u.title) + '</div><div class="s">' + esc(u.note) + '</div></div></li>';
+      }).join('') + '</ul></section>';
+    }
+
+    s += '<section class="sec"><div class="sec-h"><h2>추적 중인 사건</h2><small class="num">' + cases.length + '건</small></div>';
+    if (lanes.length) {
+      s += '<div class="chips" role="group" aria-label="진행 단계"><button type="button" class="chip" data-lane="" aria-pressed="true">전체 <small class="num">' + cases.length + '</small></button>' +
+        lanes.map(function (l) { return '<button type="button" class="chip" data-lane="' + esc(l.id) + '" aria-pressed="false">' + esc(l.name) + ' <small class="num">' + l.count + '</small></button>'; }).join('') + '</div>';
+    }
+    s += '<div class="cases" id="cases" style="margin-top:12px">' + cases.map(function (c) {
+      var d = daysFrom(c.start);
+      return '<article class="card case" data-lane="' + esc(c.lane) + '"><h3>' + esc(c.title) + '</h3><div class="age">' +
+        (d != null ? '<b class="num">' + d + '일째</b>' : '') +
+        '<span class="tag' + (c.last_today ? ' today' : c.last_quiet ? ' quiet' : '') + '">' + esc(c.last || '') + '</span></div>' +
+        '<ol class="trail">' + arr(c.trail).slice(-4).map(function (t) {
+          return '<li><time class="num">' + esc(t.date) + '</time><a href="' + url(t.url) + '" target="_blank" rel="noopener noreferrer">' + esc(t.title) + '</a></li>';
+        }).join('') + '</ol></article>';
+    }).join('') + '</div></section>';
+
+    var gantt = story.filter(function (x) { return x.kind === 'gantt'; });
+    var pairs = story.filter(function (x) { return x.kind === 'pair'; });
+    if (gantt.length) {
+      s += '<section class="sec"><div class="sec-h"><h2>말이 바뀐 기록</h2>' + info('같은 사람·기관이 시간이 지나며 다르게 말한 지점을 원문 인용으로 나열합니다. 판단은 원문에서 하세요.') + '</div>';
+      gantt.forEach(function (g) {
+        s += '<article class="card" style="margin-bottom:16px"><h3>' + esc(g.heading) + '</h3><p class="sub">' + esc(g.role) + '</p>' +
+          (arr(g.kpis).length ? '<div class="kv">' + g.kpis.map(function (k) { return '<div><b class="num">' + esc(k.value) + esc(k.unit || '') + '</b><span>' + esc(k.label) + '</span></div>'; }).join('') + '</div>' : '') +
+          '<ul class="say">' + arr(g.quotes).map(function (q) {
+            var qh = esc(q.quote_html || '').replace(/&lt;em&gt;/g, '<em>').replace(/&lt;\/em&gt;/g, '</em>');
+            return '<li><time class="num">' + esc(q.date) + '</time><q>' + qh + '</q><span class="who">' + esc(q.who) + (q.source_url ? ' · <a href="' + url(q.source_url) + '" target="_blank" rel="noopener noreferrer" style="text-decoration:underline">' + esc(q.source_label) + '</a>' : '') + '</span></li>';
+          }).join('') + '</ul></article>';
+      });
+      s += '</section>';
+    }
+    if (pairs.length) {
+      s += '<section class="sec"><div class="sec-h"><h2>같은 곳, 다른 보도</h2><small class="num">' + pairs.length + '건</small></div><div class="cmp" id="pairs">' +
+        pairs.map(function (p, i) {
+          return '<article class="card' + (i >= 3 ? ' fold-c' : '') + '"' + (i >= 3 ? ' hidden' : '') + '><h3>' + esc(p.heading) + '</h3><p class="sub">' + esc(p.role) + '</p>' +
+            '<div class="flip">' + flipSide(p.old, false) + '<span class="ar" aria-hidden="true">' + ic('i-arrow-right') + '</span>' + flipSide(p.new, true) + '</div>' +
+            (p.context ? '<p class="ctx">' + esc(p.context) + '</p>' : '') + '</article>';
+        }).join('') + '</div>' + (pairs.length > 3 ? '<button type="button" class="btn" id="pairBtn" aria-expanded="false">' + (pairs.length - 3) + '건 더 보기</button>' : '') + '</section>';
+    }
+    return s + '</div>';
+  }
+  function flipSide(x, now) {
+    x = x || {};
+    return '<div class="b' + (now ? ' nw' : '') + '"><time class="num">' + esc(x.date) + (x.rel ? ' · ' + esc(x.rel) : '') + '</time>' +
+      '<a href="' + url(x.url) + '" target="_blank" rel="noopener noreferrer">' + esc(x.headline) + '</a></div>';
+  }
+
+  /* ── 이슈 상세 ────────────────────────────────────────── */
+  function viewIssue(r) {
+    var it = arr(D.issues).filter(function (x) { return x.id === r.id; })[0];
+    var fromMore = !it && arr(D.more).filter(function (x) { return x.id === r.id; })[0];
+    if (!it && fromMore) {
+      return '<div class="view"><a class="back" href="' + BASE + '">' + ic('i-arrow-left') + ' 오늘의 이슈</a>' +
+        '<div class="state"><span class="badge">요약 정보만 있어요</span><h2>' + esc(fromMore.title) + '</h2><p>' + esc(fromMore.press) + ' 외 언론사 ' + n(fromMore.presses) + '곳이 ' + n(fromMore.mentions) + '건을 보도했습니다. 상세 흐름은 TOP 이슈에 든 사건만 제공합니다.</p>' +
+        '<a class="btn" href="' + url(fromMore.url) + '" target="_blank" rel="noopener noreferrer">원문 보기 ' + ic('i-external') + '</a></div></div>';
+    }
+    if (!it) {
+      return '<div class="view"><a class="back" href="' + BASE + '">' + ic('i-arrow-left') + ' 오늘의 이슈</a>' + empty('지나간 이슈이거나 주소가 달라요', '이슈는 매일 새로 묶입니다. 오늘의 이슈에서 다시 찾아보세요.', '오늘의 이슈 보기', BASE) + '</div>';
+    }
+    document.title = it.title + ' · 렛츠뉴스';
+    var tabs = [['flow', '보도 흐름'], ['press', '언론사별'], ['context', '지난 맥락'], ['voice', '독자 반응']];
+    var rel = arr(it.entities).filter(function (e) { return personType(e) === 'person'; });
+    var s = '<div class="view"><a class="back" href="' + BASE + '">' + ic('i-arrow-left') + ' 오늘의 이슈</a>' +
+      '<div class="dhead"><div><span class="badge">#' + it.rank + ' · ' + esc(it.category) + '</span><h1>' + esc(it.title) + '</h1>' +
+      '<p>' + esc(arr(it.summary)[0] || it.lead || '') + '</p>' +
+      '<div class="meta"><span>언론사 <b class="num">' + n(it.presses) + '</b>곳</span><span>기사 <b class="num">' + n(it.mentions) + '</b>건</span>' + freshness() + '</div>' +
+      '<div style="margin-top:12px"><a class="btn" style="margin-top:0" href="' + url(it.url) + '" target="_blank" rel="noopener noreferrer">대표 기사 원문 · ' + esc(it.press) + ' ' + ic('i-external') + '</a></div></div>' +
+      '<div class="dimg">' + img(it.image, '') + '</div></div>';
+    var g = it.gloss && Object.keys(it.gloss);
+    if (g && g.length) s += '<dl class="gloss"><span class="sr-only">쉬운 말 풀이</span>' + g.map(function (k) { return '<div><dt>' + esc(k) + '</dt><dd>' + esc(it.gloss[k]) + '</dd></div>'; }).join('') + '</dl>';
+    if (rel.length) {
+      s += '<section class="sec"><div class="sec-h"><h2>관련 인물</h2>' + info('인물 정보는 렛츠피플의 DB를 그대로 씁니다. 눌러서 약력·관계를 확인하세요.') + '</div><div class="rel">' +
+        rel.map(function (p) { return '<a href="' + PEOPLE + encodeURIComponent(p) + '" target="_blank" rel="noopener">' + esc(p) + ' <small>렛츠피플 ↗</small></a>'; }).join('') + '</div></section>';
+    }
+    s += '<div class="tabs" role="tablist" aria-label="이슈 정보">' + tabs.map(function (t) {
+      return '<button type="button" role="tab" class="chip" id="t-' + t[0] + '" data-tab="' + t[0] + '" aria-selected="' + (r.tab === t[0]) + '" aria-controls="panel">' + t[1] + '</button>';
+    }).join('') + '</div><div id="panel" role="tabpanel" tabindex="0">' + panel(it, r.tab) + '</div></div>';
+    return s;
+  }
+  function panel(it, tab) {
+    if (tab === 'press') {
+      var by = {}, order = [];
+      arr(it.sources).forEach(function (x) { if (!x.press) return; if (!by[x.press]) { by[x.press] = []; order.push(x.press); } by[x.press].push(x); });
+      if (!order.length) return empty('언론사별 기사가 아직 없어요', '수집이 더 쌓이면 나타납니다.');
+      return '<div class="prs" style="margin-top:0">' + order.map(function (p) {
+        return '<div class="pr"><span class="p">' + esc(p) + '</span><div>' + by[p].slice(0, 3).map(function (x) { return '<div><a href="' + url(x.url) + '" target="_blank" rel="noopener noreferrer">' + esc(x.title) + '</a></div>'; }).join('') + '</div></div>';
+      }).join('') + '</div>';
+    }
+    if (tab === 'context') {
+      var cont = arr(it.continuity).slice().sort(function (a, b) { return String(a.date).localeCompare(String(b.date)); });
+      var past = arr(it.past);
+      if (!cont.length && !past.length) return empty('이어지는 과거 기사가 아직 없어요', '같은 사건의 지난 보도가 쌓이면 이곳에 이어서 보여드립니다.');
+      var s = '';
+      if (cont.length) s += '<h3 class="sub" style="margin-bottom:8px">이 사건이 여기까지 온 길</h3><ol class="trail">' + cont.slice(-12).map(function (c) {
+        return '<li><time class="num">' + esc(c.date) + (c.stage ? ' · ' + esc(c.stage) : '') + '</time><a href="' + url(c.url) + '" target="_blank" rel="noopener noreferrer">' + esc(c.title) + '</a></li>';
+      }).join('') + '</ol>';
+      if (past.length) s += '<h3 class="sub" style="margin:20px 0 8px">비슷한 지난 보도</h3><ul class="plain">' + past.slice(0, 6).map(function (p) {
+        return '<li><a href="' + url(p.url) + '" target="_blank" rel="noopener noreferrer"><span class="t">' + esc(p.title) + '</span><span class="s num">' + esc(p.date) + '</span></a></li>';
+      }).join('') + '</ul>';
+      return s;
+    }
+    if (tab === 'voice') {
+      var o = it.opinion; if (!o || !o.total) return empty('아직 모인 반응이 없어요', '댓글이 달리면 연령·성별과 많이 쓰인 말을 보여드립니다.');
+      var ages = o.ages || {}, ak = Object.keys(ages).filter(function (k) { return ages[k] > 0; });
+      var st = it.ai && it.ai.opinion && arr(it.ai.opinion.stances);
+      var s2 = '<div class="kv"><div><b class="num">' + n(o.total) + '</b><span>댓글 수(' + n(o.articles) + '개 기사)</span></div>' +
+        (o.gender ? '<div><b class="num">' + o.gender.male + ':' + o.gender.female + '</b><span>남성:여성(%)</span></div>' : '') + '</div>';
+      if (ak.length) s2 += '<div class="bars" style="margin-bottom:20px">' + ak.map(function (k) { return bar(k + '대', ages[k] + '%', ages[k], ''); }).join('') + '</div>';
+      if (arr(o.words).length) s2 += '<h3 class="sub" style="margin-bottom:8px">댓글에 많이 쓰인 말</h3><div class="chips">' + o.words.slice(0, 12).map(function (w) { return '<span class="chip">' + esc(w[0]) + '</span>'; }).join('') + '</div>';
+      if (st && st.length) s2 += '<h3 class="sub" style="margin:20px 0 8px">반응의 갈래 ' + info('댓글을 AI가 묶은 요약입니다. 참고용이며 원문 댓글에서 확인하세요.') + '</h3><div class="bars">' + st.map(function (x) { return bar(x.label, x.share + '%', x.share, x.desc); }).join('') + '</div>';
+      return s2;
+    }
+    var tl = arr(it.timeline).slice().sort(function (a, b) { return String(b.t).localeCompare(String(a.t)); });
+    if (!tl.length) return empty('보도 흐름이 아직 없어요', '기사가 더 모이면 시간순으로 이어서 보여드립니다.');
+    return '<ol class="tl">' + tl.slice(0, 20).map(function (t) {
+      return '<li><time class="num">' + esc(hm(t.t)) + '</time><span><a href="' + url(t.url) + '" target="_blank" rel="noopener noreferrer">' + esc(t.title) + '</a><span class="p">' + esc(t.press) + '</span></span></li>';
+    }).join('') + '</ol>' + (tl.length > 20 ? '<p class="sub" style="margin-top:12px">최근 20건만 보여드립니다. 전체 ' + n(tl.length) + '건</p>' : '');
+  }
+  function bar(t, v, pct, desc) {
+    return '<div class="bar"><div class="bar-t"><span>' + esc(t) + '</span><span class="num">' + esc(v) + '</span></div><i><b style="width:' + Math.max(2, Math.min(100, Number(pct) || 0)) + '%"></b></i>' + (desc ? '<p>' + esc(desc) + '</p>' : '') + '</div>';
+  }
+
+  /* ── 안내 · 상태 ──────────────────────────────────────── */
+  function empty(t, p, cta, href) {
+    return '<div class="state"><h2>' + esc(t) + '</h2><p>' + esc(p) + '</p>' + (cta ? '<a class="btn" href="' + esc(href) + '">' + esc(cta) + '</a>' : '') + '</div>';
+  }
+  function viewMoved(r) {
+    var asset = r.to === 'asset';
+    return '<div class="view"><div class="state"><h2>' + (asset ? '시세는 렛츠에셋에서 봐요' : '인물은 렛츠피플에서 봐요') + '</h2>' +
+      '<p>' + (asset ? '렛츠뉴스는 뉴스를 읽고 비교하는 데 집중합니다. 지수·환율·종목은 렛츠에셋에서 확인하세요.' : '렛츠뉴스는 기사 속 인물 정보를 렛츠피플에서 가져다 씁니다. 인물 검색과 관계도는 렛츠피플에서 제공합니다.') + '</p>' +
+      '<a class="btn" href="' + (asset ? ASSET : PEOPLE_HOME) + '">' + (asset ? '렛츠에셋 열기' : '렛츠피플 열기') + ' ' + ic('i-external') + '</a>' +
+      '<a class="btn" href="' + BASE + '" style="margin-top:0">오늘의 이슈로</a></div></div>';
+  }
+
+  function foot() {
+    $foot.innerHTML = '<p>기사 제목과 링크는 각 언론사 원문이며, 렛츠뉴스는 같은 사건끼리 묶어 보여드립니다.' + (D && D.date ? ' 기준일 ' + esc(D.date) : '') + '</p>' +
+      '<div class="links"><a href="' + PEOPLE_HOME + '">인물은 렛츠피플</a><a href="' + ASSET + '">시세는 렛츠에셋</a><a href="' + BASE + 'privacy/">개인정보</a><a href="' + BASE + 'terms/">이용약관</a></div>';
+  }
+
+  /* ── 상호작용 ─────────────────────────────────────────── */
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest && e.target.closest('button, a');
+    if (!t) return;
+    if (t.matches('.chip[data-cat]')) {
+      var c = t.getAttribute('data-cat');
+      document.querySelectorAll('.chip[data-cat]').forEach(function (b) { b.setAttribute('aria-pressed', String(b === t)); });
+      document.querySelectorAll('#list .row').forEach(function (r) { r.classList.toggle('hide', !!c && r.getAttribute('data-cat') !== c); });
+    } else if (t.matches('.chip[data-lane]')) {
+      var l = t.getAttribute('data-lane');
+      document.querySelectorAll('.chip[data-lane]').forEach(function (b) { b.setAttribute('aria-pressed', String(b === t)); });
+      document.querySelectorAll('#cases .case').forEach(function (r) { r.hidden = !!l && r.getAttribute('data-lane') !== l; });
+    } else if (t.id === 'moreBtn') {
+      var ul = document.getElementById('more'), op = ul.classList.toggle('open');
+      t.setAttribute('aria-expanded', String(op)); t.textContent = op ? '접기' : (ul.querySelectorAll('.fold').length + '건 더 보기');
+    } else if (t.id === 'cmpBtn' || t.id === 'pairBtn') {
+      var host = document.getElementById(t.id === 'cmpBtn' ? 'cmp' : 'pairs'), hid = host.querySelectorAll('.fold-c'), open = t.getAttribute('aria-expanded') !== 'true';
+      hid.forEach(function (x) { x.hidden = !open; });
+      t.setAttribute('aria-expanded', String(open)); t.textContent = open ? '접기' : (hid.length + (t.id === 'cmpBtn' ? '개 이슈' : '건') + ' 더 보기');
+    } else if (t.matches('[data-tab]')) {
+      var it = arr(D.issues).filter(function (x) { return x.id === currentRoute.id; })[0], tab = t.getAttribute('data-tab');
+      document.querySelectorAll('[data-tab]').forEach(function (b) { b.setAttribute('aria-selected', String(b === t)); });
+      document.getElementById('panel').innerHTML = panel(it, tab);
+      history.replaceState(null, '', '#' + tab);
+      if (window.LdsInfo && window.LdsInfo.init) window.LdsInfo.init();
+    }
+  });
+  window.addEventListener('error', function (e) {
+    var el = e.target; if (el && el.tagName === 'IMG') el.style.visibility = 'hidden';
+  }, true);
+
+  /* ── 렌더 ─────────────────────────────────────────────── */
+  var currentRoute = { name: 'home' };
+  function render() {
+    currentRoute = route(); setNav(currentRoute);
+    document.title = '렛츠뉴스 · 오늘의 이슈';
+    var html;
+    if (currentRoute.name === 'moved') html = viewMoved(currentRoute);
+    else if (!D) html = '<div class="state"><h2>오늘의 이슈를 불러오지 못했어요</h2><p>네트워크를 확인하고 다시 시도해 주세요.</p><button type="button" class="btn" id="retry">다시 시도</button></div>';
+    else if (currentRoute.name === 'issue') html = viewIssue(currentRoute);
+    else if (currentRoute.name === 'compare') { html = viewCompare(); document.title = '같은 사건, 다른 제목 · 렛츠뉴스'; }
+    else if (currentRoute.name === 'track') { html = viewTrack(); document.title = '끝까지 추적 · 렛츠뉴스'; }
+    else html = viewHome();
+    $main.innerHTML = '<div class="wrap">' + html + '</div>';
+    foot();
+    if (currentRoute.name !== 'issue') window.scrollTo(0, 0);
+    document.dispatchEvent(new Event('lds:rendered'));
+    if (window.LdsInfo && window.LdsInfo.init) { try { window.LdsInfo.init(); } catch (x) {} }
+    var rb = document.getElementById('retry'); if (rb) rb.onclick = load;
+  }
+  window.addEventListener('hashchange', function () {
+    var r = route(); if (r.name === 'issue' && currentRoute.name === 'issue') return; render();
+  });
+
+  function load() {
+    $main.innerHTML = '<div class="wrap"><div class="skel" aria-busy="true" aria-label="불러오는 중"><i></i><i></i><i></i><i></i></div></div>';
+    var bust = '?ts=' + Math.floor(Date.now() / 60000);
+    Promise.all([
+      getJSON('data/today.json' + bust, { cache: 'no-store' }).catch(function () { return null; }),
+      getJSON('data/v4_home.json' + bust, { cache: 'no-store' }).catch(function () { return null; })
+    ]).then(function (r) { D = r[0]; V = r[1]; render(); });
+  }
+  load();
+})();
