@@ -21,7 +21,7 @@ SPECS = [
  ('usd', ['731Y001', '731Y003'], 'D', ['원/미국달러'], None, 3, None),
  ('jpy', ['731Y001', '731Y003'], 'D', ['원/일본엔'], None, 3, None),
  ('eur', ['731Y001', '731Y003'], 'D', ['원/유로'], None, 3, None),
- ('cny', ['731Y001', '731Y003'], 'D', ['원/위안'], None, 3, None),
+ ('cny', ['731Y001', '731Y003'], 'D', ['원/위안(매매기준율)', '원/위안'], None, 3, None),
  ('cpi', ['901Y009'], 'M', ['총지수'], None, 6, 'yoy'),
  ('ppi', ['404Y014'], 'M', ['총지수'], None, 6, 'yoy'),
  ('unemp', ['901Y027'], 'M', ['실업률'], ['계절조정', ''], 5, None),
@@ -104,6 +104,13 @@ if EK and not FRESH:
                 if pk in d and d[pk]: data.append([k, round((v / d[pk] - 1) * 100, 2)])
         OUT['series'][sid] = dict(name=it['ITEM_NAME'], stat=stat, code=it['ITEM_CODE'], cycle=cyc, unit=('%' if tf == 'yoy' else unit or old.get('unit', '')), tf=tf, raw=raw if tf else None, data=data)
         if not tf: OUT['series'][sid].pop('raw')
+        # 일별 시계열(환율 등) 최신점이 10일 넘게 멈췄으면 진단 파일에 남긴다.
+        # (과거 판본은 그대로 두되, 다음 수집에서 비어 보이는 원인을 바로 알 수 있게.)
+        if cyc == 'D' and data:
+            try:
+                last = dt.datetime.fromisoformat(data[-1][0] + 'T00:00:00+09:00')
+                if (NOW - last).days > 10: errs.append('오래된 데이터 ' + sid + ' ' + data[-1][0])
+            except Exception: pass
     # 경기종합지수 구성지표(선행): 901Y067의 나머지 월간 항목 중 일부
     try:
         import re

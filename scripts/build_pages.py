@@ -153,11 +153,14 @@ def rebase(h, prefix):
         h = h.replace(token, token.replace('"', '"' + prefix, 1))
     h = h.replace('<meta name="nb-base" content="./">', '<meta name="nb-base" content="' + prefix + '">')
     h = h.replace('href="./"', 'href="' + prefix + '"')
-    for link in ('timeline/', 'market/', 'persons/', 'taste/', 'v2/live/'):
+    for link in ('taste/', 'v2/live/'):
+        # v5(2026-12-11 #87) 이후 셸 메뉴는 이슈·비교·추적·라이브뿐이다. timeline/·market/·
+        # persons/는 v5 라우터가 이동 안내(moved)/홈으로 처리하므로 rebase 대상에서 뺀다.
         h = h.replace('href="' + link + '"', 'href="' + prefix + link + '"')
     # '아카이브' 메뉴는 절대경로(/news/market/archive/)를 쓴다. 상대경로(archive/)로 두면
     # 타임라인 등 하위 페이지에서 /news/timeline/archive/ 로 꺾여 404가 된다(2026-12-11 검수).
-    # 셸(index.html)이 이미 절대경로를 쓰므로 평상시에는 바뀌는 것이 없는 안전장치다.
+    # v5에서는 /news/market/archive/ 셸이 이동 안내(렛츠에셋)로 이어진다. 셸(index.html)이
+    # 이미 절대경로를 쓰므로 평상시에는 바뀌는 것이 없는 안전장치다.
     h = h.replace('href="archive/"', 'href="/news/market/archive/"')
     return h
 
@@ -195,10 +198,31 @@ n = 0
 for v, t in (('market', '마켓·정책'), ('weather', '전국 기상특보'), ('people', '화제 — 인물·기자·기업·장소'), ('timeline', '타임라인 비교'), ('map', '관계로 보는 오늘'), ('voice', '민심·영상'), ('settings', '설정')):
     n += page('market/archive', '마켓 아카이브', '')
     n += page(v, t, '')
-for i in D.get('issues', []):
+def issue_page(i, done):
+    """이슈 한 건의 정적 페이지(OG 메타 포함 셸 복사). 이미 만든 id는 건너뛴다."""
+    iid = str(i.get('id') or '')
+    if not iid or iid in done: return 0
+    done.add(iid)
     sm = i.get('summary'); sm = ' '.join(sm) if isinstance(sm, list) else (sm or '')
     img = i.get('image') or next((g.get('img') for g in i.get('gallery') or [] if g.get('img')), '')
-    n += page('issue/' + i['id'], i['title'], sm or i.get('lead') or ((i.get('ai') or {}).get('deep') or '') or ('언론사 %d곳 · 기사 %d건이 다룬 오늘의 이슈 %d위' % (i.get('presses', 0), i.get('mentions', 0), i.get('rank', 0))), img)
+    return page('issue/' + iid, i['title'], sm or i.get('lead') or ((i.get('ai') or {}).get('deep') or '') or ('언론사 %d곳 · 기사 %d건이 다룬 오늘의 이슈 %d위' % (i.get('presses', 0), i.get('mentions', 0), i.get('rank', 0))), img)
+_done_issues = set()
+for i in D.get('issues', []):
+    n += issue_page(i, _done_issues)
+for i in D.get('more', []) or []:
+    # 홈 '이슈 밖에서 읽을 만한 기사'도 ?issue= 링크를 쓰므로 OG 페이지를 함께 만든다.
+    n += issue_page(i, _done_issues)
+try:
+    # 지난 이슈 심층 링크: 오늘 TOP 10에서 내려간 이슈도 /news/issue/<id>/ 로 열리게
+    # 최근 14일치 아카이브(data/archive/<날짜>.json)에서 OG 페이지를 함께 만든다.
+    # (v5 news.js도 같은 아카이브를 뒤져서 화면을 그리므로, 셸·화면이 함께 살아난다.)
+    _idx = load(os.path.join(SITE, 'data', 'archive', 'index.json')) or []
+    for _d in [str(x) for x in _idx][:14]:
+        _day = load(os.path.join(SITE, 'data', 'archive', '%s.json' % _d))
+        for _i in _day.get('issues', []) or []:
+            n += issue_page(_i, _done_issues)
+except Exception as ex:
+    print('  [issue-archive] 지난 이슈 페이지 생성 건너뜀:', ex)
 for e in D.get('entities', []):
     if safe(e['name']): n += page('entity/' + e['name'], e['name'] + ' — 타임라인', (e.get('wiki') or {}).get('desc') or (e.get('timeline') or [{}])[0].get('title', ''), (e.get('wiki') or {}).get('thumb'))
 for r in D.get('reporters', []):
