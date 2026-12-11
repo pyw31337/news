@@ -199,6 +199,7 @@ if APPLE: MODEL = 'Apple Foundation Models (온디바이스)'; ENDPOINT = 'https
 LLM_STATUS = {'enabled': bool(TOKEN) or APPLE, 'model': MODEL, 'endpoint': ENDPOINT.split('/')[2], 'calls': 0, 'errors': [], 'backend': BACKEND}
 import subprocess, threading, sys as _sys
 _sys.path.insert(0, os.path.dirname(__file__)); import ai_usage, llm_quota; ai_usage.setup(ROOT); llm_quota.setup(ROOT)
+from summary_util import dedup_sentences
 RUN_OFF = set()  # 이번 실행에서 과부하·지연으로 뺀 모델
 _AK = lambda key: key.split(':')[0]
 ALOCK = threading.Lock(); GLOCK = threading.Lock()
@@ -224,6 +225,7 @@ def llm(key, prompt, maxtok=900):
         if isinstance(CACHE[key], dict): ai_usage.note('enrich', _AK(key), reused=True); return CACHE[key]
         CACHE.pop(key, None)
     if not (TOKEN or APPLE) or BUDGET[0] <= 0: return None
+        if llm_quota.prepaid_out(): return None  # 402 선불 소진: 오늘은 더 이상 LLM을 부르지 않는다(예산 소모 없음)
     BUDGET[0] -= 1
     if APPLE:
         try:
@@ -253,6 +255,12 @@ def llm(key, prompt, maxtok=900):
                 ai_usage.note('enrich', _AK(key), m); return out
             except urllib.error.HTTPError as e:
                 full = e.read()[:4000].decode('utf-8', 'replace'); msg = full[:300]
+                if e.code == 402:  # 선불 잔액 소진(계정 단위 과금 상태): 다른 모델도 같은 계정이라 전부 402다. 재시도·모델 전환 없이 즉시 종료.
+                    llm_quota.limited(m, e.code, full)
+                    LLM_STATUS['prepaid_out'] = True
+                    LLM_STATUS['errors'].append('%s %s: prepayment credits depleted' % (e.code, m))
+                    ai_usage.note('enrich', _AK(key), m, ok=False)
+                    return None
                 if e.code in (429, 500, 502, 503, 504):
                     daily = e.code == 429 and llm_quota.limited(m, e.code, full)
                     if daily:  # 하루 한도: 기다려도 안 풀림 → 오류로 남기지 않고 바로 다음 모델로
@@ -439,6 +447,8 @@ stances는 2~4개, share 합은 100. 댓글이 없으면 stances와 quotes는 �
                 if b.get('confidence') == 'high' and b.get('lean') in ('left', 'right') and 0 <= k < len(srcs):
                     srcs[k]['bias'] = dict(lean=b['lean'], reason=b.get('reason', '')[:120])
             except Exception: pass
+                if ai and isinstance(ai.get('deep'), str) and ai['deep']:
+                    ai['deep'] = dedup_sentences(ai['deep'])  # LLM/오버레이가 같은 문장을 반복해 뱉는 경우를 한 번으로 접는다(2026-12-12 #1 사례: 동일 문장 3회)
     iss['ai'] = ai
     if op: op['top'] = op['top'][:12]
     return iss
@@ -634,7 +644,12 @@ elif os.path.exists(OV_P):
                     allx = dedupe([x for f in best['flow'] for x in f['items']] + cur)
                     i['flow'] = [dict(date=d, items=a[:5], meaning=next((f.get('meaning', '') for f in best['flow'] if f['date'] == d), '')) for d, a in list(group_days(allx).items())[:8]]
                 if same and not i.get('ai') and best.get('ai'):
-                    i['ai'] = dict(best['ai'], via='macmini', at=OV['updated'])
+                    ov_ai = dict(best['ai'], via='macmini', at=OV['updated'])
+                    if isinstance(ov_ai.get('deep'), str) and ov_ai['deep']:
+                        # 오버레이 원문 자체의 반복 문장을 병합 지점에서 1차 방어.
+                        # 원본(오버레이 파일) 수정은 Mac mini 로컬 소관이라 여기서 고치지 않는다.
+                        ov_ai['deep'] = dedup_sentences(ov_ai['deep'])
+        i['ai'] = ov_ai
                     for b in (best.get('bias') or []):
                         for s_ in i['sources']:
                             if s_['url'] == b['url']: s_['bias'] = b['bias']
