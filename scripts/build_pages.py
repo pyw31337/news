@@ -155,6 +155,10 @@ def rebase(h, prefix):
     h = h.replace('href="./"', 'href="' + prefix + '"')
     for link in ('timeline/', 'market/', 'persons/', 'taste/'):
         h = h.replace('href="' + link + '"', 'href="' + prefix + link + '"')
+    # '아카이브' 메뉴는 절대경로(/news/market/archive/)를 쓴다. 상대경로(archive/)로 두면
+    # 타임라인 등 하위 페이지에서 /news/timeline/archive/ 로 꺾여 404가 된다(2026-12-11 검수).
+    # 셸(index.html)이 이미 절대경로를 쓰므로 평상시에는 바뀌는 것이 없는 안전장치다.
+    h = h.replace('href="archive/"', 'href="/news/market/archive/"')
     return h
 
 
@@ -185,7 +189,9 @@ def page(path, title, desc, img=None):
 safe = lambda s: s and '/' not in s and '\\' not in s and not s.startswith('.') and len(s.encode()) < 200
 n = 0
 # /news/archive/ 는 이제 말 바꾸기·추적·프레임 누적 아카이브 화면이다(_build_v4_archive).
-# 홈 셸 복사본으로 덮어쓰지 않도록 이 목록에서 뺀다(날짜 아카이브는 v2: /news/v2/archive/).
+# 홈 셸 복사본으로 덮어쓰지 않도록 이 목록에서 뺀다.
+# 상단 메뉴의 '아카이브'는 /news/market/archive/ 를 가리킨다(절대경로, rebase() 참조).
+# /news/v2/archive/ (날짜 원장)는 직접 주소로만 열리며 메뉴에서 연결하지 않는다.
 for v, t in (('market', '마켓·정책'), ('weather', '전국 기상특보'), ('people', '화제 — 인물·기자·기업·장소'), ('timeline', '타임라인 비교'), ('map', '관계로 보는 오늘'), ('voice', '민심·영상'), ('settings', '설정')):
     n += page('market/archive', '마켓 아카이브', '')
     n += page(v, t, '')

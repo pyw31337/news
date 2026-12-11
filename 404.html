@@ -23,9 +23,16 @@
 <style>
   *{box-sizing:border-box}
   html,body{margin:0;background:#fbfaf7;color:#16181c}
-  body{min-height:100vh;display:grid;place-items:center;padding:24px 20px;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic",sans-serif;word-break:keep-all;line-height:1.6}
-  main{width:100%;max-width:440px;text-align:center}
-  .brand{display:inline-block;margin-bottom:28px;font-size:15px;font-weight:800;color:#16181c;text-decoration:none}
+  body{min-height:100vh;display:flex;flex-direction:column;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic",sans-serif;word-break:keep-all;line-height:1.6}
+  /* 상단 메뉴: 404는 어떤 깊이의 주소에서든 뜰 수 있어 외부 자산 없이, 절대경로만 쓴다 */
+  .top{border-bottom:1px solid #e8e5de}
+  .top-in{width:100%;max-width:1120px;margin:0 auto;display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:14px 20px}
+  .brand{display:inline-block;font-size:15px;font-weight:800;color:#16181c;text-decoration:none}
+  .top nav{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+  .top nav a{font-size:15px;font-weight:600;color:#16181c;text-decoration:none}
+  .top nav a:hover{text-decoration:underline}
+  main{flex:1;display:grid;place-items:center;padding:24px 20px}
+  .card{width:100%;max-width:440px;text-align:center}
   .code{margin:0;font-size:12px;font-weight:700;letter-spacing:.18em;color:#c0392b}
   h1{margin:8px 0 10px;font-size:clamp(22px,6vw,28px);line-height:1.35}
   p{margin:0;font-size:15px;color:#5c616b}
@@ -33,18 +40,30 @@
   .acts a{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;font-size:15px;font-weight:700;text-decoration:none}
   .primary{background:#16181c;color:#fff}
   .ghost{border:1px solid #d9d6cf;color:#16181c}
-  @media (prefers-color-scheme:dark){html,body{background:#111317;color:#eceef2}.brand{color:#eceef2}p{color:#a3a8b3}.primary{background:#eceef2;color:#111317}.ghost{border-color:#343842;color:#eceef2}}
+  @media (prefers-color-scheme:dark){html,body{background:#111317;color:#eceef2}.top{border-bottom-color:#262a33}.brand{color:#eceef2}.top nav a{color:#eceef2}p{color:#a3a8b3}.primary{background:#eceef2;color:#111317}.ghost{border-color:#343842;color:#eceef2}}
 </style>
 </head>
 <body>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="/news/">렛츠뉴스</a>
+    <nav aria-label="주요 메뉴">
+      <a href="/news/timeline/">타임라인</a>
+      <a href="/news/market/">마켓</a>
+      <a href="/news/persons/">인물</a>
+      <a href="/news/market/archive/">아카이브</a>
+    </nav>
+  </div>
+</header>
 <main>
-  <a class="brand" href="/news/">렛츠뉴스</a>
-  <p class="code">404 · NOT FOUND</p>
-  <h1>페이지를 찾을 수 없습니다</h1>
-  <p>주소가 바뀌었거나, 보관 기간이 지나 정리된 기록일 수 있습니다.</p>
-  <div class="acts">
-    <a class="primary" href="/news/">오늘의 이슈 보기</a>
-    <a class="ghost" href="/news/v2/archive/">지난 흐름에서 찾기</a>
+  <div class="card">
+    <p class="code">404 · NOT FOUND</p>
+    <h1>페이지를 찾을 수 없습니다</h1>
+    <p>주소가 바뀌었거나, 보관 기간이 지나 정리된 기록일 수 있습니다.</p>
+    <div class="acts">
+      <a class="primary" href="/news/">오늘의 이슈 보기</a>
+      <a class="ghost" href="/news/market/archive/">지난 흐름에서 찾기</a>
+    </div>
   </div>
 </main>
 </body>

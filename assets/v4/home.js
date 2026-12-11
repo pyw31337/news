@@ -266,7 +266,7 @@
       }).join('') + '</div>';
     var more = Math.max(0, (counts.flip_all || all.length) - stories.length);
     var head = '<div class="sh"><h2 class="sh-t">' + svg('swap') + ' 말 바꾸기 <span class="sh-n">' + stories.length + '건</span></h2>' +
-      '<div class="sh-a"><a class="sh-more" href="archive/#flip">' + esc(more ? '아카이브에 ' + more + '건 더' : '말 바꾸기 전체보기') + svg('external') + '</a></div></div>';
+      '<div class="sh-a"><a class="sh-more" href="/news/archive/#flip">' + esc(more ? '아카이브에 ' + more + '건 더' : '말 바꾸기 전체보기') + svg('external') + '</a></div></div>';
     var body = stories.map(function (s) {
       return s.kind === 'gantt' ? '<article class="fl" data-stype="' + attr(s.subject_type || 'person') + '">' + ganttHTML(s) + '</article>' : pairHTML(s);
     }).join('');
@@ -320,7 +320,7 @@
 
     return '<section class="sec" id="frames"><div class="sh"><h2 class="sh-t">' + svg('news') +
       ' 프레임 대조 <span class="sh-n">' + count + '개 신문</span></h2>' +
-      '<div class="sh-a"><a class="sh-more" href="archive/#frame">' + esc('프레임 대조 전체보기') + svg('external') + '</a></div></div>' +
+      '<div class="sh-a"><a class="sh-more" href="/news/archive/#frame">' + esc('프레임 대조 전체보기') + svg('external') + '</a></div></div>' +
       '<div class="press-grid">' + presses + '</div>' + table +
       (f.verdict ? '<div class="verdict"><p>' + f.verdict + '</p></div>' : '') +
       other + '</section>';
@@ -352,7 +352,7 @@
     return '<section class="sec" id="follow"><div class="sh"><h2 class="sh-t">' + svg('search') +
       ' 끝까지 추적 <span class="sh-n">' + t.count + '건</span></h2>' +
       '<div class="sh-a"><div class="seg" role="group" aria-label="사건 단계 필터">' + seg + '</div>' +
-      '<a class="sh-more" href="archive/#track">' + esc('끝까지 추적 전체보기') + svg('external') + '</a></div></div>' +
+      '<a class="sh-more" href="/news/archive/#track">' + esc('끝까지 추적 전체보기') + svg('external') + '</a></div></div>' +
       '<div class="lanes" id="lanes">' + lanes + '</div>' + up + '</section>';
   }
 
@@ -704,7 +704,7 @@
       '<div class="mk-tiles">' + fx.concat(com).map(tile).join('') + '</div></section>' +
       '<section class="sec"><div class="sh"><h2 class="sh-t">' + svg('basket') + ' 시가총액 상위 종목</h2></div>' +
       '<div class="tbl-w"><table class="tbl mk-tbl"><thead><tr><th scope="col">종목</th><th scope="col" class="num">현재가</th><th scope="col" class="num">등락률</th><th scope="col" class="num">PER</th><th scope="col" class="num">PBR</th></tr></thead><tbody>' + stockRows + '</tbody></table></div></section>' +
-      '<section class="sec"><div class="sh"><h2 class="sh-t">' + svg('news') + ' 경제 뉴스</h2><div class="sh-a"><a class="sh-more" href="archive/">마켓 아카이브' + svg('external') + '</a></div></div>' +
+      '<section class="sec"><div class="sh"><h2 class="sh-t">' + svg('news') + ' 경제 뉴스</h2><div class="sh-a"><a class="sh-more" href="/news/market/archive/">마켓 아카이브' + svg('external') + '</a></div></div>' +
       '<ol class="tl-list mk-news">' + econ + '</ol></section></div>';
     var foot = document.getElementById('foot');
     if (foot) foot.innerHTML = footSimpleHTML(date);
