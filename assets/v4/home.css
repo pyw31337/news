@@ -326,6 +326,29 @@ a.pair-t:hover{text-decoration:underline;text-underline-offset:3px}
 .sources a:hover{color:var(--c-accent)}
 .sources a .ic{width:11px;height:11px;color:var(--c-ink-4)}
 
+/* ── 오늘의 TOP 이슈 ────────────────────────────────────── */
+/* 홈 첫 화면이 단일 이슈 딥다이브 하나로 고정되지 않게, 히어로 위에 오늘 이슈
+   상위 3개와 전체 타임라인 진입을 둔다. 색·간격·반경은 nbp/tokens.css 토큰만 쓴다. */
+.top3{border-top:0;padding:var(--s-7) 0 var(--s-6)}
+.top3 .sh{margin-bottom:var(--s-5)}
+.top3-all{background:var(--c-ink-1);color:var(--c-bg)}
+.top3-all:hover{background:var(--c-accent);color:#fff}
+.top3-all .ic{color:inherit}
+.top3-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 var(--s-6)}
+.top3-card{padding-top:var(--s-4);border-top:2px solid var(--c-line-strong);min-width:0}
+.top3-rank{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--c-ink-1);color:var(--c-bg);font-size:12px;font-weight:800;font-variant-numeric:tabular-nums}
+.top3-t{display:block;margin-top:10px;font-size:var(--fs-lg);font-weight:700;line-height:1.45;letter-spacing:-.01em}
+a.top3-t:hover{color:var(--c-accent);text-decoration:underline;text-underline-offset:3px}
+.top3-t .ic{width:11px;height:11px;margin-left:3px;color:var(--c-ink-4)}
+.top3-m{margin-top:6px;font-size:var(--fs-xs);color:var(--c-ink-3);font-variant-numeric:tabular-nums}
+.top3-latest{margin-top:10px;font-size:var(--fs-sm);line-height:1.6;color:var(--c-ink-2)}
+.top3-latest b{color:var(--c-ink-3);font-weight:700;font-variant-numeric:tabular-nums}
+.top3-latest a{color:inherit}
+.top3-latest a:hover{color:var(--c-accent);text-decoration:underline;text-underline-offset:3px}
+.top3-deep{margin-top:var(--s-5);font-size:var(--fs-sm)}
+.top3-deep a{color:var(--c-ink-3);font-weight:700}
+.top3-deep a:hover{color:var(--c-accent)}
+
 /* ── 좁은 화면 ────────────────────────────────────────── */
 @media (max-width:1279px){
   .body{grid-template-columns:minmax(0,1fr);gap:0;border-top:0}
@@ -388,6 +411,8 @@ a.pair-t:hover{text-decoration:underline;text-underline-offset:3px}
   .pair-side.is-now{border-top-width:2px}
   .press-grid{grid-template-columns:1fr}
   .press{padding-bottom:var(--s-4)}
+  .top3-grid{grid-template-columns:1fr;gap:0}
+  .top3-card{padding:var(--s-3) 0 var(--s-4)}
   .case-3{grid-template-columns:1fr;gap:0}
   .case-3 .c3{padding:var(--s-3) 0 var(--s-4)}
   .verdict{grid-template-columns:3px 1fr;gap:var(--s-4)}
