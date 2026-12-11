@@ -130,7 +130,7 @@
         '<p class="hero-role">' + svg(h.role_icon || 'briefcase') + ' ' + esc(h.role) + '</p>' +
         '<h1>' + title + '</h1>' +
         '<p class="hero-line">' + esc(h.line) + '</p>' +
-        '<div class="hero-meta">' + meta + '</div>' +
+        '<div class="hero-meta">' + meta + '</div>' + '<a class="hero-cta" href="#deepdive">오늘의 딥다이브 보기</a>' +
       '</div>' + photo +
       '</section>' +
       (steps && steps.length ? '<ol class="steps wrap" aria-label="답이 바뀐 시점">' + steps.map(function (s, i) {
@@ -457,22 +457,22 @@
     var tip = document.getElementById(tipId);
     if (!mark || !tip) return;
     var HIDE_MS = 150, hideTimer = null, pinned = false;
-    function show() {
+    function clampInfoTip(t) { var r = t.getBoundingClientRect(); var M = 8; t.classList.toggle('info-tip--above', r.bottom > window.innerHeight - M); var r2 = t.getBoundingClientRect(); if (r2.left < M) t.style.transform = 'translateX(' + (M - r2.left) + 'px)'; else if (r2.right > window.innerWidth - M) t.style.transform = 'translateX(' + (window.innerWidth - M - r2.right) + 'px)'; else t.style.transform = ''; } function show() {
       clearTimeout(hideTimer);
-      tip.hidden = false;
+      tip.hidden = false; clampInfoTip(tip);
       mark.setAttribute('aria-expanded', 'true');
     }
     function hide() {
       clearTimeout(hideTimer);
       hideTimer = setTimeout(function () {
         if (pinned) return;
-        tip.hidden = true;
+        tip.hidden = true; tip.classList.remove('info-tip--above'); tip.style.transform = '';
         mark.setAttribute('aria-expanded', 'false');
       }, HIDE_MS);
     }
     function hideNow() {
       clearTimeout(hideTimer);
-      pinned = false;
+      pinned = false; tip.classList.remove('info-tip--above'); tip.style.transform = '';
       tip.hidden = true;
       mark.setAttribute('aria-expanded', 'false');
     }
