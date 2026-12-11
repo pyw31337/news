@@ -200,6 +200,10 @@ main{display:block;min-height:60vh}
 .gloss dt{font-weight:800;color:var(--c-ink-1)}
 .gloss dd{color:var(--c-ink-2);margin-bottom:var(--s-2)}
 .gloss dd:last-child{margin-bottom:0}
+/* 이슈 상세 · 핵심 사실: 요약 문장을 번호 없는 목록으로 모은다(320px에서도 넘침 0) */
+.facts{display:grid;gap:var(--s-2);list-style:none}
+.facts li{position:relative;padding-left:22px;font-size:var(--fs-md);line-height:1.6;color:var(--c-ink-1)}
+.facts li::before{content:"";position:absolute;left:2px;top:11px;width:8px;height:8px;border-radius:50%;background:var(--c-accent)}
 .tl li{display:grid;grid-template-columns:56px minmax(0,1fr);gap:var(--s-3);padding:10px 0;border-bottom:1px solid var(--c-line);align-items:baseline}
 .tl time{font-size:var(--fs-sm);font-weight:700;color:var(--c-ink-3)}
 .tl a{display:inline-block;padding:4px 0;font-size:var(--fs-md);line-height:1.45}

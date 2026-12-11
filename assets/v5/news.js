@@ -17,6 +17,8 @@
   var $main = document.getElementById('main');
   var $foot = document.getElementById('foot');
   var D = null, V = null;
+  /* 지난 이슈 심층 조회 상태: 오늘 TOP 10에 없는 id는 data/archive/에서 찾는다. */
+  var ARCH = { state: 'idle', issue: null, date: '', id: '' };
 
   /* ── 유틸 ─────────────────────────────────────────────── */
   var ESC = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
@@ -98,9 +100,11 @@
 
   /* ── 공통 조각 ────────────────────────────────────────── */
   function freshness() {
+    /* (i) 표시 규칙: 'N분 전 갱신' 같은 마지막 수집 시각을 화면에 직접 두지 않고
+       (i) 뒤에 둔다. (i)는 lets lds-info가 호버·클릭·터치 모두로 연다. */
     var up = D && D.updated, stale = up && (Date.now() - Date.parse(up) > 3 * 3600 * 1000);
     if (!up) return '';
-    return '<span class="fresh' + (stale ? ' stale' : '') + '"><span class="dot"></span>' + esc(ago(up)) + ' 갱신' +
+    return '<span class="fresh' + (stale ? ' stale' : '') + '">' +
       info(stale ? '수집이 3시간 넘게 멈췄을 수 있어요. 아래 내용은 마지막으로 모은 기준입니다.' : '약 30분마다 포털·언론사 기사를 새로 모읍니다.') + '</span>';
   }
   function issueHref(id) { return '?issue=' + encodeURIComponent(id); }
@@ -126,7 +130,7 @@
     var total = (st.naver || 0) + (st.daum || 0) + (st.rss || 0) + (st.google || 0);
     var more = arr(D.more);
     var s = '<div class="view">';
-    s += '<div class="phead"><h1>오늘의 이슈</h1><p>수천 건의 기사를 같은 사건끼리 묶어, 가장 많이 다뤄진 순서로 보여드립니다.</p>' +
+    s += '<div class="phead"><h1>오늘의 이슈 ' + info('수천 건의 기사를 같은 사건끼리 묶어, 가장 많이 다뤄진 순서로 보여드립니다.') + '</h1>' +
       '<div class="meta"><b>' + esc(dateKo(D.date)) + '</b>' +
       (total ? '<span>기사 <b class="num">' + n(total) + '</b>건 · 언론사 <b class="num">' + n(st.presses) + '</b>곳</span>' : '') + freshness() + '</div></div>';
 
@@ -178,7 +182,7 @@
     return out.slice(0, max);
   }
   function viewCompare() {
-    var s = '<div class="view"><div class="phead"><h1>같은 사건, 다른 제목</h1><p>한 사건을 신문마다 어떤 말로 올렸는지 나란히 놓았습니다. 제목에 고른 단어가 곧 앞세운 쟁점입니다.</p>' +
+    var s = '<div class="view"><div class="phead"><h1>같은 사건, 다른 제목 ' + info('한 사건을 신문마다 어떤 말로 올렸는지 나란히 놓았습니다. 제목에 고른 단어가 곧 앞세운 쟁점입니다.') + '</h1>' +
       '<div class="meta"><b>' + esc(dateKo(D.date)) + '</b>' + freshness() + '</div></div>';
     var fr = V && V.frames;
     if (fr && arr(fr.presses).length > 1) {
@@ -209,7 +213,7 @@
     var trk = V && V.tracked, cases = arr(trk && trk.cases), lanes = arr(trk && trk.lanes);
     var story = arr(V && V.storylines), up = arr(V && V.upcoming);
     if (!V) return empty('추적 데이터를 불러오지 못했어요', '잠시 후 다시 시도해 주세요.');
-    var s = '<div class="view"><div class="phead"><h1>끝까지 추적</h1><p>한 번 터지고 사라진 사건도 날짜로 이어 붙이고, 말이 바뀐 지점은 원문과 함께 남깁니다.</p>' +
+    var s = '<div class="view"><div class="phead"><h1>끝까지 추적 ' + info('한 번 터지고 사라진 사건도 날짜로 이어 붙이고, 말이 바뀐 지점은 원문과 함께 남깁니다.') + '</h1>' +
       '<div class="meta"><b>' + esc(dateKo(V.date)) + '</b>' + freshness() + '</div></div>';
 
     if (up.length) {
@@ -266,13 +270,51 @@
   }
 
   /* ── 이슈 상세 ────────────────────────────────────────── */
+  /* 이슈 찾기: 오늘 TOP 10 → 이슈 밖 목록 → 지난 이슈(아카이브에서 찾은 것) 순. */
+  function findIssue(id) {
+    return arr(D.issues).filter(function (x) { return x.id === id; })[0] ||
+      arr(D.more).filter(function (x) { return x.id === id; })[0] ||
+      (ARCH.issue && ARCH.issue.id === id ? ARCH.issue : null);
+  }
+  function lookupArchiveIssue(id) {
+    /* data/archive/index.json의 최근 7일치를 순서대로 뒤져 id를 찾는다.
+       build_pages.py가 같은 아카이브에서 정적 OG 페이지를 만들므로, 셸·화면이 함께 산다. */
+    return getJSON('data/archive/index.json').then(function (idx) {
+      var dates = (Array.isArray(idx) ? idx : []).slice(0, 7), chain = Promise.resolve(null);
+      dates.forEach(function (d) {
+        chain = chain.then(function (found) {
+          if (found) return found;
+          return getJSON('data/archive/' + d + '.json').catch(function () { return null; }).then(function (day) {
+            var hit = day && arr(day.issues).filter(function (x) { return x.id === id; })[0];
+            if (hit) { ARCH.issue = hit; ARCH.date = d; }
+            return hit || null;
+          });
+        });
+      });
+      return chain;
+    }).catch(function () { return null; });
+  }
+  function relatedIssues(it) {
+    /* 같은 분야(+2) · 겹치는 인물·기관(+1개당) 순으로 오늘의 다른 이슈를 고른다. */
+    var mine = {};
+    arr(it.entities).forEach(function (e) { mine[e] = 1; });
+    return arr(D.issues).filter(function (x) { return x.id !== it.id; }).map(function (x) {
+      var sc = 0;
+      if (x.category && x.category === it.category) sc += 2;
+      arr(x.entities).forEach(function (e) { if (mine[e]) sc += 1; });
+      return { it: x, sc: sc };
+    }).filter(function (x) { return x.sc > 0; }).sort(function (a, b) { return b.sc - a.sc; }).slice(0, 4).map(function (x) { return x.it; });
+  }
   function viewIssue(r) {
-    var it = arr(D.issues).filter(function (x) { return x.id === r.id; })[0];
-    var fromMore = !it && arr(D.more).filter(function (x) { return x.id === r.id; })[0];
-    if (!it && fromMore) {
+    var it = findIssue(r.id);
+    /* TOP 10 밖 요약만 있는 건(D.more)은 흐름 탭이 없어 요약 화면으로, 아카이브에서 찾은
+       지난 이슈는 당일 TOP 이슈였으므로 전체 화면으로 그린다. */
+    var fromMore = !!it && arr(D.issues).filter(function (x) { return x.id === it.id; }).length === 0 &&
+      arr(D.more).filter(function (x) { return x.id === it.id; }).length > 0;
+    if (fromMore) {
       return '<div class="view"><a class="back" href="' + BASE + '">' + ic('i-arrow-left') + ' 오늘의 이슈</a>' +
-        '<div class="state"><span class="badge">요약 정보만 있어요</span><h2>' + esc(fromMore.title) + '</h2><p>' + esc(fromMore.press) + ' 외 언론사 ' + n(fromMore.presses) + '곳이 ' + n(fromMore.mentions) + '건을 보도했습니다. 상세 흐름은 TOP 이슈에 든 사건만 제공합니다.</p>' +
-        '<a class="btn" href="' + url(fromMore.url) + '" target="_blank" rel="noopener noreferrer">원문 보기 ' + ic('i-external') + '</a></div></div>';
+        '<div class="state"><span class="badge">요약 정보만 있어요</span><h2>' + esc(it.title) + '</h2><p>' + esc(it.press) + ' 외 언론사 ' + n(it.presses) + '곳이 ' + n(it.mentions) + '건을 보도했습니다. 상세 흐름은 TOP 이슈에 든 사건만 제공합니다.</p>' +
+        '<a class="btn" href="' + url(it.url) + '" target="_blank" rel="noopener noreferrer">원문 보기 ' + ic('i-external') + '</a></div></div>';
     }
     if (!it) {
       return '<div class="view"><a class="back" href="' + BASE + '">' + ic('i-arrow-left') + ' 오늘의 이슈</a>' + empty('지나간 이슈이거나 주소가 달라요', '이슈는 매일 새로 묶입니다. 오늘의 이슈에서 다시 찾아보세요.', '오늘의 이슈 보기', BASE) + '</div>';
@@ -281,28 +323,40 @@
     var tabs = [['flow', '보도 흐름'], ['press', '언론사별'], ['context', '지난 맥락'], ['voice', '독자 반응']];
     var rel = arr(it.entities).filter(function (e) { return personType(e) === 'person'; });
     var s = '<div class="view"><a class="back" href="' + BASE + '">' + ic('i-arrow-left') + ' 오늘의 이슈</a>' +
-      '<div class="dhead"><div><span class="badge">#' + it.rank + ' · ' + esc(it.category) + '</span><h1>' + esc(it.title) + '</h1>' +
+      '<div class="dhead"><div><span class="badge">#' + it.rank + ' · ' + esc(it.category) + '</span>' + (ARCH.issue && ARCH.issue.id === it.id ? ' <span class="badge">지난 이슈 · ' + esc(ARCH.date) + '</span>' : '') + '<h1>' + esc(it.title) + '</h1>' +
       '<p>' + esc(arr(it.summary)[0] || it.lead || '') + '</p>' +
       '<div class="meta"><span>언론사 <b class="num">' + n(it.presses) + '</b>곳</span><span>기사 <b class="num">' + n(it.mentions) + '</b>건</span>' + freshness() + '</div>' +
       '<div style="margin-top:12px"><a class="btn" style="margin-top:0" href="' + url(it.url) + '" target="_blank" rel="noopener noreferrer">대표 기사 원문 · ' + esc(it.press) + ' ' + ic('i-external') + '</a></div></div>' +
       '<div class="dimg">' + img(it.image, '') + '</div></div>';
     var g = it.gloss && Object.keys(it.gloss);
     if (g && g.length) s += '<dl class="gloss"><span class="sr-only">쉬운 말 풀이</span>' + g.map(function (k) { return '<div><dt>' + esc(k) + '</dt><dd>' + esc(it.gloss[k]) + '</dd></div>'; }).join('') + '</dl>';
+    /* 핵심 사실: 요약 문장(첫 문장은 위 머리말에 이미 있음) + 심층 한 줄을 사실 목록으로 모은다.
+       원문 확인은 아래 '보도 흐름' 탭에서 한다. */
+    var summ = arr(it.summary), deep = it.ai && it.ai.deep;
+    var facts = summ.slice(1).concat(deep && summ.indexOf(deep) < 0 ? [deep] : []);
+    if (facts.length) {
+      s += '<section class="sec"><div class="sec-h"><h2>핵심 사실</h2>' + info('기사에서 확인된 내용을 순서대로 모았습니다. 각 항목의 원문은 아래 보도 흐름에서 확인할 수 있습니다.') + '</div><ul class="facts">' +
+        facts.map(function (f) { return '<li>' + esc(f) + '</li>'; }).join('') + '</ul></section>';
+    }
     if (rel.length) {
       s += '<section class="sec"><div class="sec-h"><h2>관련 인물</h2>' + info('인물 정보는 렛츠피플의 DB를 그대로 씁니다. 눌러서 약력·관계를 확인하세요.') + '</div><div class="rel">' +
         rel.map(function (p) { return '<a href="' + PEOPLE + encodeURIComponent(p) + '" target="_blank" rel="noopener">' + esc(p) + ' <small>렛츠피플 ↗</small></a>'; }).join('') + '</div></section>';
     }
     s += '<div class="tabs" role="tablist" aria-label="이슈 정보">' + tabs.map(function (t) {
       return '<button type="button" role="tab" class="chip" id="t-' + t[0] + '" data-tab="' + t[0] + '" aria-selected="' + (r.tab === t[0]) + '" aria-controls="panel">' + t[1] + '</button>';
-    }).join('') + '</div><div id="panel" role="tabpanel" tabindex="0">' + panel(it, r.tab) + '</div></div>';
-    return s;
+    }).join('') + '</div><div id="panel" role="tabpanel" tabindex="0">' + panel(it, r.tab) + '</div>';
+    var relIss = relatedIssues(it);
+    if (relIss.length) {
+      s += '<section class="sec"><div class="sec-h"><h2>관련 이슈</h2><small>같은 분야 · 겹치는 인물</small></div><div class="list">' + relIss.map(rowHTML).join('') + '</div></section>';
+    }
+    return s + '</div>';
   }
   function panel(it, tab) {
     if (tab === 'press') {
       var by = {}, order = [];
       arr(it.sources).forEach(function (x) { if (!x.press) return; if (!by[x.press]) { by[x.press] = []; order.push(x.press); } by[x.press].push(x); });
       if (!order.length) return empty('언론사별 기사가 아직 없어요', '수집이 더 쌓이면 나타납니다.');
-      return '<div class="prs" style="margin-top:0">' + order.map(function (p) {
+      return '<p style="margin-bottom:8px">' + info('각 언론사의 원문 기사로 연결됩니다. 같은 사건을 신문마다 어떻게 썼는지 제목으로 비교해 보세요.') + '</p><div class="prs" style="margin-top:0">' + order.map(function (p) {
         return '<div class="pr"><span class="p">' + esc(p) + '</span><div>' + by[p].slice(0, 3).map(function (x) { return '<div><a href="' + url(x.url) + '" target="_blank" rel="noopener noreferrer">' + esc(x.title) + '</a></div>'; }).join('') + '</div></div>';
       }).join('') + '</div>';
     }
@@ -353,7 +407,8 @@
   }
 
   function foot() {
-    $foot.innerHTML = '<p>기사 제목과 링크는 각 언론사 원문이며, 렛츠뉴스는 같은 사건끼리 묶어 보여드립니다.' + (D && D.date ? ' 기준일 ' + esc(D.date) : '') + '</p>' +
+    /* 출처 안내 문장은 (i) 뒤에 둔다(표시 규칙). 기준일은 날짜 맥락이라 그대로 둔다. */
+    $foot.innerHTML = '<p>' + info('기사 제목과 링크는 각 언론사 원문이며, 렛츠뉴스는 같은 사건끼리 묶어 보여드립니다.') + (D && D.date ? ' 기준일 ' + esc(D.date) : '') + '</p>' +
       '<div class="links"><a href="' + PEOPLE_HOME + '">인물은 렛츠피플</a><a href="' + ASSET + '">시세는 렛츠에셋</a><a href="' + BASE + 'privacy/">개인정보</a><a href="' + BASE + 'terms/">이용약관</a></div>';
   }
 
@@ -396,7 +451,18 @@
     var html;
     if (currentRoute.name === 'moved') html = viewMoved(currentRoute);
     else if (!D) html = '<div class="state"><h2>오늘의 이슈를 불러오지 못했어요</h2><p>네트워크를 확인하고 다시 시도해 주세요.</p><button type="button" class="btn" id="retry">다시 시도</button></div>';
-    else if (currentRoute.name === 'issue') html = viewIssue(currentRoute);
+    else if (currentRoute.name === 'issue') {
+      if (ARCH.id !== currentRoute.id) ARCH = { state: 'idle', issue: null, date: '', id: currentRoute.id };
+      if (!findIssue(currentRoute.id) && ARCH.state === 'idle') {
+        ARCH.state = 'loading';
+        lookupArchiveIssue(currentRoute.id).then(function () {
+          ARCH.state = 'done';
+          if (currentRoute.name === 'issue') render();
+        });
+        html = '<div class="view"><a class="back" href="' + BASE + '">' + ic('i-arrow-left') + ' 오늘의 이슈</a>' +
+          empty('지난 이슈를 찾는 중이에요', '아카이브에서 해당 이슈를 찾고 있습니다.') + '</div>';
+      } else html = viewIssue(currentRoute);
+    }
     else if (currentRoute.name === 'compare') { html = viewCompare(); document.title = '같은 사건, 다른 제목 · 렛츠뉴스'; }
     else if (currentRoute.name === 'track') { html = viewTrack(); document.title = '끝까지 추적 · 렛츠뉴스'; }
     else html = viewHome();
