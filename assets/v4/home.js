@@ -720,6 +720,25 @@
     var main = document.getElementById('main');
     var items = (md && md.items) || {};
     var names = Object.keys(items);
+    function mergedSeries(item) {
+      /* long(2년 일별 종가)과 day(최근 60거래일)를 날짜 기준으로 합친다.
+         겹치는 날짜는 day(최신 수집)를 우선한다. long이 없으면 day만 쓴다.
+         day만으로는 90거래일을 못 채워 90일 변동률이 비고,
+         day가 없는 원자재·금리·비트코인은 종가·스파크라인이 전부 비던 문제를 고친다. */
+      var byDate = {};
+      var lg = item.long || {};
+      (lg.d || []).forEach(function (dt, i) {
+        var v = Number((lg.c || [])[i]);
+        if (dt && isFinite(v)) byDate[dt] = v;
+      });
+      var dy = item.day || {};
+      (dy.d || []).forEach(function (dt, i) {
+        var v = Number((dy.c || [])[i]);
+        if (dt && isFinite(v)) byDate[dt] = v;
+      });
+      var dates = Object.keys(byDate).sort();
+      return { dates: dates, closes: dates.map(function (dt) { return byDate[dt]; }) };
+    }
     function changePct(closes, days) {
       if (!closes || closes.length <= days) return null;
       var now = closes[closes.length - 1], prev = closes[closes.length - 1 - days];
@@ -728,9 +747,9 @@
     }
     function pct(v) { return v == null ? '-' : (v > 0 ? '+' : '') + v.toFixed(2) + '%'; }
     var rows = names.map(function (name) {
-      var day = items[name].day || {};
-      var closes = day.c || [];
-      var dates = day.d || [];
+      var ser = mergedSeries(items[name]);
+      var closes = ser.closes;
+      var dates = ser.dates;
       var last = closes.length ? closes[closes.length - 1] : null;
       var lastDate = dates.length ? dates[dates.length - 1] : '';
       var c30 = changePct(closes, 30);
