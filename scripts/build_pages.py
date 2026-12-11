@@ -149,7 +149,7 @@ def rebase(h, prefix):
     """하위 경로에 같은 셸을 복사할 때 상대 자산·메뉴 링크가 404가 되지 않게 깊이만큼 올린다."""
     if not prefix:
         return h
-    for token in ('href="assets/', 'src="assets/'):
+    for token in ('href="assets/', 'src="assets/', 'src="icons/', 'href="icons/'):
         h = h.replace(token, token.replace('"', '"' + prefix, 1))
     h = h.replace('<meta name="nb-base" content="./">', '<meta name="nb-base" content="' + prefix + '">')
     h = h.replace('href="./"', 'href="' + prefix + '"')
