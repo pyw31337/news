@@ -12,6 +12,7 @@ from reporters import collect as collect_reporters
 KST = dt.timezone(dt.timedelta(hours=9))
 NOW = dt.datetime.now(KST)
 ROOT = os.path.join(os.path.dirname(__file__), '..', 'data')
+
 UA = {'User-Agent': 'Mozilla/5.0 (NewsBoard; +https://pyw31337.github.io/news/)', 'Accept-Language': 'ko-KR,ko;q=0.9,en;q=0.7'}
 kiwi = Kiwi()
 
@@ -291,6 +292,8 @@ CAT_WORDS = {'정치': '대통령 국회 의원 여당 야당 민주당 국민�
  '스포츠': '야구 축구 농구 배구 골프 감독 선수 리그 월드컵 올림픽 KBO 손흥민 대표팀'}
 import sys as _sys; _sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from classify import categorize as _cat2
+from summary_util import og_fallback_urls, timeline_summary
+
 def categorize(A, sect):
     c, conf, why = _cat2([a['title'] for a in A], sect)
     categorize.last = (conf, why)
@@ -336,24 +339,22 @@ with ThreadPoolExecutor(10) as ex:
     def og_of(c):
         r = c['rep']
         alt_img = next((a.get('img') for a in c['arts'] if a.get('img')), '')
-        if 'naver' in r['url']:
-            d, im = og(r['url'])
-            return (d, im or r.get('img') or alt_img)
-        if r.get('img'):
-            alt_nv = next((a['url'] for a in c['arts'] if 'naver' in a['url']), None)
-            d = og(alt_nv)[0] if alt_nv else ''
-            return (d, r['img'])
-        alt_nv = next((a['url'] for a in c['arts'] if 'naver' in a['url']), None)
-        d = og(alt_nv)[0] if alt_nv else ''
-        return (d, alt_img)
-    ogs = list(ex.map(og_of, top))
+        # 요약 폴백 1단계: 대표 기사 1건만 보지 않고 OG 설명 후보를 최대 3건까지 순회한다.
+            # (기존: 네이버 대표 1건 또는 클러스터 내 네이버 1건만 시도해, 둘 다 실패하면 요약이 비었다.)
+        img = r.get('img') or alt_img
+        for u in og_fallback_urls(r, c['arts']):
+            d, _im = og(u)
+            if d:
+                return (d, _im or img, 'og' if u == r['url'] else 'og_alt')
+        return ('', img, '')
+            ogs = list(ex.map(og_of, top))
 def summarize(text):
     s = [x.strip() for x in re.split(r'(?<=다\.)\s+', text.strip()) if x.strip()]
     full = [x for x in s if x.endswith('다.')]
     return full[:3] if full else ([text.strip() + '…'] if text.strip() else [])
 
 issues = []
-for i, (c, (d, im)) in enumerate(zip(top, ogs)):
+for i, (c, (d, im, src)) in enumerate(zip(top, ogs)):
     rep = c['rep']; seen = set(); sources = []
     for a in sorted(c['arts'], key=lambda a: -a['w']):
         if a['url'] in seen: continue
@@ -366,7 +367,7 @@ for i, (c, (d, im)) in enumerate(zip(top, ogs)):
         _, scr_img = og(rep['url'])
         if scr_img: final_img = scr_img
     issues.append(dict(rank=i + 1, id='i' + __import__('hashlib').md5(rep['url'].encode()).hexdigest()[:8], title=rep['title'], url=rep['url'], press=rep['press'],
-                       image=final_img, summary=summarize(d) if d else [], lead=d,
+                       image=final_img, summary=summarize(d) if d else [], lead=d, summary_src=src,
                        keywords=c['keywords'], entities=c['proper'], category=c['category'], cat_conf=c['cat_conf'], cat_why=c['cat_why'], trend=c['trend'],
                        score=round(c['score'], 1), mentions=len(c['arts']), presses=len(set(a['press'] for a in c['arts'])),
                        sources=sources[:12]))
@@ -490,6 +491,16 @@ def issue_tl(iss):
     return out[-40:]
 with ThreadPoolExecutor(8) as ex:
     for iss, tl in zip(issues, ex.map(issue_tl, issues)): iss['timeline'] = tl
+    # 요약 폴백 2단계: OG 설명을 끝내 못 얻은 이슈는 타임라인 최신 제목으로 요약을 채운다.
+# enrich.py의 leads는 이 파일이 쓰인 뒤에 만들어지므로 collect.py 안에서는 타임라인이 유일한 후순위 근거다.
+# (leads를 쓰려면 enrich.py 뒤의 별도 수리 단계가 필요하지만, 타임라인이면 충분해 그 단계는 두지 않는다.)
+for iss in issues:
+    if not iss.get('summary'):
+        fb = timeline_summary(iss)
+        if fb:
+            iss['summary'] = fb
+            if not iss.get('lead'): iss['lead'] = fb[0]
+                iss['summary_src'] = 'timeline'
 # 관계: 같은 기사 제목에 함께 등장한 횟수
 co = collections.Counter()
 for a in arts:
