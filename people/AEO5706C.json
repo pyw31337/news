@@ -101,12 +101,12 @@
   {
    "name": "열린국회정보 국회의원 정보통합 API(ALLNAMEMBER)",
    "url": "https://open.assembly.go.kr/portal/data/service/selectAPIServicePage.do/OOWY4R001216HX11439",
-   "fetched": "2026-12-11"
+   "fetched": "2026-12-12"
   },
   {
    "name": "열린국회정보 국회의원 인적사항(nwvrqwxyaytdsfvhu)",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-11"
+   "fetched": "2026-12-12"
   }
  ],
  "bills": {
@@ -512,10 +512,19 @@
   "source": {
    "name": "열린국회정보 국회의원 발의법률안 API",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-11"
+   "fetched": "2026-12-12"
   }
  },
  "news": [
+  {
+   "date": "2026-12-08",
+   "title": "이강일 의원, '디지털자산 제도화의 출발점, 소비자 보호' 세미나 개최",
+   "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE50cV9BanA3LXpDaERyamQ5M2FGUm5BRWxGY2Y2T0tsWW92Wm5Gc1BwMkp3c09jWUMyT25oZmVONmRtbkNrMzB5NlpCZS1WQnVwWUJwQVVDbDRnNFU1emh4TVNIWVdmSHpCQWc?oc=5",
+   "press": "Daily NTN",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2026-12-12"
+  },
   {
    "date": "2026-11-06",
    "title": "이강일 의원, 개인정보 무단수집 의혹 피소",
@@ -587,6 +596,15 @@
    "img": "",
    "via": "구글 뉴스 검색",
    "linked": "2026-10-29"
+  },
+  {
+   "date": "2026-07-22",
+   "title": "이강일 의원 \"MBK, 책임 분담 아냐' 지적에...이찬진 \"공익채권 제외 검토\"",
+   "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE96LV95blVoUzk2cDBMZ2hQTEo5elY3MGZ0R2NNMGRRcWo4NFdxRUNiazRiVUE3elIzRlpOZU5oWDk5NjdHZUVYaEY3Zw?oc=5",
+   "press": "아이뉴스24",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2026-12-12"
   },
   {
    "date": "2026-06-22",
@@ -852,7 +870,7 @@
  ],
  "incidents": {
   "method": "자동 분류(기사 제목 키워드) — 사실 확인 전 단계 포함, 유무죄를 뜻하지 않음",
-  "updated": "2026-12-08",
+  "updated": "2026-12-12",
   "items": [
    {
     "date": "2026-11-06",
@@ -893,7 +911,7 @@
  },
  "media": {
   "method": "통계(연결된 기사 헤드라인 단어 빈도)",
-  "updated": "2026-12-08",
+  "updated": "2026-12-12",
   "top_words": [
    [
     "민주",
@@ -934,6 +952,14 @@
    [
     "충북도당",
     3
+   ],
+   [
+    "보호",
+    2
+   ],
+   [
+    "개최",
+    2
    ],
    [
     "민주당",
@@ -1004,15 +1030,7 @@
     2
    ],
    [
-    "개인정보",
-    1
-   ],
-   [
-    "무단수집",
-    1
-   ],
-   [
-    "피소",
+    "디지털자산",
     1
    ]
   ],
@@ -1022,6 +1040,12 @@
     "quote": "납품대금 떼임 방지",
     "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9WblZvcEVCVk5HUVpOdUVFOVl4ZXZvMHMzam9QdkFlX2lvbjVoeXA0SndvNUpzVkF4QkJmNU9Icy1yUHktX1NLNHN1eW55X3M1dVpjMGp4U0dwYlBQNDZDbzdVVzdTdFpObEZ30gFvQVVfeXFMTjF2c2hhMk1vblp4VXFKM1IyYW9JVS10UmJzTVh2VFBTZ1dWZVJSblNVbl8xb2NTMWVQUHpQLUZxeDJqcVE3Ny1rQWU5V1NUMk1GdFIteTJrTnNPQU5CNDVqSm9DR3F0c1lUOUN5c2JN?oc=5",
     "press": "한스경제"
+   },
+   {
+    "date": "2026-07-22",
+    "quote": "MBK, 책임 분담 아냐' 지적에...이찬진 ",
+    "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE96LV95blVoUzk2cDBMZ2hQTEo5elY3MGZ0R2NNMGRRcWo4NFdxRUNiazRiVUE3elIzRlpOZU5oWDk5NjdHZUVYaEY3Zw?oc=5",
+    "press": "아이뉴스24"
    },
    {
     "date": "2026-05-20",
@@ -1109,11 +1133,12 @@
    "2026-04": 3,
    "2026-05": 3,
    "2026-06": 2,
-   "2026-07": 3,
+   "2026-07": 4,
    "2026-08": 2,
    "2026-09": 1,
    "2026-10": 1,
-   "2026-11": 1
+   "2026-11": 1,
+   "2026-12": 1
   },
   "presses": [
    [
@@ -1141,6 +1166,10 @@
     2
    ],
    [
+    "Daily NTN",
+    1
+   ],
+   [
     "천지일보",
     1
    ],
@@ -1150,10 +1179,6 @@
    ],
    [
     "한스경제",
-    1
-   ],
-   [
-    "충청타임즈",
     1
    ]
   ]

@@ -72,12 +72,12 @@
   {
    "name": "열린국회정보 국회의원 정보통합 API(ALLNAMEMBER)",
    "url": "https://open.assembly.go.kr/portal/data/service/selectAPIServicePage.do/OOWY4R001216HX11439",
-   "fetched": "2026-12-11"
+   "fetched": "2026-12-12"
   },
   {
    "name": "열린국회정보 국회의원 인적사항(nwvrqwxyaytdsfvhu)",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-11"
+   "fetched": "2026-12-12"
   }
  ],
  "bills": {
@@ -474,7 +474,7 @@
   "source": {
    "name": "열린국회정보 국회의원 발의법률안 API",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-11"
+   "fetched": "2026-12-12"
   }
  },
  "news": [
@@ -486,6 +486,15 @@
    "img": "",
    "via": "구글 뉴스 검색",
    "linked": "2026-12-08"
+  },
+  {
+   "date": "2026-12-07",
+   "title": "서일준 의원 \"내년도 거제 주요 사업 국비 2,746억원 확보\"",
+   "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5OazJmU2N1Nk1HZ2RFRWRlRzhCTmp5VWxMQ18xemM4cGhzVXhjdDNubW9aX3c1aGNDWDQ3V2JzcjZ3dDRDSlJvdVAxTGJnR1d5WUxXekZndW1HdVJGWnBPd21MTTJGTlRlSnJr?oc=5",
+   "press": "시사코리아저널",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2026-12-12"
   },
   {
    "date": "2026-12-05",
@@ -594,6 +603,15 @@
    "img": "",
    "via": "구글 뉴스 검색",
    "linked": "2026-12-05"
+  },
+  {
+   "date": "2026-11-26",
+   "title": "서일준 의원, ‘거제 남부관광단지 조성계획 승인 고시’ 환영",
+   "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE94UFlkeHhVMUJnMDg5OFREYlhoWEJLMEtMNEpwbnFhTFBDNGx4d2RGWS1jc1VKOWdodHc4S0NpRTMyT0JpRXhDd0pla29hZDZmM0U5Z2NzSQ?oc=5",
+   "press": "브릿지경제",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2026-12-12"
   },
   {
    "date": "2026-11-20",
@@ -1804,7 +1822,7 @@
  ],
  "incidents": {
   "method": "자동 분류(기사 제목 키워드) — 사실 확인 전 단계 포함, 유무죄를 뜻하지 않음",
-  "updated": "2026-12-08",
+  "updated": "2026-12-12",
   "items": [
    {
     "date": "2026-11-26",
@@ -1852,11 +1870,11 @@
  },
  "media": {
   "method": "통계(연결된 기사 헤드라인 단어 빈도)",
-  "updated": "2026-12-08",
+  "updated": "2026-12-12",
   "top_words": [
    [
     "거제",
-    39
+    41
    ],
    [
     "국민의힘",
@@ -1872,11 +1890,15 @@
    ],
    [
     "확보",
-    13
+    14
    ],
    [
     "정점식",
     10
+   ],
+   [
+    "억원",
+    9
    ],
    [
     "무제한",
@@ -1887,7 +1909,11 @@
     9
    ],
    [
-    "억원",
+    "내년도",
+    8
+   ],
+   [
+    "국비",
     8
    ],
    [
@@ -1899,11 +1925,15 @@
     8
    ],
    [
-    "내년도",
+    "남부관광단지",
     7
    ],
    [
-    "국비",
+    "조성계획",
+    7
+   ],
+   [
+    "승인",
     7
    ],
    [
@@ -1911,19 +1941,19 @@
     7
    ],
    [
+    "주요",
+    6
+   ],
+   [
+    "사업",
+    6
+   ],
+   [
     "거제시",
     6
    ],
    [
-    "남부관광단지",
-    6
-   ],
-   [
-    "조성계획",
-    6
-   ],
-   [
-    "승인",
+    "환영",
     6
    ],
    [
@@ -1943,19 +1973,7 @@
     6
    ],
    [
-    "주요",
-    5
-   ],
-   [
-    "사업",
-    5
-   ],
-   [
     "확정",
-    5
-   ],
-   [
-    "환영",
     5
    ],
    [
@@ -1980,6 +1998,12 @@
     "date": "2026-12-07",
     "quote": "내년도 거제 주요 사업 국비 2,746억원 확보",
     "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1KVDRsZ0w5TEw5QU90NExuay0tRl80c2ZVbkJhQWZGRVNhbXgwbUR2Rk1zNG94eFhNbVdfUWx4dHJOWURqeVNlV2RvREJ6S25FZXg2TmJuNzhXZEpydGtJNEtrVHF5bGNq?oc=5",
+    "press": "시사코리아저널"
+   },
+   {
+    "date": "2026-12-07",
+    "quote": "내년도 거제 주요 사업 국비 2,746억원 확보",
+    "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5OazJmU2N1Nk1HZ2RFRWRlRzhCTmp5VWxMQ18xemM4cGhzVXhjdDNubW9aX3c1aGNDWDQ3V2JzcjZ3dDRDSlJvdVAxTGJnR1d5WUxXekZndW1HdVJGWnBPd21MTTJGTlRlSnJr?oc=5",
     "press": "시사코리아저널"
    },
    {
@@ -2205,8 +2229,8 @@
    "2026-08": 9,
    "2026-09": 8,
    "2026-10": 6,
-   "2026-11": 51,
-   "2026-12": 6
+   "2026-11": 52,
+   "2026-12": 7
   },
   "presses": [
    [
@@ -2246,7 +2270,7 @@
     5
    ],
    [
-    "거제타임즈",
+    "브릿지경제",
     4
    ]
   ]

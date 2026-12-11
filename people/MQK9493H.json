@@ -43,12 +43,12 @@
   {
    "name": "열린국회정보 국회의원 정보통합 API(ALLNAMEMBER)",
    "url": "https://open.assembly.go.kr/portal/data/service/selectAPIServicePage.do/OOWY4R001216HX11439",
-   "fetched": "2026-12-11"
+   "fetched": "2026-12-12"
   },
   {
    "name": "열린국회정보 국회의원 인적사항(nwvrqwxyaytdsfvhu)",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-11"
+   "fetched": "2026-12-12"
   }
  ],
  "bills": {
@@ -453,10 +453,19 @@
   "source": {
    "name": "열린국회정보 국회의원 발의법률안 API",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-11"
+   "fetched": "2026-12-12"
   }
  },
  "news": [
+  {
+   "date": "2026-12-10",
+   "title": "윤종군 의원, '교통약자의 이동편의 증진법 개정안'을 발의",
+   "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE8ybWp4RUpiVkhIaV9qbHpaTzJ6RGt5VERCdzFsOHZvMGswVGw5Wko4cm51ajlwNzk5ekgxcGNQblFXU043NEpZdjhuXzY?oc=5",
+   "press": "시사 앤 뉴스",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2026-12-12"
+  },
   {
    "date": "2026-11-05",
    "title": "윤종군 \"철도 소외지역 잇는 JTX, 대한민국 성장축 넓힐 교통혁명\" - 머니투데이",
@@ -719,6 +728,15 @@
    "linked": "2026-12-05"
   },
   {
+   "date": "2024-04-08",
+   "title": "김부겸 전 총리 “이번 선거는 尹정부에게 국민 회초리 드는 날”… 윤종군 후보 지지 호소",
+   "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE00eG5ZRHZ5Y2FSM3hVSnpLejloczQwZUhJV214MUNpNmFnaDdRVWxIblBONDVVdW9NTW94dkNyMjgtb0YtamVrNDZDYURrVm9XMUJlQmEtZVFLOTFaNzVqM1BR?oc=5",
+   "press": "경기신문",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2026-12-12"
+  },
+  {
    "date": "2024-04-03",
    "title": "이주현 정의당 前국회의원 후보, 윤종군 후보 지지 선언",
    "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1PMlI2Ykk3TG04QmNnSUJJY2ltYU55REM2aE15OHo2UTd1em9GTnFfaDA3VkdiMlQ2SUdLZk52cWNMMHNNMU9JNXhTSXBsQXFieXVlaE9sbWpwbEpMOUNrdExCVl83d3VIVVhEZ2YzeDM?oc=5",
@@ -820,7 +838,7 @@
  ],
  "incidents": {
   "method": "자동 분류(기사 제목 키워드) — 사실 확인 전 단계 포함, 유무죄를 뜻하지 않음",
-  "updated": "2026-12-08",
+  "updated": "2026-12-12",
   "items": [
    {
     "date": "2026-11-02",
@@ -840,11 +858,15 @@
  },
  "media": {
   "method": "통계(연결된 기사 헤드라인 단어 빈도)",
-  "updated": "2026-12-08",
+  "updated": "2026-12-12",
   "top_words": [
    [
     "민주당",
     10
+   ],
+   [
+    "후보",
+    9
    ],
    [
     "송치",
@@ -852,10 +874,6 @@
    ],
    [
     "혐의",
-    8
-   ],
-   [
-    "후보",
     8
    ],
    [
@@ -915,8 +933,16 @@
     3
    ],
    [
+    "지지",
+    3
+   ],
+   [
     "선거사무소",
     3
+   ],
+   [
+    "발의",
+    2
    ],
    [
     "철도",
@@ -952,14 +978,6 @@
    ],
    [
     "오는",
-    2
-   ],
-   [
-    "추진",
-    2
-   ],
-   [
-    "지지",
     2
    ]
   ],
@@ -1025,7 +1043,7 @@
    "2023-02": 1,
    "2024-02": 2,
    "2024-03": 5,
-   "2024-04": 6,
+   "2024-04": 7,
    "2024-07": 2,
    "2025-01": 1,
    "2025-03": 1,
@@ -1034,7 +1052,8 @@
    "2026-02": 3,
    "2026-06": 2,
    "2026-10": 2,
-   "2026-11": 9
+   "2026-11": 9,
+   "2026-12": 1
   },
   "presses": [
    [
@@ -1046,12 +1065,12 @@
     4
    ],
    [
-    "안성투데이",
+    "경기신문",
     4
    ],
    [
-    "경기신문",
-    3
+    "안성투데이",
+    4
    ],
    [
     "경기일보",
@@ -1074,7 +1093,7 @@
     2
    ],
    [
-    "머니투데이",
+    "시사 앤 뉴스",
     1
    ]
   ]

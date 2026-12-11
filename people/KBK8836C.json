@@ -38,12 +38,12 @@
   {
    "name": "열린국회정보 국회의원 정보통합 API(ALLNAMEMBER)",
    "url": "https://open.assembly.go.kr/portal/data/service/selectAPIServicePage.do/OOWY4R001216HX11439",
-   "fetched": "2026-12-11"
+   "fetched": "2026-12-12"
   },
   {
    "name": "열린국회정보 국회의원 인적사항(nwvrqwxyaytdsfvhu)",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-11"
+   "fetched": "2026-12-12"
   }
  ],
  "bills": {
@@ -446,10 +446,46 @@
   "source": {
    "name": "열린국회정보 국회의원 발의법률안 API",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-11"
+   "fetched": "2026-12-12"
   }
  },
  "news": [
+  {
+   "date": "2026-12-10",
+   "title": "“전력망·데이터센터도 드론 위협 대비해야”…유용원 의원, 10일 세미나",
+   "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFB3NmUyNnlURlg2b3BhRG1yWllrZWhOY1N5RlBHeU1JZGtqV1RYMTUzcGxOMFN2VEMyM19WYWFSWXA0QktBS0syeGV6SnIwTzFnbFU2SjBEWWZFRDRLOVE?oc=5",
+   "press": "불탑뉴스",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2026-12-12"
+  },
+  {
+   "date": "2026-12-09",
+   "title": "[뉴스워커_유용원 의원] 군사기지 넘어 AI 데이터센터까지 위협하는 드론…국가 방호전략 모색",
+   "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE9iQWFaLVk1R2FJM1MwbURmVUt4V2ZTNnUzWmxaa2c0SUdMOTctRXJBNk43Rk1UaURDVUZfQ3ZTNDczV3dTc2cyU0VFOU0wTnJRYlkyQml3eWdnajdVNkoyMHp1X1lhQ2VrTG1WM1lMaEhyLXJp0gF0QVVfeXFMT2JBYVotWTVHYUkzUzBtRGZVS3hXZlM2dTNabFprZzRJR0w5Ny1FckE2TjdGTVRpRENVRl9DdlM0NzNXd1NzZzJTRUU5TTBOclFiWTJCaXd5Z2dqN1U2SjIwenVfWWFDZWtMbVYzWUxoSHItcmk?oc=5",
+   "press": "뉴스워커",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2026-12-12"
+  },
+  {
+   "date": "2026-12-09",
+   "title": "유용원 의원, 드론 위협 대응 국가핵심시설 방호체계 강화 모색",
+   "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9SNEhqcXhkRm1aN1pZUDIwcDJFdmZxRk5BUWRDTk5zS1FOU0hMMElRWVRNTjYzNEI3NjJmMkRTb0xJdU9MNFdSTDEzaU5qMzZULWltUUFGaTQ1WlZUSklwVGRodHZGenlmTGh3QWdFSko?oc=5",
+   "press": "신아일보",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2026-12-12"
+  },
+  {
+   "date": "2026-12-09",
+   "title": "유용원 의원, 드론 위협 대응 위한 미래 지상군 발전 세미나 개최",
+   "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5NdU96djdabC0xZ2pkTmhOdXN0WGRoRHFxdkJNTUthMzgwczYzZDEzV2c2SDlNbGVNYWFQWElWU0M5bWxjSExWYWdGR3FOcGNtQXZQcHN3bTZQVk1zS01rRFRDdFlQNFl2cTBTZA?oc=5",
+   "press": "파이낸스투데이",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2026-12-12"
+  },
   {
    "date": "2026-12-07",
    "title": "투표하는 김병주 민주당 국방위 간사와 유용원 의원",
@@ -2316,7 +2352,7 @@
  ],
  "incidents": {
   "method": "자동 분류(기사 제목 키워드) — 사실 확인 전 단계 포함, 유무죄를 뜻하지 않음",
-  "updated": "2026-12-08",
+  "updated": "2026-12-12",
   "items": [
    {
     "date": "2026-11-25",
@@ -2336,7 +2372,7 @@
  },
  "media": {
   "method": "통계(연결된 기사 헤드라인 단어 빈도)",
-  "updated": "2026-12-08",
+  "updated": "2026-12-12",
   "top_words": [
    [
     "국민의힘",
@@ -2383,6 +2419,14 @@
     12
    ],
    [
+    "세미나",
+    11
+   ],
+   [
+    "대응",
+    11
+   ],
+   [
     "질의하는",
     11
    ],
@@ -2391,16 +2435,20 @@
     10
    ],
    [
+    "AI",
+    9
+   ],
+   [
     "전작권",
     9
    ],
    [
-    "세미나",
-    9
+    "드론",
+    8
    ],
    [
-    "대응",
-    9
+    "개최",
+    8
    ],
    [
     "추진",
@@ -2416,10 +2464,6 @@
    ],
    [
     "전환",
-    8
-   ],
-   [
-    "AI",
     8
    ],
    [
@@ -2439,10 +2483,6 @@
     7
    ],
    [
-    "개최",
-    7
-   ],
-   [
     "대체역",
     7
    ],
@@ -2452,10 +2492,6 @@
    ],
    [
     "방문",
-    7
-   ],
-   [
-    "이남",
     7
    ]
   ],
@@ -2842,7 +2878,7 @@
    "2026-09": 31,
    "2026-10": 65,
    "2026-11": 57,
-   "2026-12": 12
+   "2026-12": 16
   },
   "presses": [
    [
@@ -2866,6 +2902,14 @@
     8
    ],
    [
+    "뉴스워커",
+    6
+   ],
+   [
+    "파이낸스투데이",
+    6
+   ],
+   [
     "머니투데이",
     6
    ],
@@ -2876,14 +2920,6 @@
    [
     "한국경제",
     6
-   ],
-   [
-    "문화일보",
-    5
-   ],
-   [
-    "파이낸스투데이",
-    5
    ]
   ]
  },

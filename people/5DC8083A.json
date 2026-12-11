@@ -44,12 +44,12 @@
   {
    "name": "열린국회정보 국회의원 정보통합 API(ALLNAMEMBER)",
    "url": "https://open.assembly.go.kr/portal/data/service/selectAPIServicePage.do/OOWY4R001216HX11439",
-   "fetched": "2026-12-11"
+   "fetched": "2026-12-12"
   },
   {
    "name": "열린국회정보 국회의원 인적사항(nwvrqwxyaytdsfvhu)",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-11"
+   "fetched": "2026-12-12"
   }
  ],
  "bills": {
@@ -108,10 +108,20 @@
   "source": {
    "name": "열린국회정보 국회의원 발의법률안 API",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-11"
+   "fetched": "2026-12-12"
   }
  },
  "news": [
+  {
+   "date": "2026-12-11",
+   "title": "한동훈, 조희대 탄핵에 “대한민국 민주당이라는 내부의 적에게 공격받아”",
+   "url": "https://n.news.naver.com/article/033/0000053964",
+   "press": "주간경향",
+   "img": "https://imgnews.pstatic.net/image/033/2026/12/11/0000053964_001_20261211035008798.jpeg?type=w800",
+   "via": "렛츠뉴스 수집",
+   "issue": "i600e125a",
+   "linked": "2026-12-12"
+  },
   {
    "date": "2026-12-09",
    "title": "한동훈, 민주당 '曺 탄핵안 생중계'에 \"라방 켜고 실시간 반박할 것\"",
@@ -8562,7 +8572,7 @@
  ],
  "incidents": {
   "method": "자동 분류(기사 제목 키워드) — 사실 확인 전 단계 포함, 유무죄를 뜻하지 않음",
-  "updated": "2026-12-11",
+  "updated": "2026-12-12",
   "items": [
    {
     "date": "2026-12-06",
@@ -9149,7 +9159,7 @@
  },
  "media": {
   "method": "통계(연결된 기사 헤드라인 단어 빈도)",
-  "updated": "2026-12-11",
+  "updated": "2026-12-12",
   "top_words": [
    [
     "장동혁",
@@ -9177,7 +9187,7 @@
    ],
    [
     "조희대",
-    54
+    55
    ],
    [
     "경찰",
@@ -9273,6 +9283,12 @@
    ]
   ],
   "quotes": [
+   {
+    "date": "2026-12-11",
+    "quote": "대한민국 민주당이라는 내부의 적에게 공격받아",
+    "url": "https://n.news.naver.com/article/033/0000053964",
+    "press": "주간경향"
+   },
    {
     "date": "2026-12-09",
     "quote": "라방 켜고 실시간 반박할 것",
@@ -9626,12 +9642,6 @@
     "quote": "계엄 민주공화국에 큰 상처···국민 됐다고 할때까지 사과드려야",
     "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1rNzZ3djRCUTJGZmZXT3VxV0x2UGFvT3lMbjZzSlVEeE9Va0VSVzU3THhuVy05UC04dkhXUzJLWmFCRHpRdVE4N245Z1BhWF91TlRmQkVUa0F5LVZZOVE?oc=5",
     "press": "주간경향"
-   },
-   {
-    "date": "2026-12-03",
-    "quote": "2년 전 여당 대표로서 계엄 못 막아 죄송…尹도 사과했으면",
-    "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE50R0l2d3pjVU9na0xkTGo5SmhHSmtSWVJTSkJHZERranVEaGp6eDlkSkJLUGUyeU5ZckRMUFY3bDR6VEtVQWpFV09QeGlCeGdWU2dMTm9TMF8zU3NGMEJNb2U4S1hnOXQxeHJMTjVFUdIBc0FVX3lxTE54c1lFWDFMOFFUc09Xbm4yNTRFcmxndmE1WDBqZmw0WEpsM2pnYkhoOHdUZGtob1V2andIbXA1b1liaWt5enc2VHRtRlQwbWhwZ3lidFY5azlxaTVrNnR2M2preGRoOHZJakdXVEQwVDg2Y0E?oc=5",
-    "press": "시사저널"
    }
   ],
   "by_month": {
@@ -9640,12 +9650,12 @@
    "2026-09": 5,
    "2026-10": 121,
    "2026-11": 621,
-   "2026-12": 170
+   "2026-12": 171
   },
   "presses": [
    [
     "주간경향",
-    78
+    79
    ],
    [
     "뉴스1",

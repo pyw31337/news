@@ -61,12 +61,12 @@
   {
    "name": "열린국회정보 국회의원 정보통합 API(ALLNAMEMBER)",
    "url": "https://open.assembly.go.kr/portal/data/service/selectAPIServicePage.do/OOWY4R001216HX11439",
-   "fetched": "2026-12-11"
+   "fetched": "2026-12-12"
   },
   {
    "name": "열린국회정보 국회의원 인적사항(nwvrqwxyaytdsfvhu)",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-11"
+   "fetched": "2026-12-12"
   }
  ],
  "bills": {
@@ -461,10 +461,80 @@
   "source": {
    "name": "열린국회정보 국회의원 발의법률안 API",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-11"
+   "fetched": "2026-12-12"
   }
  },
  "news": [
+  {
+   "date": "2026-12-11",
+   "title": "'노무현 사위' 곽상언, 조희대 탄핵에 반대표…\"역사 앞에 책임져야\"",
+   "url": "https://n.news.naver.com/article/015/0005364736",
+   "press": "한국경제",
+   "img": "https://imgnews.pstatic.net/image/015/2026/12/11/0005364736_001_20261211150911916.jpg?type=w800",
+   "via": "렛츠뉴스 수집",
+   "issue": "i600e125a",
+   "linked": "2026-12-12"
+  },
+  {
+   "date": "2026-12-11",
+   "title": "與곽상언 \"조희대 탄핵은 대법원장 목 따는 행위\"…탄핵 반대표 던졌다",
+   "url": "https://n.news.naver.com/article/656/0000195238",
+   "press": "대전일보",
+   "img": "https://imgnews.pstatic.net/image/656/2026/12/11/0000195238_001_20261211150815075.jpg?type=w800",
+   "via": "렛츠뉴스 수집",
+   "issue": "i600e125a",
+   "linked": "2026-12-12"
+  },
+  {
+   "date": "2026-12-11",
+   "title": "\"나는 반대표 던졌다\" 소신 밝힌 민주당 곽상언… \"대법원장 목 따는 행위·역사 앞에 책임져야\"",
+   "url": "https://n.news.naver.com/article/655/0000033907",
+   "press": "CJB청주방송",
+   "img": "https://imgnews.pstatic.net/image/655/2026/12/11/0000033907_001_20261211164509743.jpg?type=w800",
+   "via": "렛츠뉴스 수집",
+   "issue": "i600e125a",
+   "linked": "2026-12-12"
+  },
+  {
+   "date": "2026-12-11",
+   "title": "곽상언, ‘조희대 탄핵’에 “나는 반대표…민심으로 판가름 날 것”",
+   "url": "https://n.news.naver.com/article/449/0000370439",
+   "press": "채널A",
+   "img": "https://imgnews.pstatic.net/image/449/2026/12/11/0000370439_001_20261211152010162.jpg?type=w800",
+   "via": "렛츠뉴스 수집",
+   "issue": "i600e125a",
+   "linked": "2026-12-12"
+  },
+  {
+   "date": "2026-12-11",
+   "title": "민주당 곽상언 \"조희대 탄핵, 대법원장 목 따는 행위...민심이 판가름\"",
+   "url": "https://n.news.naver.com/article/660/0000123399",
+   "press": "kbc광주방송",
+   "img": "https://imgnews.pstatic.net/image/660/2026/12/11/0000123399_001_20261211144609850.png?type=w800",
+   "via": "렛츠뉴스 수집",
+   "issue": "i600e125a",
+   "linked": "2026-12-12"
+  },
+  {
+   "date": "2026-12-11",
+   "title": "곽상언 “대법원장의 목을 따는 행위”… 탄핵 반대표 공개, 민주당 직격",
+   "url": "https://n.news.naver.com/article/661/0000087901",
+   "press": "JIBS",
+   "img": "https://imgnews.pstatic.net/image/661/2026/12/11/0000087901_001_20261211165411937.png?type=w800",
+   "via": "렛츠뉴스 수집",
+   "issue": "i600e125a",
+   "linked": "2026-12-12"
+  },
+  {
+   "date": "2026-12-11",
+   "title": "곽상언 \"대법원장 탄핵은 '목 따는 행위'\"…반대표 직접 공개",
+   "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008888791&plink=RSSLINK&cooper=RSSREADER",
+   "press": "SBS뉴스",
+   "img": "https://img.sbs.co.kr/newimg/news/20261211/202249262_1280.jpg",
+   "via": "렛츠뉴스 수집",
+   "issue": "i600e125a",
+   "linked": "2026-12-12"
+  },
   {
    "date": "2026-12-09",
    "title": "조희대 탄핵 與이탈표 나올까...'노무현 사위' 곽상언 \"탄핵 당론에 의문\"",
@@ -918,7 +988,7 @@
  ],
  "incidents": {
   "method": "자동 분류(기사 제목 키워드) — 사실 확인 전 단계 포함, 유무죄를 뜻하지 않음",
-  "updated": "2026-12-09",
+  "updated": "2026-12-12",
   "items": [
    {
     "date": "2026-07-11",
@@ -938,23 +1008,27 @@
  },
  "media": {
   "method": "통계(연결된 기사 헤드라인 단어 빈도)",
-  "updated": "2026-12-09",
+  "updated": "2026-12-12",
   "top_words": [
+   [
+    "노무현",
+    16
+   ],
    [
     "민주",
     16
    ],
    [
-    "노무현",
-    15
-   ],
-   [
     "사위",
-    14
+    15
    ],
    [
     "김어준",
     11
+   ],
+   [
+    "탄핵",
+    10
    ],
    [
     "유튜브",
@@ -965,8 +1039,20 @@
     7
    ],
    [
-    "탄핵",
+    "조희대",
     6
+   ],
+   [
+    "반대표",
+    6
+   ],
+   [
+    "따는",
+    5
+   ],
+   [
+    "행위",
+    5
    ],
    [
     "겨냥",
@@ -979,6 +1065,14 @@
    [
     "종로",
     5
+   ],
+   [
+    "대법원장",
+    4
+   ],
+   [
+    "민주당",
+    4
    ],
    [
     "권력",
@@ -1013,55 +1107,73 @@
     3
    ],
    [
-    "조희대",
+    "역사",
     2
    ],
    [
-    "반대",
+    "앞에",
     2
    ],
    [
-    "문팔괘",
+    "책임져야",
     2
    ],
    [
-    "고문",
+    "탄핵은",
     2
    ],
    [
-    "조문",
+    "던졌다",
     2
    ],
    [
-    "고통",
-    2
-   ],
-   [
-    "우려",
-    2
-   ],
-   [
-    "비판",
-    2
-   ],
-   [
-    "생각",
-    2
-   ],
-   [
-    "없다",
-    2
-   ],
-   [
-    "유튜브가",
-    2
-   ],
-   [
-    "저격",
+    "나는",
     2
    ]
   ],
   "quotes": [
+   {
+    "date": "2026-12-11",
+    "quote": "역사 앞에 책임져야",
+    "url": "https://n.news.naver.com/article/015/0005364736",
+    "press": "한국경제"
+   },
+   {
+    "date": "2026-12-11",
+    "quote": "조희대 탄핵은 대법원장 목 따는 행위",
+    "url": "https://n.news.naver.com/article/656/0000195238",
+    "press": "대전일보"
+   },
+   {
+    "date": "2026-12-11",
+    "quote": "대법원장 목 따는 행위·역사 앞에 책임져야",
+    "url": "https://n.news.naver.com/article/655/0000033907",
+    "press": "CJB청주방송"
+   },
+   {
+    "date": "2026-12-11",
+    "quote": "나는 반대표…민심으로 판가름 날 것",
+    "url": "https://n.news.naver.com/article/449/0000370439",
+    "press": "채널A"
+   },
+   {
+    "date": "2026-12-11",
+    "quote": "조희대 탄핵, 대법원장 목 따는 행위...민심이 판가름",
+    "url": "https://n.news.naver.com/article/660/0000123399",
+    "press": "kbc광주방송"
+   },
+   {
+    "date": "2026-12-11",
+    "quote": "대법원장의 목을 따는 행위",
+    "url": "https://n.news.naver.com/article/661/0000087901",
+    "press": "JIBS"
+   },
+   {
+    "date": "2026-12-11",
+    "quote": "대법원장 탄핵은 '목 따는 행위'",
+    "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008888791&plink=RSSLINK&cooper=RSSREADER",
+    "press": "SBS뉴스"
+   },
    {
     "date": "2026-12-09",
     "quote": "탄핵 당론에 의문",
@@ -1220,7 +1332,7 @@
    "2026-08": 1,
    "2026-10": 2,
    "2026-11": 4,
-   "2026-12": 1
+   "2026-12": 8
   },
   "presses": [
    [
@@ -1230,6 +1342,10 @@
    [
     "조선일보",
     3
+   ],
+   [
+    "채널A",
+    2
    ],
    [
     "조세일보",
@@ -1257,10 +1373,6 @@
    ],
    [
     "세계일보",
-    2
-   ],
-   [
-    "굿모닝충청",
     2
    ]
   ]
