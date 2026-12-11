@@ -125,7 +125,7 @@
       (h.photo.src ? '<img src="' + attr(asset(h.photo.src)) + '" alt="' + attr(h.photo.alt || '') + '" width="800" height="480" loading="eager">' : '') +
       (h.photo.caption ? '<figcaption>' + esc(h.photo.caption) + '</figcaption>' : '') + '</figure>' : '';
     var title = (h.title || []).map(function (t) { return t ? '<span>' + esc(t) + '</span>' : ''; }).join('');
-    return '<section class="hero wrap">' +
+    return '<section class="hero wrap" id="deepdive">' +
       '<div>' +
         '<p class="hero-role">' + svg(h.role_icon || 'briefcase') + ' ' + esc(h.role) + '</p>' +
         '<h1>' + title + '</h1>' +
@@ -418,7 +418,7 @@
       ['끝까지 추적 · 생활 번역', d.sources.follow]
     ].filter(function (c) { return c[1] && c[1].length; });
     return '<div class="foot-top"><p class="foot-brand"><b>렛츠</b>뉴스<i>.</i><span>' + esc(d.foot.date) + '</span></p>' +
-      '<p class="foot-fine">' + esc(d.foot.fine) + '</p></div>' +
+      '<p class="foot-fine">' + esc(d.foot.fine) + ' · <a href="https://pyw31337.github.io/lets/">렛츠 허브로 돌아가기</a></p></div>' +
       '<div class="sources">' + columns.map(function (c) {
         return '<div><p class="src-head">' + esc(c[0]) + '</p><ul>' + c[1].map(function (l) {
           return '<li><a href="' + attr(l.url) + '" target="_blank" rel="noopener">' + esc(l.label) + ' ' + svg('external') + '</a></li>';
@@ -550,7 +550,7 @@
   function footSimpleHTML(date) {
     return '<div class="foot-top"><p class="foot-brand"><b>렛츠</b>뉴스<i>.</i>' +
       (date ? '<span>' + esc(String(date).slice(0, 10).replace(/-/g, '.')) + '</span>' : '') + '</p>' +
-      '<p class="foot-fine"><a href="' + attr(BASE) + 'terms/">이용약관</a> · <a href="' + attr(BASE) + 'privacy/">개인정보처리방침</a></p></div>';
+      '<p class="foot-fine"><a href="' + attr(BASE) + 'terms/">이용약관</a> · <a href="' + attr(BASE) + 'privacy/">개인정보처리방침</a> · <a href="https://pyw31337.github.io/lets/">렛츠 허브로 돌아가기</a></p></div>';
   }
 
   /* ── 타임라인 ───────────────────────────────────────────── */
@@ -793,6 +793,74 @@
     wireInfoMark('mkaInfoMark', 'mkaInfoTip');
   }
 
+  /* ── 오늘의 TOP 이슈 ──────────────────────────────────── */
+  /* 홈 첫 화면이 단일 이슈 딥다이브 하나로 고정되지 않게, 히어로 위에
+     오늘 이슈 상위 3개와 전체 타임라인 진입을 둔다. 순서는
+     data/today.json의 issues 배열 앞 3개(타임라인 '오늘 주요 이슈'와 같은
+     순서)이며 새 수집은 없다. 제목 링크는 build_pages.py가 today.json의
+     모든 이슈에 대해 만드는 사이트 내 이슈 페이지(/news/issue/<id>/)를
+     우선하고, id가 없을 때만 원문 URL(새 탭)로 간다. */
+  function top3SectionHTML() {
+    var tip = '오늘의 이슈 중 상위에 오른 3개입니다. 제목을 누르면 해당 이슈 페이지로 이동하고, ' +
+      '전체 타임라인에서는 오늘의 흐름을 시간 순으로 볼 수 있습니다.';
+    return '<section class="sec top3" id="top3" aria-label="오늘의 TOP 이슈">' +
+      '<div class="wrap"><div class="sh"><h2 class="sh-t">' + svg('news') +
+      ' 오늘의 TOP 이슈 <span class="sh-n">3개</span></h2>' +
+      '<div class="sh-a">' + infoMarkHTML('top3Info', tip) +
+      '<a class="sh-more top3-all" href="/news/timeline/">전체 타임라인 보기' + svg('external') + '</a></div></div>' +
+      '<div class="top3-grid" id="top3Grid"><p class="tl-empty">오늘의 이슈를 불러오는 중…</p></div>' +
+      '<p class="top3-deep"><a href="#deepdive">오늘의 딥다이브 보기 ↓</a></p>' +
+      '</div></section>';
+  }
+
+  function top3CardHTML(iss, rank) {
+    var inSite = !!iss.id;
+    var href = inSite ? '/news/issue/' + encodeURIComponent(iss.id) + '/'
+      : (iss.url || '/news/timeline/');
+    var ext = !inSite && !!iss.url;
+    var title = ext
+      ? '<a class="top3-t" href="' + attr(href) + '" target="_blank" rel="noopener">' + esc(iss.title) + svg('external') + '</a>'
+      : '<a class="top3-t" href="' + attr(href) + '">' + esc(iss.title) + '</a>';
+    var meta = [iss.press, iss.mentions != null ? '언급 ' + iss.mentions + '건' : '',
+      iss.presses != null ? '언론사 ' + iss.presses + '곳' : '']
+      .filter(function (x) { return !!x; }).join(' · ');
+    var latest = null;
+    (iss.timeline || []).forEach(function (ev) {
+      if (ev && ev.t && (!latest || ev.t > latest.t)) latest = ev;
+    });
+    var latestHTML = '';
+    if (latest) {
+      var when = String(latest.t).slice(11, 16);
+      var lt = latest.url
+        ? '<a href="' + attr(latest.url) + '" target="_blank" rel="noopener">' + esc(latest.title || '') + '</a>'
+        : esc(latest.title || '');
+      latestHTML = '<p class="top3-latest"><b>최근 ' + esc(when) + '</b> ' + lt + '</p>';
+    }
+    return '<article class="top3-card"><span class="top3-rank" aria-label="' + rank + '위">' + rank + '</span>' +
+      title +
+      (meta ? '<p class="top3-m">' + esc(meta) + '</p>' : '') +
+      latestHTML + '</article>';
+  }
+
+  function loadTopIssues() {
+    var box = document.getElementById('top3Grid');
+    if (!box) return;
+    getJSON(BASE + 'data/today.json?ts=' + Date.now(), { cache: 'no-store' })
+      .then(function (d) {
+        var issues = (d && d.issues) || [];
+        if (!issues.length) {
+          box.innerHTML = '<p class="tl-empty">오늘의 이슈를 아직 모으지 못했습니다. 전체 타임라인에서 확인해 주세요.</p>';
+          return;
+        }
+        box.innerHTML = issues.slice(0, 3).map(function (iss, i) {
+          return top3CardHTML(iss, i + 1);
+        }).join('');
+      })
+      .catch(function () {
+        box.innerHTML = '<p class="tl-empty">오늘의 이슈를 불러오지 못했습니다. 전체 타임라인에서 확인해 주세요.</p>';
+      });
+  }
+
   /* ── 렌더 ─────────────────────────────────────────────── */
   function render(d) {
     var main = document.getElementById('main');
@@ -816,6 +884,7 @@
     }
     main.innerHTML =
       freshInfoHTML(d) +
+      top3SectionHTML() +
       heroHTML(d.hero, d.steps) +
       '<div class="wrap"><div class="body">' + tocHTML(toc) + '<div>' +
         sections +
@@ -828,6 +897,8 @@
     initInteractions(toc);
     refreshTimes();
     wireInfoMark('freshInfoMark', 'freshInfoTip');
+    wireInfoMark('top3InfoMark', 'top3InfoTip');
+    loadTopIssues();
   }
 
   /* ── 상호작용 ─────────────────────────────────────────── */
