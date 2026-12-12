@@ -226,7 +226,7 @@
                         return '<article class="card"><h3>' + esc(k) + '</h3><ul class="plain">' +
                   items.map(function (x) {
                                var t = x.time || x.t;
-                               return '<li><a href="' + url(x.url) + '" target="_blank" rel="noopener noreferrer"><span class="t">' + esc(x.title) + '</span><span class="s">' + esc(x.press || '') + (t ? ' · ' + esc(md(t)) + ' ' + esc(hm(t) : '') + '</span></a></li>';
+                               return '<li><a href="' + url(x.url) + '" target="_blank" rel="noopener noreferrer"><span class="t">' + esc(x.title) + '</span><span class="s">' + esc(x.press || '') + (t ? ' · ' + esc(md(t)) + ' ' + esc(hm(t)) : '') + '</span></a></li>';
                   }).join('') +
                                    '</ul></article>';
                }).join('') + '</div></section>';
