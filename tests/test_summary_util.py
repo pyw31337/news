@@ -7,7 +7,7 @@ import json
 import os
 import sys
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'fix', 'scripts'))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'scripts'))
 from summary_util import dedup_sentences, og_fallback_urls, timeline_summary  # noqa: E402
 
 EVIDENCE = os.path.expanduser('~/workspace/news-content-rebuild/evidence/today-20261212.json')
@@ -63,7 +63,7 @@ check('a8 OG 후보 최대 3건', len(og_fallback_urls(
 # --- (d) 게이트: 증거 파일 복사본에 적용해 0건 빈 요약 확인 ---
 import importlib.util
 spec = importlib.util.spec_from_file_location(
-    'summary_gate', os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'fix', 'scripts', 'summary_gate.py'))
+    'summary_gate', os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'scripts', 'summary_gate.py'))
 gate = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(gate)
 tmp = '/tmp/news-p2-gate-test.json'
