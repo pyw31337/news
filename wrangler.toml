@@ -1,4 +1,6 @@
-# Cloudflare Workers Builds가 저장소 루트에서 빌드하므로, 루트에 실제 Worker(worker/src) 설정을 둠.
+# Worker 배포는 GitHub Actions(.github/workflows/worker-deploy.yml)가 한다. Workers Builds는 이 저장소의
+# 배포 경로가 아니다 — Cloudflare 대시보드에서 newsboard-sync의 Workers Builds 연결을 끊거나 재설정할 것
+# (D5: 2026-12-11부터 'newsboard-sync' 체크가 0초 만에 실패하는 원인이 중복 연결이다. 코드 변경이 아니라 대시보드 조치다).
 # 이 파일이 없으면 저장소 전체가 정적 파일로 올라가 로그인·동기화 API가 사라짐(2026-10-30 장애 원인).
 # worker/wrangler.toml 과 같은 내용 유지(이름·바인딩·cron).
 name = "newsboard-sync"
