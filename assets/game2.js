@@ -8,7 +8,7 @@ const I=n=>window.GI?GI(n):'';
 const CATC={정치:'#2f6bff',경제:'#11a683',사회:'#ff4d2e',세계:'#7a4dff',IT:'#0aa5c8',연예:'#e2448e',스포츠:'#f08a00'};
 const My=()=>window.NBMy&&NBMy.get?NBMy.get():(()=>{try{return JSON.parse(localStorage.getItem('nb-my')||'null')}catch(e){return null}})();
 const toast=t=>{const e=document.createElement('div');e.className='g2-toast';e.textContent=t;document.body.appendChild(e);setTimeout(()=>e.remove(),2200)};
-let TD=null;const today=()=>TD?Promise.resolve(TD):fetch('data/today.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>TD=j).catch(()=>({issues:[]}));
+let TD=null;const today=()=>TD?Promise.resolve(TD):fetch('data/today_lite.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json();}).catch(()=>fetch('data/today.json',{cache:'no-cache'}).then(r=>r.json())).then(j=>TD=j).catch(()=>({issues:[]}));
 const leanOf=i=>(i.sources||[]).reduce((o,s)=>{if(s.bias)o[s.bias.lean]=(o[s.bias.lean]||0)+1;else o.n=(o.n||0)+1;return o},{});
 
 /* ================= 1. 요구치 문구 ================= */
