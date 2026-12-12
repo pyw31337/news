@@ -225,7 +225,7 @@ def llm(key, prompt, maxtok=900):
         if isinstance(CACHE[key], dict): ai_usage.note('enrich', _AK(key), reused=True); return CACHE[key]
         CACHE.pop(key, None)
     if not (TOKEN or APPLE) or BUDGET[0] <= 0: return None
-        if llm_quota.prepaid_out(): return None  # 402 선불 소진: 오늘은 더 이상 LLM을 부르지 않는다(예산 소모 없음)
+    if llm_quota.prepaid_out(): return None  # 402 선불 소진: 오늘은 더 이상 LLM을 부르지 않는다(예산 소모 없음)
     BUDGET[0] -= 1
     if APPLE:
         try:
@@ -447,8 +447,8 @@ stances는 2~4개, share 합은 100. 댓글이 없으면 stances와 quotes는 �
                 if b.get('confidence') == 'high' and b.get('lean') in ('left', 'right') and 0 <= k < len(srcs):
                     srcs[k]['bias'] = dict(lean=b['lean'], reason=b.get('reason', '')[:120])
             except Exception: pass
-                if ai and isinstance(ai.get('deep'), str) and ai['deep']:
-                    ai['deep'] = dedup_sentences(ai['deep'])  # LLM/오버레이가 같은 문장을 반복해 뱉는 경우를 한 번으로 접는다(2026-12-12 #1 사례: 동일 문장 3회)
+    if ai and isinstance(ai.get('deep'), str) and ai['deep']:
+        ai['deep'] = dedup_sentences(ai['deep'])  # LLM/오버레이가 같은 문장을 반복해 뱉는 경우를 한 번으로 접는다(2026-12-12 #1 사례: 동일 문장 3회)
     iss['ai'] = ai
     if op: op['top'] = op['top'][:12]
     return iss
@@ -649,7 +649,7 @@ elif os.path.exists(OV_P):
                         # 오버레이 원문 자체의 반복 문장을 병합 지점에서 1차 방어.
                         # 원본(오버레이 파일) 수정은 Mac mini 로컬 소관이라 여기서 고치지 않는다.
                         ov_ai['deep'] = dedup_sentences(ov_ai['deep'])
-        i['ai'] = ov_ai
+                    i['ai'] = ov_ai
                     for b in (best.get('bias') or []):
                         for s_ in i['sources']:
                             if s_['url'] == b['url']: s_['bias'] = b['bias']
