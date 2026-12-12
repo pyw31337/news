@@ -109,5 +109,5 @@ document.querySelectorAll('.main-nav').forEach(nav=>{if(nav.querySelectorAll('a'
     document.querySelectorAll('[data-min]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-min]').forEach(x=>x.classList.toggle('is-on',x===b));const n=Number(b.dataset.min);document.querySelectorAll('.theme').forEach(x=>x.hidden=Number(x.dataset.span)<n);}));
   }
   header();
-  Promise.all([fetch(`${dataRoot}today.json`,{cache:'no-cache'}).then(r=>r.json()),fetch(`${dataRoot}global.json`,{cache:'no-cache'}).then(r=>r.json()).catch(()=>({}))]).then(([D,G])=>{DATA={kr:D,global:G};MODE=location.pathname.includes('/live/')?'live':'reports';MODE==='live'?live(D):reports(D);}).catch(()=>{$('#app').innerHTML='<div class="empty">데이터를 불러오지 못했습니다. 잠시 후 다시 열어 주세요.</div>';});
+  Promise.all([fetch(`${dataRoot}today_lite.json`,{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json();}).catch(()=>fetch(`${dataRoot}today.json`,{cache:'no-cache'}).then(r=>r.json())),fetch(`${dataRoot}global.json`,{cache:'no-cache'}).then(r=>r.json()).catch(()=>({}))]).then(([D,G])=>{DATA={kr:D,global:G};MODE=location.pathname.includes('/live/')?'live':'reports';MODE==='live'?live(D):reports(D);}).catch(()=>{$('#app').innerHTML='<div class="empty">데이터를 불러오지 못했습니다. 잠시 후 다시 열어 주세요.</div>';});
 })();
