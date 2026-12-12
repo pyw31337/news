@@ -500,7 +500,7 @@ for iss in issues:
         if fb:
             iss['summary'] = fb
             if not iss.get('lead'): iss['lead'] = fb[0]
-                iss['summary_src'] = 'timeline'
+            iss['summary_src'] = 'timeline'
 # 관계: 같은 기사 제목에 함께 등장한 횟수
 co = collections.Counter()
 for a in arts:
