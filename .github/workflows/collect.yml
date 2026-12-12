@@ -214,6 +214,12 @@ jobs:
         continue-on-error: true
         timeout-minutes: 6
         run: python scripts/quality.py data/today.json
+    - name: 요약 게이트(빈 요약·ai.deep 중복 최종 점검, data/summary_gate.json)
+      # collect.py 폴백 + enrich.py dedup의 2차 방어. 남은 빈 요약을 타임라인으로 채우고
+      # 결과를 data/summary_gate.json에 남긴다. 실패해도 배포는 계속한다(다음 수집에서 고친다).
+      continue-on-error: true
+      timeout-minutes: 3
+      run: python scripts/summary_gate.py data/today.json
       - name: 편집 제작 큐(근거·원인·수치·다음 지표 · 에이전트 인수인계용)
         continue-on-error: true
         timeout-minutes: 2
