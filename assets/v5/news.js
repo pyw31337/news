@@ -1,5 +1,5 @@
 /* 렛츠뉴스 v5 — 오늘의 이슈를 '읽고 · 비교하고 · 추적'하는 3개 화면 + 이슈 상세.
-   데이터: data/today.json(이슈·기사·타임라인·반응) + data/v4_home.json(말 바꾸기·추적·프레임·일정).
+   데이터: data/today_lite.json(화면용 경량본 — 인물 타임라인 12건·이슈 타임라인 20건; 없으면 data/today.json) + data/v4_home.json(말 바꾸기·추적·프레임·일정).
    인물은 렛츠피플, 시세는 렛츠에셋으로 보낸다(여기서 조회 메뉴를 두지 않는다).
    모든 문자열은 esc()를 거치고, 링크는 http(s)만 허용한다. */
 (function () {
@@ -102,11 +102,12 @@
     var h = location.hash.replace(/^#\/?/, '');
     if (h === 'compare') return { name: 'compare' };
     if (h === 'track') return { name: 'track' };
+     if (h === 'live') return { name: 'live' };
     return { name: 'home' };
   }
 
   function setNav(r) {
-    var on = r.name === 'compare' ? 'compare' : r.name === 'track' ? 'track' : 'home';
+    var on = r.name === 'compare' ? 'compare' : r.name === 'track' ? 'track' : r.name === 'live' ? 'live' : 'home';
     document.querySelectorAll('header.top nav a[data-nav]').forEach(function (a) {
       var is = a.getAttribute('data-nav') === on;
       if (is) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
@@ -140,7 +141,8 @@
 
   /* ── 이슈 (홈) ────────────────────────────────────────── */
   function viewHome() {
-    var iss = arr(D.issues), lead = iss[0], st = D.stats || {};
+    var iss = arr(D.issues), st = D.stats || {};
+     var lead = iss.filter(function (x) { return arr(x.summary).length || x.lead; })[0] || iss[0]; /* D6: 요약이 빈 이슈는 리드에서 제외(파이프라인이 폴백 요약을 강제하므로 평상시에는 iss[0]과 같다) */
     if (!lead) return empty('아직 모은 이슈가 없어요', '수집이 끝나면 이곳에 오늘의 이슈가 나타납니다.');
     var cats = {}; iss.forEach(function (x) { cats[x.category] = (cats[x.category] || 0) + 1; });
     var catKeys = Object.keys(cats);
@@ -205,6 +207,44 @@
     }
     return s + '</div>';
   }
+   /* ── 라이브 ────────────────────────────────────────────── */
+   var GLOB = null, LIVE_REGION = 'kr'; /* 라이브 해외 데이터(지연 로드): 국내가 기본, 해외를 누를 때만 global.json을 받는다 */
+   function viewLive() {
+        /* v2/live/를 v5로 통합(D3): sections.js의 live()와 같은 데이터(D.sections)를 v5 크롬으로 그린다.
+             해외는 기존 라이브 페이지와 같이 global.json의 sections를 쓴다. */
+        var src = LIVE_REGION === 'global' ? (GLOB || {}) : D;
+        var s = '<div class="view"><div class="phead"><h1>라이브 ' + info('분야별로 모은 실시간 주요 기사입니다. 원문을 바로 엽니다. 국내·해외를 바꿔 볼 수 있습니다.') + '</h1>' +
+               '<div class="meta"><b>' + esc(dateKo(src.date || D.date)) + '</b>' + freshness() + '</div></div>';
+        s += '<div class="tabs" role="tablist" aria-label="지역"><button type="button" role="tab" class="chip" data-live-region="kr" aria-selected="' + (LIVE_REGION === 'kr') + '">국내</button>' +
+         '<button type="button" role="tab" class="chip" data-live-region="global" aria-selected="' + (LIVE_REGION === 'global') + '">해외</button></div>';
+        var secs = src.sections || {};
+        var secKeys = Object.keys(secs).filter(function (k) { return k !== '주요' && arr(secs[k]).length; });
+        if (!secKeys.length) return s + empty(LIVE_REGION === 'global' ? '해외 라이브 기사가 없어요' : '라이브 기사가 없어요', '수집이 끝나면 이곳에 분야별 실시간 기사가 나타납니다.') + '</div>';
+        s += '<section class="sec" aria-labelledby="h-live"><div class="sec-h"><h2 id="h-live">분야별 실시간 기사</h2><small>원문으로 바로 읽기</small></div><div class="secs">' +
+               secKeys.map(function (k) {
+                        var items = arr(secs[k]).slice(0, 10);
+                        return '<article class="card"><h3>' + esc(k) + '</h3><ul class="plain">' +
+                  items.map(function (x) {
+                               var t = x.time || x.t;
+                               return '<li><a href="' + url(x.url) + '" target="_blank" rel="noopener noreferrer"><span class="t">' + esc(x.title) + '</span><span class="s">' + esc(x.press || '') + (t ? ' · ' + esc(md(t)) + ' ' + esc(hm(t) : '') + '</span></a></li>';
+                  }).join('') +
+                                   '</ul></article>';
+               }).join('') + '</div></section>';
+        return s + '</div>';
+   }
+   function bindLiveToggle() {
+        document.querySelectorAll('[data-live-region]').forEach(function (b) {
+               b.onclick = function () {
+                        var r = b.getAttribute('data-live-region');
+                        if (r === LIVE_REGION) return;
+                        if (r === 'global' && !GLOB) {
+                                   getJSON('data/global.json?ts=' + Math.floor(Date.now() / 60000), { cache: 'no-store' }).then(function (g) { GLOB = g || {}; LIVE_REGION = 'global'; render(); }).catch(function () { GLOB = {}; LIVE_REGION = 'global'; render(); });
+                                   return;
+                        }
+                        LIVE_REGION = r; render();
+               };
+        });
+   }
 
   /* ── 비교 ─────────────────────────────────────────────── */
   function pressRows(it, max) {
@@ -534,23 +574,25 @@
     }
     else if (currentRoute.name === 'compare') { html = viewCompare(); document.title = '같은 사건, 다른 제목 · 렛츠뉴스'; }
     else if (currentRoute.name === 'track') { html = viewTrack(); document.title = '끝까지 추적 · 렛츠뉴스'; }
+       else if (currentRoute.name === 'live') { html = viewLive(); document.title = '라이브 · 렛츠뉴스'; }
     else html = viewHome();
     $main.innerHTML = '<div class="wrap">' + html + '</div>';
     foot();
     if (currentRoute.name !== 'issue') window.scrollTo(0, 0);
     document.dispatchEvent(new Event('lds:rendered'));
     if (window.LdsInfo && window.LdsInfo.init) { try { window.LdsInfo.init(); } catch (x) {} }
-    var rb = document.getElementById('retry'); if (rb) rb.onclick = load;
+    var rb = document.getElementById('retry'); if (rb) rb.onclick = load; if (currentRoute.name === 'live') bindLiveToggle();
   }
   window.addEventListener('hashchange', function () {
     var r = route(); if (r.name === 'issue' && currentRoute.name === 'issue') return; render();
   });
 
+
   function load() {
     $main.innerHTML = '<div class="wrap"><div class="skel" aria-busy="true" aria-label="불러오는 중"><i></i><i></i><i></i><i></i></div></div>';
     var bust = '?ts=' + Math.floor(Date.now() / 60000);
     Promise.all([
-      getJSON('data/today.json' + bust, { cache: 'no-store' }).catch(function () { return null; }),
+      getJSON('data/today_lite.json' + bust, { cache: 'no-store' }).catch(function () { return getJSON('data/today.json' + bust, { cache: 'no-store' }).catch(function () { return null; }); }),
       getJSON('data/v4_home.json' + bust, { cache: 'no-store' }).catch(function () { return null; })
     ]).then(function (r) { D = r[0]; V = r[1]; render(); });
   }
