@@ -275,3 +275,8 @@ main{display:block;min-height:60vh}
 .row{padding-top:var(--s-5);padding-bottom:var(--s-5)}
 .secs{gap:16px}
 .flowdays{gap:20px}
+
+/* 홈 리드 출처 링크 (2026-12-12 후속) */
+.lead-img{display:block}
+.lead-src{font-size:var(--fs-sm);color:var(--c-ink-3)}
+.lead-src a{color:var(--c-ink-2);text-decoration:underline;text-underline-offset:2px}
