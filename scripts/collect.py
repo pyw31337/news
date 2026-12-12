@@ -347,7 +347,7 @@ with ThreadPoolExecutor(10) as ex:
             if d:
                 return (d, _im or img, 'og' if u == r['url'] else 'og_alt')
         return ('', img, '')
-            ogs = list(ex.map(og_of, top))
+    ogs = list(ex.map(og_of, top))
 def summarize(text):
     s = [x.strip() for x in re.split(r'(?<=다\.)\s+', text.strip()) if x.strip()]
     full = [x for x in s if x.endswith('다.')]
