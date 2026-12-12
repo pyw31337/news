@@ -1,6 +1,7 @@
 """첫 화면용 가벼운 today_lite.json 생성: python scripts/split_today.py _site
 인물별 과거 기사 타임라인(entities[].timeline)이 today.json 용량의 약 80%라서, 최신 LITE_N건만 남기고
-전체 건수는 tn 에 기록. 원본 today.json 은 그대로 두며, 앱이 화면을 그린 뒤 뒤에서 받아 합침(assets/app.js load)."""
+전체 건수는 tn 에 기록. 원본 today.json 은 그대로 두며, 앱이 화면을 그린 뒤 뒤에서 받아 합침(assets/app.js load).
+(2단계 다이어트) 트렌드 과거·이슈 타임라인도 20건으로 줄이고, 화면 리더가 없는 market/stocks/trends_foreign은 lite에서 뺀다."""
 import json, os, sys
 SITE = sys.argv[1] if len(sys.argv) > 1 else '_site'
 LITE_N = 12
@@ -12,7 +13,16 @@ for e in D.get('entities', []):
     e['timeline'] = tl[:LITE_N]  # 최신순 정렬이라 앞쪽이 최근 기사
 D['lite'] = 1
 out = os.path.join(SITE, 'data', 'today_lite.json')
-json.dump(D, open(out, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+# (2단계 다이어트) D 자체는 건드리지 않는다 — 아래 v2 빌드가 D['market']을 쓴다.
+# lite 복사본에만 적용: 트렌드 과거 최신 20건, 이슈 타임라인 최신 20건(시간 오름차순이라 뒤 20건이 최신),
+# market/stocks/trends_foreign 제외(화면 리더 없음; 시장 상세는 market_detail.json 별도).
+# 전체 데이터는 data/today.json에 그대로 있고, 관리자 탐색(admin.js)·build_pages.py는 전체본을 쓴다.
+lite = dict(D)
+lite['trends'] = [dict(t, past=(t.get('past') or [])[:20]) for t in D.get('trends', [])]
+lite['issues'] = [dict(i, timeline=(i.get('timeline') or [])[-20:]) for i in D.get('issues', [])]
+for k in ('market', 'stocks', 'trends_foreign'):
+    lite.pop(k, None)
+json.dump(lite, open(out, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 print('today_lite: %dKB → %dKB' % (os.path.getsize(P) // 1024, os.path.getsize(out) // 1024))
 
 # ---------- v2 첫 화면 전용 초경량 데이터(today_v2.json): TOP10·흐름·브리핑·검색어·시세만 ----------
