@@ -139,6 +139,24 @@
       (lastLine ? '<span class="last">' + esc(lastLine) + '</span>' : '') + '</span></a>';
   }
 
+
+  /* 홈 리드 출처 링크 3개: 대표 기사(it.press/it.url)를 먼저, 이어서 sources에서
+     언론사·URL이 겹치지 않는 기사를 채운다. 원문은 새 탭으로 연다(기존 패턴). */
+  function leadSrcHTML(it) {
+    var picked = [], seenPress = {}, seenUrl = {};
+    function take(press, u, title) {
+      if (!press || !u || picked.length >= 3 || seenPress[press] || seenUrl[u]) return;
+      seenPress[press] = 1; seenUrl[u] = 1;
+      picked.push({ press: press, url: u, title: title || '' });
+    }
+    take(it.press, it.url, it.title);
+    arr(it.sources).forEach(function (x) { take(x.press, x.url, x.title); });
+    if (!picked.length) return '';
+    return '<span class="lead-src">출처 ' + picked.map(function (x) {
+      return '<a href="' + url(x.url) + '" target="_blank" rel="noopener noreferrer" title="' + esc(x.title) + '">' + esc(x.press) + ' \u2197</a>';
+    }).join(' · ') + '</span>';
+  }
+
   /* ── 이슈 (홈) ────────────────────────────────────────── */
   function viewHome() {
     var iss = arr(D.issues), st = D.stats || {};
@@ -153,12 +171,15 @@
       '<div class="meta"><b>' + esc(dateKo(D.date)) + '</b>' +
       (total ? '<span>기사 <b class="num">' + n(total) + '</b>건 · 언론사 <b class="num">' + n(st.presses) + '</b>곳</span>' : '') + freshness() + '</div></div>';
 
-    s += '<a class="lead" href="' + issueHref(lead.id) + '"><span class="lead-img">' + img(lead.image, '') + '</span>' +
-      '<span class="lead-body"><span class="badge">오늘 가장 많이 다뤄진 이슈 · ' + esc(lead.category) + '</span>' +
-      '<h2>' + esc(lead.title) + '</h2>' +
+    /* 출처 링크를 카드 안에 두려면 중첩 <a>가 되므로 카드 자체는 div로 두고
+       사진·제목만 이슈 상세 링크로 감싼다. */
+    s += '<div class="lead"><a class="lead-img" href="' + issueHref(lead.id) + '">' + img(lead.image, '') + '</a>' +
+      '<div class="lead-body"><span class="badge">오늘 가장 많이 다뤄진 이슈 · ' + esc(lead.category) + '</span>' +
+      '<h2><a href="' + issueHref(lead.id) + '">' + esc(lead.title) + '</a></h2>' +
       '<p>' + esc(deckText(lead, 3, true)) + '</p>' +
       '<span class="stat"><span>언론사 <b class="num">' + n(lead.presses) + '</b>곳</span><span>기사 <b class="num">' + n(lead.mentions) + '</b>건</span>' +
-      (lead.opinion && lead.opinion.total ? '<span>댓글 <b class="num">' + n(lead.opinion.total) + '</b>개</span>' : '') + '</span></span></a>';
+      (lead.opinion && lead.opinion.total ? '<span>댓글 <b class="num">' + n(lead.opinion.total) + '</b>개</span>' : '') + '</span>' +
+      leadSrcHTML(lead) + '</div></div>';
 
     s += '<section class="sec" aria-labelledby="h-list"><div class="sec-h"><h2 id="h-list">이슈 TOP ' + iss.length + '</h2><small class="num">' + iss.length + '개</small></div>';
     if (catKeys.length > 1) {
