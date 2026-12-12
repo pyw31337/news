@@ -104,7 +104,7 @@ def llm(key, prompt, maxtok=1500):
             if not r.returncode: out = jparse(r.stdout); ai_usage.note('fun', key.split(':')[0], 'apple', 'apple')
         elif TOKEN:
             for m in llm_quota.order(MODELS, key.split(':')[0]):
-              if llm_quota.prepaid_out(): break  # 402 선불 소진: 오늘 남은 호출은 건너뛴다
+                if llm_quota.prepaid_out(): break  # 402 선불 소진: 오늘 남은 호출은 건너뛴다
                 if time.time() > DEADLINE: break
                 body = json.dumps({'model': m, 'temperature': 0.3, 'max_tokens': maxtok, 'response_format': {'type': 'json_object'},
                                    'messages': [{'role': 'system', 'content': SYS}, {'role': 'user', 'content': prompt}]}).encode()
@@ -113,7 +113,7 @@ def llm(key, prompt, maxtok=1500):
                         r = urllib.request.urlopen(urllib.request.Request(ENDPOINT, body, {'Authorization': 'Bearer ' + TOKEN, 'Content-Type': 'application/json'}), timeout=max(5, min(40, DEADLINE - time.time())))
                         out = jparse(json.loads(r.read())['choices'][0]['message']['content']); llm_quota.ok(m); ai_usage.note('fun', key.split(':')[0], m); break
                     except urllib.error.HTTPError as e:
-                          if e.code == 402 and llm_quota.limited(m, e.code, e.read()[:4000].decode('utf-8', 'replace')): break  # 선불 소진 → 다음 모델도 같은 계정이라 402. 순회 상단의 prepaid_out 검사가 전체를 멈춘다.
+                        if e.code == 402 and llm_quota.limited(m, e.code, e.read()[:4000].decode('utf-8', 'replace')): break  # 선불 소진 → 다음 모델도 같은 계정이라 402. 순회 상단의 prepaid_out 검사가 전체를 멈춘다.
                         if e.code == 429 and llm_quota.limited(m, e.code, e.read()[:4000].decode('utf-8', 'replace')): break
                         if e.code in (429, 500, 502, 503, 504) and a == 0: time.sleep(8); continue
                         break
