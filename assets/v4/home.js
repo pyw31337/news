@@ -418,7 +418,7 @@
       ['끝까지 추적 · 생활 번역', d.sources.follow]
     ].filter(function (c) { return c[1] && c[1].length; });
     return '<div class="foot-top"><p class="foot-brand"><b>렛츠</b>뉴스<i>.</i><span>' + esc(d.foot.date) + '</span></p>' +
-      '<p class="foot-fine">' + esc(d.foot.fine) + ' · <a href="https://pyw31337.github.io/lets/">렛츠 허브로 돌아가기</a></p></div>' +
+      '<p class="foot-fine">' + esc(d.foot.fine) + '</p></div>' +
       '<div class="sources">' + columns.map(function (c) {
         return '<div><p class="src-head">' + esc(c[0]) + '</p><ul>' + c[1].map(function (l) {
           return '<li><a href="' + attr(l.url) + '" target="_blank" rel="noopener">' + esc(l.label) + ' ' + svg('external') + '</a></li>';
@@ -550,7 +550,7 @@
   function footSimpleHTML(date) {
     return '<div class="foot-top"><p class="foot-brand"><b>렛츠</b>뉴스<i>.</i>' +
       (date ? '<span>' + esc(String(date).slice(0, 10).replace(/-/g, '.')) + '</span>' : '') + '</p>' +
-      '<p class="foot-fine"><a href="' + attr(BASE) + 'terms/">이용약관</a> · <a href="' + attr(BASE) + 'privacy/">개인정보처리방침</a> · <a href="https://pyw31337.github.io/lets/">렛츠 허브로 돌아가기</a></p></div>';
+      '<p class="foot-fine"><a href="' + attr(BASE) + 'terms/">이용약관</a> · <a href="' + attr(BASE) + 'privacy/">개인정보처리방침</a></p></div>';
   }
 
   /* ── 타임라인 ───────────────────────────────────────────── */
