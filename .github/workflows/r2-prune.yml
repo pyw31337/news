@@ -1,0 +1,27 @@
+name: r2-prune
+# R2 보존 정책 실행기(GitHub Actions OIDC 전용) — 오래된 원문·백업 조각을 정리합니다.
+# 반드시 dry=1 로 대상·용량을 먼저 확인한 뒤 dry=0 으로 실행하세요.
+on:
+  workflow_dispatch:
+    inputs:
+      prefix: { description: 'ledger/raw/ 또는 branches/latest/', default: 'ledger/raw/' }
+      before: { description: 'ledger/raw 기준일 YYYY-MM-DD (이 날짜 이전만)', default: '2026-11-14' }
+      dry: { description: '1=미리보기, 0=실행', default: '1' }
+permissions: { contents: read, id-token: write }
+concurrency: { group: r2-prune, cancel-in-progress: false }
+jobs:
+  prune:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: POST /prune/objects
+        env:
+          W: https://newsboard-sync.pyw213.workers.dev
+          PREFIX: ${{ github.event.inputs.prefix }}
+          BEFORE: ${{ github.event.inputs.before }}
+          DRY: ${{ github.event.inputs.dry }}
+        run: |          T=$(curl -fsS -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=newsboard-sync" | python3 -c 'import json,sys; print(json.load(sys.stdin)["value"])')
+          echo "prefix=$PREFIX before=$BEFORE dry=$DRY"
+          curl -fsS -X POST -H "Authorization: Bearer $T" "$W/prune/objects?prefix=$PREFIX&before=$BEFORE&dry=$DRY" > out.json
+          python3 -c 'import json; d=json.load(open("out.json")); print(json.dumps({**d, "MiB": round(d.get("bytes",0)/2**20,1)}, ensure_ascii=False, indent=1))'
+
