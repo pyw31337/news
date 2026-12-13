@@ -32,6 +32,7 @@ jobs:
           git clone -q --depth 1 --branch legal "$repo" legal_db || mkdir legal_db
           git clone -q --depth 1 --branch history "$repo" hist || mkdir hist
       - name: 인물 명부
+
         timeout-minutes: 30
         run: python scripts/people/registry.py data pol_db hist
       - name: 모든 기사 → 인물 타임라인
@@ -56,14 +57,34 @@ jobs:
           # 비압축 원본은 배포·Git 대상이 아닌 워커 전용 중간산출물이다.
           # 남겨두면 동시 수집자가 data를 갱신했을 때 rebase/merge를 막는다.
           rm -f people_bio.json
+          # 재시도 규칙(2026-12-13 run 49082754227 실패 뒤 보강)
+          #  · 워크트리에 미스테이징 산출물이 남아 있으면 rebase가 "cannot rebase: You have unstaged changes"로 죽는다
+          #    → 병합 전에 stash, 병합 뒤 pop(충돌해도 이번 푸시는 커밋만 쓰므로 계속한다).
+
+          #  · --depth 1 클론이라 원격이 앞서 나가면 공통 조상이 없어 "refusing to merge unrelated histories"가 난다
+          #    → 이력만 조금 깊게(--deepen) 받고, 그래도 조상이 없으면(스쿼시 뒤) --allow-unrelated-histories로 병합한다.
+          #  · 병합이 실패해도 루프를 끝내지 않고 다음 시도에서 다시 올린다.
           for n in 1 2 3 4 5 6; do
             git push -q origin HEAD:data && exit 0
+            echo "people: push rejected (attempt $n/6) — integrating origin/data" >&2
             sleep $((n * 10 + RANDOM % 10))
-            if git fetch -q origin data && git rebase -q -X theirs origin/data; then
+
+            git stash push -q -m "people-retry-$n" 2>/dev/null || true
+            git fetch -q --deepen=50 origin data 2>/dev/null || git fetch -q origin data 2>/dev/null || true
+            if git rebase -q -X theirs origin/data; then
               :
             else
               git rebase --abort 2>/dev/null || true
-              git merge -q -X ours --no-edit origin/data
+              if git merge-base HEAD origin/data >/dev/null 2>&1; then
+                git merge -q -X ours --no-edit origin/data || git merge --abort 2>/dev/null || true
+              else
+                git merge -q -X ours --no-edit --allow-unrelated-histories origin/data || git merge --abort 2>/dev/null || true
+              fi
             fi
+            git stash pop -q 2>/dev/null || true
           done
           exit 1
+
+
+
+
