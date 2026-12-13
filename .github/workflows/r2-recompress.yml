@@ -1,0 +1,30 @@
+name: r2-recompress
+# R2 pub/img 이미지를 720px·품질 82로 다시 인코딩해 저장량을 줄입니다(무료 10GB 한도).
+# 기본은 드라이런 — workflow_dispatch 에서 dry_run=false 로 실행해야 실제로 덮어씁니다.
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run: { description: '측정만(쓰기 없음)', type: boolean, default: true }
+      max: { description: '회당 최대 장수', default: '15000' }
+      quality: { description: 'webp 품질', default: '82' }
+permissions: { contents: read, id-token: write }
+concurrency: { group: r2-recompress, cancel-in-progress: false }
+jobs:
+  recompress:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/r2_recompress.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install --quiet pillow
+      - name: 재압축
+        run: |
+          python scripts/r2_recompress.py \
+            --max "${{ github.event.inputs.max || '15000' }}" \
+            --quality "${{ github.event.inputs.quality || '82' }}" \
+            --sec 2700 \
+            ${{ github.event.inputs.dry_run == 'false' && '' || '--dry-run' }}
