@@ -1,0 +1,144 @@
+{
+ "id": "8GH3836P",
+ "name": "신문식",
+ "hanja": "申文植",
+ "en": "SHIN Moon Sik",
+ "birth": "1955-03-28",
+ "sex": "남",
+ "type": "national_assembly",
+ "current": false,
+ "party": "새정치민주연합",
+ "district": "비례대표",
+ "reelect": "초선",
+ "ages": [
+  19
+ ],
+ "terms": [
+  {
+   "age": 19,
+   "party": "새정치민주연합",
+   "district": "비례대표",
+   "kind": "비례대표"
+  }
+ ],
+ "party_switches": [],
+ "committees": "농림축산식품해양수산위원회",
+ "office": null,
+ "homepage": null,
+ "email": null,
+ "photo": "https://www.assembly.go.kr/static/portal/img/openassm/8GH3836P.jpg",
+ "photo_credit": "대한민국 국회 (열린국회정보 공개 사진)",
+ "history": [],
+ "sources": [
+  {
+   "name": "열린국회정보 국회의원 정보통합 API(ALLNAMEMBER)",
+   "url": "https://open.assembly.go.kr/portal/data/service/selectAPIServicePage.do/OOWY4R001216HX11439",
+   "fetched": "2026-12-14"
+  }
+ ],
+ "bills": {
+  "ages": [
+   "17",
+   "18",
+   "19",
+   "20",
+   "21",
+   "22"
+  ],
+  "lead_count": 1,
+  "co_count": 41,
+  "passed": 0,
+  "by_result": {
+   "임기만료폐기": 1
+  },
+  "by_month": {
+   "2015-10": 1
+  },
+  "recent": [
+   {
+    "id": "PRC_Y1L5Q1S0O2E0U1T7F2S1J5T8A2H0J3",
+    "no": "1917288",
+    "name": "주택도시기금법 일부개정법률안",
+    "date": "2015-10-20",
+    "age": 19,
+    "committee": "국토교통위원회",
+    "result": "임기만료폐기",
+    "proc_date": "2016-05-29",
+    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_Y1L5Q1S0O2E0U1T7F2S1J5T8A2H0J3&ageFrom=19&ageTo=19",
+    "proposer": "신문식의원 등 10인"
+   }
+  ],
+  "source": {
+   "name": "열린국회정보 국회의원 발의법률안 API",
+   "url": "https://open.assembly.go.kr",
+   "fetched": "2026-12-14"
+  }
+ },
+ "assets": {
+  "records": [
+   {
+    "date": "2016-03-25",
+    "year": 2016,
+    "kind": "정기재산변동신고",
+    "issue": "국회공보 제2016-23호",
+    "prev": 517050,
+    "inc": 206034,
+    "dec": 179245,
+    "total": 543839,
+    "change": 26789,
+    "land": 23801,
+    "building": 423000,
+    "securities": 0,
+    "deposits": 243817,
+    "polfund": 19982,
+    "debt": 194441,
+    "cats": {
+     "토지": 23801,
+     "건물": 423000,
+     "부동산에관한규정이준용되는권리와자동차․건설기계․선박및항공기": 27680,
+     "현금": 20000,
+     "예금": 223817,
+     "정치자금법에따른정치자금의수입및지출을위한예금계좌의예금": 19982,
+     "채무": 194441
+    },
+    "url": "https://www.assembly.go.kr/portal/cmmn/file/fileDown.do?atchFileId=g5pidwnnnem8yj3gw6h1fdt2evyzp6sk&fileSn=1"
+   },
+   {
+    "date": "2016-07-28",
+    "year": 2016,
+    "kind": "재산등록·수시공개",
+    "issue": "국회공보 제2016-68호",
+    "prev": 543839,
+    "inc": 24840,
+    "dec": 77551,
+    "total": 491128,
+    "change": -52711,
+    "land": 25206,
+    "building": 438000,
+    "securities": 0,
+    "deposits": 192978,
+    "polfund": 3,
+    "debt": 192739,
+    "cats": {
+     "토지": 25206,
+     "건물": 438000,
+     "부동산에관한규정이준용되는권리와자동차․건설기계․선박및항공기": 27680,
+     "현금": 20000,
+     "예금": 172978,
+     "정치자금법에따른정치자금의수입및지출을위한예금계좌의예금": 3,
+     "채무": 192739
+    },
+    "url": "https://www.assembly.go.kr/portal/cmmn/file/fileDown.do?atchFileId=8c91ay126w4vptgii572xndzrulxr3am&fileSn=1"
+   }
+  ],
+  "latest": 491128,
+  "latest_date": "2016-07-28",
+  "source": {
+   "name": "국회공보(국회공직자윤리위원회 재산공개 공고)",
+   "unit": "천원",
+   "fetched": "2026-10-28",
+   "note": "공보 PDF 원문에서 항목 소계·총계를 기계적으로 읽은 값. 부동산은 공시가격 등 신고가액 기준이며 시가와 다를 수 있음."
+  }
+ },
+ "photo_local": "data/pol/photos/8GH3836P.webp"
+}

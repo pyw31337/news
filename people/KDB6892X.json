@@ -1,0 +1,183 @@
+{
+ "id": "KDB6892X",
+ "name": "김덕규",
+ "hanja": "金德圭",
+ "en": "Kim, Duk-kyu",
+ "birth": "1941-03-09",
+ "sex": "남",
+ "type": "national_assembly",
+ "current": false,
+ "party": "열린우리당",
+ "district": "서울특별시 중랑구을",
+ "reelect": "5선",
+ "ages": [
+  11,
+  13,
+  14,
+  16,
+  17
+ ],
+ "terms": [
+  {
+   "age": 11,
+   "party": "민주한국당",
+   "district": "전국구",
+   "kind": "전국구"
+  },
+  {
+   "age": 13,
+   "party": "평화민주당",
+   "district": "서울특별시 중랑구을",
+   "kind": "지역구"
+  },
+  {
+   "age": 14,
+   "party": "민주당",
+   "district": "서울특별시 중랑구을",
+   "kind": "지역구"
+  },
+  {
+   "age": 16,
+   "party": "새천년민주당",
+   "district": "서울특별시 중랑구을",
+   "kind": "지역구"
+  },
+  {
+   "age": 17,
+   "party": "열린우리당",
+   "district": "서울특별시 중랑구을",
+   "kind": "지역구"
+  }
+ ],
+ "party_switches": [
+  {
+   "from": "민주한국당",
+   "to": "평화민주당",
+   "between": [
+    11,
+    13
+   ],
+   "kind": "switch"
+  },
+  {
+   "from": "평화민주당",
+   "to": "민주당",
+   "between": [
+    13,
+    14
+   ],
+   "kind": "switch"
+  },
+  {
+   "from": "민주당",
+   "to": "새천년민주당",
+   "between": [
+    14,
+    16
+   ],
+   "kind": "rename"
+  },
+  {
+   "from": "새천년민주당",
+   "to": "열린우리당",
+   "between": [
+    16,
+    17
+   ],
+   "kind": "rename"
+  }
+ ],
+ "committees": "상공위원회, 예산결산특별위원회, 국방위원회/행정위원회, 국방위원회, 민주발전을위한법률개폐특별위원회, 세계잼버리지원특별위원회, 국회운영위원회, 동력자원위원회/행정위원회, 행정경제위원회, 예산결산특별위원회, 경제과학위원회, 정치관계법심의특별위원회/환경노동위원회, 정보위원회, 교육위원회, 국무총리이한동임명동의에관한인사청문특별위원회, 예산결산특별위원회/방송통신특별위원회, 산업자원위원회, 보건복지위원회, 국방위원회",
+ "office": null,
+ "homepage": null,
+ "email": null,
+ "photo": "https://www.assembly.go.kr/static/portal/img/openassm/KDB6892X.jpg",
+ "photo_credit": "대한민국 국회 (열린국회정보 공개 사진)",
+ "history": [],
+ "sources": [
+  {
+   "name": "열린국회정보 국회의원 정보통합 API(ALLNAMEMBER)",
+   "url": "https://open.assembly.go.kr/portal/data/service/selectAPIServicePage.do/OOWY4R001216HX11439",
+   "fetched": "2026-12-14"
+  }
+ ],
+ "bills": {
+  "ages": [
+   "17",
+   "18",
+   "19",
+   "20",
+   "21",
+   "22"
+  ],
+  "lead_count": 4,
+  "co_count": 262,
+  "passed": 1,
+  "by_result": {
+   "임기만료폐기": 1,
+   "대안반영폐기": 1,
+   "폐기": 2
+  },
+  "by_month": {
+   "2005-11": 2,
+   "2006-10": 1,
+   "2007-12": 1
+  },
+  "recent": [
+   {
+    "id": "PRC_H0Y7O1I2X2P8X1I6V5Z3J3H2V4R7W9",
+    "no": "178043",
+    "name": "환경친화적 산업구조로의 전환촉진에 관한 법률 일부개정법률안",
+    "date": "2007-12-28",
+    "age": 17,
+    "committee": "산업자원위원회",
+    "result": "임기만료폐기",
+    "proc_date": "2008-05-29",
+    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_H0Y7O1I2X2P8X1I6V5Z3J3H2V4R7W9&ageFrom=17&ageTo=17",
+    "proposer": "김덕규의원등 14인"
+   },
+   {
+    "id": "037570",
+    "no": "175222",
+    "name": "응급의료에 관한 법률 일부개정법률안",
+    "date": "2006-10-31",
+    "age": 17,
+    "committee": "보건복지위원회",
+    "result": "대안반영폐기",
+    "proc_date": "2008-05-22",
+    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=037570&ageFrom=17&ageTo=17",
+    "proposer": "김덕규의원등 29인"
+   },
+   {
+    "id": "032715",
+    "no": "173396",
+    "name": "소득세법 일부개정법률안",
+    "date": "2005-11-18",
+    "age": 17,
+    "committee": "재정경제위원회",
+    "result": "폐기",
+    "proc_date": "2007-02-07",
+    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=032715&ageFrom=17&ageTo=17",
+    "proposer": "김덕규의원등 35인"
+   },
+   {
+    "id": "032714",
+    "no": "173395",
+    "name": "조세특례제한법 일부개정법률안",
+    "date": "2005-11-18",
+    "age": 17,
+    "committee": "재정경제위원회",
+    "result": "폐기",
+    "proc_date": "2007-02-07",
+    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=032714&ageFrom=17&ageTo=17",
+    "proposer": "김덕규의원등 34인"
+   }
+  ],
+  "source": {
+   "name": "열린국회정보 국회의원 발의법률안 API",
+   "url": "https://open.assembly.go.kr",
+   "fetched": "2026-12-14"
+  }
+ },
+ "photo_local": "data/pol/photos/KDB6892X.webp"
+}
