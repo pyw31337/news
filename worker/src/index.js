@@ -261,7 +261,6 @@ async function pruneObjects(env, req, url) {
     for (const o of hit) { bytes += o.size; if (sample.length < 5) sample.push(o.key); }
     if (!dry && hit.length) await env.BK.delete(hit.map(o => o.key));
     deleted += hit.length; seen += page.objects.length;
-    if (dry) break;
     cursor = page.truncated ? page.cursor : null;
   } while (cursor && deleted < 2000);
   return J(env, req, { ok: true, dry, prefix, before, matched: deleted, bytes, scanned: seen, complete: !cursor, sample });
