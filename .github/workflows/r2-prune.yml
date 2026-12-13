@@ -20,8 +20,10 @@ jobs:
           PREFIX: ${{ github.event.inputs.prefix }}
           BEFORE: ${{ github.event.inputs.before }}
           DRY: ${{ github.event.inputs.dry }}
-        run: |          T=$(curl -fsS -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=newsboard-sync" | python3 -c 'import json,sys; print(json.load(sys.stdin)["value"])')
+        run: |
+          T=$(curl -fsS -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=newsboard-sync" | python3 -c 'import json,sys; print(json.load(sys.stdin)["value"])')
           echo "prefix=$PREFIX before=$BEFORE dry=$DRY"
           curl -fsS -X POST -H "Authorization: Bearer $T" "$W/prune/objects?prefix=$PREFIX&before=$BEFORE&dry=$DRY" > out.json
           python3 -c 'import json; d=json.load(open("out.json")); print(json.dumps({**d, "MiB": round(d.get("bytes",0)/2**20,1)}, ensure_ascii=False, indent=1))'
+
 
