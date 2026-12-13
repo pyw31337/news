@@ -242,6 +242,41 @@ async function branchBackup(env, req, url) {
   }
   return J(env, req, { ok: true, k, bytes: n, pruned });
 }
+
+// ── 오래된 원문·백업 정리(GitHub Actions OIDC 전용): ledger/raw(30일 보존)·branches/latest
+// 안전장치: prefix 화이트리스트, 날짜 형식 강제, dry=1 미리보기, 1회 최대 2,000개
+async function pruneObjects(env, req, url) {
+  if (!await ghActions((req.headers.get('Authorization') || '').replace(/^Bearer\s+/i, ''))) return J(env, req, { error: 'auth' }, 401);
+  const q = url.searchParams, prefix = q.get('prefix') || '';
+  if (prefix !== 'ledger/raw/' && prefix !== 'branches/latest/') return J(env, req, { error: 'bad_prefix' }, 400);
+  const before = q.get('before') || '';
+  if (prefix === 'ledger/raw/' && !/^\d{4}-\d{2}-\d{2}$/.test(before)) return J(env, req, { error: 'bad_date' }, 400);
+  const dry = q.get('dry') === '1', cut = before.replace(/-/g, '/'), day = /^ledger\/raw\/[^/]+\/(\d{4}\/\d{2}\/\d{2})\//;
+  let cursor, deleted = 0, bytes = 0, seen = 0; const sample = [];
+  do {
+    const page = await env.BK.list({ prefix, cursor, limit: 1000 });
+    const hit = prefix === 'ledger/raw/'
+      ? page.objects.filter(o => { const m = day.exec(o.key); return !!m && m[1] < cut; })
+      : page.objects;
+    for (const o of hit) { bytes += o.size; if (sample.length < 5) sample.push(o.key); }
+    if (!dry && hit.length) await env.BK.delete(hit.map(o => o.key));
+    deleted += hit.length; seen += page.objects.length;
+    if (dry) break;
+    cursor = page.truncated ? page.cursor : null;
+  } while (cursor && deleted < 2000);
+  return J(env, req, { ok: true, dry, prefix, before, matched: deleted, bytes, scanned: seen, complete: !cursor, sample });
+}
+
+// ── 원장 원문 읽기(OIDC): 볼트 백업·sha 대조용
+async function ledgerGet(env, req, url) {
+  if (!await ghActions((req.headers.get('Authorization') || '').replace(/^Bearer\s+/i, ''))) return J(env, req, { error: 'auth' }, 401);
+  const k = 'ledger/' + (url.searchParams.get('k') || '');
+  if (!/^ledger\/(raw|ana|manifest)\/[A-Za-z0-9._\/-]{1,200}$/.test(k) || k.includes('..')) return J(env, req, { error: 'bad' }, 400);
+  const o = await env.BK.get(k);
+  if (!o) return J(env, req, { error: 'not_found' }, 404);
+  return new Response(o.body, { headers: { 'Content-Type': 'application/gzip', 'Content-Length': String(o.size), 'Cache-Control': 'no-store' } });
+}
+
 async function pruneBranchBackups(env, req) {
   if (!await ghActions((req.headers.get('Authorization') || '').replace(/^Bearer\s+/i, ''))) return J(env, req, { error: 'auth' }, 401);
   let deleted = 0, cur;
@@ -564,6 +599,8 @@ export default {
       if (p === '/pub/image-inventory' && req.method === 'GET') return publicImageInventory(env, req, url);
       if (p === '/ledger/put' && req.method === 'PUT') return await ledgerPut(env, req, url);
       if (p === '/ledger/list' && req.method === 'GET') return await ledgerList(env, req, url);
+      if (p === '/ledger/get' && req.method === 'GET') return await ledgerGet(env, req, url);
+      if (p === '/prune/objects' && req.method === 'POST') return pruneObjects(env, req, url);
       if (p === '/usage' && req.method === 'GET') return usage(env, req);
       if (p.startsWith('/archive/') && env.AR) return await cachedArchive(env, req, url, p, ctx);
       if (p === '/lb') return await leaderboard(env, req, url);
