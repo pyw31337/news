@@ -1,0 +1,26 @@
+# 디자인 가드 (경고 모드) — 렛츠 공통 검사기를 가져와 실행만 한다.
+# 위반은 ::warning:: 주석 + 요약으로만 남고 잡은 실패하지 않는다(continue-on-error).
+# 강제 전환은 베이스라인 정리 후 별도 결정.
+name: design-guard
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  design-guard:
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: pyw31337/lets
+          path: .lets-design-guard
+          sparse-checkout: sdk/check-design.mjs
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node .lets-design-guard/sdk/check-design.mjs .
