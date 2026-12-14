@@ -81,8 +81,11 @@ def recompress(body, quality):
     if w <= TARGET_W:
         return None, w, h
     nh = max(1, round(h * TARGET_W / w))
+    # 투명도가 있는 이미지(로고·아이콘)는 알파를 잃지 않게 RGBA로 유지한다
+    alpha = im.mode in ('RGBA', 'LA') or (im.mode == 'P' and 'transparency' in im.info)
+    im = im.convert('RGBA' if alpha else 'RGB').resize((TARGET_W, nh), Image.LANCZOS)
     buf = io.BytesIO()
-    im.convert('RGB').resize((TARGET_W, nh), Image.LANCZOS).save(buf, 'WEBP', quality=quality, method=4)
+    im.save(buf, 'WEBP', quality=quality, method=4)
     return buf.getvalue(), w, h
 
 
