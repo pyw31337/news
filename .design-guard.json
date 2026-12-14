@@ -1,0 +1,19 @@
+{
+  "exclude": [
+    {
+      "path": "showcase",
+      "kind": "legacy",
+      "reason": "시안 프로토타입 보관 경로로 현행 서비스 화면이 아님"
+    },
+    {
+      "path": "patches",
+      "kind": "legacy",
+      "reason": "과거 패치 보관 경로로 현행 서비스 화면이 아님"
+    },
+    {
+      "path": "reports",
+      "kind": "legacy",
+      "reason": "과거 보고서 보관 경로로 현행 서비스 화면이 아님"
+    }
+  ]
+}
