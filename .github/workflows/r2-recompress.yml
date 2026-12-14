@@ -22,9 +22,13 @@ jobs:
         with: { python-version: '3.12' }
       - run: pip install --quiet pillow
       - name: 재압축
+        env:
+          DRY: ${{ inputs.dry_run }}
         run: |
+          FLAG=""
+          if [ "$DRY" != "false" ]; then FLAG="--dry-run"; fi
           python scripts/r2_recompress.py \
             --max "${{ github.event.inputs.max || '15000' }}" \
             --quality "${{ github.event.inputs.quality || '82' }}" \
-            --sec 2700 \
-            ${{ github.event.inputs.dry_run == 'false' && '' || '--dry-run' }}
+            --sec 2700 $FLAG
+
