@@ -101,20 +101,13 @@
     if (rest[0] === 'market') return { name: 'moved', to: 'asset' };
     if (rest[0] === 'persons' || rest[0] === 'person' || rest[0] === 'politicians') return { name: 'moved', to: 'people' };
     if (rest[0] === 'archive' || rest[0] === 'timeline') return { name: 'home' };
-    var h = location.hash.replace(/^#\/?/, '');
-    if (h === 'compare') return { name: 'compare' };
-    if (h === 'track') return { name: 'track' };
-     if (h === 'live') return { name: 'live' };
+    /* 메뉴 없음: #/compare·#/track·#/live도 홈 원페이지로 모은다. */
+
+
+
     return { name: 'home' };
   }
 
-  function setNav(r) {
-    var on = r.name === 'compare' ? 'compare' : r.name === 'track' ? 'track' : r.name === 'live' ? 'live' : 'home';
-    document.querySelectorAll('header.top nav a[data-nav]').forEach(function (a) {
-      var is = a.getAttribute('data-nav') === on;
-      if (is) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
-    });
-  }
 
   /* ── 공통 조각 ────────────────────────────────────────── */
   function freshness() {
@@ -191,7 +184,7 @@
     var sg = V && V.story_groups, by = sgIndex();
     var ids = arr(sg && sg.home && sg.home.photos).filter(function (id) { return by[id] && arr(by[id].photos).length; });
     if (ids.length < 3) return '';
-    return '<section class="sec" aria-labelledby="h-ph"><div class="sec-h"><h2 id="h-ph">오늘의 사진</h2><small>사진을 누르면 그 사건으로 이동</small></div><div class="sg-feed">' +
+    return '<section class="sec" aria-labelledby="h-ph"><div class="sec-h"><h2 id="h-ph">오늘의 사진</h2></div><div class="sg-feed">' +
       ids.map(function (id) {
         var g = by[id], p = g.photos[0];
         var seed = g.seed && findIssue(g.id);
@@ -222,9 +215,9 @@
   function homeToday() {
     var sg = V && V.story_groups;
     var s = '<section class="sec" aria-labelledby="h-today"><div class="sec-h"><h2 id="h-today">오늘의 사건</h2>' +
-      '<small>오늘 무슨 일이 있었나 · 같은 사건끼리 묶어 분야별로</small></div>';
+      '</div>';
     if (!sg || !arr(sg.groups).length || !sg.home) {
-      return s + empty('오늘의 사건을 모으는 중이에요', '수집이 끝나면 같은 사건끼리 묶어 이곳에 보여드립니다.') + '</section>';
+      return s + empty('오늘의 사건을 모으는 중이에요', '') + '</section>';
     }
     var by = sgIndex(), home = sg.home, feedDone = false, laneCount = 0;
     if (home.hero && by[home.hero]) s += sgHero(by[home.hero]);
@@ -239,81 +232,17 @@
     return s + '</section>';
   }
 
-     /* ── 홈 (리뉴얼 1단계) ────────────────────────────────── */
-  /* 홈 구성.
-     홈은 이 순서로만 읽는다 — 오늘의 사건(homeToday) → 제목 비교(homeCompare) → 추적 움직임(homeTrack).
-     스토리 그룹 유무로 레이아웃을 가르지 않는다: 사건 묶음이 아직 없으면 그 자리에서 안내만 보여주고
-     비교·추적은 그대로 이어진다. 제목 비교와 추적은 티저 카드가 아니라 실제 제목·움직임을 홈에 올린다. */
-  function homeCompare() {
-    var fr = V && V.frames;
-    var s = '<section class="sec" aria-labelledby="h-compare"><div class="sec-h"><h2 id="h-compare">제목 비교</h2>' +
-      '<small>신문마다 어떻게 다르게 말했나</small><a class="more" href="#/compare">전체 비교 →</a></div>';
-    if (fr && arr(fr.presses).length > 1) {
-      s += '<div class="card"><h3>' + esc(fr.issue_title) + '</h3><div class="prs">' +
-        arr(fr.presses).slice(0, 6).map(function (p) {
-          return '<div class="pr"><span class="p">' + esc(p.press) + '</span><div><a href="' + url(p.url) + '" target="_blank" rel="noopener noreferrer">' + esc(p.headline) + '</a>' +
-            '<div class="w">' + arr(p.plus).map(function (w) { return '<span class="pl">+ ' + esc(w) + '</span>'; }).join('') +
-            arr(p.minus).map(function (w) { return '<span class="mi">− ' + esc(w) + '</span>'; }).join('') + '</div></div></div>';
-        }).join('') + '</div>' +
-        (fr.verdict ? '<p class="verdict">' + esc(fr.verdict) + '</p>' : '') + '</div>';
-    } else {
-      var pick = arr(D.issues).map(function (it) { return { it: it, rows: pressRows(it, 4) }; })
-        .filter(function (x) { return x.rows.length >= 2; })[0];
-      s += pick
-        ? '<div class="card"><h3><a href="' + issueHref(pick.it.id) + '">' + esc(pick.it.title) + '</a></h3>' +
-          '<p class="sub">' + esc(pick.it.category) + ' · 언론사 ' + n(pick.it.presses) + '곳이 보도</p><div class="prs">' +
-          pick.rows.map(function (r) {
-            return '<div class="pr"><span class="p">' + esc(r.press) + '</span><a href="' + url(r.url) + '" target="_blank" rel="noopener noreferrer">' + esc(r.title) + '</a></div>';
-          }).join('') + '</div></div>'
-        : empty('비교할 제목이 아직 없어요', '같은 사건을 다룬 기사가 더 모이면 신문별 제목을 나란히 보여드립니다.');
-    }
-    return s + '</section>';
-  }
-
-  function homeTrack() {
-    var trk = V && V.tracked;
-    var cases = arr(trk && trk.cases).slice().sort(function (a, b) {
-      return (b.last_today ? 1 : 0) - (a.last_today ? 1 : 0);
-    }).slice(0, 4);
-    var up = arr(V && V.upcoming).slice(0, 3);
-    var s = '<section class="sec" aria-labelledby="h-track"><div class="sec-h"><h2 id="h-track">추적 움직임</h2>' +
-      '<small>아직 끝나지 않은 사건' + (trk && trk.count ? ' · ' + n(trk.count) + '건 추적 중' : '') + '</small>' +
-      '<a class="more" href="#/track">추적 전체 →</a></div>';
-    if (up.length) {
-      s += '<ul class="sched">' + up.map(function (u) {
-        var d = daysFrom(u.date), dn = d == null ? null : -d;
-        return '<li><span class="d num">' + esc(md(u.date + 'T00:00:00+09:00')) +
-          (dn > 0 ? ' · D-' + dn : dn === 0 ? ' · 오늘' : '') + '</span><div><div class="t">' + esc(u.title) + '</div>' +
-          '<div class="s">' + esc(u.note) + '</div></div></li>';
-      }).join('') + '</ul>';
-    }
-    if (cases.length) {
-      s += '<div class="cases"' + (up.length ? ' style="margin-top:16px"' : '') + '>' + cases.map(function (c) {
-        var d = daysFrom(c.start);
-        return '<article class="card case"><h3>' + esc(c.title) + '</h3><div class="age">' +
-          (d != null ? '<b class="num">' + d + '일째</b>' : '') +
-          '<span class="tag' + (c.last_today ? ' today' : c.last_quiet ? ' quiet' : '') + '">' + esc(c.last || '') + '</span></div>' +
-          '<ol class="trail">' + arr(c.trail).slice(-2).map(function (t) {
-            return '<li><time class="num">' + esc(t.date) + '</time><a href="' + url(t.url) + '" target="_blank" rel="noopener noreferrer">' + esc(t.title) + '</a></li>';
-          }).join('') + '</ol></article>';
-      }).join('') + '</div>';
-    } else if (!up.length) {
-      s += empty('추적 중인 움직임이 아직 없어요', '끝나지 않은 사건이 생기면 날짜와 함께 이곳에서 이어서 보여드립니다.');
-    }
-    return s + '</section>';
-  }
-
-  function viewHome() {
+       function viewHome() {
     var st = D.stats || {};
     var total = (st.naver || 0) + (st.daum || 0) + (st.rss || 0) + (st.google || 0);
     var more = arr(D.more);
     var s = '<div class="view">';
-    s += '<div class="phead"><h1>오늘의 이슈 ' + info('수천 건의 기사를 같은 사건끼리 묶어, 가장 많이 다뤄진 순서로 보여드립니다.') + '</h1>' +
-      
+    s += '<div class="phead"><h1>오늘의 이슈</h1>' +
+
       '<div class="meta"><b>' + esc(dateKo(D.date)) + '</b>' +
       (total ? '<span>기사 <b class="num">' + n(total) + '</b>건 · 언론사 <b class="num">' + n(st.presses) + '</b>곳</span>' : '') + freshness() + '</div></div>';
 
-    s += homeToday() + homeCompare() + homeTrack();
+    s += homeToday() + sectionCompare() + sectionTrack() + sectionLive();
 
     var tr = arr(D.trends).slice(0, 10);
     if (tr.length) {
@@ -325,19 +254,6 @@
         }).join('') + '</div></section>';
     }
 
-    /* 분야별 기사: today.json의 sections(분야별 12건씩) 중 TOP 10과 겹치지 않는 기사만 모아
-       분야별로 보여준다. 원문으로 바로 연결된다. */
-    var secs = D.sections || {};
-    var secKeys = Object.keys(secs).filter(function (k) { return arr(secs[k]).length; });
-    if (secKeys.length) {
-      s += '<section class="sec" aria-labelledby="h-sec"><div class="sec-h"><h2 id="h-sec">분야별 기사</h2><small>원문으로 바로 읽기</small></div><div class="secs">' +
-        secKeys.map(function (k) {
-          var items = arr(secs[k]).slice(0, 3);
-          return '<article class="card"><h3>' + esc(k) + '</h3><ul class="plain">' +
-            items.map(function (x) { return '<li><a href="' + url(x.url) + '" target="_blank" rel="noopener noreferrer"><span class="t">' + esc(x.title) + '</span></a></li>'; }).join('') +
-            '</ul></article>';
-        }).join('') + '</div></section>';
-    }
 
     if (more.length) {
       s += '<section class="sec" aria-labelledby="h-more"><div class="sec-h"><h2 id="h-more">이슈 밖에서 읽을 만한 기사</h2><small class="num">' + more.length + '건</small></div>' +
@@ -351,19 +267,19 @@
   }
 
    /* ── 라이브 ────────────────────────────────────────────── */
-   var GLOB = null, LIVE_REGION = 'kr'; /* 라이브 해외 데이터(지연 로드): 국내가 기본, 해외를 누를 때만 global.json을 받는다 */
-   function viewLive() {
+   var GLOB = null, LIVE_REGION = 'kr', KEEP_Y = null; /* 라이브 해외 데이터(지연 로드): 국내가 기본, 해외를 누를 때만 global.json을 받는다 */
+   function sectionLive() {
         /* v2/live/를 v5로 통합(D3): sections.js의 live()와 같은 데이터(D.sections)를 v5 크롬으로 그린다.
              해외는 기존 라이브 페이지와 같이 global.json의 sections를 쓴다. */
         var src = LIVE_REGION === 'global' ? (GLOB || {}) : D;
-        var s = '<div class="view"><div class="phead"><h1>라이브 ' + info('분야별로 모은 실시간 주요 기사입니다. 원문을 바로 엽니다. 국내·해외를 바꿔 볼 수 있습니다.') + '</h1>' +
-               '<div class="meta"><b>' + esc(dateKo(src.date || D.date)) + '</b>' + freshness() + '</div></div>';
+        var s = '<div class="sec" aria-labelledby="h-live"><div class="sec-h"><h2 id="h-live">라이브</h2></div>' +
+               '';
         s += '<div class="tabs" role="tablist" aria-label="지역"><button type="button" role="tab" class="chip" data-live-region="kr" aria-selected="' + (LIVE_REGION === 'kr') + '">국내</button>' +
          '<button type="button" role="tab" class="chip" data-live-region="global" aria-selected="' + (LIVE_REGION === 'global') + '">해외</button></div>';
         var secs = src.sections || {};
-        var secKeys = Object.keys(secs).filter(function (k) { return k !== '주요' && arr(secs[k]).length; });
-        if (!secKeys.length) return s + empty(LIVE_REGION === 'global' ? '해외 라이브 기사가 없어요' : '라이브 기사가 없어요', '수집이 끝나면 이곳에 분야별 실시간 기사가 나타납니다.') + '</div>';
-        s += '<section class="sec" aria-labelledby="h-live"><div class="sec-h"><h2 id="h-live">분야별 실시간 기사</h2><small>원문으로 바로 읽기</small></div><div class="secs">' +
+        var secKeys = Object.keys(secs).filter(function (k) { return arr(secs[k]).length; });
+        if (!secKeys.length) return s + empty(LIVE_REGION === 'global' ? '해외 라이브 기사가 없어요' : '라이브 기사가 없어요', '') + '</div>';
+        s += '<h3>분야별 실시간 기사</h3><div class="secs">' +
                secKeys.map(function (k) {
                         var items = arr(secs[k]).slice(0, 10);
                         return '<article class="card"><h3>' + esc(k) + '</h3><ul class="plain">' +
@@ -372,7 +288,7 @@
                                return '<li><a href="' + url(x.url) + '" target="_blank" rel="noopener noreferrer"><span class="t">' + esc(x.title) + '</span><span class="s">' + esc(x.press || '') + (t ? ' · ' + esc(md(t)) + ' ' + esc(hm(t)) : '') + '</span></a></li>';
                   }).join('') +
                                    '</ul></article>';
-               }).join('') + '</div></section>';
+               }).join('') + '</div>';
         return s + '</div>';
    }
    function bindLiveToggle() {
@@ -380,11 +296,11 @@
                b.onclick = function () {
                         var r = b.getAttribute('data-live-region');
                         if (r === LIVE_REGION) return;
-                        if (r === 'global' && !GLOB) {
+                        if (r === 'global' && !GLOB) { KEEP_Y = window.scrollY;
                                    getJSON('data/global.json?ts=' + Math.floor(Date.now() / 60000), { cache: 'no-store' }).then(function (g) { GLOB = g || {}; LIVE_REGION = 'global'; render(); }).catch(function () { GLOB = {}; LIVE_REGION = 'global'; render(); });
                                    return;
                         }
-                        LIVE_REGION = r; render();
+                        KEEP_Y = window.scrollY; LIVE_REGION = r; render();
                };
         });
    }
@@ -397,12 +313,12 @@
     });
     return out.slice(0, max);
   }
-  function viewCompare() {
-    var s = '<div class="view"><div class="phead"><h1>같은 사건, 다른 제목 ' + info('한 사건을 신문마다 어떤 말로 올렸는지 나란히 놓았습니다. 제목에 고른 단어가 곧 앞세운 쟁점입니다.') + '</h1>' +
-      '<div class="meta"><b>' + esc(dateKo(D.date)) + '</b>' + freshness() + '</div></div>';
+  function sectionCompare() {
+    var s = '<div class="sec" aria-labelledby="h-compare"><div class="sec-h"><h2 id="h-compare">제목 비교</h2></div>';
+
     var fr = V && V.frames;
     if (fr && arr(fr.presses).length > 1) {
-      s += '<section class="sec"><div class="sec-h"><h2>오늘의 대조</h2><small>자동 비교</small></div><div class="card"><h3>' + esc(fr.issue_title) + '</h3>' +
+      s += '<section class="sec"><div class="sec-h"><h2>오늘의 대조</h2></div><div class="card"><h3>' + esc(fr.issue_title) + '</h3>' +
         '<div class="prs">' + fr.presses.map(function (p) {
           return '<div class="pr"><span class="p">' + esc(p.press) + '</span><div><a href="' + url(p.url) + '" target="_blank" rel="noopener noreferrer">' + esc(p.headline) + '</a>' +
             '<div class="w">' + arr(p.plus).map(function (w) { return '<span class="pl">+ ' + esc(w) + '</span>'; }).join('') + arr(p.minus).map(function (w) { return '<span class="mi">− ' + esc(w) + '</span>'; }).join('') + '</div></div></div>';
@@ -425,12 +341,12 @@
   }
 
   /* ── 추적 ─────────────────────────────────────────────── */
-  function viewTrack() {
+  function sectionTrack() {
     var trk = V && V.tracked, cases = arr(trk && trk.cases), lanes = arr(trk && trk.lanes);
     var story = arr(V && V.storylines), up = arr(V && V.upcoming);
-    if (!V) return empty('추적 데이터를 불러오지 못했어요', '잠시 후 다시 시도해 주세요.');
-    var s = '<div class="view"><div class="phead"><h1>끝까지 추적 ' + info('한 번 터지고 사라진 사건도 날짜로 이어 붙이고, 말이 바뀐 지점은 원문과 함께 남깁니다.') + '</h1>' +
-      '<div class="meta"><b>' + esc(dateKo(V.date)) + '</b>' + freshness() + '</div></div>';
+    if (!V) return empty('추적 데이터를 불러오지 못했어요', '');
+    var s = '<div class="sec" aria-labelledby="h-track"><div class="sec-h"><h2 id="h-track">추적</h2></div>';
+
 
     if (up.length) {
       s += '<section class="sec"><div class="sec-h"><h2>앞으로 일정</h2></div><ul class="sched">' + up.map(function (u) {
@@ -458,7 +374,7 @@
     var gantt = story.filter(function (x) { return x.kind === 'gantt'; });
     var pairs = story.filter(function (x) { return x.kind === 'pair'; });
     if (gantt.length) {
-      s += '<section class="sec"><div class="sec-h"><h2>말이 바뀐 기록 ' + info('같은 사람·기관이 시간이 지나며 다르게 말한 지점을 원문 인용으로 나열합니다. 판단은 원문에서 하세요.') + '</h2></div>';
+      s += '<section class="sec"><div class="sec-h"><h2>말이 바뀐 기록</h2></div>';
       gantt.forEach(function (g) {
         s += '<article class="card" style="margin-bottom:16px"><h3>' + esc(g.heading) + '</h3><p class="sub">' + esc(g.role) + '</p>' +
           (arr(g.kpis).length ? '<div class="kv">' + g.kpis.map(function (k) { return '<div><b class="num">' + esc(k.value) + esc(k.unit || '') + '</b><span>' + esc(k.label) + '</span></div>'; }).join('') + '</div>' : '') +
@@ -698,7 +614,7 @@
   /* ── 렌더 ─────────────────────────────────────────────── */
   var currentRoute = { name: 'home' };
   function render() {
-    currentRoute = route(); setNav(currentRoute);
+    currentRoute = route();
     document.title = '렛츠뉴스 · 오늘의 이슈';
     var html;
     if (currentRoute.name === 'moved') html = viewMoved(currentRoute);
@@ -716,16 +632,16 @@
       } else html = viewIssue(currentRoute);
     }
     else if (currentRoute.name === 'group') { html = viewGroup(currentRoute); var gg = sgIndex()[currentRoute.id]; document.title = (gg ? gg.title + ' · ' : '') + '렛츠뉴스'; }
-    else if (currentRoute.name === 'compare') { html = viewCompare(); document.title = '같은 사건, 다른 제목 · 렛츠뉴스'; }
-    else if (currentRoute.name === 'track') { html = viewTrack(); document.title = '끝까지 추적 · 렛츠뉴스'; }
-       else if (currentRoute.name === 'live') { html = viewLive(); document.title = '라이브 · 렛츠뉴스'; }
+
+
+
     else html = viewHome();
     $main.innerHTML = '<div class="wrap">' + html + '</div>';
     foot();
-    if (currentRoute.name !== 'issue') window.scrollTo(0, 0);
+    if (KEEP_Y != null) { window.scrollTo(0, KEEP_Y); KEEP_Y = null; } else if (currentRoute.name !== 'issue') window.scrollTo(0, 0);
     document.dispatchEvent(new Event('lds:rendered'));
     if (window.LdsInfo && window.LdsInfo.init) { try { window.LdsInfo.init(); } catch (x) {} }
-    var rb = document.getElementById('retry'); if (rb) rb.onclick = load; if (currentRoute.name === 'live') bindLiveToggle();
+    var rb = document.getElementById('retry'); if (rb) rb.onclick = load; bindLiveToggle();
   }
   window.addEventListener('hashchange', function () {
     var r = route(); if (r.name === 'issue' && currentRoute.name === 'issue') return; render();
