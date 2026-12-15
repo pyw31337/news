@@ -223,7 +223,11 @@ for k, e in E.items():
     e['pub'] = 1 if pub else 0
     edges.append(e)
 
-old = {('|'.join((e['a'], e['b'], e['t'], e.get('sub', '')))): e for e in (load(os.path.join(ED, 'current.json.gz'), {}) or {}).get('edges', [])}
+old = {}
+for o in (load(os.path.join(ED, 'current.json.gz'), {}) or {}).get('edges', []):
+    ok = '|'.join(class_key(o['a'], o['b'], o['t'], o.get('sub', '')))  # 레거시 father+child 중복 합침
+    if ok not in old or o.get('first', '') < old[ok].get('first', ''):
+        old[ok] = o
 log = []
 for e in edges:
     k = '|'.join(class_key(e['a'], e['b'], e['t'], e['sub']))
