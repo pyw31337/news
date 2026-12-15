@@ -91,6 +91,47 @@ def t_photo_pick():
     return bool(hit) and hit["link"].endswith("/1") and none is None, (hit and hit["link"], none)
 
 
+def _jpg():
+    import io
+    from PIL import Image
+    b = io.BytesIO()
+    Image.new("RGB", (800, 450), (90, 100, 110)).save(b, "JPEG")
+    return b.getvalue()
+
+
+FAKE_IO = {"fetch": lambda u: _jpg(), "put": lambda k, b: False}
+
+
+def t_photo_store():
+    """RULE #74: 방향 보정·2400px 이하·WebP·내용 해시 이름. 같은 사진은 같은 키, 작은 이미지는 거부, 올리지 못하면 원본 주소."""
+    import io
+    import story_photos as P
+    from PIL import Image
+    big = Image.new("RGB", (3000, 1500), (120, 130, 140))
+    buf = io.BytesIO()
+    big.save(buf, "JPEG")
+    raw = buf.getvalue()
+    puts = {}
+    ok = P.store("https://src/a.jpg", fetch=lambda u: raw, put=lambda k, b: puts.setdefault(k, b) is b)
+    w = Image.open(io.BytesIO(puts[ok[1]]))
+    ok2 = P.store("https://src/b.jpg", fetch=lambda u: raw, put=lambda k, b: True)
+    small = io.BytesIO()
+    Image.new("RGB", (100, 100)).save(small, "JPEG")
+    tiny = P.store("https://src/t.jpg", fetch=lambda u: small.getvalue(), put=lambda k, b: True)
+    fail = P.store("https://src/c.jpg", fetch=lambda u: raw, put=lambda k, b: False)
+    rot = Image.new("RGB", (400, 200))
+    ex = Image.Exif()
+    ex[274] = 6                      # 오른쪽으로 90도 → 세로가 되어야 한다
+    rb = io.BytesIO()
+    rot.save(rb, "JPEG", exif=ex)
+    rr = P.store("https://src/r.jpg", fetch=lambda u: rb.getvalue(), put=lambda k, b: puts.setdefault(k, b) is b)
+    rw = Image.open(io.BytesIO(puts[rr[1]]))
+    good = (ok[2] and ok[0].endswith("/m/" + ok[1]) and w.format == "WEBP" and max(w.size) == 2400
+            and ok[1] == ok2[1] and ok[1].startswith("img/story/") and tiny is None
+            and fail[0] == "https://src/c.jpg" and fail[2] is False and rw.size[1] > rw.size[0])
+    return good, (ok[1][:24], w.size, rw.size, tiny, fail)
+
+
 def t_photo_run():
     """사진 없는 그룹만 검색 → 맞는 기사의 og 사진을 캐시에 저장하고, 키 없음/한도는 조용히 멈추며, 일반 이미지·금지 사진은 쓰지 않는다."""
     import shutil
@@ -104,12 +145,14 @@ def t_photo_run():
         def search(q):
             calls.append(q)
             return [{"title": q, "link": "https://n.news.naver.com/a/%d" % len(calls), "originallink": "https://example.co.kr/%d" % len(calls)}]
-        st = P.run(d, 3, search=search, og=lambda link: "https://img.example.co.kr/p.jpg")
+        st = P.run(d, 3, search=search, og=lambda link: "https://img.example.co.kr/p.jpg", **FAKE_IO)
         cache = json.load(open(os.path.join(d, "story_photos.json")))
         n_calls = len(calls)
-        st2 = P.run(d, 3, search=lambda q: None, og=lambda link: None)
-        st3 = P.run(d, 2, search=search, og=lambda link: "https://img.example.co.kr/" + "4cdc" + "/slate.jpg", deny={"contains": ["/4cdc/"], "fingerprints": []})
-        return (st["tried"] == 3 and st["ok"] == 3 and len(cache["ok"]) == 3 and n_calls == 3
+        st2 = P.run(d, 3, search=lambda q: None, og=lambda link: None, fetch=lambda u: _jpg(), put=lambda k, b: True)   # 이번엔 R2 업로드 성공
+        cache2 = json.load(open(os.path.join(d, "story_photos.json")))
+        retried = st2["retried"] == 3 and st2["uploaded"] == 3 and all(v["r2"] and "/m/img/story/" in v["url"] for v in cache2["ok"].values())
+        st3 = P.run(d, 2, search=search, og=lambda link: "https://img.example.co.kr/" + "4cdc" + "/slate.jpg", deny={"contains": ["/4cdc/"], "fingerprints": []}, **FAKE_IO)
+        return (st["tried"] == 3 and st["ok"] == 3 and len(cache["ok"]) == 3 and n_calls == 3 and retried and st["uploaded"] == 0
                 and st2["stopped"] == "search" and st3["no_image"] == 2
                 and not any("/4cdc/" in v["url"] for v in json.load(open(os.path.join(d, "story_photos.json")))["ok"].values())), (st, st2, st3)
     finally:
@@ -161,6 +204,7 @@ CASES = [
     ("주체: 일반어·활용형 제외, 대표 인물·기관 유지", t_focus_quality),
     ("주체 추출 단위 사례", t_focus_cases),
     ("사진: 검색 결과 중 제목이 닮은 기사만 고름", t_photo_pick),
+    ("사진 저장: 방향·2400px·WebP·SHA-256 이름·실패 시 원본", t_photo_store),
     ("사진: 사진 없는 그룹만 검색·캐시, 한도는 조용히 멈춤", t_photo_run),
     ("사진: 캐시 사진은 빈 그룹에만, 금지 사진 제외", t_photo_merge),
     ("레인당 PER_LANE_MAX 이하", t_lane_max),

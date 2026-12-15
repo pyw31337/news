@@ -4,6 +4,10 @@
 얻고 → ③ 그 기사 페이지의 og:image(공개 링크 미리보기 메타)를 읽는다. 페이지 읽기는 scripts/og_backfill.py의
 robots.txt 준수·같은 사이트 1.5초 간격 규칙을 그대로 쓴다. Google News 중계 주소를 풀어 쓰지 않는다.
 
+저장(CLAUDE.md RULE #74): 받은 사진은 EXIF 방향을 바로잡고 긴 변 2400px·WebP 품질 85로 줄여, 내용 SHA-256 이름
+(img/story/<앞2자>/<sha256>.webp)으로 R2에 올린다(scripts/media_r2.put, GitHub Actions OIDC). 같은 사진은 같은 이름이라 중복되지 않는다.
+화면은 R2 주소(<워커>/m/<키>)를 쓰고, 올리지 못한 사진은 원본 주소로 임시 표시했다가 다음 회차에 다시 올린다.
+
 로컬 우선: 결과는 data/story_photos.json에 먼저 저장하고(성공 ok, 실패 skip은 7일 뒤 재시도), 화면 빌드는 이 파일만 읽는다.
 한도: 실행당 STORY_PHOTO_BUDGET건(기본 8)·네이버 일/월 상한(data/db/naver_usage.json 공유). 한도·오류는 조용히 멈추고 다음 회차에 이어간다.
 LLM 없음. 사용: python3 scripts/v4/story_photos.py data [--max N]"""
@@ -86,6 +90,71 @@ def page_image(link: str):
     return img
 
 
+MAX_SIDE, QUALITY, MAX_BYTES = 2400, 85, 8 * 1024 * 1024
+
+
+def to_webp(blob: bytes):
+    """방향 보정 → 긴 변 2400px 이하 → WebP q85. 너무 작은 이미지(아이콘·로고)는 거부한다."""
+    import io
+    from PIL import Image, ImageOps
+    with Image.open(io.BytesIO(blob)) as im:
+        im.load()
+        im = ImageOps.exif_transpose(im).convert("RGB")
+    if min(im.size) < 200:
+        raise ValueError("small")
+    im.thumbnail((MAX_SIDE, MAX_SIDE), Image.Resampling.LANCZOS)
+    out = io.BytesIO()
+    im.save(out, "WEBP", quality=QUALITY, method=6)
+    return out.getvalue(), im.size
+
+
+def blob_key(webp_bytes: bytes) -> str:
+    import hashlib
+    h = hashlib.sha256(webp_bytes).hexdigest()
+    return "img/story/%s/%s.webp" % (h[:2], h)
+
+
+def fetch_image(url: str):
+    import og_backfill
+    try:
+        if not og_backfill.allowed(url):
+            return None
+        body, _ = og_backfill.get(url, MAX_BYTES)
+        return body
+    except Exception:
+        return None
+
+
+def default_put(key: str, body: bytes) -> bool:
+    """GitHub Actions(OIDC)에서만 올린다. 그 밖(로컬·키 없음)은 False — 원본 주소로 임시 표시된다."""
+    if not (os.environ.get("ACTIONS_ID_TOKEN_REQUEST_URL") and os.environ.get("ACTIONS_ID_TOKEN_REQUEST_TOKEN")):
+        return False
+    try:
+        import media_r2
+        return bool(media_r2.put(key, body))
+    except BaseException:  # media_r2.token()이 SystemExit를 낼 수 있다
+        return False
+
+
+def r2_url(key: str) -> str:
+    return os.environ.get("NB_WORKER", "https://newsboard-sync.pyw213.workers.dev") + "/m/" + key
+
+
+def store(src_url: str, fetch=fetch_image, encode=to_webp, put=default_put):
+    """원본 사진 → 표준 WebP → R2. (화면용 주소, 키 또는 '', 올림 여부). 받기·변환 실패는 None."""
+    raw = fetch(src_url)
+    if not raw:
+        return None
+    try:
+        body, _ = encode(raw)
+    except Exception:
+        return None
+    key = blob_key(body)
+    if put(key, body):
+        return r2_url(key), key, True
+    return src_url, key, False
+
+
 def load_cache(path):
     try:
         c = json.load(open(path, encoding="utf-8"))
@@ -96,7 +165,7 @@ def load_cache(path):
     return c
 
 
-def run(data_dir, budget, search=naver_search, og=page_image, today=None, deny=None):
+def run(data_dir, budget, search=naver_search, og=page_image, today=None, deny=None, fetch=fetch_image, encode=to_webp, put=default_put):
     today = today or dt.datetime.now(KST).date()
     deny = deny if deny is not None else S.load_denylist()
     doc = json.load(open(os.path.join(data_dir, "today.json"), encoding="utf-8"))
@@ -105,7 +174,16 @@ def run(data_dir, budget, search=naver_search, og=page_image, today=None, deny=N
     order = ([res["home"]["hero"]] if res["home"]["hero"] else []) + [i for ln in res["home"]["lanes"] for i in ln["groups"]]
     path = os.path.join(data_dir, "story_photos.json")
     cache = load_cache(path)
-    stat = {"tried": 0, "ok": 0, "no_match": 0, "no_image": 0, "stopped": ""}
+    stat = {"tried": 0, "ok": 0, "no_match": 0, "no_image": 0, "uploaded": 0, "retried": 0, "stopped": ""}
+    # 지난 회차에 올리지 못한 사진부터 다시 올린다(검색 호출 없음).
+    for gid, e in list(cache["ok"].items()):
+        if e.get("r2") or not e.get("src") or stat["retried"] >= budget:
+            continue
+        stat["retried"] += 1
+        got = store(e["src"], fetch, encode, put)
+        if got and got[2]:
+            e.update({"url": got[0], "key": got[1], "r2": True})
+            stat["uploaded"] += 1
     for gid in order:
         g = byid.get(gid)
         if not g or g["photos"] or gid in cache["ok"]:
@@ -127,8 +205,15 @@ def run(data_dir, budget, search=naver_search, og=page_image, today=None, deny=N
             img = None
         if img:
             press = S.norm_press(urllib.parse.urlsplit(hit["origin"] or hit["link"]).netloc)
-            cache["ok"][gid] = {"url": img, "press": press, "link": hit["link"], "title": hit["title"], "at": str(today)}
-            stat["ok"] += 1
+            got = store(img, fetch, encode, put)
+            if got:
+                cache["ok"][gid] = {"url": got[0], "src": img, "key": got[1], "r2": got[2], "press": press,
+                                    "link": hit["link"], "title": hit["title"], "at": str(today)}
+                stat["ok"] += 1
+                stat["uploaded"] += 1 if got[2] else 0
+            else:
+                cache["skip"][gid] = str(today)
+                stat["no_image"] += 1
         else:
             cache["skip"][gid] = str(today)
             stat["no_match" if not hit else "no_image"] += 1
