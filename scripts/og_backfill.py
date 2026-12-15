@@ -1,4 +1,4 @@
-"""수집 기사 대표 이미지(og:image) 보강 → R2 img/og/<hh>/<해시>.webp(긴 변 480px), 추가 전용.
+"""수집 기사 대표 이미지(og:image) 보강 → R2 img/og/<hh>/<해시>.webp(긴 변 1600px, 원본·고해상도 후보 우선), 추가 전용.
   python scripts/og_backfill.py <data> [--upload] [--max N] [--sec S]
 대상 우선순위: 1계층 인물 기사 타임라인(db/people/t) → 기사 DB(db/articles). news.google.com(중계 주소)은 제외.
 robots.txt를 지키고, 같은 사이트는 1.5초에 한 번만, 회차당 --max 건·--sec 초 안에서만. 실패는 30일 뒤 다시.
@@ -8,6 +8,8 @@ import argparse, datetime as dt, glob, gzip, hashlib, html, io, json, os, re, sy
 from concurrent.futures import ThreadPoolExecutor
 from collections import defaultdict
 import threading
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from image_hires import page_image_candidates, upgrade_candidates
 
 UA = 'NewsBoardThumb/1.0 (+https://github.com/pyw31337/news)'
 NOW = dt.datetime.now(dt.timezone(dt.timedelta(hours=9)))
@@ -82,24 +84,23 @@ def og_image(u):
             if re.match(r'^\d{4}-\d{2}-\d{2}', raw): meta['t'] = raw[:19]
     sm = META_DESC.search(text)
     if sm: meta['desc'] = html.unescape(sm.group(1)).strip()[:300]
-    c = next((CONTENT.search(tag) for tag in OG.findall(text) if CONTENT.search(tag)), None)
-    
-    if not c:
+    cands = page_image_candidates(text, final)  # 대표 메타 큰 것부터, 없으면 srcset·본문 사진
+    if not cands:
         return None, 'no_og', meta
-    img = urllib.parse.urljoin(final, html.unescape(c.group(1)).strip())
+    img = cands[0]
     if not img.startswith('http') or re.search(r'logo|default|noimage|no_image|blank', img, re.I):
         return None, 'generic', meta
     return img, '', meta
 
 
 def webp(blob):
-    from PIL import Image
+    from PIL import Image, ImageOps
     with Image.open(io.BytesIO(blob)) as s:
-        s.load(); im = s.convert('RGB')
+        s.load(); im = ImageOps.exif_transpose(s).convert('RGB')
     if min(im.size) < 160:
         raise ValueError('small')
-    im.thumbnail((480, 480), Image.Resampling.LANCZOS)  # 화면 240px × 2
-    b = io.BytesIO(); im.save(b, 'WEBP', quality=78, method=6); return b.getvalue(), im.size
+    im.thumbnail((1600, 1600), Image.Resampling.LANCZOS)  # 썸네일 축소본이 아니라 긴 변 1600px까지 보존
+    b = io.BytesIO(); im.save(b, 'WEBP', quality=85, method=6); return b.getvalue(), im.size
 
 
 def targets(data):
@@ -122,9 +123,9 @@ def main():
     ap.add_argument('--max', type=int, default=2500); ap.add_argument('--sec', type=int, default=2400)
     a = ap.parse_args()
     mp = os.path.join(a.data, 'db', 'og', 'map.json'); os.makedirs(os.path.dirname(mp), exist_ok=True)
-    M = jl(mp, {}); M.setdefault('u', {}); M.setdefault('skip', {}); M.setdefault('m', {})
+    M = jl(mp, {}); M.setdefault('u', {}); M.setdefault('skip', {}); M.setdefault('m', {}); M.setdefault('hv', {})
     T = targets(a.data)
-    todo = [u for u in T if u not in M['u'] and (NOW.date() - dt.date.fromisoformat(M['skip'].get(u, '2000-01-01')[:10])).days >= 30][:a.max]
+    todo = [u for u in T if (u not in M['u'] or ((M['u'][u][1] if len(M['u'][u]) > 1 else 0) < 1200 and M['hv'].get(u) != 2)) and              (NOW.date() - dt.date.fromisoformat(M['skip'].get(u, '2000-01-01')[:10])).days >= 30][:a.max]
     print('대상', len(T), '완료', sum(1 for u in T if u in M['u']), '이번 회차', len(todo))
     put = None
     if a.upload:
@@ -139,8 +140,19 @@ def main():
             img, why, meta = og_image(u)
             if not img:
                 return u, None, why, meta
-            blob, _ = get(img, 6 * 1024 * 1024)
-            b, sz = webp(blob)
+            b = sz = None
+            for cand in upgrade_candidates(img):  # 원본·큰 후보부터, 실패하면 원래 주소
+                try:
+                    blob, _ = get(cand, 12 * 1024 * 1024)
+                    got_b, got_sz = webp(blob)
+                except Exception:
+                    continue
+                if not sz or got_sz[0] > sz[0]:
+                    b, sz = got_b, got_sz
+                if sz[0] >= 1600:
+                    break
+            if not b:
+                raise ValueError('no_hires_candidate')
         except Exception as e:
             return u, None, 'err:' + str(e)[:30], {}
         h = hashlib.sha256(u.encode()).hexdigest()[:20]
@@ -155,9 +167,9 @@ def main():
             if w is None and rec is None:
                 continue
             if rec:
-                M['u'][u] = rec; M['skip'].pop(u, None); ok += 1
+                M['u'][u] = rec; M['skip'].pop(u, None); M['hv'][u] = 2; ok += 1
             else:
-                M['skip'][u] = NOW.date().isoformat(); bad += 1; why[w.split(':')[0]] += 1
+                M['skip'][u] = NOW.date().isoformat(); M['hv'][u] = 2; bad += 1; why[w.split(':')[0]] += 1
             if meta: M['m'][u] = meta
             if (ok + bad) % 250 == 0:
                 json.dump(M, open(mp, 'w'), separators=(',', ':'))
