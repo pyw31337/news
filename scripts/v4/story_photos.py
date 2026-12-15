@@ -142,12 +142,21 @@ def r2_url(key: str) -> str:
 
 def store(src_url: str, fetch=fetch_image, encode=to_webp, put=default_put):
     """원본 사진 → 표준 WebP → R2. (화면용 주소, 키 또는 '', 올림 여부). 받기·변환 실패는 None."""
-    raw = fetch(src_url)
-    if not raw:
-        return None
-    try:
-        body, _ = encode(raw)
-    except Exception:
+    from image_hires import upgrade_candidates
+    body = size = None
+    for cand in upgrade_candidates(src_url):  # 원본·큰 후보부터, 실패하면 원래 주소
+        raw = fetch(cand)
+        if not raw:
+            continue
+        try:
+            got, got_size = encode(raw)
+        except Exception:
+            continue
+        if not size or got_size[0] > size[0]:
+            body, size = got, got_size
+        if size[0] >= 1600:
+            break
+    if not body:
         return None
     key = blob_key(body)
     if put(key, body):
