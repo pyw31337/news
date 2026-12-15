@@ -113,8 +113,10 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           for i in $(seq 1 12); do
-            n=$(gh api "/repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/artifacts?per_page=100" \
-              --jq '[.artifacts[] | select(.name == "github-pages")] | length')
+            # deploy-pages는 ?name=github-pages로 찾는다. 전체 목록이 보여도 이 색인이 늦으면
+            # 'Found 0 artifact(s)'로 끝나므로(2026-12-16 05:22 KST collect 실패) 같은 질의로 확인한다.
+            n=$(gh api "/repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/artifacts?name=github-pages" \
+              --jq '.total_count')
             echo "attempt $i: github-pages artifacts = $n"
             if [ "$n" = "1" ]; then exit 0; fi
             sleep 5
