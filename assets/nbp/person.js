@@ -170,7 +170,7 @@
 
   /* 가족 관계 보강 (직계존비속, 형제자매, 처가 등 공적 인적사항 기반) */
   B.rel = B.rel || [];
-  if (B.ns === false && FAMILY_REGISTRY[nm]) {
+  if (FAMILY_REGISTRY[nm]) {
     const existingIds = new Set(B.rel.map(r => r[0]));
     const existingNames = new Set(B.rel.map(r => (L[r[0]] || [])[0]).filter(Boolean));
     for (const f of FAMILY_REGISTRY[nm]) {
@@ -184,6 +184,54 @@
         existingNames.add(f.name);
       }
     }
+  }
+
+  /* 가족 관계 표시 정규화: 방향 소실 병합·curated QID 오류 보정.
+     출처 URL의 주어 QID가 viewer와 다르면 sub는 viewer 쪽 관계이므로 역전한다
+     (예: 부친이 주어인 child 행 → viewer 기준 parent). curated 행(출처가 URL이 아님)은
+     이미 viewer 기준이라 역전하지 않는다. 동일인(같은 이름)은 1행으로 병합하되
+     실제 QID(위키데이터 출처 행)를 유지하고 구체적인 관계를 generic보다 우선한다. */
+  {
+    const viewerQid = ((B.id || id || '').match(/Q[1-9]\d*/) || [])[0] || null;
+    const INVERSE = {
+      child: 'parent', son: 'parent', son2: 'parent', daughter: 'parent', daughter2: 'parent',
+      father: 'child', mother: 'child', parent: 'child', stepparent: 'child',
+      spouse: 'spouse', sibling: 'sibling', brother: 'sibling', sister: 'sibling',
+      elder_brother: 'sibling', elder_sister: 'sibling', younger_brother: 'sibling', younger_sister: 'sibling',
+      brother_in_law: 'relative', sister_in_law: 'relative',
+      father_in_law: 'relative', mother_in_law: 'relative', relative: 'relative', cousin: 'cousin'
+    };
+    const SPECIFIC = { father: 3, mother: 3, son: 3, son2: 3, daughter: 3, daughter2: 3, spouse: 3,
+      elder_brother: 3, elder_sister: 3, younger_brother: 3, younger_sister: 3,
+      father_in_law: 3, mother_in_law: 3, brother_in_law: 2, sister_in_law: 2, brother: 2, sister: 2,
+      stepparent: 2, parent: 1, child: 1, sibling: 1, cousin: 1, relative: 0 };
+    const byName = new Map();
+    const normalized = [];
+    for (const r of B.rel || []) {
+      if (!r || r[1] !== 'family' || String(r[0]).startsWith('g:')) { normalized.push(r); continue; }
+      const srcQid = typeof r[4] === 'string' ? ((r[4].match(/wikidata\.org\/wiki\/(Q[1-9]\d*)/) || [])[1] || null) : null;
+      const sub = (srcQid && viewerQid && srcQid !== viewerQid) ? (INVERSE[r[2]] || r[2]) : r[2];
+      const name = (L[r[0]] || [])[0] || r[0];
+      if (name === nm) continue;
+      const row = [...r]; row[2] = sub;
+      const idScore = (srcQid ? 4 : 0) + ((L[r[0]] || [])[4] ? 2 : 0) + (String(r[0]).startsWith('wd:') ? 1 : 0);
+      const photo = (L[r[0]] || [])[3] || null;
+      const prev = byName.get(name);
+      if (!prev) {
+        const entry = { row, idScore, subScore: SPECIFIC[sub] ?? 1, photo };
+        byName.set(name, entry); normalized.push(entry);
+        continue;
+      }
+      if (idScore > prev.idScore) { prev.row[0] = r[0]; prev.row[4] = r[4]; prev.row[5] = r[5]; prev.idScore = idScore; }
+      if ((SPECIFIC[sub] ?? 1) > prev.subScore) { prev.row[2] = sub; prev.subScore = SPECIFIC[sub] ?? 1; }
+      if ((r[3] || 0) > (prev.row[3] || 0)) prev.row[3] = r[3];
+      if (!prev.photo && photo) prev.photo = photo;
+    }
+    B.rel = normalized.map(x => {
+      if (!x || !x.row) return x;
+      if (L[x.row[0]] && !L[x.row[0]][3] && x.photo) L[x.row[0]][3] = x.photo;
+      return x.row;
+    });
   }
 
   /* 인물 기수·선후배·이해관계 DB 및 툴팁 생성기 */
@@ -939,7 +987,7 @@
   /* ── 관계 ── */
   const FAM_CAT = {
     spouse: 'family_direct', son: 'family_direct', son2: 'family_direct', daughter: 'family_direct', daughter2: 'family_direct', child: 'family_direct',
-    father: 'family_parents', mother: 'family_parents', stepparent: 'family_parents',
+    father: 'family_parents', mother: 'family_parents', parent: 'family_parents', stepparent: 'family_parents',
     elder_brother: 'family_siblings', younger_brother: 'family_siblings', elder_sister: 'family_siblings', younger_sister: 'family_siblings',
     brother: 'family_siblings', sister: 'family_siblings', sibling: 'family_siblings', brother_in_law: 'family_siblings', sister_in_law: 'family_siblings',
     father_in_law: 'family_inlaw', mother_in_law: 'family_inlaw', relative: 'family_inlaw', cousin: 'family_inlaw'
@@ -997,7 +1045,7 @@
     ['case', '사건·재판']
   ];
   const RS = {
-    spouse: '배우자', father: '부친', mother: '모친', child: '자녀', son: '장남', son2: '차남', daughter: '장녀', daughter2: '차녀',
+    spouse: '배우자', father: '부친', mother: '모친', parent: '부모', child: '자녀', son: '장남', son2: '차남', daughter: '장녀', daughter2: '차녀',
     sibling: '형제자매', brother: '형제', sister: '자매', elder_brother: '형', younger_brother: '남동생', elder_sister: '누나', younger_sister: '여동생',
     brother_in_law: '형수', sister_in_law: '제수/형수', father_in_law: '장인', mother_in_law: '장모', relative: '친척', cousin: '사촌',
     educated: '출신 학교', alumni: '동문', birthplace: '출생지', district: '지역구', member: '소속 정당', position: '역임 직위',
@@ -1006,7 +1054,7 @@
   const PEER = { educated: '동문', alumni: '동문', birthplace: '같은 고향', district: '같은 지역구', member: '같은 정당', position: '같은 직위', employer: '같은 기관', team: '같은 팀', member_of: '같은 소속', court: '같은 재판' };
   const FAM_ORDER = {
     spouse: 1, son: 2, child: 2, daughter: 3, son2: 4, daughter2: 5,
-    father: 10, mother: 11,
+    father: 10, mother: 11, parent: 12,
     elder_brother: 20, elder_sister: 21, younger_sister: 22, younger_brother: 23, sibling: 24, brother_in_law: 25, sister_in_law: 26,
     father_in_law: 30, mother_in_law: 31,
     relative: 40, cousin: 41
