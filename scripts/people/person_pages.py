@@ -14,6 +14,7 @@
 import collections, glob, gzip, hashlib, json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from collect_bio import parse_history_line  # noqa: E402
+from family_rel import better_sub, fix_curated_id, guard_bundles, relation_class, viewer_sub  # noqa: E402
 from pcommon import load, norm_name, now_iso  # noqa: E402
 from reviewed_bio import ARTICLE_ROLES, ASSEMBLY_LINKS, REVIEWED_EVENTS  # noqa: E402
 
@@ -39,6 +40,10 @@ AIX = load(os.path.join(PD, 'index.json'), {}) or {}
 BIO = load(os.path.join(DATA, 'people_bio.json.gz'), None) or load(os.path.join(DATA, 'people_bio.json'), {}) or {}
 FAMILIES = load(os.path.join(PD, 'families.json'), {}) or load(os.path.join(DATA, 'db', 'people', 'families.json'), {}) or {}
 
+for _members in FAMILIES.values():  # curated QID 4건 교정(김건희·윤기중·김정숙·문준용)
+    for _m in _members or []:
+        if _m.get('id'):
+            _m['id'] = fix_curated_id(_m['id'])
 pub = {k: v for k, v in tiers.items() if v.get('t') in (1, 2) and not v.get('minor')}
 PERSON_ID = re.compile(r'^(wd:Q\d+|pol:[A-Z0-9]+|jd:[0-9a-f]+|bio:.+)$')   # nw:(뉴스에서 찾은 이름)은 사람 확인 전이라 페이지를 만들지 않음
 
@@ -286,7 +291,7 @@ def bundle(cid):
     ambiguous = namesake(cid, nm)
     ev = bio_events(cid, ambiguous, pp, pj)
     rel, L, gp = [], {}, {}
-    seen = set()
+    seen = {}
     for e in ADJ.get(cid, []):
         a, b = C(e['a']), C(e['b']) if not e['b'].startswith('g:') else e['b']
         if cid not in (a, b):
@@ -294,16 +299,16 @@ def bundle(cid):
         o = b if a == cid else a
         if o == cid or (not o.startswith('g:') and o not in pub):
             continue
-        k = (o, e['t'], e.get('sub', ''))
-        if k in seen:
-            continue
-        seen.add(k)
         src = e.get('src') or ''
-        d = 0
-        if not o.startswith('g:') and src.startswith('https://www.wikidata.org/wiki/'):
-            subj = C('wd:' + src.rsplit('/', 1)[-1])
-            d = 1 if subj == cid else (-1 if subj == o else 0)
-        rel.append([o, e['t'], e.get('sub', ''), round(e.get('conf', 0.5), 2), src, d if a == cid else -d])
+        # 번들 sub는 viewer-relative(상대가 viewer의 무엇인지). 레거시 복원 불가 시 generic 강등
+        sub = viewer_sub(a, b, e.get('sub', ''), cid, src, canonical=bool(e.get('dir'))) if e['t'] == 'family' else e.get('sub', '')
+        k = (o, e['t'], relation_class(sub) if e['t'] == 'family' else sub)
+        if k in seen:
+            if e['t'] == 'family':
+                rel[seen[k]][2] = better_sub(rel[seen[k]][2], sub)
+            continue
+        seen[k] = len(rel)
+        rel.append([o, e['t'], sub, round(e.get('conf', 0.5), 2), src, 1])
         if o.startswith('g:'):
             ps = sorted((p for p in GROUPS.get(o, {}) if p != cid), key=score, reverse=True)[:3]
             if ps:
@@ -313,10 +318,12 @@ def bundle(cid):
         else:
             L[o] = card(o)
     for f in FAMILIES.get(cid, FAMILIES.get(nm, []) if not ambiguous else []):
-        fid = f['id']
-        k = (fid, 'family', f['sub'])
-        if k not in seen:
-            seen.add(k)
+        fid = fix_curated_id(f['id'])
+        k = (fid, 'family', relation_class(f['sub']))
+        if k in seen:
+            rel[seen[k]][2] = better_sub(rel[seen[k]][2], f['sub'])
+        else:
+            seen[k] = len(rel)
             rel.append([fid, 'family', f['sub'], 0.95, f.get('src', '공직자 재산등록 및 인적사항 공보'), 1])
             L[fid] = [f['name'], '가족', 3, f.get('photo'), 0]
     car = {}
@@ -412,6 +419,9 @@ for cid in T1:
     s['history'] += bool(b.get('h')); s['parliament'] += bool(b.get('pol')); s['wiki'] += bool((b.get('src') or {}).get('wiki'))
     pc = sum(1 for o, *_ in b.get('rel', []) if not o.startswith('g:'))
     s['rel_people'] += pc; s['rel_people_photo'] += sum(1 for o, *_ in b.get('rel', []) if not o.startswith('g:') and (b['L'].get(o) or [0, 0, 0, None])[3])
+_problems = guard_bundles({cid: b for d in XB for cid, b in d.items()})  # 번들 전수 가드(shadow)
+if _problems:
+    print('family guard(shadow):', len(_problems), _problems[:20])
 for i, d in enumerate(XB):
     jw(os.path.join(OUT, 'x', '%03d.json' % i), d)
 
@@ -436,7 +446,7 @@ for cid, r in T1.items():
 jw(os.path.join(OUT, 'kinds.json'), {k: {'c': len(v), 'm': [[p] + card(p) + [(T1[p].get('o') or (reg.get(p) or {}).get('d') or '')[:30]] for p in sorted(v, key=score, reverse=True)[:240]]}
                                      for k, v in sorted(kinds.items(), key=lambda kv: KIND_ORDER.index(kv[0]) if kv[0] in KIND_ORDER else 99)})
 meta = {'updated': now_iso(), 'people': len(T1), 'groups': sum(len(d) for d in GB), 'names': len(names), 'by_kind': {k: dict(v) for k, v in stats.items()},
-        'biography': dict(biography_audit), 'identity_schema': 1}
+        'biography': dict(biography_audit), 'identity_schema': 1, 'family_guard_shadow': len(_problems)}
 jw(os.path.join(OUT, 'meta.json'), meta)
 print(json.dumps({k: v for k, v in meta.items() if k != 'by_kind'}, ensure_ascii=False))
 for k, v in sorted(stats.items(), key=lambda kv: -kv[1]['people']):
