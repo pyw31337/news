@@ -280,6 +280,14 @@
       '</div>';
   }
 
+  /* 홈 카드 자격: 화제도 4 미만(불꽃 lv0)이면서 썸네일이 없으면 플레이스홀더 카드가 되므로 홈에서 제외한다.
+     이미 생성된 데이터에도 적용되도록 화면에서도 거른다(선정 단계는 story_groups.select_home). */
+  function sgHomeOk(g) {
+    if (hotScore(g) >= 4) return true;
+    return arr(g.photos).some(function (p) { return p && p.url; }) ||
+      arr(g.items).some(function (x) { return x && x.img; });
+  }
+  
   /* 오늘의 키워드: G20 같은 행사·인물·주제가 여러 사건 묶음에 걸쳐 나오면 키워드로 잡아
      관련 기사 묶음을 화제도순으로 보여준다. 그날 데이터에서만 뽑는 결정적 규칙(LLM 없음). */
   var KW_STOP = {};
@@ -307,7 +315,7 @@
     if (!sg || !arr(sg.groups).length) return [];
     var hero = sg.home && sg.home.hero, map = {};
     arr(sg.groups).forEach(function (g) {
-      if (!g || g.id === hero) return;
+      if (!g || g.id === hero || !sgHomeOk(g)) return;
       var ev = {};
       kwTokens(g.title).forEach(function (w) { ev[w] = (ev[w] || 0) + 3; });
       if (g.focus) {
@@ -367,10 +375,10 @@
       return s + empty('오늘의 사건을 모으는 중이에요', '') + '</section>';
     }
     var by = sgIndex(), home = sg.home;
-    if (home.hero && by[home.hero]) s += sgHero(by[home.hero]);
+    if (home.hero && by[home.hero] && sgHomeOk(by[home.hero])) s += sgHero(by[home.hero]);
     s += '</section>' + sectionKeywords() + sgPhotoFeed();
     arr(home.lanes).forEach(function (ln) {
-      var gs = arr(ln.groups).map(function (id) { return by[id]; }).filter(Boolean);
+      var gs = arr(ln.groups).map(function (id) { return by[id]; }).filter(function (g) { return g && sgHomeOk(g); });
       if (!gs.length) return;
             s += '<section class="sec" aria-label="' + esc(ln.name) + '"><div class="sec-h"><h2>' + esc(ln.name) + '</h2></div><div class="sg-grid">' + gs.map(sgCard).join('') + '</div></section>';
     });
