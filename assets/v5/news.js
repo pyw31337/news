@@ -133,7 +133,7 @@
     var deck = deckText(it, 1, false);
     return '<a class="row" href="' + issueHref(it.id) + '" data-cat="' + esc(it.category) + '">' +
       '<span class="row-n num" aria-hidden="true">' + it.rank + '</span>' +
-      '<span class="row-img">' + img(it.image, '') + '</span>' +
+      '<span class="row-img">' + img(it.image || (arr(it.gallery)[0] || {}).img || (arr(it.sources).filter(function (x) { return x && x.img; })[0] || {}).img, '') + '</span>' +
       '<span class="row-b"><span class="row-top"><span class="cat">' + esc(it.category) + '</span>' +
       '<span>언론사 <b class="num">' + n(it.presses) + '</b>곳 · 기사 <b class="num">' + n(it.mentions) + '</b>건</span></span>' +
       '<h3>' + esc(it.title) + '</h3>' +
@@ -168,7 +168,7 @@
       (g.flags && g.flags.press_release ? '<span class="sg-pr">보도자료로 보임 ' + info('여러 전문지가 거의 같은 제목·사진으로 낸 기사예요. 같은 자료를 받아 쓴 것으로 보여 한 묶음으로 보여드립니다.') + '</span>' : '') + '</span>';
   }
   function sgPhotos(g, max) {
-    var ph = arr(g.photos).slice(0, max || 1);
+    var ph = arr(g.photos).slice(0, max || 1); if (!ph.length) { var it0 = arr(g.items).filter(function (x) { return x && x.img; })[0]; if (it0) ph = [{ url: it0.img, press: it0.press || '' }]; }
     if (!ph.length) return '';
     return '<div class="sg-ph n' + ph.length + '">' + ph.map(function (p) {
       return '<figure>' + img(p.url, '') + (p.press ? '<figcaption>' + esc(p.press) + '</figcaption>' : '') + '</figure>';
@@ -176,14 +176,14 @@
   }
   function sgHero(g) {
     var seed = g.seed && findIssue(g.id);
-    return '<div class="lead sg-hero' + (arr(g.photos).length ? '' : ' nophoto') + '">' + sgPhotos(g, 3) +
+    return '<div class="lead sg-hero' + ((arr(g.photos).length || arr(g.items).some(function (x) { return x && x.img; })) ? '' : ' nophoto') + '">' + sgPhotos(g, 3) +
       '<div class="lead-body"><span class="badge">오늘 가장 많이 다뤄진 사건 · ' + esc(g.lane_name) + '</span>' +
       '<h2>' + sgTitle(g) + '</h2>' +
       (g.lead ? '<p>' + esc(g.lead) + '</p>' : (seed ? '<p>' + esc(deckText(seed, 3, true)) + '</p>' : '')) +
       sgMeta(g) + sgItems(g) + '</div></div>';
   }
   function sgCard(g) {
-    return '<article class="sg-card' + (arr(g.photos).length ? '' : ' nophoto') + '">' + sgPhotos(g, 1) +
+    return '<article class="sg-card' + ((arr(g.photos).length || arr(g.items).some(function (x) { return x && x.img; })) ? '' : ' nophoto') + '">' + sgPhotos(g, 1) +
       '<div class="sg-b"><h3>' + sgTitle(g) + '</h3>' + sgMeta(g) + sgItems(g) + '</div></article>';
   }
   /* 오늘의 사진: 묶음 대표 사진만 모아 보여 준다. 누르면 그 묶음 상세로 간다. */
@@ -240,7 +240,7 @@
   }
 
      /* ── 홈 (리뉴얼 1단계) ────────────────────────────────── */
-  /* 컨셉: "오늘 무슨 일이 있었고, 신문마다 어떻게 다르게 말했고, 아직 끝나지 않은 건 무엇인가".
+  /* 홈 구성.
      홈은 이 순서로만 읽는다 — 오늘의 사건(homeToday) → 제목 비교(homeCompare) → 추적 움직임(homeTrack).
      스토리 그룹 유무로 레이아웃을 가르지 않는다: 사건 묶음이 아직 없으면 그 자리에서 안내만 보여주고
      비교·추적은 그대로 이어진다. 제목 비교와 추적은 티저 카드가 아니라 실제 제목·움직임을 홈에 올린다. */
@@ -309,7 +309,7 @@
     var more = arr(D.more);
     var s = '<div class="view">';
     s += '<div class="phead"><h1>오늘의 이슈 ' + info('수천 건의 기사를 같은 사건끼리 묶어, 가장 많이 다뤄진 순서로 보여드립니다.') + '</h1>' +
-      '<p>오늘 무슨 일이 있었고, 신문마다 어떻게 다르게 말했고, 아직 끝나지 않은 건 무엇인가 — 이 순서로 읽습니다.</p>' +
+      
       '<div class="meta"><b>' + esc(dateKo(D.date)) + '</b>' +
       (total ? '<span>기사 <b class="num">' + n(total) + '</b>건 · 언론사 <b class="num">' + n(st.presses) + '</b>곳</span>' : '') + freshness() + '</div></div>';
 
@@ -550,7 +550,7 @@
       '<p>' + esc(deckText(it, 1, true)) + '</p>' +
       '<div class="meta"><span>언론사 <b class="num">' + n(it.presses) + '</b>곳</span><span>기사 <b class="num">' + n(it.mentions) + '</b>건</span>' + freshness() + '</div>' +
       '<div style="margin-top:12px"><a class="btn" style="margin-top:0" href="' + url(it.url) + '" target="_blank" rel="noopener noreferrer">대표 기사 원문 · ' + esc(it.press) + ' ' + ic('i-external') + '</a></div></div>' +
-      '<div class="dimg">' + img(it.image, '') + '</div></div>';
+      '<div class="dimg">' + img(it.image || (arr(it.gallery)[0] || {}).img || (arr(it.sources).filter(function (x) { return x && x.img; })[0] || {}).img, '') + '</div></div>';
     var g = it.gloss && Object.keys(it.gloss);
     if (g && g.length) s += '<dl class="gloss"><span class="sr-only">쉬운 말 풀이</span>' + g.map(function (k) { return '<div><dt>' + esc(k) + '</dt><dd>' + esc(it.gloss[k]) + '</dd></div>'; }).join('') + '</dl>';
     /* 사진 갤러리: 여러 매체가 대표 이미지로 쓴 사진을 모아두는 필드(gallery)는
