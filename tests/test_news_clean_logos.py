@@ -30,5 +30,6 @@ def test_every_press_has_left_logo_or_symbol():
 
 
 def test_home_assets_are_versioned():
-    assert "assets/v5/news.css?v=20261216b" in INDEX
-    assert "assets/v5/news.js?v=20261216b" in INDEX
+    assert "assets/v5/news.css?v=20261216c" in INDEX
+    assert "assets/v5/news.js?v=20261216c" in INDEX
+    assert "function sgHomeOk(" in JS
