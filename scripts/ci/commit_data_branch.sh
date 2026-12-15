@@ -43,7 +43,7 @@ abort_stale_merge() {
 
 commit_generated() {
   git restore --source=HEAD --staged --worktree "$ARTIFACT" 2>/dev/null || true
-  git add -A
+  git add -A; git diff --cached --name-only -z | while IFS= read -r -d '' f; do sz=$(git cat-file -s ":$f" 2>/dev/null || echo 0); if [ "$sz" -gt 94371840 ]; then log "90MiB 초과 파일은 이번 커밋에서 제외하고 기존본 유지: $f ($sz bytes)"; git restore --source=HEAD --staged --worktree -- "$f" 2>/dev/null || git rm -q --cached -- "$f" 2>/dev/null || true; fi; done
   # 메인 워킹트리는 data/를 무시하지만 data 브랜치에는 인수인계 큐를 보존한다.
   git add -f editorial/queue.json 2>/dev/null || true
   git diff --cached --quiet || git commit -qm "data: $(TZ=Asia/Seoul date '+%Y-%m-%d %H:%M') KST"
@@ -128,11 +128,12 @@ build_v4_archive
 for n in $(seq 1 "$ATTEMPTS"); do
   abort_stale_merge
   commit_generated
-  if git push -q origin HEAD:data 2>/dev/null; then
+  push_err="$(git push origin HEAD:data 2>&1)" && push_ok=1 || push_ok=0; if [ "$push_ok" = 1 ]; then
     log "data 브랜치 푸시 완료(시도 $n/$ATTEMPTS)"
     exit 0
   fi
-  log "푸시 거부(시도 $n/$ATTEMPTS) — 원격을 병합해 다시 올린다"
+  log "푸시 거부(시도 $n/$ATTEMPTS) — 원격을 병합해 다시 올린다"; printf '%s
+' "$push_err" | sed -E 's/(gh[pousr]_[A-Za-z0-9_]+|x-access-token:[^@ ]+)/[가림]/g' | head -20 >&2
   sleep $((RANDOM % 3 + 1))  # 길게 쉬면 그 사이 다른 작성자가 또 올려 경합만 커진다
   merge_remote_data || { log "data 병합 실패(시도 $n/$ATTEMPTS)"; sleep $((n * 5)); }
 done
