@@ -253,7 +253,7 @@
     var ids = arr(sg && sg.home && sg.home.photos).filter(function (id) { return by[id] && arr(by[id].photos).length; });
     if (ids.length < 3) return '';
     return '<section class="sec" aria-labelledby="h-ph"><div class="sec-h"><h2 id="h-ph">오늘의 사진</h2></div><div class="sg-feed">' +
-      ids.map(function (id) {
+      ids.slice(0, 5).map(function (id) {
         var g = by[id], p = g.photos[0];
         var seed = g.seed && findIssue(g.id);
         return '<a class="sg-tile" href="' + (seed ? issueHref(g.id) : '?group=' + encodeURIComponent(g.id)) + '"><figure>' + img(p.url, '') + hotMark(g, 'hot-photo') +
@@ -355,7 +355,7 @@
       clusters.map(function (c, i) {
         return '<div class="kw-group"><div class="kw-h"><span class="kw-rank num">' + (i + 1) + '</span>' +
           '<h3>#' + esc(c.word) + '</h3><span class="kw-count">관련 기사 묶음 <b class="num">' + c.groups.length + '</b>개</span></div>' +
-          '<div class="sg-grid kw-grid">' + c.groups.slice(0, 4).map(kwCard).join('') + '</div></div>';
+          '<div class="sg-grid kw-grid">' + c.groups.slice(0, 5).map(kwCard).join('') + '</div></div>';
       }).join('') + '</section>';
   }
 
