@@ -9,6 +9,7 @@ from entity_media import enrich as enrich_entity_media
 from identity_conflict import identity_conflict
 from reporters import collect as collect_reporters
 from section_rows import build_section_rows, cluster_image_maps
+from image_hires import meta_image_candidates
 
 KST = dt.timezone(dt.timedelta(hours=9))
 NOW = dt.datetime.now(KST)
@@ -281,8 +282,8 @@ clusters.sort(key=lambda c: -c['score'])
 def og(url):
     t = get(url, 'utf-8', 12)
     d = re.search(r'<meta property="og:description" content="([^"]*)"', t) or re.search(r'<meta[^>]+content="([^"]*)"[^>]+(?:property|name)="(?:og:description|description)"', t) or re.search(r"<meta[^>]+(?:property|name)='(?:og:description|description)'[^>]+content='([^']*)'", t)
-    i = next((c for tag in re.findall(r'<meta[^>]+(?:property|name)=["\'](?:og:image(?::url|:secure_url)?|twitter:image(?::src)?)["\'][^>]*>', t) for c in [re.search(r'content=["\']([^"\']+)', tag)] if c), None)
-    return (html.unescape(d.group(1)) if d else ''), (urllib.parse.urljoin(url, html.unescape(i.group(1)).strip()) if i else '')
+    cands = meta_image_candidates(t, url)  # og:image:width가 큰 후보 우선
+    return (html.unescape(d.group(1)) if d else ''), (cands[0] if cands else '')
 
 CAT_WORDS = {'정치': '대통령 국회 의원 여당 야당 민주당 국민의힘 장관 특검 총리 정당 선거 탄핵 검찰 대법원 정치 개혁 보수 진보 혁신당 개혁신당',
  '경제': '코스피 코스닥 주가 증시 매출 영업이익 증권 반도체 금리 환율 부동산 아파트 주주 배당 투자 기업 실적 수출 은행 HBM 메모리 코인 비트코인',
