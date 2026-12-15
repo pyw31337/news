@@ -10,7 +10,7 @@ permissions:
   contents: write
   pages: write
   id-token: write
-  actions: read
+  actions: write   # 재실행 시 남은 github-pages 아티팩트를 지우기 위해 필요(읽기 포함)
 concurrency: { group: collect, cancel-in-progress: false }
 jobs:
   collect:
@@ -379,6 +379,33 @@ jobs:
           test -f _site/index.html
       - uses: actions/upload-pages-artifact@v3
         with: { path: _site }
+      # 재실행(attempt 2 이상)은 앞 시도가 올린 github-pages 아티팩트가 남아 deploy-pages가
+      # "Multiple artifacts named github-pages ... count is 2"로 실패한다. 이번 실행의 아티팩트 하나만 남긴다.
+      - name: Clear leftover github-pages artifacts from earlier attempts
+        if: github.run_attempt > 1
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ids=$(gh api --paginate "/repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/artifacts?per_page=100" \
+            --jq '.artifacts[] | select(.name == "github-pages") | .id')
+          for id in $ids; do
+            echo "deleting github-pages artifact $id (attempt ${{ github.run_attempt }})"
+            gh api -X DELETE "/repos/${{ github.repository }}/actions/artifacts/$id" || true
+          done
+      # 업로드 직후 아티팩트 색인이 늦으면 deploy-pages가 'Found 0 artifact(s)'로 끝난다(2026-12-15 18:42·19:12 UTC 실패).
+      - name: Wait until the github-pages artifact is indexed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for i in $(seq 1 12); do
+            n=$(gh api "/repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/artifacts?per_page=100" \
+              --jq '[.artifacts[] | select(.name == "github-pages")] | length')
+            echo "attempt $i: github-pages artifacts = $n"
+            if [ "$n" = "1" ]; then exit 0; fi
+            sleep 5
+          done
+          echo "::error::github-pages 아티팩트를 하나로 확인하지 못했습니다"
+          exit 1
       - id: deploy
         uses: actions/deploy-pages@v4
         with:
