@@ -66,4 +66,15 @@ git fetch -q origin data
 [ "$(git show origin/data:'db/people/t/05/nw_주장에/2026-12.json.gz')" = "v3-ci" ] || fail "스쿼시 뒤 수정본이 사라졌다"
 ok "공통 조상이 없는(스쿼시) 원격과도 병합해 푸시"
 
+# ── 5. entity_pool.json은 .gz로만 올라간다 ──
+printf '{"a":{"name":"a"}}' > entity_pool.json
+bash "$SCRIPT" 4 >/dev/null 2>"$W/log3" || { cat "$W/log3"; fail "entity_pool 압축 커밋 실패"; }
+git fetch -q origin data
+git cat-file -e origin/data:entity_pool.json.gz || fail "entity_pool.json.gz가 원격에 없다"
+if git cat-file -e origin/data:entity_pool.json 2>/dev/null; then fail "entity_pool.json 원본이 원격에 남았다"; fi
+[ "$(git show origin/data:entity_pool.json.gz | python3 -c 'import gzip,sys; sys.stdout.write(gzip.decompress(sys.stdin.buffer.read()).decode())')" = '{"a":{"name":"a"}}' ] || fail "압축본 내용이 원본과 다르다"
+python3 "$ROOT/scripts/entity_pool_store.py" unpack . || fail "압축 해제 실패"
+[ "$(cat entity_pool.json)" = '{"a":{"name":"a"}}' ] || fail "압축 해제 내용이 다르다"
+ok "entity_pool gzip 저장·해제"
+
 echo "모든 테스트 통과"

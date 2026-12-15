@@ -33,6 +33,8 @@ jobs:
         run: |
           repo="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
           git clone -q --depth 1 --branch data "$repo" data
+          # entity_pool은 data 브랜치에 .gz로만 있다(100MiB 한계). 감사 전에 원본으로 푼다.
+          python scripts/entity_pool_store.py unpack data
           git clone -q --depth 1 --branch media "$repo" media || mkdir media
           base=https://pyw31337.github.io/news/data
           curl -fsSL --retry 3 "$base/today.json" -o data/today.json
