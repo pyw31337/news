@@ -194,7 +194,7 @@ def run(data_dir, budget, search=naver_search, og=page_image, today=None, deny=N
         if stat["tried"] >= budget:
             stat["stopped"] = "budget"
             break
-        stat["tried"] += 1
+        stat["tried"] += 1; json.dump(cache, open(path, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))  # 시간 초과로 끊겨도 앞 그룹 결과는 남긴다
         img = None; own = {x.get("url"): x.get("press") or "" for x in (g.get("items") or [])}; own.setdefault(g.get("url"), ""); hit = next(({"title": g["title"], "link": u, "origin": u, "press": pr} for u, pr in own.items() if u and "news.google.com" not in u and "naver.com" not in u and (img := og(u))), None); img = img if hit else None; results = [] if img else search(g["title"])  # 그룹 기사 원문에서 먼저 OG를 읽는다(검색 호출 없이, 구글·네이버 중계 주소 제외)
         if results is None:
             stat["stopped"] = "search"      # 키 없음·한도·네트워크 오류 — 조용히 멈추고 다음 회차에
