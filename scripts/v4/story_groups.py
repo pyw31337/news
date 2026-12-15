@@ -470,7 +470,7 @@ def focus_token(arts: list, ents: set) -> str:
 
 
 # ── 조립 ─────────────────────────────────────────────────────
-def build_story_groups(doc: dict, major_press=None, fp=None, denylist=None, now=None) -> dict:
+def build_story_groups(doc: dict, major_press=None, fp=None, denylist=None, now=None, extra_photos=None) -> dict:
     major = set(major_press or [])
     deny = denylist if denylist is not None else load_denylist()
     fps = fp or {}
@@ -511,6 +511,10 @@ def build_story_groups(doc: dict, major_press=None, fp=None, denylist=None, now=
         lane = lane_of(g, arts_all)
         gid = (g.seed or {}).get("id") or "g" + hashlib.sha1(nkey(lead).encode()).hexdigest()[:10]
         photos = pick_photos(arts_all + [x for x in g.items if x.get("photo_only")], deny, fps, reuse, gid)
+        if not photos and extra_photos and extra_photos.get(gid):
+            ep = extra_photos[gid]                 # story_photos.py가 검색→og:image로 따로 확보한 사진
+            if not any(k and k in ep.get("url", "") for k in deny.get("contains", [])):
+                photos = [{"url": ep["url"], "press": ep.get("press", "")}]
         ents = [stem(str(e)) for e in ((g.seed or {}).get("entities") or [])]
         out_groups.append({
             "id": gid,

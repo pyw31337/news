@@ -82,6 +82,54 @@ def t_focus_cases():
     return all(g == w for g, w in out), out
 
 
+def t_photo_pick():
+    import story_photos as P
+    res = [{"title": "<b>한준호</b> 행안부 장관 임명안 재가", "link": "https://n.news.naver.com/a/1", "originallink": "https://x.co.kr/1"},
+           {"title": "코스피 약세 마감", "link": "https://n.news.naver.com/a/2"}]
+    hit = P.pick_result("李, 한준호 행정안전부 장관 임명안 재가", res)
+    none = P.pick_result("전혀 다른 사건 제목입니다", res)
+    return bool(hit) and hit["link"].endswith("/1") and none is None, (hit and hit["link"], none)
+
+
+def t_photo_run():
+    """사진 없는 그룹만 검색 → 맞는 기사의 og 사진을 캐시에 저장하고, 키 없음/한도는 조용히 멈추며, 일반 이미지·금지 사진은 쓰지 않는다."""
+    import shutil
+    import tempfile
+    import story_photos as P
+    d = tempfile.mkdtemp()
+    try:
+        shutil.copy(os.path.join(FX, "today_story_sample.json"), os.path.join(d, "today.json"))
+        calls = []
+
+        def search(q):
+            calls.append(q)
+            return [{"title": q, "link": "https://n.news.naver.com/a/%d" % len(calls), "originallink": "https://example.co.kr/%d" % len(calls)}]
+        st = P.run(d, 3, search=search, og=lambda link: "https://img.example.co.kr/p.jpg")
+        cache = json.load(open(os.path.join(d, "story_photos.json")))
+        n_calls = len(calls)
+        st2 = P.run(d, 3, search=lambda q: None, og=lambda link: None)
+        st3 = P.run(d, 2, search=search, og=lambda link: "https://img.example.co.kr/" + "4cdc" + "/slate.jpg", deny={"contains": ["/4cdc/"], "fingerprints": []})
+        return (st["tried"] == 3 and st["ok"] == 3 and len(cache["ok"]) == 3 and n_calls == 3
+                and st2["stopped"] == "search" and st3["no_image"] == 2
+                and not any("/4cdc/" in v["url"] for v in json.load(open(os.path.join(d, "story_photos.json")))["ok"].values())), (st, st2, st3)
+    finally:
+        shutil.rmtree(d, ignore_errors=True)
+
+
+def t_photo_merge():
+    """캐시 사진은 사진 없는 그룹에만 붙고, 금지 목록 사진은 붙지 않는다."""
+    base = S.build_story_groups(DOC)
+    target = next(g for g in base["groups"] if not g["photos"])
+    ep = {target["id"]: {"url": "https://img.example.co.kr/ok.jpg", "press": "예시"}}
+    r = S.build_story_groups(DOC, extra_photos=ep)
+    got = next(g for g in r["groups"] if g["id"] == target["id"])
+    bad = S.build_story_groups(DOC, extra_photos={target["id"]: {"url": "https://x/43284994e5d1e195.jpg"}})
+    gb = next(g for g in bad["groups"] if g["id"] == target["id"])
+    withp = next(g for g in base["groups"] if g["photos"])
+    keep = next(g for g in r["groups"] if g["id"] == withp["id"])
+    return got["photos"] and got["photos"][0]["url"].endswith("ok.jpg") and not gb["photos"] and keep["photos"] == withp["photos"], ""
+
+
 def t_lane_max():
     return all(len(ln["groups"]) <= S.PER_LANE_MAX for ln in RES["home"]["lanes"]), ""
 
@@ -112,6 +160,9 @@ CASES = [
     ("같은 주체는 홈에 FOCUS_CAP번까지", t_focus_cap),
     ("주체: 일반어·활용형 제외, 대표 인물·기관 유지", t_focus_quality),
     ("주체 추출 단위 사례", t_focus_cases),
+    ("사진: 검색 결과 중 제목이 닮은 기사만 고름", t_photo_pick),
+    ("사진: 사진 없는 그룹만 검색·캐시, 한도는 조용히 멈춤", t_photo_run),
+    ("사진: 캐시 사진은 빈 그룹에만, 금지 사진 제외", t_photo_merge),
     ("레인당 PER_LANE_MAX 이하", t_lane_max),
     ("속보 슬레이트 사진은 금지 목록과 일치", t_slate_denied),
     ("이미지 지문: 같은 컷은 가깝고 다른 컷은 멂", t_dhash),
