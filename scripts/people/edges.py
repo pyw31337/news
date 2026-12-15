@@ -13,6 +13,7 @@
 """
 import os, sys, re, json, time, collections, urllib.request, urllib.parse
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from family_rel import better_sub, canonical_edge, class_key
 from pcommon import load, save, append_log, today, now_iso, h, norm_name, norm_pid, is_url, UA
 
 ROOT = sys.argv[1] if len(sys.argv) > 1 else 'data'
@@ -52,13 +53,20 @@ E = {}
 def edge(a, b, t, sub='', src=None, conf=0.5, via=''):
     if not a or not b or a == b:
         return
-    if t in ('family', 'case') and b < a and not b.startswith('g:'):
+    if t == 'family':
+        a, b, sub = canonical_edge(a, b, sub)  # 방향 보존 정규형(부모→자녀), 정렬로 방향 소실 금지
+    elif t == 'case' and sub != 'judge_counsel' and b < a and not b.startswith('g:'):
         a, b = b, a
-    k = '|'.join((a, b, t, sub))
+    k = '|'.join(class_key(a, b, t, sub))  # 관계 클래스 단위 dedup(father+child=1행)
     cur = E.get(k)
     s = src if is_url(src) else None
-    if cur is None or conf > cur['conf'] or (s and not cur.get('src')):
-        E[k] = dict(a=a, b=b, t=t, sub=sub, src=s or (cur or {}).get('src'), conf=round(max(conf, (cur or {}).get('conf', 0)), 2), via=via)
+    if cur is not None and t == 'family':
+        sub = better_sub(cur.get('sub', ''), sub)  # parent→father/mother 승격, 방향은 정규형 그대로
+        a, b = cur['a'], cur['b']
+    if cur is None or conf > cur['conf'] or (s and not cur.get('src')) or (cur and sub != cur.get('sub')):
+        E[k] = dict(a=a, b=b, t=t, sub=sub, src=s or (cur or {}).get('src'),
+                    conf=round(max(conf, (cur or {}).get('conf', 0)), 2),
+                    via=via or (cur or {}).get('via', ''), dir=1 if t in ('family', 'case') else 0)
 
 
 def group(t, label):
@@ -218,7 +226,7 @@ for k, e in E.items():
 old = {('|'.join((e['a'], e['b'], e['t'], e.get('sub', '')))): e for e in (load(os.path.join(ED, 'current.json.gz'), {}) or {}).get('edges', [])}
 log = []
 for e in edges:
-    k = '|'.join((e['a'], e['b'], e['t'], e['sub']))
+    k = '|'.join(class_key(e['a'], e['b'], e['t'], e['sub']))
     o = old.get(k)
     e['first'] = (o or {}).get('first', TODAY)
     e['last'] = TODAY
@@ -226,11 +234,15 @@ for e in edges:
         log.append(dict(d=TODAY, op='add', **{x: e[x] for x in ('a', 'b', 't', 'sub', 'src', 'conf', 'via', 'pub')}))
     elif o.get('pub') != e['pub'] or o.get('src') != e['src']:
         log.append(dict(d=TODAY, op='update', **{x: e[x] for x in ('a', 'b', 't', 'sub', 'src', 'conf', 'via', 'pub')}))
-cur_keys = {'|'.join((e['a'], e['b'], e['t'], e['sub'])) for e in edges}
+cur_keys = {'|'.join(class_key(e['a'], e['b'], e['t'], e['sub'])) for e in edges}
 for k, o in old.items():
     if k not in cur_keys:
         # 원천에서 사라진 관계도 지우지 않고 기록으로 남김(출처가 바뀌었거나 위키데이터에서 삭제됨)
         o = dict(o, gone=TODAY)
+        if o['t'] == 'family' and not o.get('dir') and o.get('sub') in ('father', 'mother', 'child'):
+            subj = 'wd:' + o['src'].rsplit('/', 1)[-1] if o.get('src') and 'wikidata.org/wiki/Q' in o['src'] else None
+            if subj not in (o['a'], o['b']):  # 방향 복원 불가 레거시: 추측 금지, generic 강등 후 재수집
+                o['sub'], o['legacy_demoted'] = 'relative', 1
         edges.append(o)
         if not o.get('gone_logged'):
             log.append(dict(d=TODAY, op='gone', a=o['a'], b=o['b'], t=o['t'], sub=o.get('sub', '')))
@@ -245,7 +257,7 @@ for e in edges:
             deg[e['a']] += 1
             deg[e['b']] += 1
 save(os.path.join(ED, 'current.json.gz'), dict(updated=now_iso(), edges=edges))
-save(os.path.join(ED, 'public.json.gz'), dict(updated=now_iso(), edges=[{k: e[k] for k in ('a', 'b', 't', 'sub', 'src', 'conf')} for e in edges if e.get('pub') and not e.get('gone')]))
+save(os.path.join(ED, 'public.json.gz'), dict(updated=now_iso(), edges=[{k: e[k] for k in ('a', 'b', 't', 'sub', 'src', 'conf', 'dir')} for e in edges if e.get('pub') and not e.get('gone')]))
 save(os.path.join(ED, 'degree.json'), {k: round(v, 2) for k, v in deg.items()})
 live = [e for e in edges if not e.get('gone')]
 summary = dict(updated=now_iso(), total=len(live), public=sum(e['pub'] for e in live),
