@@ -37,6 +37,7 @@ PRESS_RELEASE_TITLE_SIM = 0.45
 PER_LANE_MIN = 3           # 레인마다 보이려는 최소 묶음 수(있으면)
 PER_LANE_MAX = 6
 FOCUS_CAP = 2              # 한 인물·주체가 홈 전체에서 대표로 나오는 횟수 상한
+HOME_MIN_HOT = 4              # 화제도(기사+언론사) 하한 — 미만이고 썸네일도 없으면 홈 제외 (프런트 불꽃 lv0 경계)
 MAX_PHOTOS = 3
 MAX_ITEMS_OUT = 8
 FP_SAME = 6                # 이미지 지문 해밍 거리가 이 이하면 같은 컷
@@ -591,12 +592,28 @@ def quality_warnings(groups: list, home: dict) -> list:
     return w
 
 
+def home_eligible(g: dict) -> bool:
+    """홈 카드 자격: 화제도가 낮고(HOME_MIN_HOT 미만) 썸네일도 없으면 플레이스홀더 카드라 제외한다.
+
+    썸네일은 화면(sgPhotos)이 쓰는 기준과 같다 — 묶음 사진 또는 대표 기사 이미지.
+    화제도가 낮아도 썸네일이 있거나, 썸네일이 없어도 화제도가 높으면 남긴다.
+    """
+    hot = int(g.get("article_count") or 0) + int(g.get("press_count") or 0)
+    if hot >= HOME_MIN_HOT:
+        return True
+    if any(p.get("url") for p in g.get("photos") or []):
+        return True
+    return any(x.get("img") for x in g.get("items") or [])
+
+
 def select_home(groups: list, per_lane_min=PER_LANE_MIN, per_lane_max=PER_LANE_MAX, focus_cap=FOCUS_CAP) -> dict:
     """히어로 1개 + 주제 레인. 한 묶음은 홈 어디에서든 한 번만, 같은 인물은 focus_cap번까지."""
     used, focus_n = set(), {}
 
     def ok(g):
         if g["id"] in used:
+            return False
+        if not home_eligible(g):
             return False
         f = g["focus"]
         return not (f and focus_n.get(f, 0) >= focus_cap)
