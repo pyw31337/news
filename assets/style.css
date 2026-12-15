@@ -3673,3 +3673,7 @@ body.view-entity .dossier-spec-card{
   .ech .ec-line,.ech .ec-line2,.ech .ec-area,.ech .ec-dot,.ech .ec-bar,
   .spark-draw,.spark-area,.pm-bar{animation:none!important}
 }
+
+/* 긴 글 공통 표기: 한 항목에 한 줄 */
+.dot-line{display:block;line-height:1.55}
+.dot-line+.dot-line{margin-top:2px}
