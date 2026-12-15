@@ -7,6 +7,8 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "scripts", "v4"
 
 import enrich_section_images as enrich
 import section_rows
+import image_hires
+import og_backfill
 import story_photos
 
 
@@ -72,3 +74,56 @@ def test_story_photo_cache_clears_old_skip(tmp_path):
     cache = story_photos.load_cache(str(path))
     assert cache["v"] == 3
     assert cache["skip"] == {}
+
+
+def test_upgrade_naver_thumbnail_to_hires():
+    url = "https://imgnews.pstatic.net/image/001/2026/12/16/photo.jpg?type=w800"
+    cands = image_hires.upgrade_candidates(url)
+    assert cands[0].endswith("type=w1600")
+    assert cands[-1] == url  # 원래 주소는 마지막 후보로 남긴다
+    small = "https://mimgnews.pstatic.net/image/origin/469/2026/12/15/971499.jpg?type=nf70_70"
+    assert image_hires.upgrade_candidates(small)[0].endswith("type=w1600")
+
+
+def test_upgrade_unwraps_daum_thumb_and_wordpress_size():
+    thumb = "https://img1.daumcdn.net/thumb/R658x0.q70/?fname=https%3A%2F%2Ft1.daumcdn.net%2Fnews%2Fphoto.jpg"
+    assert image_hires.upgrade_candidates(thumb)[0] == "https://t1.daumcdn.net/news/photo.jpg"
+    wp = "https://example.com/wp-content/photo-300x200.jpg"
+    assert image_hires.upgrade_candidates(wp)[0] == "https://example.com/wp-content/photo.jpg"
+    wiki = "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Photo.jpg/320px-Photo.jpg"
+    assert "1920px-Photo.jpg" in image_hires.upgrade_candidates(wiki)[0]
+
+
+def test_page_candidates_prefers_large_meta_and_srcset():
+    html = ('<meta property="og:image" content="https://img.example/small.jpg">'
+            '<meta property="og:image:width" content="800">'
+            '<meta property="og:image" content="https://img.example/big.jpg">'
+            '<meta property="og:image:width" content="1600">'
+            '<img srcset="/a-400.jpg 400w, /a-1600.jpg 1600w">'
+            '<img src="https://img.example/logo.png">')
+    cands = image_hires.page_image_candidates(html, "https://example.com/news/1")
+    assert cands[0] == "https://img.example/big.jpg"
+    assert "https://example.com/a-1600.jpg" in cands
+    assert not any("logo" in c for c in cands)
+
+
+def test_og_webp_keeps_1600_not_480():
+    import io
+    import pytest
+    Image = pytest.importorskip("PIL.Image")
+    buf = io.BytesIO()
+    Image.new("RGB", (2000, 1000), (10, 20, 30)).save(buf, "JPEG")
+    _, size = og_backfill.webp(buf.getvalue())
+    assert size == (1600, 800)
+
+
+def test_story_store_tries_hires_candidate_first():
+    saved = {}
+    got = story_photos.store(
+        "https://imgnews.pstatic.net/image/001/photo.jpg?type=w800",
+        fetch=lambda u: u.encode(),
+        encode=lambda raw: (raw, (1600, 900) if b"w1600" in raw else (800, 450)),
+        put=lambda k, b: saved.update(body=b) or True)
+    assert got[2] is True
+    assert b"w1600" in saved["body"]
+
