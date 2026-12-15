@@ -464,10 +464,39 @@
     }
     return s + '</div>';
   }
+  /* 두 시점 카드의 '· 오늘': 생성기(scripts/v4/build_home.py)가 새 시점에 늘 '오늘'을 붙여
+     과거 기사까지 오늘 보도처럼 보이던 결함이 있었다. 화면에서 실제 날짜(iso)로 다시 계산하고,
+     날짜가 없을 때만 데이터의 rel을 쓴다. */
+  function relLabel(x) {
+    var days = daysFrom(x && x.iso);
+    if (days == null) return (x && x.rel) || '';
+    if (days === 0) return '오늘';
+    if (days < 0) return 'D-' + (-days);
+    if (days === 1) return '어제';
+    if (days < 30) return days + '일 전';
+    var months = Math.max(1, Math.round(days / 30.44));
+    var y = Math.floor(months / 12), mm = months % 12;
+    if (y && mm) return y + '년 ' + mm + '개월 전';
+    if (y) return y + '년 전';
+    return mm + '개월 전';
+  }
   function flipSide(x, now) {
     x = x || {};
-    return '<div class="b' + (now ? ' nw' : '') + '"><time class="num">' + esc(x.date) + (x.rel ? ' · ' + esc(x.rel) : '') + '</time>' +
-      '<a href="' + url(x.url) + '" target="_blank" rel="noopener noreferrer">' + esc(x.headline) + ' ' + hotMark(hotForTitle(x.headline), 'hot-sm') + '</a></div>';
+    var rel = relLabel(x), head = String(x.headline || '').trim();
+    /* 제목이 없는 카드(인용 중심 편집 앵커)는 빈 링크로 두지 않고 인용문을 카드 본문으로 보여 준다. */
+    var quote = esc(x.quote_html || '').replace(/&lt;em&gt;/g, '<em>').replace(/&lt;\/em&gt;/g, '</em>');
+    var hasUrl = /^https?:\/\//i.test(x.url || ''), body;
+    if (head) {
+      body = '<a href="' + url(x.url) + '" target="_blank" rel="noopener noreferrer">' + esc(head) + ' ' + hotMark(hotForTitle(head), 'hot-sm') + '</a>';
+    } else if (quote) {
+      var qin = '<span class="quote">' + quote + '</span>' + (x.src ? '<span class="who">' + esc(x.src) + '</span>' : '');
+      body = hasUrl ? '<a class="q" href="' + url(x.url) + '" target="_blank" rel="noopener noreferrer">' + qin + '</a>' : '<div class="q">' + qin + '</div>';
+    } else if (x.src) {
+      body = hasUrl ? '<a href="' + url(x.url) + '" target="_blank" rel="noopener noreferrer">' + esc(x.src) + ' 원문 보기</a>' : '<span class="who">' + esc(x.src) + '</span>';
+    } else {
+      body = hasUrl ? '<a href="' + url(x.url) + '" target="_blank" rel="noopener noreferrer">원문 보기</a>' : '';
+    }
+    return '<div class="b' + (now ? ' nw' : '') + '"><time class="num">' + esc(x.date) + (rel ? ' · ' + esc(rel) : '') + '</time>' + body + '</div>';
   }
 
   /* ── 이슈 상세 ────────────────────────────────────────── */

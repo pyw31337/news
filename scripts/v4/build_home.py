@@ -298,11 +298,24 @@ def strip_no(s):
     return re.sub(r"^[\s①-⑳0-9.]+", "", str(s or "")).strip()
 
 
+def pair_rel(dt, today):
+    """두 시점 카드의 상대 시간 표기. 새 시점이라도 실제 날짜가 오늘이 아니면 '오늘'을 쓰지 않는다
+    (편집 앵커의 새 시점 날짜가 지나면 '오늘'이 고정으로 붙던 결함)."""
+    if not dt:
+        return ""
+    days = (today - dt).days
+    if days == 0:
+        return "오늘"
+    if days < 0:
+        return f"D-{-days}"
+    return f"{elapsed_text(dt, today)} 전"
+
+
 def build_pair(st, today):
     def side(side, is_now):
         dt = d(side["date"])
         return {
-            "date": short_date(dt, True), "iso": dt.isoformat(), "rel": "오늘" if is_now else f"{elapsed_text(dt, today)} 전",
+            "date": short_date(dt, True), "iso": dt.isoformat(), "rel": pair_rel(dt, today),
             "src_icon": side.get("src_icon", "quote"), "src": side.get("src", ""),
             "headline": side.get("headline", ""), "bureau": side.get("bureau", ""),
             "quote_html": side.get("quote", ""), "note": side.get("note", ""),

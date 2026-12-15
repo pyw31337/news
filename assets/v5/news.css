@@ -177,6 +177,12 @@ main{display:block;min-height:60vh}
 .flip time{font-size:var(--fs-xs);font-weight:700;color:var(--c-ink-3)}
 .flip a{font-size:var(--fs-sm);font-weight:600;line-height:1.45}
 .flip a:hover{text-decoration:underline;text-underline-offset:3px}
+.flip .q{display:grid;gap:4px}
+.flip a.q:hover{text-decoration:none}
+.flip a.q:hover .quote{text-decoration:underline;text-underline-offset:3px}
+.flip .quote{font-weight:600;font-size:var(--fs-sm);line-height:1.5}
+.flip em{font-style:normal;background:var(--c-warn-soft);padding:0 2px}
+.flip .who{font-weight:600;font-size:var(--fs-xs);color:var(--c-ink-3)}
 .flip .ar{display:flex;align-items:center;justify-content:center;color:var(--c-ink-4)}
 .ctx{margin-top:var(--s-3);font-size:var(--fs-sm);color:var(--c-ink-2)}
 @media (max-width:719px){.flip{grid-template-columns:minmax(0,1fr)}.flip .ar{transform:rotate(90deg);height:20px}}
