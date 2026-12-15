@@ -9,7 +9,7 @@ robots.txt 준수·같은 사이트 1.5초 간격 규칙을 그대로 쓴다. Go
 화면은 R2 주소(<워커>/m/<키>)를 쓰고, 올리지 못한 사진은 원본 주소로 임시 표시했다가 다음 회차에 다시 올린다.
 
 로컬 우선: 결과는 data/story_photos.json에 먼저 저장하고(성공 ok, 실패 skip은 7일 뒤 재시도), 화면 빌드는 이 파일만 읽는다.
-한도: 실행당 STORY_PHOTO_BUDGET건(기본 8)·네이버 일/월 상한(data/db/naver_usage.json 공유). 한도·오류는 조용히 멈추고 다음 회차에 이어간다.
+한도: 실행당 STORY_PHOTO_BUDGET건(기본 40)·네이버 일/월 상한(data/db/naver_usage.json 공유). 한도·오류는 조용히 멈추고 다음 회차에 이어간다.
 LLM 없음. 사용: python3 scripts/v4/story_photos.py data [--max N]"""
 import argparse
 import datetime as dt
@@ -38,18 +38,18 @@ def title_sim(a: str, b: str) -> float:
     return len(ta & tb) / len(ta | tb) if ta and tb else 0.0
 
 
-def pick_result(group_title: str, results: list):
-    """검색 결과 중 같은 사건으로 보이는 기사 하나(제목이 가장 닮은 것, MIN_SIM 이상). 네이버 주소 우선."""
-    best, bs = None, 0.0
+def pick_results(group_title: str, results: list):
+    """같은 사건으로 보이는 검색 결과를 순위대로(MIN_SIM 이상). OG는 언론사 원문(originallink)에서 읽는다 — 네이버 기사 페이지는 robots.txt가 전면 차단이라 og:image를 읽을 수 없어, 네이버 주소를 우선하면 거의 전부 실패했다."""
+    ranked = []
     for r in results or []:
         t = CLEAN(r.get("title"))
-        link = r.get("link") or r.get("originallink") or ""
+        origin = r.get("originallink") or ""; link = origin or r.get("link") or ""
         if not link.startswith("http"):
             continue
-        sc = title_sim(group_title, t) + (0.01 if "naver.com" in link else 0)
-        if sc > bs:
-            best, bs = {"title": t, "link": link, "origin": r.get("originallink") or ""}, sc
-    return best if best and title_sim(group_title, best["title"]) >= MIN_SIM else None
+        sc = title_sim(group_title, t); score = sc + (0.02 if origin and "naver.com" not in origin else -0.02 if "naver.com" in link else 0)
+        if sc >= MIN_SIM:
+            ranked.append((score, {"title": t, "link": link, "origin": origin or link}))
+    ranked.sort(key=lambda x: -x[0]); return [h for _, h in ranked]
 
 
 def naver_search(query: str, usage_path="data/db/naver_usage.json", n=10):
@@ -161,7 +161,7 @@ def load_cache(path):
     except Exception:
         c = {}
     c.setdefault("ok", {})
-    c.setdefault("skip", {})
+    c.setdefault("skip", {}); c.update(skip={}, v=2) if c.get("v") != 2 else None  # 네이버 주소로 OG를 읽던 시절의 실패 기록은 버리고 다시 시도한다
     return c
 
 
@@ -195,16 +195,16 @@ def run(data_dir, budget, search=naver_search, og=page_image, today=None, deny=N
             stat["stopped"] = "budget"
             break
         stat["tried"] += 1
-        results = search(g["title"])
+        img = None; own = {x.get("url"): x.get("press") or "" for x in (g.get("items") or [])}; own.setdefault(g.get("url"), ""); hit = next(({"title": g["title"], "link": u, "origin": u, "press": pr} for u, pr in own.items() if u and "news.google.com" not in u and "naver.com" not in u and (img := og(u))), None); img = img if hit else None; results = [] if img else search(g["title"])  # 그룹 기사 원문에서 먼저 OG를 읽는다(검색 호출 없이, 구글·네이버 중계 주소 제외)
         if results is None:
             stat["stopped"] = "search"      # 키 없음·한도·네트워크 오류 — 조용히 멈추고 다음 회차에
             break
-        hit = pick_result(g["title"], results)
-        img = og(hit["link"]) if hit else None
+        hits = [] if img else pick_results(g["title"], results); cand_hit = next((cand for cand in hits[:4] if (img := og(cand["link"]))), None); hit = cand_hit or hit or (hits[0] if hits else None)  # 1순위 원문이 막혀 있어도 다음 후보까지 OG를 시도한다
+        
         if img and any(k and k in img for k in deny.get("contains", [])):
             img = None
         if img:
-            press = S.norm_press(urllib.parse.urlsplit(hit["origin"] or hit["link"]).netloc)
+            press = hit.get("press") or S.norm_press(urllib.parse.urlsplit(hit["origin"] or hit["link"]).netloc)
             got = store(img, fetch, encode, put)
             if got:
                 cache["ok"][gid] = {"url": got[0], "src": img, "key": got[1], "r2": got[2], "press": press,
@@ -224,6 +224,6 @@ def run(data_dir, budget, search=naver_search, og=page_image, today=None, deny=N
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("data")
-    ap.add_argument("--max", type=int, default=int(os.environ.get("STORY_PHOTO_BUDGET") or 8))
+    ap.add_argument("--max", type=int, default=int(os.environ.get("STORY_PHOTO_BUDGET") or 40))
     a = ap.parse_args()
     print("[story_photos]", json.dumps(run(a.data, a.max), ensure_ascii=False))
