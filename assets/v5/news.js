@@ -283,7 +283,7 @@
   /* 오늘의 키워드: G20 같은 행사·인물·주제가 여러 사건 묶음에 걸쳐 나오면 키워드로 잡아
      관련 기사 묶음을 화제도순으로 보여준다. 그날 데이터에서만 뽑는 결정적 규칙(LLM 없음). */
   var KW_STOP = {};
-  ('오늘 어제 내일 기사 속보 단독 종합 영상 인터뷰 사진 포토 기자 뉴스 보도 포착 현장 이후 대한 위해 통해 대해 따르면 밝혔다 말했다 전했다 나타났다 확인 가능 예정 계획 추진 발표 진행 개최 지난 올해 내년 최근 오전 오후 이날 정도 이상 이하 가장 매우 모든 다시 또한 한편 현재 우리 한국 국내 대통령 장관 정부 경찰 검찰 법원 국회 여당 야당 대표 후보 위원장 총리 의원 시장 도지사 검사 판사 변호사 관계자 논란 관련 문제 상황 이번 최대 최고 해외 전국 지역 업계 기업 발언 규탄 여성 남성 공방 아냐 사망 넘어 확대 사고 시간 임명 회동 정세 진전 정권 폭행 구속 수사 조사 재판 선고 판결 혐의 의혹 비판 주장 요구 촉구 반발 항의 집회 시위 방문 참석 회의 회담 모두 내가 사람 협력 연구 허용 각국 고백 공부 올라 전면 다음 먼저 직접 정치 경제 사회 세계 스포츠 건강 문화 연예 환경 과학 TV').split(' ').forEach(function (w) { KW_STOP[w] = 1; });
+  ('오늘 어제 내일 기사 속보 단독 종합 영상 인터뷰 사진 포토 기자 뉴스 보도 포착 현장 이후 대한 위해 통해 대해 따르면 밝혔다 말했다 전했다 나타났다 확인 가능 예정 계획 추진 발표 진행 개최 지난 올해 내년 최근 오전 오후 이날 정도 이상 이하 가장 매우 모든 다시 또한 한편 현재 우리 한국 국내 대통령 장관 정부 경찰 검찰 법원 국회 여당 야당 대표 후보 위원장 총리 의원 시장 도지사 검사 판사 변호사 관계자 논란 관련 문제 상황 이번 최대 최고 해외 전국 지역 업계 기업 발언 규탄 여성 남성 공방 아냐 사망 넘어 확대 사고 시간 임명 회동 정세 진전 정권 폭행 구속 수사 조사 재판 선고 판결 혐의 의혹 비판 주장 요구 촉구 반발 항의 집회 시위 방문 참석 회의 회담 모두 내가 사람 협력 연구 허용 각국 고백 공부 올라 전면 다음 먼저 직접 정치 경제 사회 세계 스포츠 건강 문화 연예 환경 과학 TV 아파트 화재 학교 병원 학생 시민 주민').split(' ').forEach(function (w) { KW_STOP[w] = 1; });
   var KW_JOSA = ['에서는', '에서', '으로', '에게', '까지', '부터', '이라고', '라고', '하며', '하고', '에는', '에도', '이다', '이', '가', '은', '는', '을', '를', '의', '에', '로', '와', '과', '도', '만', '들'];
   function kwStem(w) {
     if (/^[A-Za-z0-9]+$/.test(w)) return w.toUpperCase();
@@ -327,13 +327,13 @@
       .filter(function (c) { return c.groups.length >= 2; });
     list.forEach(function (c) {
       c.groups.sort(function (a, b) { return hotScore(b) - hotScore(a); });
-      /* 화제도순: 관련 묶음의 화제도 합에, 여러 묶음에 퍼진 정도와 제목 언급을 더한다. */
-      c.score = c.hot + 20 * (c.groups.length - 1) + c.hits;
+      /* 화제도순: 관련 묶음의 화제도 합 + 퍼진 정도 + 제목 언급. G20·APEC 같은 행사 키워드는 여러 인물 기사를 하나로 묶는 우산이라 우선한다. */
+      c.score = c.hot + 20 * (c.groups.length - 1) + c.hits + (/^(G\d{1,2}|APEC|ASEAN|COP\d*|UN|EU|NATO|WHO|IMF|OECD|CES|MWC|IFA|WTO|IAEA)$/.test(c.word) ? 100 : 0);
     });
     list.sort(function (a, b) { return b.score - a.score || b.hot - a.hot || (a.word < b.word ? -1 : 1); });
     var picked = [];
     list.forEach(function (c) {
-      if (picked.length >= 5) return;
+      if (picked.length >= 5 || (picked.length >= 3 && c.score < 60)) return;
       var dup = picked.some(function (p) {
         var inter = c.groups.filter(function (g) { return p.groups.indexOf(g) >= 0; }).length;
         return inter >= Math.min(c.groups.length, p.groups.length) * 0.75;
