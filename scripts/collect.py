@@ -8,6 +8,7 @@ from kiwipiepy import Kiwi
 from entity_media import enrich as enrich_entity_media
 from identity_conflict import identity_conflict
 from reporters import collect as collect_reporters
+from section_rows import build_section_rows, cluster_image_maps
 
 KST = dt.timezone(dt.timedelta(hours=9))
 NOW = dt.datetime.now(KST)
@@ -589,14 +590,16 @@ except Exception as ex:
 # 라이브 섹션은 원래 RSS 행만 사용해 이미지가 비는 문제가 있었다.
 issue_images_by_url = {i.get('url'): i.get('image') for i in issues if i.get('url') and i.get('image')}
 issue_images_by_title = {i.get('title'): i.get('image') for i in issues if i.get('title') and i.get('image')}
+_cluster_by_url, _cluster_by_title = cluster_image_maps(clusters)  # 같은 사건 묶음의 보도사진까지 넓힌다
+issue_images_by_url = {**_cluster_by_url, **issue_images_by_url}
+issue_images_by_title = {**_cluster_by_title, **issue_images_by_title}
 
 data = dict(updated=NOW.isoformat(), date=today,
             stats=dict(naver=len(nv_pop) + len(nv_memo), daum=len(dm), rss=len(mr), google=len(gn), trends=len(tr), clusters=len(clusters), reporters=len(reporters),
                        presses=len(set(a['press'] for a in arts))),
             issues=issues, entities=entities, reporters=reporters, trends=tr[:20],
             links=[dict(a=a, b=b, n=n) for (a, b), n in co.most_common(60)],
-            sections={k: [dict(title=a['title'], url=a['url'], press=a['press'], time=a.get('time') or '', related=a.get('related', 1), img=a.get('img') or issue_images_by_url.get(a.get('url')) or issue_images_by_title.get(a.get('title')) or '')
-                          for a in (gn + dm + mr) if a.get('section') == k][:12] for k in SECTIONS})
+            sections={k: build_section_rows([gn, dm, mr], k, 12, issue_images_by_url, issue_images_by_title) for k in SECTIONS})
 # TOP 10 밖 상위 이슈(11~40위)도 아카이브용으로 가볍게 남김
 top_ids = {id(c) for c in top}; more = []
 for c in clusters[:60]:
@@ -606,8 +609,10 @@ for c in clusters[:60]:
     if not nv: nv = [a for a in A if a['src'].startswith('naver')]
     rep = min(nv, key=lambda a: a.get('rank', 99)) if nv else (next((a for a in A if a.get('img')), A[0]))
     more.append(dict(id='i' + __import__('hashlib').md5(rep['url'].encode()).hexdigest()[:8], title=rep['title'], url=rep['url'], press=rep['press'],
-                     presses=len({a['press'] for a in A}), mentions=len(A), score=round(c.get('score', 0), 1), keywords=c.get('keywords', [])[:5], img=rep.get('img') or next((a.get('img') for a in A if a.get('img')), '')))
+                     presses=len({a['press'] for a in A}), mentions=len(A), score=round(c.get('score', 0), 1), keywords=c.get('keywords', [])[:5], img=rep.get('img') or next((a.get('img') for a in A if a.get('img')), '') or issue_images_by_url.get(rep.get('url')) or issue_images_by_title.get(rep.get('title')) or ''))
 data['more'] = more
+_sec_rows = [r for rows in data['sections'].values() for r in rows]
+print('photo coverage', 'issues', sum(1 for i in issues if i.get('image')), '/', len(issues), 'sections', sum(1 for r in _sec_rows if r.get('img')), '/', len(_sec_rows), 'more', sum(1 for m in more if m.get('img')), '/', len(more))
 json.dump([dict(title=a['title'], url=a['url'], press=a['press'], t=a.get('time') or '', src=a['src'], sec=a.get('section') or '') for a in arts],
           open(os.path.join(ROOT, '_arts.json'), 'w'), ensure_ascii=False)
 json.dump(data, open(os.path.join(ROOT, 'today.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
