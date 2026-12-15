@@ -86,9 +86,9 @@ def t_photo_pick():
     import story_photos as P
     res = [{"title": "<b>한준호</b> 행안부 장관 임명안 재가", "link": "https://n.news.naver.com/a/1", "originallink": "https://x.co.kr/1"},
            {"title": "코스피 약세 마감", "link": "https://n.news.naver.com/a/2"}]
-    hit = P.pick_result("李, 한준호 행정안전부 장관 임명안 재가", res)
-    none = P.pick_result("전혀 다른 사건 제목입니다", res)
-    return bool(hit) and hit["link"].endswith("/1") and none is None, (hit and hit["link"], none)
+    hits = P.pick_results("李, 한준호 행정안전부 장관 임명안 재가", res); hit = hits[0] if hits else None
+    none = P.pick_results("전혀 다른 사건 제목입니다", res)
+    return bool(hit) and hit["link"] == "https://x.co.kr/1" and none == [], (hit and hit["link"], none)  # OG는 네이버가 아닌 언론사 원문 주소로 읽는다
 
 
 def _jpg():
@@ -145,13 +145,13 @@ def t_photo_run():
         def search(q):
             calls.append(q)
             return [{"title": q, "link": "https://n.news.naver.com/a/%d" % len(calls), "originallink": "https://example.co.kr/%d" % len(calls)}]
-        st = P.run(d, 3, search=search, og=lambda link: "https://img.example.co.kr/p.jpg", **FAKE_IO)
+        st = P.run(d, 3, search=search, og=lambda link: "https://img.example.co.kr/p.jpg" if "example.co.kr" in link else None, **FAKE_IO)
         cache = json.load(open(os.path.join(d, "story_photos.json")))
         n_calls = len(calls)
         st2 = P.run(d, 3, search=lambda q: None, og=lambda link: None, fetch=lambda u: _jpg(), put=lambda k, b: True)   # 이번엔 R2 업로드 성공
         cache2 = json.load(open(os.path.join(d, "story_photos.json")))
         retried = st2["retried"] == 3 and st2["uploaded"] == 3 and all(v["r2"] and "/m/img/story/" in v["url"] for v in cache2["ok"].values())
-        st3 = P.run(d, 2, search=search, og=lambda link: "https://img.example.co.kr/" + "4cdc" + "/slate.jpg", deny={"contains": ["/4cdc/"], "fingerprints": []}, **FAKE_IO)
+        st3 = P.run(d, 2, search=search, og=lambda link: ("https://img.example.co.kr/" + "4cdc" + "/slate.jpg") if "example.co.kr" in link else None, deny={"contains": ["/4cdc/"], "fingerprints": []}, **FAKE_IO)
         return (st["tried"] == 3 and st["ok"] == 3 and len(cache["ok"]) == 3 and n_calls == 3 and retried and st["uploaded"] == 0
                 and st2["stopped"] == "search" and st3["no_image"] == 2
                 and not any("/4cdc/" in v["url"] for v in json.load(open(os.path.join(d, "story_photos.json")))["ok"].values())), (st, st2, st3)

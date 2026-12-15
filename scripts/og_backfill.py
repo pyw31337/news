@@ -11,7 +11,7 @@ import threading
 
 UA = 'NewsBoardThumb/1.0 (+https://github.com/pyw31337/news)'
 NOW = dt.datetime.now(dt.timezone(dt.timedelta(hours=9)))
-OG = re.compile(r'<meta[^>]+(?:property|name)=["\'](?:og:image|twitter:image)["\'][^>]*>', re.I)
+OG = re.compile(r'<meta[^>]+(?:property|name)=["\'](?:og:image(?::url|:secure_url)?|twitter:image(?::src)?)["\'][^>]*>', re.I)
 CONTENT = re.compile(r'content=["\']([^"\']+)["\']', re.I)
 META_DATE = re.compile(r'<meta[^>]+(?:property|name)=["\'](?:article:published_time|datepublished|publishdate|date)["\'][^>]+content=["\']([^"\']+)', re.I)
 META_DESC = re.compile(r'<meta[^>]+(?:property|name)=["\'](?:og:description|description|twitter:description)["\'][^>]+content=["\']([^"\']+)', re.I)
@@ -82,8 +82,8 @@ def og_image(u):
             if re.match(r'^\d{4}-\d{2}-\d{2}', raw): meta['t'] = raw[:19]
     sm = META_DESC.search(text)
     if sm: meta['desc'] = html.unescape(sm.group(1)).strip()[:300]
-    m = OG.search(text)
-    c = CONTENT.search(m.group(0)) if m else None
+    c = next((CONTENT.search(tag) for tag in OG.findall(text) if CONTENT.search(tag)), None)
+    
     if not c:
         return None, 'no_og', meta
     img = urllib.parse.urljoin(final, html.unescape(c.group(1)).strip())

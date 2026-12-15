@@ -14,7 +14,7 @@ for rows in (data.get('sections') or {}).values():
         if not row.get('image') and not row.get('img'):
             image = by_url.get(row.get('url')) or by_title.get(row.get('title'))
             if image:
-                row['image'] = image
+                row['img'] = row['image'] = image  # 화면·스토리 그룹은 img 필드를 읽는다
                 filled += 1
 json.dump(data, open(path, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 print(f'section images enriched: {filled}')

@@ -279,9 +279,9 @@ clusters.sort(key=lambda c: -c['score'])
 
 def og(url):
     t = get(url, 'utf-8', 12)
-    d = re.search(r'<meta property="og:description" content="([^"]*)"', t)
-    i = re.search(r'<meta property="og:image" content="([^"]*)"', t)
-    return (html.unescape(d.group(1)) if d else ''), (html.unescape(i.group(1)) if i else '')
+    d = re.search(r'<meta property="og:description" content="([^"]*)"', t) or re.search(r'<meta[^>]+content="([^"]*)"[^>]+(?:property|name)="(?:og:description|description)"', t) or re.search(r"<meta[^>]+(?:property|name)='(?:og:description|description)'[^>]+content='([^']*)'", t)
+    i = next((c for tag in re.findall(r'<meta[^>]+(?:property|name)=["\'](?:og:image(?::url|:secure_url)?|twitter:image(?::src)?)["\'][^>]*>', t) for c in [re.search(r'content=["\']([^"\']+)', tag)] if c), None)
+    return (html.unescape(d.group(1)) if d else ''), (urllib.parse.urljoin(url, html.unescape(i.group(1)).strip()) if i else '')
 
 CAT_WORDS = {'정치': '대통령 국회 의원 여당 야당 민주당 국민의힘 장관 특검 총리 정당 선거 탄핵 검찰 대법원 정치 개혁 보수 진보 혁신당 개혁신당',
  '경제': '코스피 코스닥 주가 증시 매출 영업이익 증권 반도체 금리 환율 부동산 아파트 주주 배당 투자 기업 실적 수출 은행 HBM 메모리 코인 비트코인',
@@ -343,7 +343,7 @@ with ThreadPoolExecutor(10) as ex:
             # (기존: 네이버 대표 1건 또는 클러스터 내 네이버 1건만 시도해, 둘 다 실패하면 요약이 비었다.)
         img = r.get('img') or alt_img
         for u in og_fallback_urls(r, c['arts']):
-            d, _im = og(u)
+            d, _im = og(u); img = img or _im  # 설명이 없어도 OG 이미지는 버리지 않는다
             if d:
                 return (d, _im or img, 'og' if u == r['url'] else 'og_alt')
         return ('', img, '')
@@ -359,7 +359,7 @@ for i, (c, (d, im, src)) in enumerate(zip(top, ogs)):
     for a in sorted(c['arts'], key=lambda a: -a['w']):
         if a['url'] in seen: continue
         seen.add(a['url']); sources.append(dict(title=a['title'], url=a['url'], press=a['press'],
-                                                portal=portal_name(a['src']),
+                                                portal=portal_name(a['src']), img=a.get('img') or '',
                                                 kind={'naver_popularDay': '많이 본', 'naver_popularMemo': '댓글 많은', 'daum': '포털 주요', 'rss': '언론사 헤드라인'}.get(a['src'], a.get('section', ''))))
     alt_img = next((a.get('img') for a in c['arts'] if a.get('img')), '')
     final_img = im or rep.get('img', '') or alt_img
@@ -606,7 +606,7 @@ for c in clusters[:60]:
     if not nv: nv = [a for a in A if a['src'].startswith('naver')]
     rep = min(nv, key=lambda a: a.get('rank', 99)) if nv else (next((a for a in A if a.get('img')), A[0]))
     more.append(dict(id='i' + __import__('hashlib').md5(rep['url'].encode()).hexdigest()[:8], title=rep['title'], url=rep['url'], press=rep['press'],
-                     presses=len({a['press'] for a in A}), mentions=len(A), score=round(c.get('score', 0), 1), keywords=c.get('keywords', [])[:5]))
+                     presses=len({a['press'] for a in A}), mentions=len(A), score=round(c.get('score', 0), 1), keywords=c.get('keywords', [])[:5], img=rep.get('img') or next((a.get('img') for a in A if a.get('img')), '')))
 data['more'] = more
 json.dump([dict(title=a['title'], url=a['url'], press=a['press'], t=a.get('time') or '', src=a['src'], sec=a.get('section') or '') for a in arts],
           open(os.path.join(ROOT, '_arts.json'), 'w'), ensure_ascii=False)

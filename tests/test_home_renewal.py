@@ -29,15 +29,15 @@ def t_track_movement():
 
 def t_concept_line():
     line = "오늘 무슨 일이 있었고, 신문마다 어떻게 다르게 말했고, 아직 끝나지 않은 건 무엇인가"
-    return line in JS, ""
+    return line not in JS and "이 순서로 읽습니다" not in JS, ""
 
 
-CASES = [
+t_thumb_fallback = lambda: ("it0.img" in JS and "arr(it.gallery)" in JS, ""); CASES = [
     ("홈 순서: 오늘의 사건 → 제목 비교 → 추적 움직임", t_order),
     ("스토리 그룹 유무 분기 없음", t_no_story_branch),
     ("제목 비교 승격: 실제 신문별 제목·판정 노출", t_compare_promoted),
     ("추적 움직임: 일정·최근 기록 노출", t_track_movement),
-    ("컨셉 문장 노출", t_concept_line),
+    ("컨셉 문장 없음", t_concept_line), ("카드 썸네일 폴백", t_thumb_fallback),
 ]
 
 

@@ -204,14 +204,14 @@ jobs:
         run: |
           python scripts/sanitize_today.py data/today.json
           python scripts/enrich_section_images.py data/today.json
-      - name: 스토리 그룹 대표 사진(네이버 검색→기사 og:image, robots 준수·회차당 8건·실패는 7일 뒤 재시도)
+      - name: 스토리 그룹 대표 사진(네이버 검색→기사 og:image, robots 준수·회차당 40건·실패는 7일 뒤 재시도)
         # 사진 없는 홈 묶음만 대상. 결과는 data/story_photos.json에 먼저 쌓고 화면 빌드는 그 파일만 읽는다.
         continue-on-error: true
         timeout-minutes: 4
         env:
           NAVER_CLIENT_ID: ${{ secrets.NAVER_CLIENT_ID }}
           NAVER_CLIENT_SECRET: ${{ secrets.NAVER_CLIENT_SECRET }}
-          STORY_PHOTO_BUDGET: '8'
+          STORY_PHOTO_BUDGET: '40'
         run: python scripts/v4/story_photos.py data
       - name: 사건 단위 흐름·누락·중복 품질 자동화
         # archive까지 역추적해 episode·단계·근거 URL·누락 구간을 만든다.
