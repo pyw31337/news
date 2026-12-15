@@ -289,8 +289,8 @@ def hkey(*a): return hashlib.md5('|'.join(a).encode()).hexdigest()[:16]
 def ogimg(url):
     if 'news.google.com' in url: return ''
     t = get(url, timeout=10)
-    m = re.search(r'<meta[^>]+property=["\']og:image["\'][^>]+content=["\']([^"\']+)', t) or re.search(r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+property=["\']og:image', t)
-    return html.unescape(m.group(1)).replace('&amp;', '&') if m else ''
+    m = next((c for tag in re.findall(r'<meta[^>]+(?:property|name)=["\'](?:og:image(?::url|:secure_url)?|twitter:image(?::src)?)["\'][^>]*>', t) for c in [re.search(r'content=["\']([^"\']+)', tag)] if c), None)
+    return urllib.parse.urljoin(url, html.unescape(m.group(1)).strip()).replace('&amp;', '&') if m else ''
 def imgkey(u):
     # 같은 사진 판별: 경로의 파일명(쿼리·크기 접미사 제거)
     f = urllib.parse.urlparse(u).path.rsplit('/', 1)[-1].lower()
@@ -372,10 +372,10 @@ def enrich_issue(iss):
     for s_, im in zip(gs, gi):
         if not im or re.search(r'logo|default|noimage|og_?image\.|share', im, re.I): continue
         k = imgkey(im)
-        if k in seen_i: continue
+        if k in seen_i: s_['img'] = s_.get('img') or im; continue
         seen_i.add(k); gal.append(dict(img=im, press=s_['press'], url=s_['url'])); s_['img'] = s_.get('img') or im
     if iss.get('image') and imgkey(iss['image']) not in seen_i: gal.insert(0, dict(img=iss['image'], press=iss['press'], url=iss['url']))
-    iss['gallery'] = gal[:12]
+    iss['gallery'] = gal[:12]; iss['image'] = iss.get('image') or (gal[0]['img'] if gal else '')
     op = opinion(iss)
     days = list(group_days(flow).items())[:8]
     iss['flow'] = [dict(date=d, items=a[:5]) for d, a in days]

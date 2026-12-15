@@ -182,7 +182,7 @@ def collect_items(doc: dict) -> list:
         for x in arr or []:
             push(x.get("title"), x.get("url"), x.get("press"), x.get("time"), x.get("img"), section=sec)
     for x in doc.get("more") or []:
-        push(x.get("title"), x.get("url"), x.get("press"), None, None, section="")
+        push(x.get("title"), x.get("url"), x.get("press"), None, x.get("img"), section="")
     return rows
 
 
@@ -533,7 +533,7 @@ def build_story_groups(doc: dict, major_press=None, fp=None, denylist=None, now=
             "flags": flags,
             "tracked": False,
             "items": [{"title": a["title"], "url": a["url"], "press": a["press"],
-                       "t": a["t"].isoformat() if a["t"] else "", "also": a.get("also", [])}
+                       "t": a["t"].isoformat() if a["t"] else "", "also": a.get("also", []), "img": a.get("img") or ""}
                       for a in arts[:MAX_ITEMS_OUT]],
             "score": score_group(n_press, n_art, n_major, flags, newest_h, lead),
             "focus": focus_token(arts_all, ents),
