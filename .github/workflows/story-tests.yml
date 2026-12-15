@@ -3,9 +3,9 @@ name: story-tests
 on:
   push:
     branches: [main]
-    paths: ['scripts/v4/**', 'tests/**', 'assets/v5/**', 'scripts/ci/**', 'scripts/entity_pool_store.py']
+    paths: ['scripts/v4/**', 'tests/**', 'assets/v5/**', 'scripts/ci/**', 'scripts/entity_pool_store.py', 'scripts/image_hires.py', 'scripts/og_backfill.py', 'scripts/collect.py', 'scripts/db.py']
   pull_request:
-    paths: ['scripts/v4/**', 'tests/**', 'assets/v5/**', 'scripts/ci/**', 'scripts/entity_pool_store.py']
+    paths: ['scripts/v4/**', 'tests/**', 'assets/v5/**', 'scripts/ci/**', 'scripts/entity_pool_store.py', 'scripts/image_hires.py', 'scripts/og_backfill.py', 'scripts/collect.py', 'scripts/db.py']
 permissions:
   contents: read
 jobs:
@@ -16,9 +16,10 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
-      - run: pip install Pillow kiwipiepy
+      - run: pip install Pillow kiwipiepy pytest
       - run: python3 tests/test_stance.py
       - run: python3 tests/test_story_groups.py
+      - run: python3 -m pytest tests/test_news_photos.py -q
       - run: bash tests/ci_commit_data_branch.sh
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
