@@ -253,7 +253,7 @@
     var ids = arr(sg && sg.home && sg.home.photos).filter(function (id) { return by[id] && arr(by[id].photos).length; });
     if (ids.length < 3) return '';
     return '<section class="sec" aria-labelledby="h-ph"><div class="sec-h"><h2 id="h-ph">오늘의 사진</h2></div><div class="sg-feed">' +
-      ids.map(function (id) {
+      ids.slice(0, 5).map(function (id) {
         var g = by[id], p = g.photos[0];
         var seed = g.seed && findIssue(g.id);
         return '<a class="sg-tile" href="' + (seed ? issueHref(g.id) : '?group=' + encodeURIComponent(g.id)) + '"><figure>' + img(p.url, '') + hotMark(g, 'hot-photo') +
@@ -280,6 +280,85 @@
       '</div>';
   }
 
+  /* 오늘의 키워드: G20 같은 행사·인물·주제가 여러 사건 묶음에 걸쳐 나오면 키워드로 잡아
+     관련 기사 묶음을 화제도순으로 보여준다. 그날 데이터에서만 뽑는 결정적 규칙(LLM 없음). */
+  var KW_STOP = {};
+  ('오늘 어제 내일 기사 속보 단독 종합 영상 인터뷰 사진 포토 기자 뉴스 보도 포착 현장 이후 대한 위해 통해 대해 따르면 밝혔다 말했다 전했다 나타났다 확인 가능 예정 계획 추진 발표 진행 개최 지난 올해 내년 최근 오전 오후 이날 정도 이상 이하 가장 매우 모든 다시 또한 한편 현재 우리 한국 국내 대통령 장관 정부 경찰 검찰 법원 국회 여당 야당 대표 후보 위원장 총리 의원 시장 도지사 검사 판사 변호사 관계자 논란 관련 문제 상황 이번 최대 최고 해외 전국 지역 업계 기업 발언 규탄 여성 남성 공방 아냐 사망 넘어 확대 사고 시간 임명 회동 정세 진전 정권 폭행 구속 수사 조사 재판 선고 판결 혐의 의혹 비판 주장 요구 촉구 반발 항의 집회 시위 방문 참석 회의 회담 모두 내가 사람 협력 연구 허용 각국 고백 공부 올라 전면 다음 먼저 직접 정치 경제 사회 세계 스포츠 건강 문화 연예 환경 과학 TV').split(' ').forEach(function (w) { KW_STOP[w] = 1; });
+  var KW_JOSA = ['에서는', '에서', '으로', '에게', '까지', '부터', '이라고', '라고', '하며', '하고', '에는', '에도', '이다', '이', '가', '은', '는', '을', '를', '의', '에', '로', '와', '과', '도', '만', '들'];
+  function kwStem(w) {
+    if (/^[A-Za-z0-9]+$/.test(w)) return w.toUpperCase();
+    for (var i = 0; i < KW_JOSA.length; i++) {
+      var j = KW_JOSA[i];
+      if (w.length - j.length >= 2 && w.slice(-j.length) === j) return w.slice(0, -j.length);
+    }
+    return w;
+  }
+  function kwTokens(title) {
+    var out = {}, m, re = /[가-힣]{2,}|[A-Za-z][A-Za-z0-9]{1,}/g;
+    var s = String(title || '').replace(/^\[[^\]]*\]\s*/, '');
+    while ((m = re.exec(s))) {
+      var w = kwStem(m[0]);
+      if (w.length >= 2 && w.length <= 8 && !KW_STOP[w]) out[w] = 1;
+    }
+    return Object.keys(out);
+  }
+  function kwClusters() {
+    var sg = V && V.story_groups;
+    if (!sg || !arr(sg.groups).length) return [];
+    var hero = sg.home && sg.home.hero, map = {};
+    arr(sg.groups).forEach(function (g) {
+      if (!g || g.id === hero) return;
+      var ev = {};
+      kwTokens(g.title).forEach(function (w) { ev[w] = (ev[w] || 0) + 3; });
+      if (g.focus) {
+        var f = kwStem(String(g.focus));
+        if (f.length >= 2 && !KW_STOP[f]) ev[f] = (ev[f] || 0) + 3;
+      }
+      arr(g.items).forEach(function (x) {
+        kwTokens(x && x.title).forEach(function (w) { ev[w] = (ev[w] || 0) + 1; });
+      });
+      Object.keys(ev).forEach(function (w) {
+        if (ev[w] < 3) return;
+        var c = map[w] || (map[w] = { word: w, hot: 0, hits: 0, groups: [] });
+        c.hot += hotScore(g); c.hits += ev[w]; c.groups.push(g);
+      });
+    });
+    var list = Object.keys(map).map(function (w) { return map[w]; })
+      .filter(function (c) { return c.groups.length >= 2; });
+    list.forEach(function (c) {
+      c.groups.sort(function (a, b) { return hotScore(b) - hotScore(a); });
+      /* 화제도순: 관련 묶음의 화제도 합에, 여러 묶음에 퍼진 정도와 제목 언급을 더한다. */
+      c.score = c.hot + 20 * (c.groups.length - 1) + c.hits;
+    });
+    list.sort(function (a, b) { return b.score - a.score || b.hot - a.hot || (a.word < b.word ? -1 : 1); });
+    var picked = [];
+    list.forEach(function (c) {
+      if (picked.length >= 5) return;
+      var dup = picked.some(function (p) {
+        var inter = c.groups.filter(function (g) { return p.groups.indexOf(g) >= 0; }).length;
+        return inter >= Math.min(c.groups.length, p.groups.length) * 0.75;
+      });
+      if (!dup) picked.push(c);
+    });
+    return picked;
+  }
+  function kwCard(g) {
+    return '<article class="sg-card kw-card">' + sgPhotos(g, 1) +
+      '<div class="sg-b">' + (g.lane_name ? '<span class="kw-lane">' + esc(g.lane_name) + '</span>' : '') +
+      '<h3>' + sgTitle(g) + '</h3>' + sgMeta(g) + '</div></article>';
+  }
+  function sectionKeywords() {
+    var clusters = kwClusters();
+    if (!clusters.length) return '';
+    return '<section class="sec kw-sec" aria-labelledby="h-kw"><div class="sec-h"><h2 id="h-kw">오늘의 키워드</h2>' +
+      '<small>화제도순 · 여러 사건에 걸친 키워드부터</small></div>' +
+      clusters.map(function (c, i) {
+        return '<div class="kw-group"><div class="kw-h"><span class="kw-rank num">' + (i + 1) + '</span>' +
+          '<h3>#' + esc(c.word) + '</h3><span class="kw-count">관련 기사 묶음 <b class="num">' + c.groups.length + '</b>개</span></div>' +
+          '<div class="sg-grid kw-grid">' + c.groups.slice(0, 5).map(kwCard).join('') + '</div></div>';
+      }).join('') + '</section>';
+  }
+
   function homeToday() {
     var sg = V && V.story_groups;
     var s = '<section class="sec" aria-labelledby="h-today"><div class="sec-h"><h2 id="h-today">오늘의 사건</h2>' +
@@ -287,17 +366,15 @@
     if (!sg || !arr(sg.groups).length || !sg.home) {
       return s + empty('오늘의 사건을 모으는 중이에요', '') + '</section>';
     }
-    var by = sgIndex(), home = sg.home, feedDone = false, laneCount = 0;
+    var by = sgIndex(), home = sg.home;
     if (home.hero && by[home.hero]) s += sgHero(by[home.hero]);
+    s += '</section>' + sectionKeywords() + sgPhotoFeed();
     arr(home.lanes).forEach(function (ln) {
       var gs = arr(ln.groups).map(function (id) { return by[id]; }).filter(Boolean);
       if (!gs.length) return;
-      if (!feedDone && laneCount >= 2) { s += sgPhotoFeed(); feedDone = true; }
-      laneCount++;
-      s += '<section class="sec" aria-label="' + esc(ln.name) + '"><div class="sec-h"><h2>' + esc(ln.name) + '</h2></div><div class="sg-grid">' + gs.map(sgCard).join('') + '</div></section>';
+            s += '<section class="sec" aria-label="' + esc(ln.name) + '"><div class="sec-h"><h2>' + esc(ln.name) + '</h2></div><div class="sg-grid">' + gs.map(sgCard).join('') + '</div></section>';
     });
-    if (!feedDone) s += sgPhotoFeed();
-    return s + '</section>';
+    return s;
   }
 
        function viewHome() {
