@@ -59,6 +59,29 @@ def t_focus_cap():
     return all(v <= S.FOCUS_CAP for v in cnt.values()), cnt
 
 
+def t_focus_quality():
+    """일반어·활용형이 주체로 잡히지 않고, 대표 인물·기관은 잡힌다."""
+    junk = {"과감히", "내일이라", "안에서", "끝내고", "강렬하게", "뒷걸음", "선도마", "평창서", "글로벌"}
+    got = {g["focus"] for g in G}
+    bad = sorted(got & junk)
+    want = {"버핏", "김민석", "한준호", "김어준", "시진핑"}
+    miss = sorted(want - got)
+    return not bad and not miss, (bad, miss)
+
+
+def t_focus_cases():
+    arts = lambda *ts: [{"title": t} for t in ts]  # noqa: E731
+    cases = [
+        (arts("한준호 임명 재가", "한준호 첫 일성"), [], "한준호"),
+        (arts("코스피 약세 마감", "코스피 5100선 하회"), [], "코스피"),
+        (arts("과감히 도전하는 청년들", "내일이라도 만나자"), [], ""),
+        (arts("아무개 사건 발생"), [], ""),                       # 기사 1건만으로는 일반 명사를 주체로 보지 않음
+        (arts("무엇이든"), ["평창서", "김어준"], "김어준"),         # 개체명 목록의 활용형은 건너뜀
+    ]
+    out = [(S.focus_token(a, e), want) for a, e, want in cases]
+    return all(g == w for g, w in out), out
+
+
 def t_lane_max():
     return all(len(ln["groups"]) <= S.PER_LANE_MAX for ln in RES["home"]["lanes"]), ""
 
@@ -87,6 +110,8 @@ CASES = [
     ("제목이 같은 기사는 접힘(말머리 무시)", t_wire_fold),
     ("한 묶음은 홈에서 한 번만", t_home_once),
     ("같은 주체는 홈에 FOCUS_CAP번까지", t_focus_cap),
+    ("주체: 일반어·활용형 제외, 대표 인물·기관 유지", t_focus_quality),
+    ("주체 추출 단위 사례", t_focus_cases),
     ("레인당 PER_LANE_MAX 이하", t_lane_max),
     ("속보 슬레이트 사진은 금지 목록과 일치", t_slate_denied),
     ("이미지 지문: 같은 컷은 가깝고 다른 컷은 멂", t_dhash),

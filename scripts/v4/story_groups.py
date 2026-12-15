@@ -434,15 +434,39 @@ def score_group(n_press: int, n_art: int, n_major: int, flags: dict, newest_h: f
     return round(s, 2)
 
 
+# 인물·기관이 아닌 일반어(동사 활용·추상명사·행정 일반어)는 '같은 주체' 판단에서 뺀다.
+FOCUS_STOP = set("""
+안에서 끝내고 강렬하게 뒷걸음 재설정 선진입 마인드 가이드라인 경쟁력 글로벌 솔루션 발표회 대기록 사상자 안전대책
+공급난 공급망 기술주 공무원 보건의료 건강검진 관광환경 기후영향 기후재난 동시개봉 과감히 굳건한 들고나온 내일이라
+시스템 프로그램 서비스 플랫폼 프로젝트 이번주 다음주 지난주 사업 정책 대책 방안 논란 의혹 기자회견 국정감사
+""".split())
+FOCUS_SUFFIX = re.compile(r"(하게|하고|하며|하는|하다|히|에서|으로|까지|부터|라며|이라|인데|였다|했다|된다|한다|난|계획|기부|지원단|중심도시)$")
+
+
+def _focus_ok(t: str) -> bool:
+    if t in FOCUS_STOP or FOCUS_SUFFIX.search(t):
+        return False
+    if re.fullmatch(r"[가-힣]{3,}", t) and t.endswith("서"):   # 평창서(=평창에서)처럼 조사가 붙은 지명
+        return False
+    if re.fullmatch(r"[가-힣]+", t) and not 2 <= len(t) <= 6:
+        return False
+    return True
+
+
 def focus_token(arts: list, ents: set) -> str:
+    """묶음이 '누구/어디'를 다루는지. 수집기 개체명이 있으면 그것을, 없으면 제목 둘 이상에 나온 짧은 명사만 쓴다."""
+    for e in ents:                       # 수집기가 준 순서(중요도순)를 그대로 쓴다
+        if e and len(e) >= 2 and _focus_ok(e) and not re.fullmatch(r"[a-z]{1,3}", e):
+            return e
     c = {}
     for a in arts[:6]:
         for t in tokens(a["title"]):
-            if t in ents or len(t) >= 3:
+            if len(t) >= 2 and _focus_ok(t):
                 c[t] = c.get(t, 0) + 1
+    c = {t: k for t, k in c.items() if k >= 2}
     if not c:
         return ""
-    return sorted(c.items(), key=lambda kv: (-kv[1], kv[0]))[0][0]
+    return sorted(c.items(), key=lambda kv: (-kv[1], -len(kv[0]), kv[0]))[0][0]
 
 
 # ── 조립 ─────────────────────────────────────────────────────
@@ -487,7 +511,7 @@ def build_story_groups(doc: dict, major_press=None, fp=None, denylist=None, now=
         lane = lane_of(g, arts_all)
         gid = (g.seed or {}).get("id") or "g" + hashlib.sha1(nkey(lead).encode()).hexdigest()[:10]
         photos = pick_photos(arts_all + [x for x in g.items if x.get("photo_only")], deny, fps, reuse, gid)
-        ents = {stem(str(e)) for e in ((g.seed or {}).get("entities") or [])}
+        ents = [stem(str(e)) for e in ((g.seed or {}).get("entities") or [])]
         out_groups.append({
             "id": gid,
             "title": lead,
