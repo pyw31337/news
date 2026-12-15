@@ -169,7 +169,7 @@
     if (rest[0] === 'market') return { name: 'moved', to: 'asset' };
     if (rest[0] === 'persons' || rest[0] === 'person' || rest[0] === 'politicians') return { name: 'moved', to: 'people' };
     if (rest[0] === 'archive' || rest[0] === 'timeline') return { name: 'home' };
-    /* 메뉴 없음: #/compare·#/track·#/live도 홈 원페이지로 모은다. */
+    /* 메뉴 3개: 오늘(메인)·분야별·추적. 옛 #/live는 분야별, #/compare는 추적으로 잇는다. */ if (/^#\/(sections|live)$/.test(location.hash)) return { name: 'sections' }; if (/^#\/(track|compare)$/.test(location.hash)) return { name: 'track' };
 
 
 
@@ -300,17 +300,17 @@
     return s + '</section>';
   }
 
-       function viewHome() {
+       function viewHome(menu) {
     var st = D.stats || {};
     var total = (st.naver || 0) + (st.daum || 0) + (st.rss || 0) + (st.google || 0);
     var more = arr(D.more);
     var s = '<div class="view">';
-    s += '<div class="phead"><h1>오늘의 이슈</h1>' +
+    s += '<div class="phead"><h1>' + (menu === 'sections' ? '분야별' : menu === 'track' ? '추적' : '오늘의 이슈') + '</h1>' +
 
       '<div class="meta"><b>' + esc(dateKo(D.date)) + '</b>' +
       (total ? '<span>기사 <b class="num">' + n(total) + '</b>건 · 언론사 <b class="num">' + n(st.presses) + '</b>곳</span>' : '') + freshness() + '</div></div>';
 
-    s += homeToday() + sectionTrack() + sectionLive();
+    if (menu === 'sections') return s + sectionLive() + '</div>'; if (menu === 'track') return s + sectionTrack() + '</div>'; s += homeToday();
 
     var tr = arr(D.trends).slice(0, 10);
     if (tr.length) {
@@ -334,21 +334,21 @@
     return s + '</div>';
   }
 
-   /* ── 라이브 ────────────────────────────────────────────── */
-   var GLOB = null, LIVE_REGION = 'kr', KEEP_Y = null; /* 라이브 해외 데이터(지연 로드): 국내가 기본, 해외를 누를 때만 global.json을 받는다 */
+   /* ── 분야별 ────────────────────────────────────────────── */
+   /* 분야별: 국내 기사(D.sections)만 분야별 실시간 기사로 보여준다. 해외 기사는 두지 않는다. */
    function sectionLive() {
         /* v2/live/를 v5로 통합(D3): sections.js의 live()와 같은 데이터(D.sections)를 v5 크롬으로 그린다.
-             해외는 기존 라이브 페이지와 같이 global.json의 sections를 쓴다. */
-        var src = LIVE_REGION === 'global' ? (GLOB || {}) : D;
-        var s = '<div class="sec" aria-labelledby="h-live"><div class="sec-h"><h2 id="h-live">라이브</h2></div>' +
+             국내 sections만 쓴다. */
+        var src = D;
+        var s = '<div class="sec" aria-labelledby="h-sections"><div class="sec-h"><h2 id="h-sections">분야별 실시간 기사</h2></div>';
                '';
-        s += '<div class="tabs" role="tablist" aria-label="지역"><button type="button" role="tab" class="chip" data-live-region="kr" aria-selected="' + (LIVE_REGION === 'kr') + '">국내</button>' +
-         '<button type="button" role="tab" class="chip" data-live-region="global" aria-selected="' + (LIVE_REGION === 'global') + '">해외</button></div>';
+        /* 국내 기사만 */
+         /* 해외 기사 없음 */
         var secs = src.sections || {};
         var secKeys = Object.keys(secs).filter(function (k) { return arr(secs[k]).length; });
         var livePool = []; secKeys.forEach(function (k) { livePool = livePool.concat(arr(secs[k])); });
-        if (!secKeys.length) return s + empty(LIVE_REGION === 'global' ? '해외 라이브 기사가 없어요' : '라이브 기사가 없어요', '') + '</div>';
-        s += '<h3>분야별 실시간 기사</h3><div class="secs">' +
+        if (!secKeys.length) return s + empty('분야별 실시간 기사가 없어요', '') + '</div>';
+        s += '<div class="secs">' +
                secKeys.map(function (k) {
                         var items = arr(secs[k]).slice(0, 10);
                         return '<article class="card"><h3>' + esc(k) + '</h3><ul class="plain">' +
@@ -360,26 +360,13 @@
                }).join('') + '</div>';
         return s + '</div>';
    }
-   function bindLiveToggle() {
-        document.querySelectorAll('[data-live-region]').forEach(function (b) {
-               b.onclick = function () {
-                        var r = b.getAttribute('data-live-region');
-                        if (r === LIVE_REGION) return;
-                        if (r === 'global' && !GLOB) { KEEP_Y = window.scrollY;
-                                   getJSON('data/global.json?ts=' + Math.floor(Date.now() / 60000), { cache: 'no-store' }).then(function (g) { GLOB = g || {}; LIVE_REGION = 'global'; render(); }).catch(function () { GLOB = {}; LIVE_REGION = 'global'; render(); });
-                                   return;
-                        }
-                        KEEP_Y = window.scrollY; LIVE_REGION = r; render();
-               };
-        });
-   }
-
+   
   /* ── 추적 ─────────────────────────────────────────────── */
   function sectionTrack() {
     var trk = V && V.tracked, cases = arr(trk && trk.cases), lanes = arr(trk && trk.lanes);
     var story = arr(V && V.storylines), up = arr(V && V.upcoming);
     if (!V) return empty('추적 데이터를 불러오지 못했어요', '');
-    var s = '<div class="sec" aria-labelledby="h-track"><div class="sec-h"><h2 id="h-track">추적</h2></div>';
+    var s = '<div class="sec" aria-label="추적">';
 
 
     if (up.length) {
@@ -664,7 +651,7 @@
   var currentRoute = { name: 'home' };
   function render() {
     currentRoute = route();
-    document.title = '렛츠뉴스 · 오늘의 이슈';
+    document.title = currentRoute.name === 'sections' ? '렛츠뉴스 · 분야별' : currentRoute.name === 'track' ? '렛츠뉴스 · 추적' : '렛츠뉴스 · 오늘의 이슈'; document.querySelectorAll('[data-menu]').forEach(function (a) { var on = a.getAttribute('data-menu') === (currentRoute.name === 'home' ? 'today' : currentRoute.name); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     var html;
     if (currentRoute.name === 'moved') html = viewMoved(currentRoute);
     else if (!D) html = '<div class="state"><h2>오늘의 이슈를 불러오지 못했어요</h2><p>네트워크를 확인하고 다시 시도해 주세요.</p><button type="button" class="btn" id="retry">다시 시도</button></div>';
@@ -684,13 +671,13 @@
 
 
 
-    else html = viewHome();
+    else html = viewHome(currentRoute.name);
     $main.innerHTML = '<div class="wrap">' + html + '</div>';
     foot();
-    if (KEEP_Y != null) { window.scrollTo(0, KEEP_Y); KEEP_Y = null; } else if (currentRoute.name !== 'issue') window.scrollTo(0, 0);
+    if (currentRoute.name !== 'issue') window.scrollTo(0, 0);
     document.dispatchEvent(new Event('lds:rendered'));
     if (window.LdsInfo && window.LdsInfo.init) { try { window.LdsInfo.init(); } catch (x) {} }
-    var rb = document.getElementById('retry'); if (rb) rb.onclick = load; bindLiveToggle();
+    var rb = document.getElementById('retry'); if (rb) rb.onclick = load;
   }
   window.addEventListener('hashchange', function () {
     var r = route(); if (r.name === 'issue' && currentRoute.name === 'issue') return; render();
