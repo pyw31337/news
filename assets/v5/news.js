@@ -280,6 +280,14 @@
       '</div>';
   }
 
+  /* 홈 카드 자격: 화제도 4 미만(불꽃 lv0)이면서 썸네일이 없으면 플레이스홀더 카드가 되므로 홈에서 제외한다.
+     이미 생성된 데이터에도 적용되도록 화면에서도 거른다(선정 단계는 story_groups.select_home). */
+  function sgHomeOk(g) {
+    if (hotScore(g) >= 4) return true;
+    return arr(g.photos).some(function (p) { return p && p.url; }) ||
+      arr(g.items).some(function (x) { return x && x.img; });
+  }
+
   function homeToday() {
     var sg = V && V.story_groups;
     var s = '<section class="sec" aria-labelledby="h-today"><div class="sec-h"><h2 id="h-today">오늘의 사건</h2>' +
@@ -288,9 +296,9 @@
       return s + empty('오늘의 사건을 모으는 중이에요', '') + '</section>';
     }
     var by = sgIndex(), home = sg.home, feedDone = false, laneCount = 0;
-    if (home.hero && by[home.hero]) s += sgHero(by[home.hero]);
+    if (home.hero && by[home.hero] && sgHomeOk(by[home.hero])) s += sgHero(by[home.hero]);
     arr(home.lanes).forEach(function (ln) {
-      var gs = arr(ln.groups).map(function (id) { return by[id]; }).filter(Boolean);
+      var gs = arr(ln.groups).map(function (id) { return by[id]; }).filter(function (g) { return g && sgHomeOk(g); });
       if (!gs.length) return;
       if (!feedDone && laneCount >= 2) { s += sgPhotoFeed(); feedDone = true; }
       laneCount++;
