@@ -210,7 +210,7 @@
     for (const r of B.rel || []) {
       if (!r || r[1] !== 'family' || String(r[0]).startsWith('g:')) { normalized.push(r); continue; }
       const srcQid = typeof r[4] === 'string' ? ((r[4].match(/wikidata\.org\/wiki\/(Q[1-9]\d*)/) || [])[1] || null) : null;
-      const sub = (srcQid && viewerQid && srcQid !== viewerQid) ? (INVERSE[r[2]] || r[2]) : r[2];
+      const sub = r[2]; // 번들 sub는 viewer-relative로 변환돼 옴(person_pages). src로 다시 역전 금지
       const name = (L[r[0]] || [])[0] || r[0];
       if (name === nm) continue;
       const row = [...r]; row[2] = sub;
