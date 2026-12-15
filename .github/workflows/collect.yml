@@ -262,7 +262,7 @@ jobs:
         # 큰따옴표·8진 이스케이프로 나와 pathspec 이 빗나가, 6회 모두 '미해결 충돌'로 끝났다.
         working-directory: data
         timeout-minutes: 15
-        run: bash ../scripts/ci/commit_data_branch.sh 6
+        run: bash ../scripts/ci/commit_data_branch.sh 12  # 동시 작성자 경합으로 6회 모두 거부되는 회차가 반복돼 시도 횟수를 늘린다
       - name: 게시 상태 확정(실행 원장)
         if: always()
         continue-on-error: true
