@@ -1,5 +1,7 @@
 const $=s=>document.querySelector(s);const app=$('#app');let D=null;const CACHE={};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* 긴 글 공통 표기: ' · '로 이어 붙인 목록은 한 항목에 한 줄로 쌓는다(항목이 하나면 그대로). */
+const dotLines=t=>{const xs=String(t??'').split(' · ').map(x=>x.trim()).filter(Boolean);return xs.length>1?xs.map(x=>`<span class="dot-line">${esc(x)}</span>`).join(''):esc(t)};
 const TYPE={person:'인물',place:'장소',org:'기관·기업',event:'키워드'};
 const CATS=['정치','경제','사회','세계','IT','과학','건강','환경','문화','연예','스포츠'];
 const CATC={정치:'#2f6bff',경제:'#11a683',사회:'#ff4d2e',세계:'#7a4dff',IT:'#0aa5c8',과학:'#4868d8',건강:'#d64f73',환경:'#28a26e',문화:'#9c58cc',연예:'#e2448e',스포츠:'#f08a00'};
@@ -5011,7 +5013,7 @@ function renderLifeTimelineSection(arc){
         ${careerText ? `
           <div class="spec-block">
             <span class="spec-block-label">${dossierSvg('career', 14)} 주요 경력</span>
-            <div class="spec-block-val">${esc(careerText)}</div>
+            <div class="spec-block-val">${dotLines(careerText)}</div>
           </div>` : ''}
       </div>
 
@@ -5339,7 +5341,7 @@ function renderExecMetaGrid(e, pol, aDetail, pDetail){
     </div>
     <div class="em-cell em-cell-wide">
       <span class="em-lab">주요 공적 경력</span>
-      <div class="em-val">${esc(careerText || '주요 공적 이력 보존 중')}</div>
+      <div class="em-val">${careerText ? dotLines(careerText) : '주요 공적 이력 보존 중'}</div>
     </div>
   </div>`;
 }
