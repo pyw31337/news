@@ -1,4 +1,4 @@
-/* 렛츠뉴스 v5 — 오늘의 이슈를 '읽고 · 비교하고 · 추적'하는 3개 화면 + 이슈 상세.
+/* 렛츠뉴스 v5 — 오늘의 이슈를 '읽고 · 추적'하는 화면 + 이슈 상세.
    데이터: data/today_lite.json(화면용 경량본 — 인물 타임라인 12건·이슈 타임라인 20건; 없으면 data/today.json) + data/v4_home.json(말 바꾸기·추적·프레임·일정).
    인물은 렛츠피플, 시세는 렛츠에셋으로 보낸다(여기서 조회 메뉴를 두지 않는다).
    모든 문자열은 esc()를 거치고, 링크는 http(s)만 허용한다. */
@@ -36,7 +36,7 @@
     if (it.lead) return it.lead;
     if (useTimeline) {
       var last = arr(it.timeline).slice(-1)[0];
-      if (last) return '최근 ' + hm(last.t) + ' ' + (last.press || '') + ' · ' + last.title;
+      if (last) return '최근 ' + hm(last.t) + ' · ' + last.title;
     }
     var deep = it.ai && it.ai.deep;
     if (deep) return sentSplit(deep).slice(0, 1).join(' ');
@@ -78,9 +78,9 @@
     });
   }
   function img(src, alt) {
-    return src ? '<img src="' + url(src) + '" alt="' + esc(alt || '') + '" loading="lazy" decoding="async" referrerpolicy="no-referrer">' : '';
+    return '<img src="' + (src ? url(src) : thumbFallback(alt || '뉴스')) + '" alt="' + esc(alt || '') + '" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-thumb="1" data-press="' + esc(alt || '뉴스') + '">';
   }
-  function info(text) {
+  /* 모든 기사 썸네일 + 모든 언론사 좌측 로고/심볼 (LDS §18) */ var PRESS = {}; function pressFile(name) { var n = String(name || '').trim(); if (!n) return null; if (PRESS[n]) return PRESS[n]; if (PRESS[n.toLowerCase()]) return PRESS[n.toLowerCase()]; var clean = n.replace(/^(www\.|m\.)/, '').replace(/\s*(뉴스|신문|일보|닷컴|인터넷신문)$/, '').trim(); if (clean && PRESS[clean]) return PRESS[clean]; return null; } function pressMark(name) { var n = String(name || '').trim(); if (!n) return ''; var f = pressFile(n); var ch = n.replace(/^[\s(\["']/, '').charAt(0) || '?'; var hue = n.split('').reduce(function (a, c) { return a + c.charCodeAt(0); }, 0) % 360; return '<span class="press-mark"><span class="press-logo" aria-hidden="true" style="--ph:' + hue + '"><span class="press-init">' + esc(ch) + '</span>' + (f ? '<img src="' + BASE + 'assets/press/' + esc(f) + '" alt="" loading="lazy" decoding="async" data-press-logo="1">' : '') + '</span><span class="press-name">' + esc(n) + '</span></span>'; } function thumbFallback(label) { var n = String(label || '뉴스').trim() || '뉴스'; var ch = n.replace(/^[\s(\["']/, '').slice(0, 2) || '뉴스'; var hue = n.split('').reduce(function (a, c) { return a + c.charCodeAt(0); }, 0) % 360; var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="320" height="200" viewBox="0 0 320 200"><rect width="320" height="200" fill="hsl(' + hue + ',55%,88%)"/><circle cx="252" cy="42" r="58" fill="hsl(' + hue + ',60%,72%)" opacity=".65"/><rect x="34" y="38" width="150" height="124" rx="14" fill="#fff" opacity=".92"/><rect x="54" y="60" width="110" height="12" rx="6" fill="hsl(' + hue + ',45%,45%)"/><rect x="54" y="88" width="88" height="10" rx="5" fill="#9aa3ad"/><rect x="54" y="110" width="98" height="10" rx="5" fill="#c2c9d1"/><text x="160" y="178" text-anchor="middle" font-family="sans-serif" font-size="30" font-weight="700" fill="hsl(' + hue + ',45%,32%)">' + esc(ch) + '</text></svg>'; return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg); } function thumb(x, cls) { var src = typeof x === 'string' ? x : ((x && (x.img || x.image)) || ''); var label = (x && x.press) || (x && x.title) || '뉴스'; return '<span class="art-thumb' + (cls ? ' ' + cls : '') + '"><img src="' + (src ? url(src) : thumbFallback(label)) + '" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-thumb="1" data-press="' + esc(label) + '"></span>'; } function artRow(x, meta, hot, noPress) { return '<a class="art" href="' + url(x.url) + '" target="_blank" rel="noopener noreferrer">' + thumb(x) + '<span class="art-b"><span class="t">' + esc(x.title) + (hot ? ' ' + hot : '') + '</span><span class="s">' + (noPress ? '' : pressMark(x.press)) + (meta ? ' <span class="art-meta">' + meta + '</span>' : '') + '</span></span></a>'; } function info(text) {
     return '<button type="button" class="lds-info" data-info="' + esc(text) + '" aria-label="안내"></button>';
   }
   /* 화제도: 같은 사건의 기사 수와 서로 다른 언론사 수를 합쳐 센다.
@@ -190,16 +190,16 @@
 
   function rowHTML(it) {
     var last = arr(it.timeline).slice(-1)[0] || arr(it.timeline)[0];
-    var lastLine = last ? '최근 ' + hm(last.t) + ' ' + (last.press || '') + ' · ' + last.title : '';
+    var lastLine = last ? '최근 ' + hm(last.t) + ' ' + pressMark(last.press) + ' · ' + esc(last.title) : '';
     var deck = deckText(it, 1, false);
     return '<a class="row" href="' + issueHref(it.id) + '" data-cat="' + esc(it.category) + '">' +
       '<span class="row-n num" aria-hidden="true">' + it.rank + '</span>' +
-      '<span class="row-img">' + img(it.image || (arr(it.gallery)[0] || {}).img || (arr(it.sources).filter(function (x) { return x && x.img; })[0] || {}).img, '') + '</span>' +
+      '<span class="row-img">' + img(it.image || (arr(it.gallery)[0] || {}).img || (arr(it.sources).filter(function (x) { return x && x.img; })[0] || {}).img, it.press || it.title) + '</span>' +
       '<span class="row-b"><span class="row-top"><span class="cat">' + esc(it.category) + '</span>' + hotMark(it) +
       '<span>언론사 <b class="num">' + n(it.presses) + '</b>곳 · 기사 <b class="num">' + n(it.mentions) + '</b>건</span></span>' +
       '<h3>' + esc(it.title) + '</h3>' +
       (deck ? '<span class="deck">' + esc(deck) + '</span>' : '') +
-      (lastLine ? '<span class="last">' + esc(lastLine) + '</span>' : '') + '</span></a>';
+      (lastLine ? '<span class="last">' + lastLine + '</span>' : '') + '</span></a>';
   }
 
 
@@ -215,7 +215,7 @@
     if (!rows.length) return '';
     return '<details class="sg-more"><summary>대표 기사 ' + rows.length + '건 보기' + (g.folded_wire ? ' <small>(제목이 같은 ' + g.folded_wire + '건은 접음)</small>' : '') + '</summary><ul class="sg-list">' +
       rows.map(function (x) {
-        return '<li><a href="' + url(x.url) + '" target="_blank" rel="noopener noreferrer"><span class="p">' + esc(x.press) + '</span><span class="t">' + esc(x.title) + ' ' + hotMark(g, 'hot-sm') + '</span></a></li>';
+        return '<li>' + artRow(x, '', hotMark(g, 'hot-sm')) + '</li>';
       }).join('') + '</ul></details>';
   }
   function sgTitle(g) {
@@ -230,21 +230,21 @@
   }
   function sgPhotos(g, max) {
     var ph = arr(g.photos).slice(0, max || 1); if (!ph.length) { var it0 = arr(g.items).filter(function (x) { return x && x.img; })[0]; if (it0) ph = [{ url: it0.img, press: it0.press || '' }]; }
-    if (!ph.length) return '';
+    if (!ph.length) { var fx = arr(g.items)[0] || {}; return '<div class="sg-ph n1"><figure>' + img('', fx.press || g.title) + (fx.press ? '<figcaption>' + pressMark(fx.press) + '</figcaption>' : '') + '</figure></div>'; }
     return '<div class="sg-ph n' + ph.length + '">' + ph.map(function (p) {
-      return '<figure>' + img(p.url, '') + (p.press ? '<figcaption>' + esc(p.press) + '</figcaption>' : '') + '</figure>';
+      return '<figure>' + img(p.url, p.press || g.title) + (p.press ? '<figcaption>' + pressMark(p.press) + '</figcaption>' : '') + '</figure>';
     }).join('') + '</div>';
   }
   function sgHero(g) {
     var seed = g.seed && findIssue(g.id);
-    return '<div class="lead sg-hero' + ((arr(g.photos).length || arr(g.items).some(function (x) { return x && x.img; })) ? '' : ' nophoto') + '">' + sgPhotos(g, 3) +
+    return '<div class="lead sg-hero">' + sgPhotos(g, 3) +
       '<div class="lead-body"><span class="badge">오늘 가장 많이 다뤄진 사건 · ' + esc(g.lane_name) + '</span>' +
       '<h2>' + sgTitle(g) + '</h2>' +
       (g.lead ? '<p>' + esc(g.lead) + '</p>' : (seed ? '<p>' + esc(deckText(seed, 3, true)) + '</p>' : '')) +
       sgMeta(g) + sgItems(g) + '</div></div>';
   }
   function sgCard(g) {
-    return '<article class="sg-card' + ((arr(g.photos).length || arr(g.items).some(function (x) { return x && x.img; })) ? '' : ' nophoto') + '">' + sgPhotos(g, 1) +
+    return '<article class="sg-card">' + sgPhotos(g, 1) +
       '<div class="sg-b"><h3>' + sgTitle(g) + '</h3>' + sgMeta(g) + sgItems(g) + '</div></article>';
   }
   /* 오늘의 사진: 묶음 대표 사진만 모아 보여 준다. 누르면 그 묶음 상세로 간다. */
@@ -257,7 +257,7 @@
         var g = by[id], p = g.photos[0];
         var seed = g.seed && findIssue(g.id);
         return '<a class="sg-tile" href="' + (seed ? issueHref(g.id) : '?group=' + encodeURIComponent(g.id)) + '"><figure>' + img(p.url, '') + hotMark(g, 'hot-photo') +
-          '<figcaption><b>' + esc(g.title) + '</b>' + (p.press ? '<small>' + esc(p.press) + '</small>' : '') + '</figcaption></figure></a>';
+          '<figcaption><b>' + esc(g.title) + '</b>' + (p.press ? '<small>' + pressMark(p.press) + '</small>' : '') + '</figcaption></figure></a>';
       }).join('') + '</div></section>';
   }
 
@@ -270,11 +270,11 @@
     var rows = arr(g.items);
     return '<div class="view">' + back +
       '<div class="phead"><span class="badge">' + esc(g.lane_name || '기사 묶음') + '</span><h1 style="font-size:var(--fs-2xl)">' + esc(g.title) + '</h1>' + sgMeta(g) + '</div>' +
-      (arr(g.photos).length ? '<div class="sg-gphotos">' + sgPhotos(g, 3) + '</div>' : '') +
+      '<div class="sg-gphotos">' + sgPhotos(g, 3) + '</div>' +
       (g.lead ? '<p class="deck" style="margin:var(--s-4) 0">' + esc(g.lead) + '</p>' : '') +
       '<section class="sec"><div class="sec-h"><h2>같은 사건을 다룬 기사</h2><small>대표 ' + rows.length + '건 · 원문으로 연결</small></div><ul class="sg-list sg-open">' +
       rows.map(function (x) {
-        return '<li><a href="' + url(x.url) + '" target="_blank" rel="noopener noreferrer"><span class="p">' + esc(x.press) + '</span><span class="t">' + esc(x.title) + ' ' + hotMark(g, 'hot-sm') + '</span></a></li>';
+        return '<li>' + artRow(x, '', hotMark(g, 'hot-sm')) + '</li>';
       }).join('') + '</ul></section>' +
       (rel.length ? '<section class="sec"><div class="sec-h"><h2>함께 보기</h2><small>같은 인물·주체를 다룬 다른 사건</small></div><div class="sg-grid">' + rel.map(sgCard).join('') + '</div></section>' : '') +
       '</div>';
@@ -310,7 +310,7 @@
       '<div class="meta"><b>' + esc(dateKo(D.date)) + '</b>' +
       (total ? '<span>기사 <b class="num">' + n(total) + '</b>건 · 언론사 <b class="num">' + n(st.presses) + '</b>곳</span>' : '') + freshness() + '</div></div>';
 
-    s += homeToday() + sectionCompare() + sectionTrack() + sectionLive();
+    s += homeToday() + sectionTrack() + sectionLive();
 
     var tr = arr(D.trends).slice(0, 10);
     if (tr.length) {
@@ -328,7 +328,7 @@
         '<ul class="plain" id="more">' + more.map(function (m, i) {
           /* more 항목은 요약·흐름 데이터가 없어 이슈 페이지로 가면 "요약 정보만 있어요" 막다른 화면이 된다.
              그래서 원문으로 바로 연결한다. */
-          return '<li' + (i >= 6 ? ' class="fold"' : '') + '><a href="' + url(m.url) + '" target="_blank" rel="noopener noreferrer"><span class="t">' + esc(m.title) + '</span><span class="s">' + hotMark(m, 'hot-sm') + ' ' + esc(m.press) + ' · 언론사 ' + n(m.presses) + '곳 · 기사 ' + n(m.mentions) + '건</span></a></li>';
+          return '<li' + (i >= 6 ? ' class="fold"' : '') + '>' + artRow(m, '· 언론사 ' + n(m.presses) + '곳 · 기사 ' + n(m.mentions) + '건', hotMark(m, 'hot-sm')) + '</li>';
         }).join('') + '</ul>' + (more.length > 6 ? '<button type="button" class="btn" id="moreBtn" aria-expanded="false">' + (more.length - 6) + '건 더 보기</button>' : '') + '</section>';
     }
     return s + '</div>';
@@ -354,7 +354,7 @@
                         return '<article class="card"><h3>' + esc(k) + '</h3><ul class="plain">' +
                   items.map(function (x) {
                                var t = x.time || x.t;
-                               return '<li><a href="' + url(x.url) + '" target="_blank" rel="noopener noreferrer"><span class="t">' + esc(x.title) + '</span><span class="s">' + hotMark(hotForTitle(x.title, livePool), 'hot-sm') + ' ' + esc(x.press || '') + (t ? ' · ' + esc(md(t)) + ' ' + esc(hm(t)) : '') + '</span></a></li>';
+                               return '<li>' + artRow(x, (t ? '· ' + esc(md(t)) + ' ' + esc(hm(t)) : ''), hotMark(hotForTitle(x.title, livePool), 'hot-sm')) + '</li>';
                   }).join('') +
                                    '</ul></article>';
                }).join('') + '</div>';
@@ -373,41 +373,6 @@
                };
         });
    }
-
-  /* ── 비교 ─────────────────────────────────────────────── */
-  function pressRows(it, max) {
-    var seen = {}, out = [];
-    arr(it.sources).forEach(function (x) {
-      if (!x.press || seen[x.press] || !x.title) return; seen[x.press] = 1; out.push(x);
-    });
-    return out.slice(0, max);
-  }
-  function sectionCompare() {
-    var s = '<div class="sec" aria-labelledby="h-compare"><div class="sec-h"><h2 id="h-compare">제목 비교</h2></div>';
-
-    var fr = V && V.frames;
-    if (fr && arr(fr.presses).length > 1) {
-      s += '<section class="sec"><div class="sec-h"><h2>오늘의 대조</h2></div><div class="card"><h3>' + esc(fr.issue_title) + '</h3>' +
-        '<div class="prs">' + fr.presses.map(function (p) {
-          return '<div class="pr"><span class="p">' + esc(p.press) + '</span><div><a href="' + url(p.url) + '" target="_blank" rel="noopener noreferrer">' + esc(p.headline) + ' ' + hotMark(Math.max(hotForTitle(fr.issue_title), arr(fr.presses).length * 2), 'hot-sm') + '</a>' +
-            '<div class="w">' + arr(p.plus).map(function (w) { return '<span class="pl">+ ' + esc(w) + '</span>'; }).join('') + arr(p.minus).map(function (w) { return '<span class="mi">− ' + esc(w) + '</span>'; }).join('') + '</div></div></div>';
-        }).join('') + '</div>' +
-        (fr.verdict ? '<p class="verdict">' + esc(fr.verdict) + '</p>' : '') +
-        (arr(fr.table).length ? '<div class="mxw"><table class="mx"><caption class="sr-only">언론사별 제목 단어 비교</caption><thead><tr><th scope="col">단어</th>' + fr.presses.map(function (p) { return '<th scope="col">' + esc(p.press) + '</th>'; }).join('') + '</tr></thead><tbody>' +
-          fr.table.map(function (r) { return '<tr><th scope="row">' + esc(r.issue) + '</th>' + arr(r.yes).map(function (y) { return '<td class="' + (y ? 'y' : 'n') + '" aria-label="' + (y ? '있음' : '없음') + '">' + (y ? '●' : '○') + '</td>'; }).join('') + '</tr>'; }).join('') +
-          '</tbody></table></div>' : '') +
-        (fr.table_note ? '<p class="sub" style="margin-top:12px">' + esc(fr.table_note) + '</p>' : '') + '</div></section>';
-    }
-    var cmp = arr(D.issues).map(function (it) { return { it: it, rows: pressRows(it, 6) }; }).filter(function (x) { return x.rows.length >= 2; });
-    s += '<section class="sec"><div class="sec-h"><h2>이슈별 신문 제목</h2><small class="num">' + cmp.length + '개 이슈</small></div><div class="cmp" id="cmp">';
-    cmp.forEach(function (x, i) {
-      s += '<article class="card' + (i >= 3 ? ' fold-c' : '') + '"' + (i >= 3 ? ' hidden' : '') + '><h3><a href="' + issueHref(x.it.id) + '">' + esc(x.it.title) + '</a></h3>' +
-        '<p class="sub">' + hotMark(x.it) + ' ' + esc(x.it.category) + ' · 언론사 ' + n(x.it.presses) + '곳이 보도</p><div class="prs">' +
-        x.rows.map(function (r) { return '<div class="pr"><span class="p">' + esc(r.press) + '</span><a href="' + url(r.url) + '" target="_blank" rel="noopener noreferrer">' + esc(r.title) + ' ' + hotMark(x.it, 'hot-sm') + '</a></div>'; }).join('') + '</div></article>';
-    });
-    s += '</div>' + (cmp.length > 3 ? '<button type="button" class="btn" id="cmpBtn" aria-expanded="false">' + (cmp.length - 3) + '개 이슈 더 보기</button>' : '') + '</section></div>';
-    return s;
-  }
 
   /* ── 추적 ─────────────────────────────────────────────── */
   function sectionTrack() {
@@ -436,25 +401,11 @@
         (d != null ? '<b class="num">' + d + '일째</b>' : '') +
         '<span class="tag' + (c.last_today ? ' today' : c.last_quiet ? ' quiet' : '') + '">' + esc(c.last || '') + '</span></div>' +
         '<ol class="trail">' + arr(c.trail).slice(-4).map(function (t) {
-          return '<li><time class="num">' + esc(t.date) + '</time><a href="' + url(t.url) + '" target="_blank" rel="noopener noreferrer">' + esc(t.title) + ' ' + hotMark(hotForTitle(t.title), 'hot-sm') + '</a></li>';
+          return '<li class="trail-art">' + thumb(t) + '<span class="art-b"><time class="num">' + esc(t.date) + '</time>' + (t.press ? pressMark(t.press) : '') + '<a href="' + url(t.url) + '" target="_blank" rel="noopener noreferrer">' + esc(t.title) + ' ' + hotMark(hotForTitle(t.title), 'hot-sm') + '</a></span></li>';
         }).join('') + '</ol></article>';
     }).join('') + '</div></section>';
 
-    var gantt = story.filter(function (x) { return x.kind === 'gantt'; });
-    var pairs = story.filter(function (x) { return x.kind === 'pair'; });
-    if (gantt.length) {
-      s += '<section class="sec"><div class="sec-h"><h2>말이 바뀐 기록</h2></div>';
-      gantt.forEach(function (g) {
-        s += '<article class="card" style="margin-bottom:16px"><h3>' + esc(g.heading) + '</h3><p class="sub">' + esc(g.role) + '</p>' +
-          (arr(g.kpis).length ? '<div class="kv">' + g.kpis.map(function (k) { return '<div><b class="num">' + esc(k.value) + esc(k.unit || '') + '</b><span>' + esc(k.label) + '</span></div>'; }).join('') + '</div>' : '') +
-          '<ul class="say">' + arr(g.quotes).map(function (q) {
-            var qh = esc(q.quote_html || '').replace(/&lt;em&gt;/g, '<em>').replace(/&lt;\/em&gt;/g, '</em>');
-            return '<li><time class="num">' + esc(q.date) + '</time><q>' + qh + '</q><span class="who">' + esc(q.who) + (q.source_url ? ' · <a href="' + url(q.source_url) + '" target="_blank" rel="noopener noreferrer" style="text-decoration:underline">' + esc(q.source_label) + '</a>' : '') + '</span></li>';
-          }).join('') + '</ul></article>';
-      });
-      s += '</section>';
-    }
-    if (pairs.length) {
+    var pairs = story.filter(function (x) { return x.kind === 'pair'; }); if (pairs.length) {
       s += '<section class="sec"><div class="sec-h"><h2>같은 곳, 다른 보도</h2><small class="num">' + pairs.length + '건</small></div><div class="cmp" id="pairs">' +
         pairs.map(function (p, i) {
           return '<article class="card' + (i >= 3 ? ' fold-c' : '') + '"' + (i >= 3 ? ' hidden' : '') + '><h3>' + esc(p.heading) + '</h3><p class="sub">' + esc(p.role) + '</p>' +
@@ -496,7 +447,7 @@
     } else {
       body = hasUrl ? '<a href="' + url(x.url) + '" target="_blank" rel="noopener noreferrer">원문 보기</a>' : '';
     }
-    return '<div class="b' + (now ? ' nw' : '') + '"><time class="num">' + esc(x.date) + (rel ? ' · ' + esc(rel) : '') + '</time>' + body + '</div>';
+    return '<div class="b' + (now ? ' nw' : '') + '">' + thumb({ img: x.img || x.image, press: x.press || x.src, title: head || x.src }) + '<time class="num">' + esc(x.date) + (rel ? ' · ' + esc(rel) : '') + '</time>' + ((x.press || x.src) && head ? pressMark(x.press || x.src) : '') + body + '</div>';
   }
 
   /* ── 이슈 상세 ────────────────────────────────────────── */
@@ -549,7 +500,7 @@
         return arr(x.keywords).some(function (k) { return mkw.indexOf(k) >= 0; });
       }).slice(0, 4);
       return '<div class="view"><a class="back" href="' + BASE + '">' + ic('i-arrow-left') + ' 오늘의 이슈</a>' +
-        '<div class="state"><span class="badge">요약 정보만 있어요</span><h2>' + esc(it.title) + '</h2><p>' + esc(it.press) + ' 외 언론사 ' + n(it.presses) + '곳이 ' + n(it.mentions) + '건을 보도했습니다. 상세 흐름은 TOP 이슈에 든 사건만 제공합니다.</p>' +
+        '<div class="state">' + thumb(it, 'art-thumb-lg') + '<span class="badge">요약 정보만 있어요</span><h2>' + esc(it.title) + '</h2><p>' + pressMark(it.press) + ' 외 언론사 ' + n(it.presses) + '곳이 ' + n(it.mentions) + '건을 보도했습니다. 상세 흐름은 TOP 이슈에 든 사건만 제공합니다.</p>' +
         '<a class="btn" href="' + url(it.url) + '" target="_blank" rel="noopener noreferrer">원문 보기 ' + ic('i-external') + '</a></div>' +
         (relMore.length ? '<section class="sec"><div class="sec-h"><h2>관련된 오늘의 이슈</h2></div><div class="list">' + relMore.map(rowHTML).join('') + '</div></section>' : '') + '</div>';
     }
@@ -563,8 +514,8 @@
       '<div class="dhead"><div><span class="badge">#' + it.rank + ' · ' + esc(it.category) + '</span>' + (ARCH.issue && ARCH.issue.id === it.id ? ' <span class="badge">지난 이슈 · ' + esc(ARCH.date) + '</span>' : '') + '<h1>' + esc(it.title) + '</h1>' +
       '<p>' + esc(deckText(it, 1, true)) + '</p>' +
       '<div class="meta">' + hotMark(it) + '<span>언론사 <b class="num">' + n(it.presses) + '</b>곳</span><span>기사 <b class="num">' + n(it.mentions) + '</b>건</span>' + freshness() + '</div>' +
-      '<div style="margin-top:12px"><a class="btn" style="margin-top:0" href="' + url(it.url) + '" target="_blank" rel="noopener noreferrer">대표 기사 원문 · ' + esc(it.press) + ' ' + ic('i-external') + '</a></div></div>' +
-      '<div class="dimg">' + img(it.image || (arr(it.gallery)[0] || {}).img || (arr(it.sources).filter(function (x) { return x && x.img; })[0] || {}).img, '') + '</div></div>';
+      '<div style="margin-top:12px"><a class="btn" style="margin-top:0" href="' + url(it.url) + '" target="_blank" rel="noopener noreferrer">대표 기사 원문 · ' + pressMark(it.press) + ' ' + ic('i-external') + '</a></div></div>' +
+      '<div class="dimg">' + img(it.image || (arr(it.gallery)[0] || {}).img || (arr(it.sources).filter(function (x) { return x && x.img; })[0] || {}).img, it.press || it.title) + '</div></div>';
     var g = it.gloss && Object.keys(it.gloss);
     if (g && g.length) s += '<dl class="gloss"><span class="sr-only">쉬운 말 풀이</span>' + g.map(function (k) { return '<div><dt>' + esc(k) + '</dt><dd>' + esc(it.gloss[k]) + '</dd></div>'; }).join('') + '</dl>';
     /* 사진 갤러리: 여러 매체가 대표 이미지로 쓴 사진을 모아두는 필드(gallery)는
@@ -572,7 +523,7 @@
     var gal = arr(it.gallery).slice(0, 8);
     if (gal.length) {
       s += '<section class="sec"><div class="sec-h"><h2>사진으로 보는 이슈</h2><small class="num">' + gal.length + '장</small></div><div class="gal">' +
-        gal.map(function (gg) { return '<figure><a href="' + url(gg.url) + '" target="_blank" rel="noopener noreferrer"><span class="gal-img">' + img(gg.img, '') + '</span></a><figcaption>' + esc(gg.press || '') + '</figcaption></figure>'; }).join('') + '</div></section>';
+        gal.map(function (gg) { return '<figure><a href="' + url(gg.url) + '" target="_blank" rel="noopener noreferrer"><span class="gal-img">' + img(gg.img, gg.press || it.title) + '</span></a><figcaption>' + pressMark(gg.press) + '</figcaption></figure>'; }).join('') + '</div></section>';
     }
     /* 날짜별 흐름: 일자별 보도 묶음(flow)도 지금까지 화면에 나오지 않았다.
        AI 의미 해설(ai.flow)이 있으면 날짜에 붙이고, 없으면 제목만 나열한다. */
@@ -585,7 +536,7 @@
           var fitems = arr(d.items).slice(0, 4);
           return '<li><time class="num">' + esc(d.date) + '</time>' +
             (meanByDate[d.date] ? '<p class="fmean">' + esc(meanByDate[d.date]) + '</p>' : '') +
-            '<ul>' + fitems.map(function (x) { return '<li><a href="' + url(x.url) + '" target="_blank" rel="noopener noreferrer">' + esc(x.title) + ' ' + hotMark(it, 'hot-sm') + '</a> <span class="p">' + esc(x.press || '') + '</span></li>'; }).join('') + '</ul></li>';
+            '<ul>' + fitems.map(function (x) { return '<li>' + artRow(x, '', hotMark(it, 'hot-sm')) + '</li>'; }).join('') + '</ul></li>';
         }).join('') + '</ol></section>';
     }
     /* 핵심 사실: 요약 문장(첫 문장은 위 머리말에 이미 있음) + 심층 한 줄을 사실 목록으로 모은다.
@@ -601,7 +552,7 @@
       var tl5 = arr(it.timeline).slice(-5).reverse();
       if (tl5.length) {
         s += '<section class="sec"><div class="sec-h"><h2>기사로 보는 흐름 ' + info('요약이 아직 없어 최신 기사 제목으로 흐름을 보여드립니다.') + '</h2></div><ul class="facts">' +
-          tl5.map(function (t) { return '<li><a href="' + url(t.url) + '" target="_blank" rel="noopener noreferrer">' + esc(t.title) + ' ' + hotMark(it, 'hot-sm') + '</a> <span class="p">' + esc(t.press || '') + '</span></li>'; }).join('') + '</ul></section>';
+          tl5.map(function (t) { return '<li>' + artRow(t, '', hotMark(it, 'hot-sm')) + '</li>'; }).join('') + '</ul></section>';
       }
     }
     if (rel.length) {
@@ -623,7 +574,7 @@
       arr(it.sources).forEach(function (x) { if (!x.press) return; if (!by[x.press]) { by[x.press] = []; order.push(x.press); } by[x.press].push(x); });
       if (!order.length) return empty('언론사별 기사가 아직 없어요', '수집이 더 쌓이면 나타납니다.');
       return '<p style="margin-bottom:8px">' + info('각 언론사의 원문 기사로 연결됩니다. 같은 사건을 신문마다 어떻게 썼는지 제목으로 비교해 보세요.') + '</p><div class="prs" style="margin-top:0">' + order.map(function (p) {
-        return '<div class="pr"><span class="p">' + esc(p) + '</span><div>' + by[p].slice(0, 3).map(function (x) { return '<div><a href="' + url(x.url) + '" target="_blank" rel="noopener noreferrer">' + esc(x.title) + ' ' + hotMark(it, 'hot-sm') + '</a></div>'; }).join('') + '</div></div>';
+        return '<div class="pr"><span class="p">' + pressMark(p) + '</span><div>' + by[p].slice(0, 3).map(function (x) { return artRow(x, '', hotMark(it, 'hot-sm'), true); }).join('') + '</div></div>';
       }).join('') + '</div>';
     }
     if (tab === 'context') {
@@ -632,10 +583,10 @@
       if (!cont.length && !past.length) return empty('이어지는 과거 기사가 아직 없어요', '같은 사건의 지난 보도가 쌓이면 이곳에 이어서 보여드립니다.');
       var s = '';
       if (cont.length) s += '<h3 class="sub" style="margin-bottom:8px">이 사건이 여기까지 온 길</h3><ol class="trail">' + cont.slice(-12).map(function (c) {
-        return '<li><time class="num">' + esc(c.date) + (c.stage ? ' · ' + esc(c.stage) : '') + '</time><a href="' + url(c.url) + '" target="_blank" rel="noopener noreferrer">' + esc(c.title) + ' ' + hotMark(hotForTitle(c.title), 'hot-sm') + '</a></li>';
+        return '<li class="trail-art">' + thumb(c) + '<span class="art-b"><time class="num">' + esc(c.date) + (c.stage ? ' · ' + esc(c.stage) : '') + '</time>' + (c.press ? pressMark(c.press) : '') + '<a href="' + url(c.url) + '" target="_blank" rel="noopener noreferrer">' + esc(c.title) + ' ' + hotMark(hotForTitle(c.title), 'hot-sm') + '</a></span></li>';
       }).join('') + '</ol>';
       if (past.length) s += '<h3 class="sub" style="margin:20px 0 8px">비슷한 지난 보도</h3><ul class="plain">' + past.slice(0, 6).map(function (p) {
-        return '<li><a href="' + url(p.url) + '" target="_blank" rel="noopener noreferrer"><span class="t">' + esc(p.title) + '</span><span class="s num">' + hotMark(hotForTitle(p.title), 'hot-sm') + ' ' + esc(p.date) + '</span></a></li>';
+        return '<li>' + artRow(p, '· ' + esc(p.date), hotMark(hotForTitle(p.title), 'hot-sm')) + '</li>';
       }).join('') + '</ul>';
       return s;
     }
@@ -653,7 +604,7 @@
     var tl = arr(it.timeline).slice().sort(function (a, b) { return String(b.t).localeCompare(String(a.t)); });
     if (!tl.length) return empty('보도 흐름이 아직 없어요', '기사가 더 모이면 시간순으로 이어서 보여드립니다.');
     return '<ol class="tl">' + tl.slice(0, 20).map(function (t) {
-      return '<li><time class="num">' + esc(hm(t.t)) + '</time><span><a href="' + url(t.url) + '" target="_blank" rel="noopener noreferrer">' + esc(t.title) + ' ' + hotMark(it, 'hot-sm') + '</a><span class="p">' + esc(t.press) + '</span></span></li>';
+      return '<li><time class="num">' + esc(hm(t.t)) + '</time>' + artRow(t, '', hotMark(it, 'hot-sm')) + '</li>';
     }).join('') + '</ol>' + (tl.length > 20 ? '<p class="sub" style="margin-top:12px">최근 20건만 보여드립니다. 전체 ' + n(tl.length) + '건</p>' : '');
   }
   function bar(t, v, pct, desc) {
@@ -693,10 +644,10 @@
     } else if (t.id === 'moreBtn') {
       var ul = document.getElementById('more'), op = ul.classList.toggle('open');
       t.setAttribute('aria-expanded', String(op)); t.textContent = op ? '접기' : (ul.querySelectorAll('.fold').length + '건 더 보기');
-    } else if (t.id === 'cmpBtn' || t.id === 'pairBtn') {
-      var host = document.getElementById(t.id === 'cmpBtn' ? 'cmp' : 'pairs'), hid = host.querySelectorAll('.fold-c'), open = t.getAttribute('aria-expanded') !== 'true';
+    } else if (t.id === 'pairBtn') {
+      var host = document.getElementById('pairs'), hid = host.querySelectorAll('.fold-c'), open = t.getAttribute('aria-expanded') !== 'true';
       hid.forEach(function (x) { x.hidden = !open; });
-      t.setAttribute('aria-expanded', String(open)); t.textContent = open ? '접기' : (hid.length + (t.id === 'cmpBtn' ? '개 이슈' : '건') + ' 더 보기');
+      t.setAttribute('aria-expanded', String(open)); t.textContent = open ? '접기' : (hid.length + '건 더 보기');
     } else if (t.matches('[data-tab]')) {
       var it = arr(D.issues).filter(function (x) { return x.id === currentRoute.id; })[0], tab = t.getAttribute('data-tab');
       document.querySelectorAll('[data-tab]').forEach(function (b) { b.setAttribute('aria-selected', String(b === t)); });
@@ -706,7 +657,7 @@
     }
   });
   window.addEventListener('error', function (e) {
-    var el = e.target; if (el && el.tagName === 'IMG') el.style.visibility = 'hidden';
+    var el = e.target; if (!el || el.tagName !== 'IMG') return; if (el.hasAttribute('data-press-logo')) { el.remove(); return; } if (el.hasAttribute('data-thumb') && !el.hasAttribute('data-thumb-fb')) { el.setAttribute('data-thumb-fb', '1'); el.style.visibility = 'visible'; el.src = thumbFallback(el.getAttribute('data-press') || '뉴스'); return; } el.style.visibility = 'hidden';
   }, true);
 
   /* ── 렌더 ─────────────────────────────────────────────── */
@@ -751,8 +702,8 @@
     var bust = '?ts=' + Math.floor(Date.now() / 60000);
     Promise.all([
       getJSON('data/today_lite.json' + bust, { cache: 'no-store' }).catch(function () { return getJSON('data/today.json' + bust, { cache: 'no-store' }).catch(function () { return null; }); }),
-      getJSON('data/v4_home.json' + bust, { cache: 'no-store' }).catch(function () { return null; })
-    ]).then(function (r) { D = r[0]; V = r[1]; render(); });
+      getJSON('data/v4_home.json' + bust, { cache: 'no-store' }).catch(function () { return null; }), getJSON('assets/press/index.json?v=2').catch(function () { return {}; })
+    ]).then(function (r) { D = r[0]; V = r[1]; PRESS = r[2] || {}; render(); });
   }
   load();
 })();
