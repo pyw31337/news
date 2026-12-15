@@ -327,3 +327,37 @@ main{display:block;min-height:60vh}
 .sg-gphotos .sg-ph{aspect-ratio:16/9;border-radius:var(--r-lg)}
 .sg-open{margin-top:0}
 .sg-open a .t{font-size:var(--fs-md)}
+
+/* 화제도 불꽃 마크: v1 뉴스보드 assets/touch.css .flame-fx(일렁임+불씨 파티클) 재사용 */
+.hot-mark{display:inline-flex;align-items:center;gap:2px;min-height:22px;padding:2px 8px 2px 5px;border-radius:var(--r-full);background:var(--c-warn-soft);color:var(--c-warn);font-size:var(--fs-xs);font-weight:700;line-height:1;vertical-align:middle;white-space:nowrap}
+.hot-mark b{color:inherit;font-weight:800}
+.hot-mark.lv0{opacity:.78}
+.hot-mark.lv3,.hot-mark.lv4{background:rgba(255,77,46,.16)}
+.hot-sm{min-height:20px;padding:1px 6px 1px 4px}
+.hot-photo{position:absolute;top:14px;right:8px;z-index:2;background:rgba(24,12,6,.72);color:#fff;backdrop-filter:blur(4px)}
+.flame-fx{position:relative;display:inline-flex;align-items:center;justify-content:center;line-height:1;overflow:visible}
+.flame-fx .flame-live{display:block;width:15px;height:15px;color:#ff4d2e;fill:currentColor;transform-origin:center 85%;animation:flameWaver 1.25s ease-in-out infinite;animation-delay:var(--hd,0s);filter:drop-shadow(0 1px 2px rgba(255,77,46,.45))}
+.hot-mark.lv0 .flame-live{width:13px;height:13px;opacity:.85;animation-duration:1.5s}
+.hot-mark.lv2 .flame-live{width:16px;height:16px}
+.hot-mark.lv3 .flame-live{width:18px;height:18px}
+.hot-mark.lv4 .flame-live{width:20px;height:20px}
+.hot-sm .flame-live{width:13px;height:13px}
+.flame-fx.flame-peak .flame-live{animation:flameWaverPeak .85s ease-in-out infinite;animation-delay:var(--hd,0s);filter:drop-shadow(0 0 4px #ff3b00) drop-shadow(0 0 8px rgba(255,140,0,.85))}
+.flame-fx.flame-high .flame-live{animation-duration:1.05s;filter:drop-shadow(0 0 3px rgba(255,77,46,.75)) drop-shadow(0 0 5px rgba(255,140,0,.55))}
+.flame-sparks{position:absolute;top:1px;left:50%;width:0;height:0;pointer-events:none}
+.flame-sparks span{position:absolute;border-radius:50%;background:#ffb733;box-shadow:0 0 3px #ff4500;opacity:0}
+.flame-sparks span:nth-child(1){width:2.5px;height:2.5px;left:-2px;background:#ffbe3b;animation:sparkRise1 1.25s cubic-bezier(.2,.8,.4,1) infinite;animation-delay:calc(var(--hd,0s) + 0s)}
+.flame-sparks span:nth-child(2){width:2px;height:2px;left:2px;background:#ffd166;box-shadow:0 0 4px #ff5500;animation:sparkRise2 1.55s cubic-bezier(.2,.8,.4,1) infinite;animation-delay:calc(var(--hd,0s) + .35s)}
+.flame-sparks span:nth-child(3){width:2px;height:2px;left:-4px;background:#ff8c00;box-shadow:0 0 3px #ff2200;animation:sparkRise3 1.45s cubic-bezier(.2,.8,.4,1) infinite;animation-delay:calc(var(--hd,0s) + .7s)}
+.flame-sparks span:nth-child(4){width:1.8px;height:1.8px;left:3px;background:#fff;box-shadow:0 0 4px #ff8800;animation:sparkRise4 1.35s cubic-bezier(.2,.8,.4,1) infinite;animation-delay:calc(var(--hd,0s) + .2s)}
+.flame-sparks span:nth-child(5){width:1.6px;height:1.6px;left:-5px;background:#ff5500;box-shadow:0 0 3px #ff2200;animation:sparkRise5 1.65s cubic-bezier(.2,.8,.4,1) infinite;animation-delay:calc(var(--hd,0s) + .55s)}
+.flame-peak .flame-sparks span{background:#fff8d6;box-shadow:0 0 4px #ff3b00,0 0 6px #ff8c00;animation-duration:.85s}
+@keyframes flameWaver{0%,100%{transform:scale(1) rotate(-3deg);filter:drop-shadow(0 0 2px rgba(255,77,46,.5))}25%{transform:scale(1.08,.93) rotate(3deg);filter:drop-shadow(0 0 5px rgba(255,120,40,.8))}50%{transform:scale(.95,1.06) rotate(-2deg);filter:drop-shadow(0 0 3px rgba(255,60,20,.6))}75%{transform:scale(1.05,.96) rotate(2deg);filter:drop-shadow(0 0 5px rgba(255,140,50,.85))}}
+@keyframes flameWaverPeak{0%,100%{transform:scale(1.2) rotate(-4deg);filter:drop-shadow(0 0 3px #ff3b00) drop-shadow(0 0 6px rgba(255,120,0,.8))}25%{transform:scale(1.35,1.1) rotate(5deg);filter:drop-shadow(0 0 5px #ff2200) drop-shadow(0 0 10px rgba(255,160,20,.95))}50%{transform:scale(1.15,1.28) rotate(-3deg);filter:drop-shadow(0 0 4px #ff4400) drop-shadow(0 0 7px rgba(255,100,0,.85))}75%{transform:scale(1.3,1.15) rotate(4deg);filter:drop-shadow(0 0 6px #ff2200) drop-shadow(0 0 9px rgba(255,150,30,.9))}}
+@keyframes sparkRise1{0%{transform:translate(0,0) scale(1);opacity:0}20%{opacity:1}100%{transform:translate(-5px,-17px) scale(.2);opacity:0}}
+@keyframes sparkRise2{0%{transform:translate(0,0) scale(1);opacity:0}20%{opacity:1}100%{transform:translate(6px,-19px) scale(.2);opacity:0}}
+@keyframes sparkRise3{0%{transform:translate(0,0) scale(1);opacity:0}20%{opacity:1}100%{transform:translate(-3px,-22px) scale(.2);opacity:0}}
+@keyframes sparkRise4{0%{transform:translate(0,0) scale(.9);opacity:0}25%{opacity:1}100%{transform:translate(4px,-16px) scale(.15);opacity:0}}
+@keyframes sparkRise5{0%{transform:translate(0,0) scale(1.1);opacity:0}20%{opacity:1}100%{transform:translate(-6px,-20px) scale(.2);opacity:0}}
+@media(prefers-reduced-motion:reduce){.flame-fx .flame-live{animation:none}.flame-sparks{display:none}}
+
