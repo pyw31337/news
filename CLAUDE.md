@@ -111,6 +111,10 @@
    - 계산: 추적 일수·조용한 날·단계 레인, 시세 문장, 같은 날 여러 신문 제목 대조, 예정 일정(D-day), 기사 링크.
    - 편집 앵커(`scripts/v4/editorial.json`): 원문 대조가 필요한 말 바꾸기 진술·본문 ●○ 표·추적 사건의 서사. `until`이 지나면 자동으로 빠지고, 데이터에서 잡히는 후보로 대체된다.
    - 자동 추출이 후보를 못 찾으면 그 섹션과 목차 항목을 **숨긴다**. 없는 말 바꾸기를 지어내지 않는다.
+2-1. **스토리 그룹(같은 사건 묶음)**: `scripts/v4/story_groups.py`가 `today.json`의 기사를 같은 사건끼리 묶어 `v4_home.json`의 `story_groups`(히어로 + 분야 레인 + 오늘의 사진)로 낸다. 홈과 `?group=ID` 상세는 `assets/v5/news.js`가 그린다.
+   - 같은 인물·주체의 다른 사건은 합치지 않고 ‘함께 보기’로 잇는다. 같은 제목의 복사 기사는 접고, 전문지가 같은 자료를 받아 쓴 묶음은 ‘보도자료로 보임’으로 표시한다. 레인 균형·주체 상한·사진 금지 목록은 `select_home`·`image_denylist.json`이 맡는다.
+   - 사진은 `scripts/v4/story_photos.py`가 사진 없는 홈 묶음만 네이버 검색 → 기사 og:image(robots 준수)로 찾아 R2(`img/story/<sha256>.webp`)에 올리고 `data/story_photos.json`에 먼저 쌓는다. Google News 중계 주소를 푸는 우회는 쓰지 않는다.
+   - 검사: `python3 tests/test_story_groups.py`(CI `story-tests`). 품질 경고(`quality_warnings`)는 화면 숫자가 아니라 빌드 경고로만 낸다.
 3. **LLM 금지**: Gemini 402(선불 크레딧 소진) 상태이므로 빌드는 LLM 없이 결정적으로 끝나야 한다(파이프라인을 AI 호출로 막지 않는다).
 4. **숫자 금지**: DB 건수·수집량을 화면에 올리지 않는다. 사건 자체의 지표(말 바뀐 횟수·추적 일수·D-day)만 쓴다.
 5. **자산 경로**: 하위 경로(`/timeline/` 등)에 같은 셸을 복사하는 `scripts/build_pages.py`가 `assets/`·`nb-base`·메뉴 링크를 깊이만큼 올린다(`rebase`). 새 상대 자산을 넣으면 `rebase` 목록에 추가한다.

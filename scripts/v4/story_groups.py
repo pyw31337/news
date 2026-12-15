@@ -562,7 +562,33 @@ def build_story_groups(doc: dict, major_press=None, fp=None, denylist=None, now=
         have = sum(len(x["groups"]) for x in home["lanes"] if x["id"] == lid)
         if 0 < have < PER_LANE_MIN:
             warnings.append(f"레인 ‘{name}’ 묶음 {have}개(최소 {PER_LANE_MIN}개 미달)")
+    warnings += quality_warnings(out_groups, home)
     return {"groups": out_groups, "home": home, "stats": stats, "warnings": warnings}
+
+
+def quality_warnings(groups: list, home: dict) -> list:
+    """홈 품질 점검(결정적). 화면에 숫자로 내지 않고 빌드 경고로만 남긴다."""
+    by = {g["id"]: g for g in groups}
+    shown = [by[i] for ln in home["lanes"] for i in ln["groups"] if i in by]
+    if home["hero"] and home["hero"] in by:
+        shown.append(by[home["hero"]])
+    w = []
+    if not home["hero"]:
+        w.append("스토리 그룹: 사진 있는 히어로 후보가 없음")
+    if shown:
+        share = sum(1 for g in shown if g["photos"]) / len(shown)
+        if share < 0.5:
+            w.append(f"스토리 그룹: 홈 묶음 중 사진 있는 비율 {share:.0%}(50% 미만)")
+        pr = sum(1 for g in shown if g["flags"]["press_release"])
+        if pr > max(2, len(shown) // 5):
+            w.append(f"스토리 그룹: 보도자료 묶음이 홈에 {pr}개 — 분류 점검 필요")
+        one = sum(1 for g in shown if g["article_count"] <= 1)
+        if one > len(shown) // 3:
+            w.append(f"스토리 그룹: 기사 1건짜리 묶음이 홈에 {one}개")
+    bad = sorted({g["focus"] for g in shown if g["focus"] and not _focus_ok(g["focus"])})
+    if bad:
+        w.append("스토리 그룹: 주체로 부적합한 말 " + ", ".join(bad[:5]))
+    return w
 
 
 def select_home(groups: list, per_lane_min=PER_LANE_MIN, per_lane_max=PER_LANE_MAX, focus_cap=FOCUS_CAP) -> dict:

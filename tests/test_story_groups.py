@@ -173,6 +173,14 @@ def t_photo_merge():
     return got["photos"] and got["photos"][0]["url"].endswith("ok.jpg") and not gb["photos"] and keep["photos"] == withp["photos"], ""
 
 
+def t_quality_gate():
+    ok = S.quality_warnings(G, RES["home"])
+    fake = [{"id": "a", "photos": [], "flags": {"press_release": True}, "article_count": 1, "focus": "안에서"}] * 1
+    w = S.quality_warnings(fake, {"hero": "", "lanes": [{"id": "x", "name": "x", "groups": ["a"]}]})
+    joined = " ".join(w)
+    return all(k in joined for k in ("히어로", "사진 있는 비율", "주체로 부적합")), (len(ok), w)
+
+
 def t_lane_max():
     return all(len(ln["groups"]) <= S.PER_LANE_MAX for ln in RES["home"]["lanes"]), ""
 
@@ -207,6 +215,7 @@ CASES = [
     ("사진 저장: 방향·2400px·WebP·SHA-256 이름·실패 시 원본", t_photo_store),
     ("사진: 사진 없는 그룹만 검색·캐시, 한도는 조용히 멈춤", t_photo_run),
     ("사진: 캐시 사진은 빈 그룹에만, 금지 사진 제외", t_photo_merge),
+    ("품질 점검: 히어로·사진 비율·부적합 주체 경고", t_quality_gate),
     ("레인당 PER_LANE_MAX 이하", t_lane_max),
     ("속보 슬레이트 사진은 금지 목록과 일치", t_slate_denied),
     ("이미지 지문: 같은 컷은 가깝고 다른 컷은 멂", t_dhash),

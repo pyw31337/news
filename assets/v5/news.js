@@ -95,6 +95,8 @@
     var i = seg.indexOf('news');
     var rest = i >= 0 ? seg.slice(i + 1) : seg.slice(-2);
     var id = q.get('issue') || (rest[0] === 'issue' && rest[1]) || '';
+    var gid = q.get('group');
+    if (gid && !id) return { name: 'group', id: gid };
     if (id) return { name: 'issue', id: decodeURIComponent(id), tab: (location.hash.match(/^#(flow|press|context|voice)$/) || [])[1] || 'flow' };
     if (rest[0] === 'market') return { name: 'moved', to: 'asset' };
     if (rest[0] === 'persons' || rest[0] === 'person' || rest[0] === 'politicians') return { name: 'moved', to: 'people' };
@@ -175,7 +177,7 @@
     /* 수집기 이슈에서 온 묶음은 이슈 상세로, 나머지는 대표 기사 원문으로 연결한다. */
     var seedIssue = g.seed && findIssue(g.id);
     return seedIssue ? '<a href="' + issueHref(g.id) + '">' + esc(g.title) + '</a>'
-      : '<a href="' + url(g.url) + '" target="_blank" rel="noopener noreferrer">' + esc(g.title) + '</a>';
+      : '<a href="?group=' + encodeURIComponent(g.id) + '">' + esc(g.title) + '</a>';
   }
   function sgMeta(g) {
     return '<span class="sg-meta"><span>언론사 <b class="num">' + n(g.press_count) + '</b>곳 · 기사 <b class="num">' + n(g.article_count) + '</b>건</span>' +
@@ -200,16 +202,52 @@
     return '<article class="sg-card' + (arr(g.photos).length ? '' : ' nophoto') + '">' + sgPhotos(g, 1) +
       '<div class="sg-b"><h3>' + sgTitle(g) + '</h3>' + sgMeta(g) + sgItems(g) + '</div></article>';
   }
+  /* 오늘의 사진: 묶음 대표 사진만 모아 보여 준다. 누르면 그 묶음 상세로 간다. */
+  function sgPhotoFeed() {
+    var sg = V && V.story_groups, by = sgIndex();
+    var ids = arr(sg && sg.home && sg.home.photos).filter(function (id) { return by[id] && arr(by[id].photos).length; });
+    if (ids.length < 3) return '';
+    return '<section class="sec" aria-labelledby="h-ph"><div class="sec-h"><h2 id="h-ph">오늘의 사진</h2><small>사진을 누르면 그 사건으로 이동</small></div><div class="sg-feed">' +
+      ids.map(function (id) {
+        var g = by[id], p = g.photos[0];
+        var seed = g.seed && findIssue(g.id);
+        return '<a class="sg-tile" href="' + (seed ? issueHref(g.id) : '?group=' + encodeURIComponent(g.id)) + '"><figure>' + img(p.url, '') +
+          '<figcaption><b>' + esc(g.title) + '</b>' + (p.press ? '<small>' + esc(p.press) + '</small>' : '') + '</figcaption></figure></a>';
+      }).join('') + '</div></section>';
+  }
+
+  /* 묶음 상세(?group=ID): 사진·같은 사건 기사 목록·함께 보기. 수집기 이슈에서 온 묶음은 이슈 상세를 쓴다. */
+  function viewGroup(r) {
+    var by = sgIndex(), g = by[r.id];
+    var back = '<a class="back" href="' + BASE + '">' + ic('i-arrow-left') + ' 오늘의 이슈</a>';
+    if (!g) return '<div class="view">' + back + empty('이 묶음은 지금 목록에 없어요', '수집이 갱신되며 사라졌을 수 있어요. 오늘의 이슈에서 다시 찾아 주세요.', '오늘의 이슈로', BASE) + '</div>';
+    var rel = arr(g.related).map(function (id) { return by[id]; }).filter(Boolean);
+    var rows = arr(g.items);
+    return '<div class="view">' + back +
+      '<div class="phead"><span class="badge">' + esc(g.lane_name || '기사 묶음') + '</span><h1 style="font-size:var(--fs-2xl)">' + esc(g.title) + '</h1>' + sgMeta(g) + '</div>' +
+      (arr(g.photos).length ? '<div class="sg-gphotos">' + sgPhotos(g, 3) + '</div>' : '') +
+      (g.lead ? '<p class="deck" style="margin:var(--s-4) 0">' + esc(g.lead) + '</p>' : '') +
+      '<section class="sec"><div class="sec-h"><h2>같은 사건을 다룬 기사</h2><small>대표 ' + rows.length + '건 · 원문으로 연결</small></div><ul class="sg-list sg-open">' +
+      rows.map(function (x) {
+        return '<li><a href="' + url(x.url) + '" target="_blank" rel="noopener noreferrer"><span class="p">' + esc(x.press) + '</span><span class="t">' + esc(x.title) + '</span></a></li>';
+      }).join('') + '</ul></section>' +
+      (rel.length ? '<section class="sec"><div class="sec-h"><h2>함께 보기</h2><small>같은 인물·주체를 다룬 다른 사건</small></div><div class="sg-grid">' + rel.map(sgCard).join('') + '</div></section>' : '') +
+      '</div>';
+  }
+
   function sgHome() {
     var sg = V && V.story_groups;
     if (!sg || !arr(sg.groups).length || !sg.home) return '';
-    var by = sgIndex(), home = sg.home, s = '';
+    var by = sgIndex(), home = sg.home, s = '', feedDone = false, n = 0;
     if (home.hero && by[home.hero]) s += sgHero(by[home.hero]);
     arr(home.lanes).forEach(function (ln) {
       var gs = arr(ln.groups).map(function (id) { return by[id]; }).filter(Boolean);
       if (!gs.length) return;
+      if (!feedDone && n >= 2) { s += sgPhotoFeed(); feedDone = true; }
+      n++;
       s += '<section class="sec" aria-label="' + esc(ln.name) + '"><div class="sec-h"><h2>' + esc(ln.name) + '</h2></div><div class="sg-grid">' + gs.map(sgCard).join('') + '</div></section>';
     });
+    if (!feedDone) s += sgPhotoFeed();
     return s;
   }
 
@@ -652,6 +690,7 @@
           empty('지난 이슈를 찾는 중이에요', '아카이브에서 해당 이슈를 찾고 있습니다.') + '</div>';
       } else html = viewIssue(currentRoute);
     }
+    else if (currentRoute.name === 'group') { html = viewGroup(currentRoute); var gg = sgIndex()[currentRoute.id]; document.title = (gg ? gg.title + ' · ' : '') + '렛츠뉴스'; }
     else if (currentRoute.name === 'compare') { html = viewCompare(); document.title = '같은 사건, 다른 제목 · 렛츠뉴스'; }
     else if (currentRoute.name === 'track') { html = viewTrack(); document.title = '끝까지 추적 · 렛츠뉴스'; }
        else if (currentRoute.name === 'live') { html = viewLive(); document.title = '라이브 · 렛츠뉴스'; }
