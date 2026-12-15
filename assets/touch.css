@@ -507,7 +507,7 @@ body.nbs-on{overflow:hidden}
   }
 }
 
-/* ---------- 화제도 생생한 불꽃 및 불씨 파티클 애니메이션 ---------- */
+/* ---------- 화제도 생생한 불꽃 및 불씨 파티클 애니메이션 ---------- */ /* 부드러움: 키프레임 filter(drop-shadow) 애니메이션은 매 프레임 재페인트라 제거하고 정적 글로우만 유지(transform만 합성). 구간마다 속도가 0이 되는 ease-in-out 대신 양끝 기울기가 이어지는 cubic-bezier로 교체해 뚝뚝 끊김 제거 */
 .flame-fx {
   position: relative;
   display: inline-flex;
@@ -522,12 +522,12 @@ body.nbs-on{overflow:hidden}
   display: inline-block;
   color: #ff4d2e !important;
   fill: currentColor !important;
-  transform-origin: center 85%;
-  animation: flameWaver 1.25s ease-in-out infinite;
+  transform-origin: center 85%; will-change: transform;
+  animation: flameWaver 1.25s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
   filter: drop-shadow(0 1px 2px rgba(255, 77, 46, 0.45));
 }
 .flame-fx.flame-peak .flame-live, .flame-peak .flame-live {
-  animation: flameWaverPeak 0.85s ease-in-out infinite !important;
+  animation: flameWaverPeak 0.85s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite !important;
   filter: drop-shadow(0 0 4px #ff3b00) drop-shadow(0 0 8px rgba(255, 140, 0, 0.85)) !important;
 }
 .flame-fx.flame-peak .flame-sparks span, .flame-peak + .flame-sparks span {
@@ -536,11 +536,11 @@ body.nbs-on{overflow:hidden}
   animation-duration: 0.85s !important;
 }
 .flame-fx.flame-high .flame-live, .flame-high .flame-live {
-  animation: flameWaver 1.05s ease-in-out infinite !important;
+  animation: flameWaver 1.05s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite !important;
   filter: drop-shadow(0 0 3px rgba(255, 77, 46, 0.75)) drop-shadow(0 0 5px rgba(255, 140, 0, 0.55)) !important;
 }
 .flame-fx.flame-subtle .flame-live, .flame-subtle .flame-live {
-  animation: flameWaver 1.5s ease-in-out infinite !important;
+  animation: flameWaver 1.5s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite !important;
   opacity: 0.85;
 }
 .flame-fx.flame-subtle .flame-sparks, .flame-subtle .flame-sparks {
@@ -549,19 +549,19 @@ body.nbs-on{overflow:hidden}
 @keyframes flameWaverPeak {
   0%, 100% {
     transform: scale(1.2) rotate(-4deg);
-    filter: drop-shadow(0 0 3px #ff3b00) drop-shadow(0 0 6px rgba(255, 120, 0, 0.8));
+
   }
   25% {
     transform: scale(1.35, 1.1) rotate(5deg);
-    filter: drop-shadow(0 0 5px #ff2200) drop-shadow(0 0 10px rgba(255, 160, 20, 0.95));
+
   }
   50% {
     transform: scale(1.15, 1.28) rotate(-3deg);
-    filter: drop-shadow(0 0 4px #ff4400) drop-shadow(0 0 7px rgba(255, 100, 0, 0.85));
+
   }
   75% {
     transform: scale(1.3, 1.15) rotate(4deg);
-    filter: drop-shadow(0 0 6px #ff2200) drop-shadow(0 0 9px rgba(255, 150, 30, 0.9));
+
   }
 }
 .flame-sparks {
@@ -575,7 +575,7 @@ body.nbs-on{overflow:hidden}
 .flame-sparks span {
   position: absolute;
   border-radius: 50%;
-  background: #ffb733;
+  background: #ffb733; will-change: transform, opacity;
   box-shadow: 0 0 3px #ff4500;
   opacity: 0;
 }
@@ -622,19 +622,19 @@ body.nbs-on{overflow:hidden}
 @keyframes flameWaver {
   0%, 100% {
     transform: scale(1) rotate(-3deg);
-    filter: drop-shadow(0 0 2px rgba(255, 77, 46, 0.5));
+
   }
   25% {
     transform: scale(1.08, 0.93) rotate(3deg);
-    filter: drop-shadow(0 0 5px rgba(255, 120, 40, 0.8));
+
   }
   50% {
     transform: scale(0.95, 1.06) rotate(-2deg);
-    filter: drop-shadow(0 0 3px rgba(255, 60, 20, 0.6));
+
   }
   75% {
     transform: scale(1.05, 0.96) rotate(2deg);
-    filter: drop-shadow(0 0 5px rgba(255, 140, 50, 0.85));
+
   }
 }
 @keyframes sparkRise1 {

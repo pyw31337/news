@@ -341,32 +341,32 @@ main{display:block;min-height:60vh}
 .hot-mark.lv3,.hot-mark.lv4{background:rgba(255,77,46,.16)}
 .hot-sm{min-height:20px;padding:1px 6px 1px 4px}
 .hot-photo{position:absolute;top:14px;right:8px;z-index:2;background:rgba(24,12,6,.72);color:#fff;backdrop-filter:blur(4px)}
-/* 리얼 불꽃: 바깥(적)→중간(주황)→속(노랑)→백열심 4겹이 서로 다른 주기로 일렁이고, 후광이 숨쉬며, 불씨가 흔들리며 피어올라 식는다 */
+/* 리얼 불꽃: 4겹이 서로 다른 주기로 일렁이고 후광이 숨쉬며 불씨가 피어오른다. 부드러움: 구간마다 속도가 0이 되는 다중 키프레임 대신 from/to+alternate(양끝에서만 자연히 반전), 진폭 축소, 움직이는 자식을 감싼 drop-shadow 제거(매 프레임 재페인트→프레임 드롭), 불씨 background 애니메이션 제거(transform/opacity만 합성) */
 .flame-fx{--spd:1;position:relative;display:inline-flex;align-items:center;justify-content:center;line-height:1;overflow:visible}
-.flame-fx::before{content:"";position:absolute;inset:-38% -42%;border-radius:50%;background:radial-gradient(circle at 50% 64%,rgba(255,150,20,.55),rgba(255,70,0,.24) 46%,transparent 72%);animation:flameHalo calc(1.15s*var(--spd)) ease-in-out infinite;animation-delay:var(--hd,0s);pointer-events:none}
-.flame-fx .flame-live{position:relative;z-index:1;display:block;width:15px;height:15px;overflow:visible;filter:drop-shadow(0 0 3px rgba(255,96,0,.65)) drop-shadow(0 1px 4px rgba(255,45,0,.45))}
+.flame-fx::before{content:"";position:absolute;inset:-38% -42%;border-radius:50%;background:radial-gradient(circle at 50% 64%,rgba(255,150,20,.55),rgba(255,70,0,.24) 46%,transparent 72%);animation:flameHalo calc(1.3s*var(--spd)) ease-in-out infinite alternate;animation-delay:var(--hd,0s);will-change:transform,opacity;pointer-events:none}
+.flame-fx .flame-live{position:relative;z-index:1;display:block;width:15px;height:15px;overflow:visible}
 .hot-mark.lv0 .flame-live{width:13px;height:13px;opacity:.88}
 .hot-mark.lv2 .flame-live{width:16px;height:16px}
 .hot-mark.lv3 .flame-live{width:18px;height:18px}
 .hot-mark.lv4 .flame-live{width:20px;height:20px}
 .hot-sm .flame-live{width:13px;height:13px}
 .flame-fx.flame-subtle{--spd:1.7}
-.flame-fx.flame-subtle::before{opacity:.45}
+.flame-fx.flame-subtle::before{background:radial-gradient(circle at 50% 64%,rgba(255,150,20,.28),rgba(255,70,0,.12) 46%,transparent 72%)}
 .flame-fx.flame-high{--spd:.82}
 .flame-fx.flame-high .flame-live{transform:scale(1.07)}
 .flame-fx.flame-peak{--spd:.6}
-.flame-fx.flame-peak .flame-live{transform:scale(1.2);filter:drop-shadow(0 0 4px #ff3b00) drop-shadow(0 0 9px rgba(255,140,0,.9))}
-.flame-live path{transform-box:fill-box;transform-origin:50% 94%}
-.flame-live .fl-o{fill:#ff3a0d;animation:flameOuter calc(.92s*var(--spd)) ease-in-out infinite;animation-delay:var(--hd,0s)}
-.flame-live .fl-m{fill:#ff7d00;animation:flameMid calc(.61s*var(--spd)) ease-in-out infinite;animation-delay:calc(var(--hd,0s) - .18s)}
-.flame-live .fl-c{fill:#ffc21f;animation:flameCore calc(.44s*var(--spd)) ease-in-out infinite;animation-delay:calc(var(--hd,0s) - .09s)}
-.flame-live .fl-w{fill:#fff3c4;animation:flameCore calc(.37s*var(--spd)) ease-in-out infinite reverse;animation-delay:var(--hd,0s)}
-@keyframes flameOuter{0%,100%{transform:scale(1,1) rotate(-2deg) skewX(1.5deg)}18%{transform:scale(.96,1.06) rotate(2.6deg) skewX(-3deg)}37%{transform:scale(1.045,.93) rotate(-3.6deg) skewX(2.4deg)}55%{transform:scale(.975,1.09) rotate(1.6deg) skewX(-2deg)}73%{transform:scale(1.05,.955) rotate(3.1deg) skewX(3deg)}88%{transform:scale(.97,1.035) rotate(-1.2deg) skewX(-1deg)}}
-@keyframes flameMid{0%,100%{transform:scale(1,1) rotate(2.4deg) skewX(-2deg)}22%{transform:scale(.93,1.09) rotate(-3.4deg) skewX(3.2deg)}47%{transform:scale(1.06,.92) rotate(3.8deg) skewX(-2.6deg)}71%{transform:scale(.95,1.07) rotate(-2.2deg) skewX(2deg)}}
-@keyframes flameCore{0%,100%{transform:scale(1,.96);opacity:.88}30%{transform:scale(.9,1.1);opacity:1}58%{transform:scale(1.08,.9);opacity:.94}82%{transform:scale(.94,1.06);opacity:1}}
-@keyframes flameHalo{0%,100%{transform:scale(.88);opacity:.55}38%{transform:scale(1.12);opacity:.95}64%{transform:scale(.97);opacity:.7}}
+.flame-fx.flame-peak .flame-live{transform:scale(1.2)}.flame-fx.flame-peak::before{background:radial-gradient(circle at 50% 64%,rgba(255,140,0,.82),rgba(255,50,0,.4) 46%,transparent 72%)}
+.flame-live path{transform-box:fill-box;transform-origin:50% 94%;will-change:transform}
+.flame-live .fl-o{fill:#ff3a0d;animation:flameOuter calc(1.02s*var(--spd)) ease-in-out infinite alternate;animation-delay:var(--hd,0s)}
+.flame-live .fl-m{fill:#ff7d00;animation:flameMid calc(.74s*var(--spd)) ease-in-out infinite alternate;animation-delay:calc(var(--hd,0s) - .18s)}
+.flame-live .fl-c{fill:#ffc21f;animation:flameCore calc(.56s*var(--spd)) ease-in-out infinite alternate;animation-delay:calc(var(--hd,0s) - .09s)}
+.flame-live .fl-w{fill:#fff3c4;animation:flameCore calc(.45s*var(--spd)) ease-in-out infinite alternate-reverse;animation-delay:var(--hd,0s)}
+@keyframes flameOuter{from{transform:scale(.985,1.025) rotate(-2.2deg) skewX(1.6deg)}to{transform:scale(1.02,.98) rotate(2.4deg) skewX(-1.8deg)}}
+@keyframes flameMid{from{transform:scale(1.02,.975) rotate(2.6deg) skewX(-2deg)}to{transform:scale(.97,1.04) rotate(-2.8deg) skewX(2.2deg)}}
+@keyframes flameCore{from{transform:scale(.94,1.05);opacity:.92}to{transform:scale(1.05,.95);opacity:1}}
+@keyframes flameHalo{from{transform:scale(.9);opacity:.55}to{transform:scale(1.1);opacity:.92}}
 .flame-sparks{position:absolute;z-index:2;top:34%;left:50%;width:0;height:0;pointer-events:none}
-.flame-fx .flame-sparks span{position:absolute;left:0;top:0;width:2.2px;height:2.2px;border-radius:50%;background:#fff3c4;box-shadow:0 0 4px #ff7a00,0 0 7px rgba(255,60,0,.7);opacity:0;animation:sparkRise calc(var(--sd,1.4s)*var(--spd)) cubic-bezier(.25,.6,.45,1) infinite;animation-delay:calc(var(--hd,0s) + var(--sdl,0s))}
+.flame-fx .flame-sparks span{position:absolute;left:0;top:0;width:2.2px;height:2.2px;border-radius:50%;background:#fff3c4;box-shadow:0 0 4px #ff7a00,0 0 7px rgba(255,60,0,.7);opacity:0;will-change:transform,opacity;animation:sparkRise calc(var(--sd,1.4s)*var(--spd)) cubic-bezier(.25,.6,.45,1) infinite;animation-delay:calc(var(--hd,0s) + var(--sdl,0s))}
 .flame-sparks span:nth-child(1){--sx:-6px;--sy:-21px;--sd:1.3s;--sdl:0s;width:2.6px;height:2.6px}
 .flame-sparks span:nth-child(2){--sx:5px;--sy:-24px;--sd:1.6s;--sdl:.32s;left:2px}
 .flame-sparks span:nth-child(3){--sx:-3px;--sy:-27px;--sd:1.45s;--sdl:.68s;left:-3px;width:1.8px;height:2.8px}
@@ -377,5 +377,5 @@ main{display:block;min-height:60vh}
 .flame-sparks span:nth-child(8){--sx:8px;--sy:-22px;--sd:1.4s;--sdl:1.22s;left:4px;width:1.3px;height:1.3px}
 .flame-fx:not(.flame-high):not(.flame-peak) .flame-sparks span:nth-child(n+5){display:none}
 .flame-fx.flame-high .flame-sparks span:nth-child(n+7){display:none}
-@keyframes sparkRise{0%{transform:translate(0,3px) scale(1);opacity:0;background:#fff8dc}10%{opacity:1}34%{transform:translate(calc(var(--sx)*.34 + 2.2px),calc(var(--sy)*.36)) scale(.88);opacity:1;background:#ffcf4d}63%{transform:translate(calc(var(--sx)*.74 - 2px),calc(var(--sy)*.7)) scale(.58);opacity:.9;background:#ff7a1a}100%{transform:translate(var(--sx),var(--sy)) scale(.14);opacity:0;background:#ff2d00}}
+@keyframes sparkRise{0%{transform:translate(0,3px) scale(1);opacity:0}12%{opacity:1}34%{transform:translate(calc(var(--sx)*.34 + 2.2px),calc(var(--sy)*.36)) scale(.88);opacity:1}63%{transform:translate(calc(var(--sx)*.74 - 2px),calc(var(--sy)*.7)) scale(.58);opacity:.9}100%{transform:translate(var(--sx),var(--sy)) scale(.14);opacity:0}}
 @media(prefers-reduced-motion:reduce){.flame-fx::before,.flame-live path,.flame-fx .flame-sparks span{animation:none}.flame-sparks{display:none}}/* 모든 기사 썸네일 + 모든 언론사 좌측 로고/심볼 */.press-mark{display:inline-flex;align-items:center;gap:6px;vertical-align:middle;min-width:0}.press-logo{position:relative;flex:none;width:20px;height:20px;border-radius:6px;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;background:hsl(var(--ph,210),60%,88%);color:hsl(var(--ph,210),55%,32%);font-size:12px;font-weight:800;line-height:1}.press-logo img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff}.press-name{font-weight:700}.art{display:grid!important;grid-template-columns:72px minmax(0,1fr);gap:var(--s-3);align-items:center;padding:var(--s-2) 0;min-height:var(--lds-hit,44px)}.art-thumb{display:block;width:72px;aspect-ratio:3/2;border-radius:var(--r-md);overflow:hidden;background:var(--c-sunken);flex:none}.art-thumb img{width:100%;height:100%;object-fit:cover}.art-thumb-lg{width:min(320px,100%);aspect-ratio:16/10;margin:0 auto var(--s-4)}.art-b{display:grid;gap:3px;min-width:0}.art .t{font-size:var(--fs-md);font-weight:600;line-height:1.4}.art .s{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;font-size:var(--fs-sm);color:var(--c-ink-3)}.art:hover .t{text-decoration:underline;text-underline-offset:3px}.sg-list a.art{grid-template-columns:64px minmax(0,1fr)}.sg-list .art-thumb{width:64px}.plain a.art,.secs .plain a.art{grid-template-columns:72px minmax(0,1fr)}.pr .art{padding:var(--s-2) 0}.tl .art{padding:0}.facts .art,.flowdays .art{padding:var(--s-1) 0}.trail-art{display:grid;grid-template-columns:64px minmax(0,1fr);gap:var(--s-3);align-items:center}.trail-art .art-thumb{width:64px}.trail-art .art-b{gap:2px}.flip .b .art-thumb{width:100%;aspect-ratio:16/9}.sg-ph figcaption .press-mark,.sg-tile figcaption .press-mark{color:inherit}.gal figcaption .press-mark{color:var(--c-ink-3)}.row .last .press-mark{vertical-align:middle}.btn .press-logo{width:18px;height:18px}.row .last .press-mark{vertical-align:middle}.btn .press-logo{width:18px;height:18px}@media(max-width:719px){.art,.plain a.art,.secs .plain a.art{grid-template-columns:60px minmax(0,1fr)}.art-thumb{width:60px}.sg-list a.art{grid-template-columns:56px minmax(0,1fr)}.sg-list .art-thumb,.trail-art .art-thumb{width:56px}.trail-art{grid-template-columns:56px minmax(0,1fr)}}
