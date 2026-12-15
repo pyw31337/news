@@ -133,7 +133,7 @@ for n in $(seq 1 "$ATTEMPTS"); do
     exit 0
   fi
   log "푸시 거부(시도 $n/$ATTEMPTS) — 원격을 병합해 다시 올린다"
-  sleep $((n * 10 + RANDOM % 10))
+  sleep $((RANDOM % 3 + 1))  # 길게 쉬면 그 사이 다른 작성자가 또 올려 경합만 커진다
   merge_remote_data || { log "data 병합 실패(시도 $n/$ATTEMPTS)"; sleep $((n * 5)); }
 done
 
