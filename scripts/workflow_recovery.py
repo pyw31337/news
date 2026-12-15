@@ -19,6 +19,13 @@ SKIP_WORKFLOWS = {'workflow-recovery', 'selfcheck', 'news-history'}
 STALE_DATA_MINUTES = int(os.environ.get('STALE_DATA_MINUTES', '75'))
 
 RULES = (
+    # 재실행으로 앞 시도가 올린 아티팩트가 남아 deploy-pages가 끝난 경우.
+    # pages.yml이 재실행 때 남은 github-pages를 먼저 지우므로 재실행으로 풀린다.
+    ('pages_artifact_duplicate', r'Multiple artifacts named "github-pages"|artifact count is \d+', 'retry_once',
+     'Pages 아티팩트 중복(재실행) — 이전 시도 아티팩트 정리 뒤 다시 배포'),
+    # 업로드 직후 아티팩트 색인이 늦어 deploy-pages가 'Found 0 artifact(s)'로 끝난 경우(일시 API 오류).
+    ('pages_artifact_missing', r'Found 0 artifact\(s\)|No artifacts named "github-pages"|Fetching artifact metadata failed', 'retry_once',
+     'Pages 아티팩트 색인 지연(일시 API 오류) — 잠시 뒤 한 번 재시도'),
     ('learning_catalog_exhausted', r'not enough reviewed words|reviewed glossary is incomplete', 'code_repaired',
      '검수 단어 풀이 소진됨 — 배포 안전판 유지, 사전 확충 대상'),
     ('data_branch_race', r'failed to push some refs|fetch first|cannot rebase:.*unstaged|no rebase in progress', 'retry_once',
