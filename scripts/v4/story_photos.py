@@ -8,8 +8,8 @@ robots.txt 준수·같은 사이트 1.5초 간격 규칙을 그대로 쓴다. Go
 (img/story/<앞2자>/<sha256>.webp)으로 R2에 올린다(scripts/media_r2.put, GitHub Actions OIDC). 같은 사진은 같은 이름이라 중복되지 않는다.
 화면은 R2 주소(<워커>/m/<키>)를 쓰고, 올리지 못한 사진은 원본 주소로 임시 표시했다가 다음 회차에 다시 올린다.
 
-로컬 우선: 결과는 data/story_photos.json에 먼저 저장하고(성공 ok, 실패 skip은 7일 뒤 재시도), 화면 빌드는 이 파일만 읽는다.
-한도: 실행당 STORY_PHOTO_BUDGET건(기본 40)·네이버 일/월 상한(data/db/naver_usage.json 공유). 한도·오류는 조용히 멈추고 다음 회차에 이어간다.
+로컬 우선: 결과는 data/story_photos.json에 먼저 저장하고(성공 ok, 실패 skip은 1일 뒤 재시도(구버전 skip 기록은 버리고 즉시 재시도)), 화면 빌드는 이 파일만 읽는다.
+한도: 실행당 STORY_PHOTO_BUDGET건(기본 120, 홈 밖 묶음까지 전부·가장 많이 보도된 묶음 먼저)·네이버 일/월 상한(data/db/naver_usage.json 공유). 한도·오류는 조용히 멈추고 다음 회차에 이어간다.
 LLM 없음. 사용: python3 scripts/v4/story_photos.py data [--max N]"""
 import argparse
 import datetime as dt
@@ -29,7 +29,7 @@ import story_groups as S  # noqa: E402
 KST = dt.timezone(dt.timedelta(hours=9))
 BASE = "https://naverapihub.apigw.ntruss.com/search/v1/"
 MIN_SIM = 0.5            # 그룹 제목과 검색 결과 제목의 어휘 겹침(자카드) 하한
-SKIP_DAYS = 7
+SKIP_DAYS = 1; SEARCH_DISPLAY = 30; OG_TRIES = 6  # 실패 재시도 1일·검색 후보·원문 og 시도 확대
 CLEAN = lambda s: html.unescape(re.sub(r"<[^>]+>", "", s or "")).strip()  # noqa: E731
 
 
@@ -52,7 +52,7 @@ def pick_results(group_title: str, results: list):
     ranked.sort(key=lambda x: -x[0]); return [h for _, h in ranked]
 
 
-def naver_search(query: str, usage_path="data/db/naver_usage.json", n=10):
+def naver_search(query: str, usage_path="data/db/naver_usage.json", n=SEARCH_DISPLAY):
     """네이버 뉴스 검색. 키·한도가 없으면 None(조용히 건너뜀). 사용량은 naver.py와 같은 파일에 더한다."""
     cid, sec = os.environ.get("NAVER_CLIENT_ID", ""), os.environ.get("NAVER_CLIENT_SECRET", "")
     if not (cid and sec):
@@ -161,8 +161,20 @@ def load_cache(path):
     except Exception:
         c = {}
     c.setdefault("ok", {})
-    c.setdefault("skip", {}); c.update(skip={}, v=2) if c.get("v") != 2 else None  # 네이버 주소로 OG를 읽던 시절의 실패 기록은 버리고 다시 시도한다
+    c.setdefault("skip", {}); c.update(skip={}, v=3) if c.get("v") != 3 else None  # 수집 범위를 넓힌 뒤라 옛 실패 기록은 버리고 다시 시도한다
     return c
+
+
+def target_order(groups, home):
+    home_ids = ([home.get("hero")] if home.get("hero") else []) + [i for ln in home.get("lanes") or [] for i in ln.get("groups") or []]
+    byid = {g["id"]: g for g in groups}
+    rank = lambda g: (-(g.get("article_count") or len(g.get("items") or [])), -(g.get("press_count") or len(g.get("presses") or [])), -(g.get("score") or 0))
+    order, seen = [], set()
+    push = lambda gid: (seen.add(gid), order.append(gid)) if gid in byid and gid not in seen else None
+    if groups: push(min(groups, key=rank)["id"])  # 가장 많이 보도된 기사 모음 먼저
+    for gid in sorted((i for i in home_ids if i in byid), key=lambda i: rank(byid[i])): push(gid)
+    for g in sorted(groups, key=rank): push(g["id"])
+    return order
 
 
 def run(data_dir, budget, search=naver_search, og=page_image, today=None, deny=None, fetch=fetch_image, encode=to_webp, put=default_put):
@@ -171,10 +183,10 @@ def run(data_dir, budget, search=naver_search, og=page_image, today=None, deny=N
     doc = json.load(open(os.path.join(data_dir, "today.json"), encoding="utf-8"))
     res = S.build_story_groups(doc, denylist=deny)     # extra_photos 없이: 사진 없는 그룹을 찾는다
     byid = {g["id"]: g for g in res["groups"]}
-    order = ([res["home"]["hero"]] if res["home"]["hero"] else []) + [i for ln in res["home"]["lanes"] for i in ln["groups"]]
+    order = target_order(res["groups"], res["home"])
     path = os.path.join(data_dir, "story_photos.json")
     cache = load_cache(path)
-    stat = {"tried": 0, "ok": 0, "no_match": 0, "no_image": 0, "uploaded": 0, "retried": 0, "stopped": ""}
+    stat = {"tried": 0, "ok": 0, "no_match": 0, "no_image": 0, "uploaded": 0, "retried": 0, "skipped": 0, "stopped": ""}
     # 지난 회차에 올리지 못한 사진부터 다시 올린다(검색 호출 없음).
     for gid, e in list(cache["ok"].items()):
         if e.get("r2") or not e.get("src") or stat["retried"] >= budget:
@@ -190,16 +202,25 @@ def run(data_dir, budget, search=naver_search, og=page_image, today=None, deny=N
             continue
         last = cache["skip"].get(gid)
         if last and (today - dt.date.fromisoformat(last)).days < SKIP_DAYS:
+            stat["skipped"] += 1
             continue
         if stat["tried"] >= budget:
             stat["stopped"] = "budget"
             break
         stat["tried"] += 1; json.dump(cache, open(path, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))  # 시간 초과로 끊겨도 앞 그룹 결과는 남긴다
-        img = None; own = {x.get("url"): x.get("press") or "" for x in (g.get("items") or [])}; own.setdefault(g.get("url"), ""); hit = next(({"title": g["title"], "link": u, "origin": u, "press": pr} for u, pr in own.items() if u and "news.google.com" not in u and "naver.com" not in u and (img := og(u))), None); img = img if hit else None; results = [] if img else search(g["title"])  # 그룹 기사 원문에서 먼저 OG를 읽는다(검색 호출 없이, 구글·네이버 중계 주소 제외)
-        if results is None:
-            stat["stopped"] = "search"      # 키 없음·한도·네트워크 오류 — 조용히 멈추고 다음 회차에
+        img = None; own = {x.get("url"): x.get("press") or "" for x in (g.get("items") or [])}; own.setdefault(g.get("url"), ""); hit = next(({"title": g["title"], "link": u, "origin": u, "press": pr} for u, pr in own.items() if u and "news.google.com" not in u and "naver.com" not in u and (img := og(u))), None); img = img if hit else None; queries = [g["title"]] + [x["title"] for x in g.get("items") or [] if x.get("title") and x["title"] != g["title"]]; queries = queries[:3]; hits = []; seen_links = set()  # 그룹·기사 제목으로 검색 범위를 넓힌다
+        for q in ([] if img else queries):
+            results = search(q)
+            if results is None:
+                stat["stopped"] = "search"; break
+            new = [c for c in pick_results(q, results) if c["link"] not in seen_links]
+            seen_links.update(c["link"] for c in new); hits += new
+            cand_hit = next((cand for cand in new[:OG_TRIES] if (img := og(cand["link"]))), None)
+            if img:
+                hit = cand_hit; break
+        hit = hit or (hits[0] if hits else None)
+        if stat["stopped"] == "search" and not img:
             break
-        hits = [] if img else pick_results(g["title"], results); cand_hit = next((cand for cand in hits[:4] if (img := og(cand["link"]))), None); hit = cand_hit or hit or (hits[0] if hits else None)  # 1순위 원문이 막혀 있어도 다음 후보까지 OG를 시도한다
         
         if img and any(k and k in img for k in deny.get("contains", [])):
             img = None
@@ -224,6 +245,6 @@ def run(data_dir, budget, search=naver_search, og=page_image, today=None, deny=N
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("data")
-    ap.add_argument("--max", type=int, default=int(os.environ.get("STORY_PHOTO_BUDGET") or 40))
+    ap.add_argument("--max", type=int, default=int(os.environ.get("STORY_PHOTO_BUDGET") or 120))
     a = ap.parse_args()
     print("[story_photos]", json.dumps(run(a.data, a.max), ensure_ascii=False))
