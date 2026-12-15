@@ -202,6 +202,22 @@ def t_no_slate_photo():
     return not bad, len(bad)
 
 
+def t_home_low_hot_no_thumb():
+    def grp(i, arts, presses, photos, items=None):
+        return {"id": i, "lane": S.LANES[0][0], "focus": "", "flags": {"press_release": False},
+                "article_count": arts, "press_count": presses, "photos": photos, "items": items or []}
+    groups = [
+        grp("hero", 10, 5, [{"url": "h.jpg"}]),
+        grp("low-no-thumb", 1, 1, []),                 # 화제도 2, 썸네일 없음 -> 홈 제외
+        grp("low-thumb", 1, 1, [{"url": "a.jpg"}]),      # 낮아도 썸네일 있으면 유지
+        grp("low-item-img", 2, 1, [], [{"img": "b.jpg"}]),  # 대표 기사 이미지도 썸네일
+        grp("hot-no-thumb", 3, 1, []),                 # 화제도 4면 썸네일 없어도 유지
+    ]
+    home = S.select_home(groups)
+    ids = [i for ln in home["lanes"] for i in ln["groups"]]
+    return home["hero"] == "hero" and ids == ["low-thumb", "low-item-img", "hot-no-thumb"], (home, ids)
+
+
 CASES = [
     ("보도자료: 보령·건국대 8건이 한 묶음이고 보도자료로 표시", t_press_release),
     ("보도자료는 레인 맨 위에 오르지 못함", t_press_release_not_on_top),
@@ -217,6 +233,7 @@ CASES = [
     ("사진: 캐시 사진은 빈 그룹에만, 금지 사진 제외", t_photo_merge),
     ("품질 점검: 히어로·사진 비율·부적합 주체 경고", t_quality_gate),
     ("레인당 PER_LANE_MAX 이하", t_lane_max),
+    ("홈: 화제도 낮고 썸네일 없는 묶음은 제외, 썸네일 있거나 화제도 높으면 유지", t_home_low_hot_no_thumb),
     ("속보 슬레이트 사진은 금지 목록과 일치", t_slate_denied),
     ("이미지 지문: 같은 컷은 가깝고 다른 컷은 멂", t_dhash),
     ("금지 목록 사진이 묶음 사진에 없음", t_no_slate_photo),
