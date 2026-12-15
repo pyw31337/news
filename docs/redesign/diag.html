@@ -1,0 +1,35 @@
+<!doctype html><meta charset=utf-8><link rel=stylesheet href=m2.css>
+<style>
+.dt{height:780px}.h{padding:6px 28px 14px}.h b{font-size:30px;letter-spacing:-.04em;font-weight:800}
+.g2{display:grid;grid-template-columns:1.25fr 1fr;gap:16px;padding:0 28px}
+.p{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px}
+.p h4{font-size:15px;font-weight:800;margin-bottom:4px}.p .s{font-size:12.5px;color:var(--ink3);margin-bottom:12px;line-height:1.5}
+.rep{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}.rep .t{height:70px;border-radius:8px;overflow:hidden;position:relative}.rep img{width:100%;height:100%}
+.x{position:absolute;inset:0;background:rgba(211,58,58,.0)}
+.bad{outline:3px solid var(--neg);outline-offset:-3px}
+.big{font-size:44px;font-weight:800;letter-spacing:-.04em;line-height:1}.red{color:var(--neg)}.blue{color:var(--ac)}
+.ba{display:flex;align-items:center;gap:10px;margin:8px 0}.ba .arrow{color:var(--ink3);font-weight:800}
+.bar{height:12px;border-radius:6px;background:var(--sun);overflow:hidden;margin:6px 0 2px}.bar i{display:block;height:100%}
+.chips span{display:inline-block;margin:3px 4px 3px 0;padding:3px 9px;border-radius:99px;font-size:12px;font-weight:700;background:#fdeeee;color:var(--neg)}
+.r3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding:16px 28px 0}
+.sl{width:100%;height:70px;border-radius:8px;display:flex;align-items:center;justify-content:center}
+</style>
+<div class=dt>
+<div class=nav><div class=logo><i></i>렛츠뉴스</div><span class=sp></span><span class=cnt>2026.12.15 데이터 실측 점검</span></div>
+<div class=h><div class=eyebrow>지금 데이터가 이렇게 보이는 이유</div><b>같은 기사가 반복되고, 사진은 7.6%뿐입니다</b></div>
+<div class=g2>
+ <div class=p><h4>① 같은 뉴스가 묶이지 않습니다</h4><div class=s>‘과학’ 구역 12건 중 8건이 보령·건국대 우주 생명과학 보도자료 한 건입니다. 사진도 같은 컷이 그대로 다섯 번 나옵니다.</div>
+  <div class=rep><div class="t bad"><img src=img/s_과학_10.webp></div><div class="t bad"><img src=img/s_과학_6.webp></div><div class="t bad"><img src=img/s_과학_7.webp></div><div class="t bad"><img src=img/s_과학_8.webp></div><div class="t bad"><img src=img/s_과학_9.webp></div><div class=t><img src=img/s_과학_5.webp></div></div>
+  <div class=ba style="margin-top:14px"><div><div class="big red">12건</div><div class=cnt>지금 노출</div></div><span class=arrow>→</span><div><div class="big blue">5묶음</div><div class=cnt>그룹핑하면</div></div><span class=arrow>·</span><div class=cnt style="max-width:210px;line-height:1.5">‘한준호’ 기사도 TOP10 밖 ‘더 보기’ 30건 중 7건으로 따로 흩어져 있습니다.</div></div></div>
+ <div class=p><h4>② 사진이 거의 없습니다</h4><div class=s>구역별 기사 132건이 전부 구글뉴스 RSS 링크라 원문 이미지를 가져오지 못합니다.</div>
+  <div class="big red">10 / 132건</div><div class=bar><i style="width:7.6%;background:var(--neg)"></i></div><div class=cnt>사진 있는 기사 7.6% · 11개 구역 중 3곳만 사진 있음</div>
+  <div style="margin-top:14px" class=s>잡힌 사진도 품질이 들쭉날쭉합니다. 방송사 슬레이트(‘속보 연합뉴스TV’)가 대표 사진이 된 경우가 2건 있었습니다.</div>
+  <div style="display:flex;gap:8px"><div class="sl bad" style="flex:1;overflow:hidden"><img src=img/s_정치_3.webp style="width:100%;height:100%"></div><div class="sl bad" style="flex:1;overflow:hidden"><img src=img/s_주요_2.webp style="width:100%;height:100%"></div></div></div>
+</div>
+<div class=r3>
+ <div class=p><h4>③ ‘이 사건이 온 길’이 사실은 하루치</h4><div class=s>TOP1 한준호 이슈의 ‘타임라인’ 40건은 12/14 16:54~12/15 10:05 사이 기사 모음입니다. 이슈 타임라인 392건 중 사진은 2건뿐입니다.</div><div class="big red">1일</div><div class=cnt>맥락의 시간 폭</div></div>
+ <div class=p><h4>④ 인물·키워드에 잡음이 많습니다</h4><div class=s>인물 7명뿐이고 위키 사진은 36개 중 11개(31%)입니다.</div><div class=chips><span>행안</span><span>행안위</span><span>문체위</span><span>오만(국가?)</span><span>향로봉</span><span>속보</span><span>알바</span><span>운전자</span></div></div>
+ <div class=p><h4>⑤ 주제는 있지만 중요도가 없습니다</h4><div class=s>‘문화’·‘환경’ 구역 상단이 지자체 기탁식·교육센터 행사 소식으로 채워집니다. 말 바꾸기 19건 중 12건은 제목 자동 추출입니다.</div><div class="big red">12 / 19</div><div class=cnt>검수 없이 노출되는 자동 추출</div></div>
+</div>
+<div style="padding:22px 28px 0" class=cnt>측정 기준: today.json(2026-12-15 10:13 KST) · v4_archive/index.json · 제목 토큰 40% 이상 겹침을 같은 묶음으로 계산(초안)</div>
+</div>

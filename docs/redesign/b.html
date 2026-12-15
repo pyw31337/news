@@ -1,0 +1,48 @@
+<!doctype html><meta charset=utf-8><link rel=stylesheet href=mock.css>
+<style>
+.lay{display:grid;grid-template-columns:230px 1fr 300px;gap:24px;padding:8px 32px}
+.rail a{display:block;padding:9px 12px;border-radius:10px;font-weight:700;font-size:14px;color:var(--ink3)}
+.rail a.on{background:var(--ink);color:#fff}
+.rail h4{font-size:11.5px;color:var(--ink3);margin:18px 12px 6px;letter-spacing:.05em}
+h2{font-size:30px;font-weight:800;letter-spacing:-.04em;line-height:1.25}
+.cols{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}
+.col{border-radius:12px;background:#fff;border:1px solid var(--line);padding:12px}
+.col .p{font-weight:800;font-size:13px;margin-bottom:6px}.col .h{font-size:12.5px;line-height:1.5}
+.cell{display:grid;grid-template-columns:90px repeat(4,1fr);font-size:12.5px;border-top:1px solid var(--line)}
+.cell>*{padding:7px 4px}.cell .f{text-align:center;color:var(--ac)}.cell .e{text-align:center;color:var(--mute)}
+.stack{margin-top:8px}.ev{display:flex;gap:12px;padding:10px 0;border-left:2px solid var(--line);margin-left:6px;padding-left:16px;position:relative;font-size:13px}
+.ev:before{content:"";position:absolute;left:-6px;top:15px;width:10px;height:10px;border-radius:50%;background:#fff;border:2px solid var(--ac)}
+.ev.now:before{background:var(--ac)}.ev .d{width:56px;color:var(--ink3);font-weight:700;flex:none}
+.side .card{padding:16px;margin-bottom:14px}.side h3{font-size:14px;font-weight:800;margin-bottom:8px}
+.tk{display:flex;justify-content:space-between;font-size:13px;padding:6px 0;border-top:1px solid var(--line)}
+</style>
+<div class=dt>
+<div class=nav><div class=logo><i></i>렛츠뉴스</div><span class="pill on">이슈 보드</span><span class=pill>대조</span><span class=pill>말 바꾸기</span><span class=pill>추적</span><div class=sp></div><span class=dim style="font-size:13px;font-weight:700">검색 ⌘K</span></div>
+<div class=lay>
+<div class=rail><a class=on>오늘의 이슈</a><a>내가 팔로우한 사건</a><a>아카이브</a><h4>쟁점으로 보기</h4><a>금리</a><a>환율</a><a>종부세</a><a>조종사 시험</a><a>반도체·산업</a><h4>일정</h4><a>1.28 황교안 선고 · D-44</a></div>
+<div>
+ <div class=eyebrow>이슈 상세 · 정치 · 25개 언론사 · 기사 47건</div>
+ <h2 style="margin-top:6px">한준호 “국민 생명·안전 지키며<br>더 겸허하게 최선 다할 것”</h2>
+ <div style="display:flex;gap:8px;margin:12px 0"><span class=chip>① 대조</span><span class=chip style="background:var(--sun);color:var(--ink3)">② 맥락 타임라인</span><span class=chip style="background:var(--sun);color:var(--ink3)">③ 말 바꾸기</span><span class=chip style="background:var(--sun);color:var(--ink3)">④ 내 생활</span></div>
+ <div class=cols>
+  <div class=col><div class=p>문화일보</div><div class=h>[속보] 장관, <b style="background:#eaf4ee">현충원 참배</b> “늘 깨어있는 자세로”</div></div>
+  <div class=col><div class=p>서울신문</div><div class=h>[<b style="background:#eaf4ee">포착</b>] “생명·안전 지키며 겸허하게”… <b style="background:#eaf4ee">공식업무</b> 돌입</div></div>
+  <div class=col><div class=p>세계일보</div><div class=h>[속보] “국민 생명·안전 지키며 더 겸허하게 최선 다할 것”</div></div>
+  <div class=col><div class=p>매일경제</div><div class=h>[속보] “국민 생명·안전 지키며 더 겸허하게 최선 다할 것”</div></div>
+ </div>
+ <div style="margin-top:14px" class=card><div style="padding:10px 14px 4px;font-weight:800;font-size:13px">제목 단어 지도 <span class=src style="font-weight:400">● 사용 ○ 미사용</span></div>
+  <div class=cell style="font-weight:700;font-size:12px;color:var(--ink3)"><span>단어</span><span class=f>문화</span><span class=f>서울</span><span class=f>세계</span><span class=f>매경</span></div>
+  <div class=cell><span>한준호</span><span class=f>●</span><span class=f>●</span><span class=f>●</span><span class=f>●</span></div>
+  <div class=cell><span>겸허하게</span><span class=e>○</span><span class=f>●</span><span class=f>●</span><span class=f>●</span></div>
+  <div class=cell><span>현충원</span><span class=f>●</span><span class=e>○</span><span class=e>○</span><span class=e>○</span></div></div>
+ <div class=stack><div style="font-weight:800;font-size:14px;margin:16px 0 4px">이 사건이 여기까지 온 길</div>
+  <div class=ev><span class=d>12.07</span><span>청문 준비단 “조종사 시험은 1차만 합격” 해명</span></div>
+  <div class=ev><span class=d>12.10</span><span>야당 “학력·이력 검증 미흡” 비판 성명</span></div>
+  <div class="ev now"><span class=d>12.15</span><span><b>오늘</b> · 임명 후 첫 공식 일정, 현충원 참배</span></div></div>
+</div>
+<div class=side>
+ <div class=card><h3>지금 말이 바뀐 기록</h3><div class=serif style="font-size:14px;line-height:1.6">“합격도 했고.”<br><span class=dim>→</span> “1차만 합격.”</div><p class=src style="margin-top:6px">4회 · 2018.03 → 2026.12</p></div>
+ <div class=card><h3>내 생활 번역</h3><div class=tk><span>환율</span><b>1,329.90</b></div><div class=tk><span>코스피</span><b style="color:var(--neg)">4,991 −2.72%</b></div><div class=tk><span>유가</span><b>76.94$</b></div></div>
+ <div class=card><h3>끝까지 추적</h3><div style="font-size:13px;font-weight:700;margin-bottom:6px">조희대 탄핵 추진 · 26일째</div><div style="font-size:13px;font-weight:700">세종 중학교 사건 · 6일째 조용</div><p class=src style="margin-top:8px">‘조용한 날’도 기록합니다.</p></div>
+</div></div>
+<div class=foot><span>ⓘ 모든 비교는 제목에 실제로 쓰인 단어만 근거로 합니다 · 원문 링크 ↗</span></div></div>

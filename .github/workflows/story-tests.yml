@@ -1,0 +1,24 @@
+# 스토리 그룹·말 바꾸기 단위 검사. 실제 표본(tests/fixtures)으로 돌리며 외부 호출·LLM 없음.
+name: story-tests
+on:
+  push:
+    branches: [main]
+    paths: ['scripts/v4/**', 'tests/**', 'assets/v5/**']
+  pull_request:
+    paths: ['scripts/v4/**', 'tests/**', 'assets/v5/**']
+permissions:
+  contents: read
+jobs:
+  story-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install Pillow kiwipiepy
+      - run: python3 tests/test_stance.py
+      - run: python3 tests/test_story_groups.py
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node --check assets/v5/news.js
