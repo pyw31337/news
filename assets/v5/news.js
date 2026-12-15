@@ -315,7 +315,7 @@
     if (!sg || !arr(sg.groups).length) return [];
     var hero = sg.home && sg.home.hero, map = {};
     arr(sg.groups).forEach(function (g) {
-      if (!g || g.id === hero) return;
+      if (!g || g.id === hero || !sgHomeOk(g)) return;
       var ev = {};
       kwTokens(g.title).forEach(function (w) { ev[w] = (ev[w] || 0) + 3; });
       if (g.focus) {
@@ -375,7 +375,7 @@
       return s + empty('오늘의 사건을 모으는 중이에요', '') + '</section>';
     }
     var by = sgIndex(), home = sg.home;
-    if (home.hero && by[home.hero]) s += sgHero(by[home.hero]);
+    if (home.hero && by[home.hero] && sgHomeOk(by[home.hero])) s += sgHero(by[home.hero]);
     s += '</section>' + sectionKeywords() + sgPhotoFeed();
     arr(home.lanes).forEach(function (ln) {
       var gs = arr(ln.groups).map(function (id) { return by[id]; }).filter(function (g) { return g && sgHomeOk(g); });
