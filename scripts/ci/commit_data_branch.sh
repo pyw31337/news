@@ -6,6 +6,8 @@
 #   한 번 실패하면 어느 시도에서 무엇이 남았는지 로그로만 알 수 있다. 병합 규칙은 여기에 둔다.
 #
 # 지키는 것
+#   · entity_pool.json은 GitHub 파일 한계(100MiB)에 닿아 data 브랜치에 .gz로만 둔다.
+#     커밋 전에 scripts/entity_pool_store.py로 압축하고, 수집·배포 시작 때 풀어 쓴다.
 #   · data 브랜치에는 맥미니(local/run.sh)와 Actions(collect·people·ontology …)가 동시에 쓴다.
 #     강제 푸시·reset 으로 남의 결과를 지우지 않고, 밀린 만큼 병합 커밋을 만들어 다시 올린다.
 #   · 일반 파일 충돌은 이번 수집 결과(ours)를 남긴다. 중간 파일 _arts.json 만 원격본(theirs)을 남긴다.
@@ -23,6 +25,8 @@ set -uo pipefail
 
 ATTEMPTS="${1:-6}"
 ARTIFACT="_arts.json"
+# 이 스크립트(scripts/ci/) 옆의 압축 도우미 — data 워크트리 위치와 무관하게 찾는다.
+ENTITY_POOL_STORE="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)/entity_pool_store.py"
 
 # 한글 경로를 따옴표·8진 이스케이프 없이 다룬다.
 git config core.quotePath false
@@ -42,6 +46,11 @@ abort_stale_merge() {
 }
 
 commit_generated() {
+  # entity_pool.json(99.6MiB)은 원본째 올리면 아래 90MiB 제외 규칙에 걸려 새 누적분이
+  # 버려진다. 커밋 전에 .gz로 압축하고 원본은 지운다(병합 뒤 원본이 되살아나도 다시 압축).
+  if [ -f "$ENTITY_POOL_STORE" ]; then
+    python3 "$ENTITY_POOL_STORE" pack . || { log "entity_pool 압축 실패 — 이번 커밋을 중단한다"; return 1; }
+  fi
   git restore --source=HEAD --staged --worktree "$ARTIFACT" 2>/dev/null || true
   git add -A; git diff --cached --name-only -z | while IFS= read -r -d '' f; do sz=$(git cat-file -s ":$f" 2>/dev/null || echo 0); if [ "$sz" -gt 94371840 ]; then log "90MiB 초과 파일은 이번 커밋에서 제외하고 기존본 유지: $f ($sz bytes)"; git restore --source=HEAD --staged --worktree -- "$f" 2>/dev/null || git rm -q --cached -- "$f" 2>/dev/null || true; fi; done
   # 메인 워킹트리는 data/를 무시하지만 data 브랜치에는 인수인계 큐를 보존한다.
@@ -127,7 +136,7 @@ build_v4_archive
 
 for n in $(seq 1 "$ATTEMPTS"); do
   abort_stale_merge
-  commit_generated
+  commit_generated || exit 1
   push_err="$(git push origin HEAD:data 2>&1)" && push_ok=1 || push_ok=0; if [ "$push_ok" = 1 ]; then
     log "data 브랜치 푸시 완료(시도 $n/$ATTEMPTS)"
     exit 0
