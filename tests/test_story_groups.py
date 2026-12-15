@@ -1,0 +1,111 @@
+"""스토리 그룹 검사. 실행: python3 tests/test_story_groups.py (표준 스크립트 방식, test_stance.py와 같음)."""
+import json
+import os
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "scripts", "v4"))
+import story_groups as S  # noqa: E402
+
+FX = os.path.join(ROOT, "tests", "fixtures")
+DOC = json.load(open(os.path.join(FX, "today_story_sample.json"), encoding="utf-8"))
+RES = S.build_story_groups(DOC, major_press={"연합뉴스", "KBS", "MBC", "SBS", "조선일보", "한겨레", "경향신문", "중앙일보", "동아일보"})
+G = RES["groups"]
+byid = {g["id"]: g for g in G}
+
+
+def boryung():
+    return next((g for g in G if "보령" in g["title"] or sum("보령" in i["title"] for i in g["items"]) >= 3), None)
+
+
+def t_press_release():
+    g = boryung()
+    return bool(g) and g["flags"]["press_release"] and g["press_count"] >= 5, g and g["press_count"]
+
+
+def t_press_release_not_on_top():
+    for ln in RES["home"]["lanes"]:
+        first = byid[ln["groups"][0]]
+        if first["flags"]["press_release"]:
+            return False, ln["id"]
+    return True, ""
+
+
+def t_hanjunho_related_not_merged():
+    seeds = [g for g in G if g["seed"] and "한준호" in g["title"]]
+    appoint = [g for g in G if not g["seed"] and sum("임명" in i["title"] and "한준호" in i["title"] for i in g["items"]) >= 2]
+    return bool(seeds) and bool(appoint) and seeds[0]["id"] != appoint[0]["id"], (len(seeds), len(appoint))
+
+
+def t_wire_fold():
+    arts = [{"title": "SK하이닉스 일본 공장 추진", "press": "세계일보"}, {"title": "[속보] SK하이닉스 일본 공장 추진", "press": "매일경제"},
+            {"title": "삼성 신제품", "press": "연합뉴스"}]
+    out, folded = S.fold_wire(arts)
+    return folded == 1 and len(out) == 2, (folded, len(out))
+
+
+def t_home_once():
+    ids = [i for ln in RES["home"]["lanes"] for i in ln["groups"]] + ([RES["home"]["hero"]] if RES["home"]["hero"] else [])
+    return len(ids) == len(set(ids)), len(ids)
+
+
+def t_focus_cap():
+    cnt = {}
+    for ln in RES["home"]["lanes"]:
+        for i in ln["groups"]:
+            f = byid[i]["focus"]
+            if f:
+                cnt[f] = cnt.get(f, 0) + 1
+    return all(v <= S.FOCUS_CAP for v in cnt.values()), cnt
+
+
+def t_lane_max():
+    return all(len(ln["groups"]) <= S.PER_LANE_MAX for ln in RES["home"]["lanes"]), ""
+
+
+def t_slate_denied():
+    deny = S.load_denylist()
+    fp = S.dhash(os.path.join(FX, "img_slate.png"))
+    return any(S._fp_same(fp, d) for d in deny.get("fingerprints", [])), ""
+
+
+def t_dhash():
+    a, b, o = (S.dhash(os.path.join(FX, f"img_{n}.png")) for n in ("boryung_a", "boryung_b", "other"))
+    return S.hamming(a, b) <= S.FP_SAME and S.hamming(a, o) > S.FP_SAME, (S.hamming(a, b), S.hamming(a, o))
+
+
+def t_no_slate_photo():
+    deny = S.load_denylist()
+    bad = [p for g in G for p in g["photos"] if any(k in json.dumps(p) for k in deny.get("contains", []))]
+    return not bad, len(bad)
+
+
+CASES = [
+    ("보도자료: 보령·건국대 8건이 한 묶음이고 보도자료로 표시", t_press_release),
+    ("보도자료는 레인 맨 위에 오르지 못함", t_press_release_not_on_top),
+    ("한준호 임명 보도는 TOP1 묶음과 합치지 않음(함께 보기)", t_hanjunho_related_not_merged),
+    ("제목이 같은 기사는 접힘(말머리 무시)", t_wire_fold),
+    ("한 묶음은 홈에서 한 번만", t_home_once),
+    ("같은 주체는 홈에 FOCUS_CAP번까지", t_focus_cap),
+    ("레인당 PER_LANE_MAX 이하", t_lane_max),
+    ("속보 슬레이트 사진은 금지 목록과 일치", t_slate_denied),
+    ("이미지 지문: 같은 컷은 가깝고 다른 컷은 멂", t_dhash),
+    ("금지 목록 사진이 묶음 사진에 없음", t_no_slate_photo),
+]
+
+
+def main():
+    bad = 0
+    for name, fn in CASES:
+        try:
+            ok, info = fn()
+        except Exception as e:  # noqa: BLE001
+            ok, info = False, repr(e)
+        print(("PASS" if ok else "FAIL"), "-", name, f"({info})" if info != "" else "")
+        bad += 0 if ok else 1
+    print(f"{len(CASES) - bad}/{len(CASES)} 통과")
+    sys.exit(1 if bad else 0)
+
+
+if __name__ == "__main__":
+    main()

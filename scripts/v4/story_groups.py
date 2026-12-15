@@ -1,0 +1,583 @@
+#!/usr/bin/env python3
+"""스토리 그룹: 같은 사건의 기사를 한 장의 카드로 묶고, 주제별로 고르게 골라 낸다.
+
+today.json(수집 결과)만 읽어 결정적으로 계산한다. LLM·네트워크를 쓰지 않는다.
+
+하는 일
+  1. 수집 항목 모으기   issues(소스·타임라인) + 구역별 기사(sections) + 더 보기(more)
+  2. 같은 사건 묶기     수집기가 만든 이슈 묶음을 씨앗으로, 나머지 기사를 제목 핵심어로 붙이거나 따로 묶는다.
+  3. 통신 복제 접기     제목이 사실상 같은 기사는 1건으로 접고 '외 N곳'으로 센다.
+  4. 보도자료 감지      같은 말·같은 사진을 업계지 여러 곳이 낸 묶음에 표시하고 순위를 낮춘다.
+  5. 대표 사진 고르기   슬레이트·금지 목록·다른 사건에서 재사용된 사진을 빼고, 비슷한 컷은 한 장으로 접는다.
+  6. 주제 레인·다양성   레인마다 최소 몇 묶음, 한 인물 반복 상한, 홍보성 소식 감점.
+
+화면에 올리지 않는 것: 점수·가중치·DB 건수. (묶음 안의 '25곳 · 47건'은 사건 자체의 지표다.)
+
+사용
+  from story_groups import build_story_groups
+  out = build_story_groups(today_doc, major_press=MAJOR_PRESS)
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import math
+import os
+import re
+from datetime import datetime, timedelta, timezone
+
+KST = timezone(timedelta(hours=9))
+HERE = os.path.dirname(os.path.abspath(__file__))
+DENYLIST_PATH = os.path.join(HERE, "image_denylist.json")
+
+# ── 규칙 상수 ────────────────────────────────────────────────
+WINDOW_HOURS = 72          # 시각이 둘 다 있으면 이 간격 안에서만 같은 사건으로 본다
+PRESS_RELEASE_MIN_PRESS = 5
+PRESS_RELEASE_TITLE_SIM = 0.45
+PER_LANE_MIN = 3           # 레인마다 보이려는 최소 묶음 수(있으면)
+PER_LANE_MAX = 6
+FOCUS_CAP = 2              # 한 인물·주체가 홈 전체에서 대표로 나오는 횟수 상한
+MAX_PHOTOS = 3
+MAX_ITEMS_OUT = 8
+FP_SAME = 6                # 이미지 지문 해밍 거리가 이 이하면 같은 컷
+
+SECTION_LANE = {
+    "정치": "politics", "경제": "economy", "세계": "world",
+    "IT·과학": "tech", "과학": "tech", "건강": "health", "환경": "env",
+    "문화": "culture", "연예": "culture", "스포츠": "sports",
+}
+CATEGORY_LANE = {
+    "정치": "politics", "경제": "economy", "세계": "world", "국제": "world", "사회": "society",
+    "IT": "tech", "과학": "tech", "IT·과학": "tech", "건강": "health", "환경": "env",
+    "문화": "culture", "연예": "culture", "스포츠": "sports",
+}
+LANES = [
+    ("politics", "정치"), ("economy", "경제"), ("society", "사회"), ("world", "세계"),
+    ("tech", "IT·과학"), ("sports", "스포츠"), ("health", "건강"), ("culture", "문화·연예"), ("env", "환경"),
+]
+LANE_NAME = dict(LANES)
+SOCIETY_WORDS = ("사고", "사건", "경찰", "화재", "숨져", "구속", "체포", "흉기", "학교", "교통", "재판", "검찰", "범죄", "실종")
+
+# 제목 정리·핵심어
+TAG_RE = re.compile(r"\[[^\]]{1,12}\]|\([^)]{1,8}\)|<[^>]{1,8}>|【[^】]{1,12}】|〈[^〉]{1,12}〉")
+STOP = set("""
+그리고 하지만 그러나 이번 오늘 어제 내일 관련 단독 속보 종합 영상 인터뷰 사진 포토 기자 뉴스 보도 포착 현장
+이후 대한 위해 통해 대해 따르면 밝혔다 말했다 전했다 나타났다 확인 가능 예정 계획 추진 발표 진행 개최
+지난 올해 내년 최근 오전 오후 이날 정도 이상 이하 가장 매우 모든 다시 또한 한편 현재 우리 한국 국내
+""".split())
+JOSA = ("에서는", "에서", "으로", "에게", "까지", "부터", "이라고", "라고", "하며", "하고", "에는", "에도",
+        "이다", "이", "가", "은", "는", "을", "를", "의", "에", "로", "와", "과", "도", "만", "들")
+
+# 홍보·행사성 소식(보도 가치가 작은 지자체·기관 소식) — 언론사가 적을 때만 감점
+LOW_VALUE = re.compile(r"기탁|후원금|성금|봉사|나눔|자치회|골든벨|협약식|위촉|발대식|개관|기념식|시상식|수상|"
+                       r"캠페인|간담회|워크숍|업무협약|MOU|개최|열린다|열려")
+
+# 통신·방송 슬레이트가 대표 사진이 되기 쉬운 매체(속보 영상 자막판)
+SLATE_PRESS = re.compile(r"(연합뉴스TV|YTN|JTBC|MBN|채널A|TV조선|SBS|KBS|MBC)")
+
+DOMAIN_PRESS = {
+    "yna.co.kr": "연합뉴스", "newsis.com": "뉴시스", "mk.co.kr": "매일경제", "hani.co.kr": "한겨레",
+    "chosun.com": "조선일보", "joongang.co.kr": "중앙일보", "donga.com": "동아일보", "khan.co.kr": "경향신문",
+    "hankyung.com": "한국경제", "segye.com": "세계일보", "munhwa.com": "문화일보", "seoul.co.kr": "서울신문",
+    "edaily.co.kr": "이데일리", "fnnews.com": "파이낸셜뉴스", "ajunews.com": "아주경제", "zdnet.co.kr": "지디넷코리아",
+    "heraldcorp.com": "헤럴드경제", "biz.heraldcorp.com": "헤럴드경제", "sbs.co.kr": "SBS", "biz.sbs.co.kr": "SBS Biz",
+    "ytn.co.kr": "YTN", "news1.kr": "뉴스1", "kmib.co.kr": "국민일보", "etnews.com": "전자신문",
+}
+
+
+# ── 기본 유틸 ────────────────────────────────────────────────
+def norm_press(p: str) -> str:
+    p = str(p or "").strip()
+    if not p:
+        return ""
+    low = p.lower().replace("www.", "")
+    if re.fullmatch(r"[a-z0-9.\-]+\.[a-z]{2,}", low):
+        for dom, name in DOMAIN_PRESS.items():
+            if low == dom or low.endswith("." + dom):
+                return name
+        return low  # 모르는 도메인은 그대로(보여 줄 때는 이름이 아니라 도메인)
+    return p
+
+
+def is_domain(p: str) -> bool:
+    return bool(re.fullmatch(r"[a-z0-9.\-]+\.[a-z]{2,}", str(p or "")))
+
+
+def parse_time(s):
+    if not s:
+        return None
+    try:
+        dt = datetime.fromisoformat(str(s))
+    except Exception:
+        return None
+    if dt.tzinfo is None:
+        dt = dt.replace(tzinfo=KST)
+    return dt.astimezone(KST)
+
+
+def clean_title(t: str) -> str:
+    t = TAG_RE.sub(" ", str(t or ""))
+    t = re.sub(r"[\"'“”‘’…·ㆍ]+", " ", t)
+    return re.sub(r"\s+", " ", t).strip()
+
+
+def nkey(t: str) -> str:
+    return re.sub(r"[^0-9a-z가-힣]+", "", clean_title(t).lower())
+
+
+def stem(tok: str) -> str:
+    if re.fullmatch(r"[A-Za-z0-9]+", tok):
+        return tok.lower()
+    for j in JOSA:
+        if tok.endswith(j) and len(tok) - len(j) >= 2:
+            return tok[: -len(j)]
+    return tok
+
+
+def tokens(title: str) -> set:
+    out = set()
+    for t in re.findall(r"[가-힣]{2,}|[A-Za-z][A-Za-z0-9]{1,}", clean_title(title)):
+        s = stem(t)
+        if len(s) < 2 or s in STOP:
+            continue
+        out.add(s)
+    return out
+
+
+def strong(tok: str, ents: set) -> bool:
+    return tok in ents or len(tok) >= 3
+
+
+# ── 1. 항목 모으기 ───────────────────────────────────────────
+def collect_items(doc: dict) -> list:
+    """today.json → 평평한 항목 목록. 같은 URL·같은 제목은 한 번만."""
+    rows, seen = [], set()
+
+    def push(title, url, press, t=None, img=None, w=None, h=None, q=None, section="", issue=None, seed=False):
+        title = str(title or "").strip()
+        if not title:
+            return
+        key = url or nkey(title)
+        if (key, issue) in seen:
+            return
+        seen.add((key, issue))
+        rows.append({"title": title, "url": url or "", "press": norm_press(press), "t": parse_time(t),
+                     "img": img or "", "w": w, "h": h, "q": q, "section": section, "issue": issue, "seed": seed})
+
+    for i in doc.get("issues") or []:
+        iid = i.get("id") or f"rank{i.get('rank')}"
+        push(i.get("title"), i.get("url"), i.get("press"), None, i.get("image"),
+             i.get("image_w"), i.get("image_h"), None, "", iid, True)
+        for s in i.get("sources") or []:
+            push(s.get("title"), s.get("url"), s.get("press"), None, s.get("img"),
+                 s.get("img_w"), s.get("img_h"), s.get("q"), "", iid, True)
+        for s in i.get("timeline") or []:
+            push(s.get("title"), s.get("url"), s.get("press"), s.get("t"), s.get("img"),
+                 None, None, None, "", iid, True)
+        for g in i.get("gallery") or []:  # 이미지 후보(기사 제목 없음)는 사진 풀에만 쓴다
+            rows.append({"title": "", "url": g.get("url") or "", "press": norm_press(g.get("press")), "t": None,
+                         "img": g.get("img") or "", "w": g.get("img_w"), "h": g.get("img_h"), "q": g.get("q"),
+                         "section": "", "issue": iid, "seed": True, "photo_only": True})
+    for sec, arr in (doc.get("sections") or {}).items():
+        for x in arr or []:
+            push(x.get("title"), x.get("url"), x.get("press"), x.get("time"), x.get("img"), section=sec)
+    for x in doc.get("more") or []:
+        push(x.get("title"), x.get("url"), x.get("press"), None, None, section="")
+    return rows
+
+
+# ── 2. 묶기 ──────────────────────────────────────────────────
+class G:
+    """묶음 작업용 객체."""
+
+    def __init__(self, seed_issue=None):
+        self.items = []
+        self.seed = seed_issue      # 수집기 이슈 dict(있을 때)
+        self.core = set()
+        self.ents = set()
+
+    def add(self, it):
+        self.items.append(it)
+
+    def toks(self):
+        c = {}
+        n = 0
+        for it in self.items:
+            if it.get("photo_only"):
+                continue
+            n += 1
+            for t in tokens(it["title"]):
+                c[t] = c.get(t, 0) + 1
+        return c, max(n, 1)
+
+
+def _core_of(g: G) -> set:
+    c, n = g.toks()
+    need = max(1, math.ceil(n * 0.4))
+    core = {t for t, k in c.items() if k >= need}
+    if g.seed:
+        for w in (g.seed.get("keywords") or []):
+            core.add(stem(str(w)))
+        for w in (g.seed.get("entities") or []):
+            core.add(stem(str(w)))
+    return {t for t in core if t not in STOP}
+
+
+def _near(it, g: G) -> bool:
+    if it.get("t"):
+        ts = [x["t"] for x in g.items if x.get("t")]
+        if ts and min(abs((it["t"] - t).total_seconds()) for t in ts) > WINDOW_HOURS * 3600:
+            return False
+    return True
+
+
+def _match(T: set, core: set, ents: set) -> bool:
+    inter = T & core
+    if len(inter) < 2 or not any(strong(t, ents) for t in inter):
+        return False
+    sim = len(inter) / max(1, min(len(T), len(core)))
+    return (len(inter) >= 3 and sim >= 0.4) or sim >= 0.5
+
+
+def group_items(items: list, issues: list) -> list:
+    groups, by_issue = [], {}
+    for i in issues:
+        iid = i.get("id") or f"rank{i.get('rank')}"
+        g = G(i)
+        by_issue[iid] = g
+        groups.append(g)
+    free = []
+    for it in items:
+        if it.get("seed") and it.get("issue") in by_issue:
+            by_issue[it["issue"]].add(it)
+        else:
+            free.append(it)
+    for g in groups:
+        g.ents = {stem(str(e)) for e in (g.seed.get("entities") or [])} | {stem(str(w)) for w in (g.seed.get("keywords") or [])[:2]}
+        g.core = _core_of(g)
+
+    # 더 가까운 씨앗에 먼저 붙인다
+    rest = []
+    for it in free:
+        T = tokens(it["title"])
+        best, bs = None, 0.0
+        for g in groups:
+            if not g.seed or not _near(it, g):
+                continue
+            inter = T & g.core
+            if _match(T, g.core, g.ents) and len(inter) > bs:
+                best, bs = g, len(inter)
+        if best:
+            best.add(it)
+        else:
+            rest.append(it)
+
+    # 남은 기사끼리는 시각 순으로 훑으며 묶는다(체인 방지: 묶음의 '핵심어'와 비교)
+    rest.sort(key=lambda x: (x["t"] or datetime.min.replace(tzinfo=KST)))
+    for it in rest:
+        T = tokens(it["title"])
+        placed = False
+        for g in groups:
+            if g.seed or not _near(it, g):
+                continue
+            if _match(T, g.core, g.ents):
+                g.add(it)
+                g.core = _core_of(g)
+                placed = True
+                break
+        if not placed:
+            g = G()
+            g.add(it)
+            g.core = {t for t in T}
+            groups.append(g)
+    return [g for g in groups if any(not x.get("photo_only") for x in g.items)]
+
+
+# ── 3~4. 접기·보도자료 ───────────────────────────────────────
+def fold_wire(arts: list) -> tuple:
+    """제목이 사실상 같은 기사를 하나로 접는다 → (대표 기사들, 접은 수)."""
+    seen, out, folded = {}, [], 0
+    for a in arts:
+        k = nkey(a["title"])
+        if k in seen:
+            folded += 1
+            seen[k]["also"].append(a["press"])
+            continue
+        a = dict(a, also=[])
+        seen[k] = a
+        out.append(a)
+    return out, folded
+
+
+def pairwise_title_sim(arts: list) -> float:
+    ts = [tokens(a["title"]) for a in arts[:12]]
+    sims = []
+    for a in range(len(ts)):
+        for b in range(a + 1, len(ts)):
+            u = ts[a] | ts[b]
+            if u:
+                sims.append(len(ts[a] & ts[b]) / len(u))
+    return sum(sims) / len(sims) if sims else 0.0
+
+
+def detect_press_release(arts: list, major: set, fps: dict) -> bool:
+    presses = {a["press"] for a in arts if a["press"]}
+    if len(presses) < PRESS_RELEASE_MIN_PRESS:
+        return False
+    major_n = sum(1 for p in presses if p in major)
+    if major_n / len(presses) > 0.34:  # 주요 언론이 섞여 있으면 보도자료로 단정하지 않는다
+        return False
+    sim = pairwise_title_sim(arts)
+    imgs = [a["img"] for a in arts if a["img"]]
+    same_img = 0
+    if len(imgs) >= 3:
+        keys = [fps.get(u, u) for u in imgs]
+        same_img = max(sum(1 for b in keys if _fp_same(a, b)) for a in keys)
+    return sim >= PRESS_RELEASE_TITLE_SIM or same_img >= 3
+
+
+# ── 5. 사진 ──────────────────────────────────────────────────
+def dhash(path_or_img, size=8) -> int:
+    """9×8 그레이스케일 차이 해시(64비트). Pillow가 있을 때만 쓴다."""
+    from PIL import Image
+    im = path_or_img if hasattr(path_or_img, "convert") else Image.open(path_or_img)
+    im = im.convert("L").resize((size + 1, size))
+    px = list(im.getdata())
+    bits = 0
+    for r in range(size):
+        for c in range(size):
+            bits = (bits << 1) | (1 if px[r * (size + 1) + c] > px[r * (size + 1) + c + 1] else 0)
+    return bits
+
+
+def hamming(a: int, b: int) -> int:
+    return bin(a ^ b).count("1")
+
+
+def _fp_same(a, b) -> bool:
+    if isinstance(a, int) and isinstance(b, int):
+        return hamming(a, b) <= FP_SAME
+    return a == b
+
+
+def load_denylist(path=DENYLIST_PATH) -> dict:
+    try:
+        with open(path, encoding="utf-8") as f:
+            d = json.load(f)
+        return {"contains": list(d.get("contains") or []), "fingerprints": [int(x, 16) for x in d.get("fingerprints") or []]}
+    except Exception:
+        return {"contains": [], "fingerprints": []}
+
+
+def pick_photos(arts: list, deny: dict, fps: dict, reuse: dict, gid: str) -> list:
+    """묶음 대표 사진 최대 3장. 금지·재사용·슬레이트·중복컷을 뺀다."""
+    cands = []
+    for a in arts:
+        u = a.get("img")
+        if not u:
+            continue
+        if any(s in u for s in deny["contains"]):
+            continue
+        if len(reuse.get(u, ())) > 1:          # 다른 사건 묶음에서도 쓰인 사진 = 범용 이미지
+            continue
+        fp = fps.get(u)
+        if isinstance(fp, int) and any(hamming(fp, d) <= FP_SAME for d in deny["fingerprints"]):
+            continue
+        if SLATE_PRESS.search(a.get("press", "")) and re.search(r"속보|\[단독\]", a.get("title", "")) and not a.get("photo_only"):
+            continue                          # 방송 속보 자막판이 대표 사진이 되지 않게
+        w, h = a.get("w") or 0, a.get("h") or 0
+        if w and h and (min(w, h) < 300 or max(w, h) / max(1, min(w, h)) > 3):
+            continue
+        score = (a.get("q") or 0) + (min(w * h, 1920 * 1080) / (1920 * 1080) * 30 if w and h else 10)
+        cands.append((score, a))
+    cands.sort(key=lambda x: -x[0])
+    out, kept_fp = [], []
+    for _, a in cands:
+        fp = fps.get(a["img"])
+        if any(a["img"] == o["url"] for o in out):
+            continue
+        if isinstance(fp, int) and any(isinstance(k, int) and hamming(fp, k) <= FP_SAME for k in kept_fp):
+            continue                          # 비슷한 컷은 접는다
+        out.append({"url": a["img"], "press": a["press"]})
+        if isinstance(fp, int):
+            kept_fp.append(fp)
+        if len(out) == MAX_PHOTOS:
+            break
+    return out
+
+
+# ── 6. 레인·점수 ─────────────────────────────────────────────
+def lane_of(g: G, arts: list) -> str:
+    if g.seed:
+        lane = CATEGORY_LANE.get(str(g.seed.get("category") or ""))
+        if lane:
+            return lane
+    votes = {}
+    for a in arts:
+        lane = SECTION_LANE.get(a.get("section"))
+        if lane:
+            votes[lane] = votes.get(lane, 0) + 1
+    if votes:
+        return sorted(votes.items(), key=lambda kv: (-kv[1], kv[0]))[0][0]
+    text = " ".join(a["title"] for a in arts[:5])
+    if any(w in text for w in SOCIETY_WORDS):
+        return "society"
+    return ""
+
+
+def score_group(n_press: int, n_art: int, n_major: int, flags: dict, newest_h: float, title: str) -> float:
+    s = n_press * 3.0 + min(n_art, 20) * 1.0 + n_major * 2.0 + max(0.0, 12 - newest_h) * 0.5
+    if flags.get("press_release"):
+        s *= 0.3
+    if n_press < 5 and LOW_VALUE.search(title):
+        s *= 0.5
+    return round(s, 2)
+
+
+def focus_token(arts: list, ents: set) -> str:
+    c = {}
+    for a in arts[:6]:
+        for t in tokens(a["title"]):
+            if t in ents or len(t) >= 3:
+                c[t] = c.get(t, 0) + 1
+    if not c:
+        return ""
+    return sorted(c.items(), key=lambda kv: (-kv[1], kv[0]))[0][0]
+
+
+# ── 조립 ─────────────────────────────────────────────────────
+def build_story_groups(doc: dict, major_press=None, fp=None, denylist=None, now=None) -> dict:
+    major = set(major_press or [])
+    deny = denylist if denylist is not None else load_denylist()
+    fps = fp or {}
+    now = now or parse_time(doc.get("updated")) or datetime.now(KST)
+
+    items = collect_items(doc)
+    groups = group_items(items, doc.get("issues") or [])
+
+    # 다른 사건에서도 쓰인 사진 찾기(범용 이미지)
+    reuse = {}
+    for gi, g in enumerate(groups):
+        for it in g.items:
+            if it.get("img"):
+                reuse.setdefault(it["img"], set()).add(gi)
+
+    out_groups = []
+    for gi, g in enumerate(groups):
+        arts_all = [x for x in g.items if not x.get("photo_only")]
+        arts_all.sort(key=lambda x: (x["t"] or datetime.min.replace(tzinfo=KST)))
+        arts, folded = fold_wire(arts_all)
+        presses = []
+        for a in arts_all:
+            if a["press"] and a["press"] not in presses:
+                presses.append(a["press"])
+        named = [p for p in presses if not is_domain(p)]
+        n_press = len(presses)
+        if g.seed and g.seed.get("presses"):
+            n_press = max(n_press, int(g.seed.get("presses") or 0))
+        n_art = len(arts_all)
+        if g.seed and g.seed.get("mentions"):
+            n_art = max(n_art, int(g.seed.get("mentions") or 0))
+        lead = (g.seed or {}).get("title") or max(arts, key=lambda a: (a["press"] in major, -len(a["title"])))["title"]
+        lead_art = next((a for a in arts if a["title"] == lead), arts[0])
+        flags = {"press_release": detect_press_release(arts_all, major, fps)}
+        ts = [a["t"] for a in arts_all if a["t"]]
+        newest_h = (now - max(ts)).total_seconds() / 3600 if ts else 24.0
+        n_major = sum(1 for p in presses if p in major)
+        lane = lane_of(g, arts_all)
+        gid = (g.seed or {}).get("id") or "g" + hashlib.sha1(nkey(lead).encode()).hexdigest()[:10]
+        photos = pick_photos(arts_all + [x for x in g.items if x.get("photo_only")], deny, fps, reuse, gid)
+        ents = {stem(str(e)) for e in ((g.seed or {}).get("entities") or [])}
+        out_groups.append({
+            "id": gid,
+            "title": lead,
+            "url": lead_art.get("url", ""),
+            "lane": lane,
+            "lane_name": LANE_NAME.get(lane, ""),
+            "press_count": n_press,
+            "article_count": n_art,
+            "folded_wire": folded,
+            "presses": [{"name": p} for p in (named or presses)[:6]],
+            "first": (min(ts).isoformat() if ts else ""),
+            "latest": (max(ts).isoformat() if ts else ""),
+            "photos": photos,
+            "lead": ((g.seed or {}).get("lead") or "")[:200],
+            "flags": flags,
+            "tracked": False,
+            "items": [{"title": a["title"], "url": a["url"], "press": a["press"],
+                       "t": a["t"].isoformat() if a["t"] else "", "also": a.get("also", [])}
+                      for a in arts[:MAX_ITEMS_OUT]],
+            "score": score_group(n_press, n_art, n_major, flags, newest_h, lead),
+            "focus": focus_token(arts_all, ents),
+            "seed": bool(g.seed),
+        })
+
+    # 같은 인물·주체를 다룬 다른 묶음은 '함께 보기'로 잇는다(합치지 않는다)
+    by_focus = {}
+    for og in out_groups:
+        if og["focus"]:
+            by_focus.setdefault(og["focus"], []).append(og["id"])
+    for og in out_groups:
+        og["related"] = [i for i in by_focus.get(og["focus"], []) if i != og["id"]][:3]
+
+    out_groups.sort(key=lambda g: (-g["score"], g["id"]))
+    home = select_home(out_groups)
+    stats = {
+        "input": len([i for i in items if not i.get("photo_only")]),
+        "groups": len(out_groups),
+        "folded": sum(g["folded_wire"] for g in out_groups),
+        "press_release": sum(1 for g in out_groups if g["flags"]["press_release"]),
+        "with_photo": sum(1 for g in out_groups if g["photos"]),
+    }
+    warnings = []
+    for lid, name in LANES:
+        have = sum(len(x["groups"]) for x in home["lanes"] if x["id"] == lid)
+        if 0 < have < PER_LANE_MIN:
+            warnings.append(f"레인 ‘{name}’ 묶음 {have}개(최소 {PER_LANE_MIN}개 미달)")
+    return {"groups": out_groups, "home": home, "stats": stats, "warnings": warnings}
+
+
+def select_home(groups: list, per_lane_min=PER_LANE_MIN, per_lane_max=PER_LANE_MAX, focus_cap=FOCUS_CAP) -> dict:
+    """히어로 1개 + 주제 레인. 한 묶음은 홈 어디에서든 한 번만, 같은 인물은 focus_cap번까지."""
+    used, focus_n = set(), {}
+
+    def ok(g):
+        if g["id"] in used:
+            return False
+        f = g["focus"]
+        return not (f and focus_n.get(f, 0) >= focus_cap)
+
+    def take(g):
+        used.add(g["id"])
+        if g["focus"]:
+            focus_n[g["focus"]] = focus_n.get(g["focus"], 0) + 1
+
+    hero = next((g for g in groups if g["photos"] and not g["flags"]["press_release"] and ok(g)), None)
+    if hero:
+        take(hero)
+    lanes = []
+    for lid, name in LANES:
+        pool = [g for g in groups if g["lane"] == lid and g["id"] not in used]
+        picks = []
+        for g in pool:
+            if len(picks) >= per_lane_max:
+                break
+            if g["flags"]["press_release"] and len(picks) >= 1:
+                continue                       # 보도자료는 레인 맨 위를 차지하지 못한다
+            if ok(g):
+                picks.append(g)
+                take(g)
+        if picks:
+            lanes.append({"id": lid, "name": name, "groups": [g["id"] for g in picks]})
+    photo_ids = [g["id"] for g in groups if g["photos"] and g["id"] in used and (not hero or g["id"] != hero["id"])][:6]
+    return {"hero": hero["id"] if hero else "", "lanes": lanes, "photos": photo_ids}
+
+
+if __name__ == "__main__":  # 수동 점검: python3 scripts/v4/story_groups.py path/to/today.json
+    import sys
+    doc = json.load(open(sys.argv[1], encoding="utf-8"))
+    res = build_story_groups(doc)
+    print(json.dumps(res["stats"], ensure_ascii=False))
+    for g in res["groups"][:15]:
+        print(f"{g['score']:6.1f} [{g['lane_name'] or '-'}] {g['press_count']}곳 {g['article_count']}건 "
+              f"{'보도자료 ' if g['flags']['press_release'] else ''}사진{len(g['photos'])} · {g['title'][:44]}")

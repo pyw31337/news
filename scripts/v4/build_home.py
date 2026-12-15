@@ -1175,6 +1175,14 @@ def main():
             age = -1
         if age > 3:
             out["warnings"].append(f"말 바꾸기 수집 풀 {age}일째 갱신 없음 — 수집 중단 확인 필요")
+    # 스토리 그룹: 같은 사건 기사를 한 카드로 묶는다(LLM 없이 결정적). 실패해도 홈 빌드는 계속한다.
+    try:
+        import story_groups
+        sg = story_groups.build_story_groups(today_doc, major_press=set(MAJOR_PRESS))
+        out["story_groups"] = {"groups": sg["groups"][:60], "home": sg["home"]}
+        out["warnings"].extend(sg["warnings"])
+    except Exception as e:  # noqa: BLE001
+        out["warnings"].append(f"스토리 그룹 생성 실패: {type(e).__name__}")
     issues_on = sorted({s.get("issue") for s in storylines_out if s.get("issue")})
     out["issues"] = issues_on
 
