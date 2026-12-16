@@ -741,3 +741,23 @@ html[data-lets-theme=dark] .sw[aria-checked=true]{background:var(--c-accent)}
 .otd li a{font-size:14px;font-weight:600;color:var(--c-ink)}
 .otd li span{font-size:11.5px;color:var(--c-ink-3)}
 @media(max-width:760px){.otd{grid-template-columns:minmax(0,1fr)}}
+
+/* 이슈 상세: 탭 없이 펼친 구역 + 독자 반응(댓글·민심) */
+.dsec{margin-top:var(--s-7,40px)}
+.dsec .sub2{margin:20px 0 8px;font-size:var(--fs-sm);font-weight:700;color:var(--c-ink-2)}
+.gbar{display:flex;height:34px;border-radius:var(--r-full);overflow:hidden;background:var(--c-sunken);font-size:var(--fs-xs)}
+.gbar>span{display:flex;align-items:center;justify-content:center;min-width:0;white-space:nowrap;overflow:hidden;color:#fff}
+.gbar .g-m{background:var(--c-head,#1f3a6b)}
+.gbar .g-f{background:var(--c-hot,#e0463a)}
+.gbar.mood .gp{background:#2f8f5b}.gbar.mood .gn{background:var(--c-ink-3,#8a8f98)}.gbar.mood .gx{background:var(--c-hot,#e0463a)}
+.bestc{list-style:none;margin:0;padding:0;display:grid;gap:var(--s-3)}
+.bestc li{display:grid;grid-template-columns:28px 1fr;gap:4px var(--s-3);padding:var(--s-4);background:var(--c-surface);border:1px solid var(--c-line);border-radius:var(--r-lg)}
+.bestc .rk{grid-row:1/3;font-weight:800;color:var(--c-head,#1f3a6b)}
+.bestc p{margin:0;line-height:1.55;word-break:keep-all;overflow-wrap:anywhere}
+.bestc .cm{display:flex;flex-wrap:wrap;gap:var(--s-3);align-items:center;font-size:var(--fs-xs);color:var(--c-ink-3)}
+.bestc .cm .lk{color:var(--c-head,#1f3a6b)}.bestc .cm .dk{color:var(--c-hot,#e0463a)}
+.bestc .cm a{margin-left:auto;color:inherit;text-decoration:underline}
+.vposts{list-style:none;margin:0;padding:0;display:grid;gap:var(--s-3)}
+.vposts li{padding:var(--s-4);border:1px solid var(--c-line);border-radius:var(--r-lg);background:var(--c-surface)}
+.vposts q{display:block;line-height:1.55;quotes:none;margin-bottom:6px}
+.vposts a{font-size:var(--fs-xs);color:var(--c-ink-3)}
