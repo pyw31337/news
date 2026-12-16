@@ -75,6 +75,7 @@ jobs:
           (mkdir -p _site/media && cp -r media/img _site/media/ 2>/dev/null || true; cp -r media/ent _site/media/ 2>/dev/null || true)
           python scripts/media_r2.py rewrite _site media || true
           (cp data/event_quality.json _site/data/ 2>/dev/null || true)
+          git clone -q --depth 1 --branch news-ledger "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" news_ledger 2>/dev/null || mkdir -p news_ledger
           python scripts/build_pages.py _site
           python scripts/split_today.py _site || true
           python scripts/inject_cache_version.py _site || true
