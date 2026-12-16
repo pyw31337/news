@@ -149,8 +149,22 @@ def _build_search_index(site):
     except Exception as ex:
         print('  [search] 색인 예외:', ex)
 
+def _build_entity_lite(site):
+    """추적·일정 카드용 인물 사진 목록(이름 → 공개 사진 주소). data/entity_media.json의 인물만 가볍게 뽑는다."""
+    try:
+        src = os.path.join(os.getcwd(), 'data', 'entity_media.json')
+        d = json.load(open(src, encoding='utf-8'))
+        out = {k[7:]: v['url'] for k, v in d.items() if k.startswith('person:') and isinstance(v, dict) and v.get('url')}
+        dst = os.path.join(site, 'data', 'entity_lite.json')
+        os.makedirs(os.path.dirname(dst), exist_ok=True)
+        json.dump(out, open(dst, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+        print('  [entity] 인물 사진 %d명' % len(out))
+    except Exception as ex:
+        print('  [entity] 인물 사진 목록 건너뜀:', ex)
+
 _build_v4_home(SITE)
 _build_v4_archive(SITE)
+_build_entity_lite(SITE)
 _build_search_index(SITE)
 _build_taste(SITE)
 T = open(os.path.join(SITE, 'index.html'), encoding='utf-8').read()
