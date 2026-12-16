@@ -53,18 +53,13 @@
  ],
  "bills": {
   "ages": [
-   "17",
-   "18",
-   "19",
-   "20",
-   "21",
    "22"
   ],
-  "lead_count": 132,
+  "lead_count": 133,
   "co_count": 1143,
   "passed": 26,
   "by_result": {
-   "계류": 104,
+   "계류": 105,
    "철회": 2,
    "대안반영폐기": 21,
    "수정가결": 1,
@@ -95,9 +90,21 @@
    "2026-09": 2,
    "2026-10": 1,
    "2026-11": 6,
-   "2026-12": 3
+   "2026-12": 4
   },
   "recent": [
+   {
+    "id": "PRC_57B6F5A7EA0F4FC8B41E282301F329",
+    "no": "2223943",
+    "name": "조세특례제한법 일부개정법률안",
+    "date": "2026-12-15",
+    "age": 22,
+    "committee": null,
+    "result": "계류",
+    "proc_date": null,
+    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_57B6F5A7EA0F4FC8B41E282301F329&ageFrom=22&ageTo=22",
+    "proposer": "김현정의원 등 10인"
+   },
    {
     "id": "PRC_C19D6C4E28CE475F9872C3ACDCB884",
     "no": "2223778",
@@ -445,18 +452,6 @@
     "proc_date": "2026-09-29",
     "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_K2G6G0F2D0E9C1C1L2L4J3K2I5H9H1&ageFrom=22&ageTo=22",
     "proposer": "김현정의원 등 47인"
-   },
-   {
-    "id": "PRC_L2J6J0I2J0H2H1P3Q5O2M0N3L5M0U0",
-    "no": "2216527",
-    "name": "집단소송법안",
-    "date": "2026-02-03",
-    "age": 22,
-    "committee": "법제사법위원회",
-    "result": "계류",
-    "proc_date": null,
-    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_L2J6J0I2J0H2H1P3Q5O2M0N3L5M0U0&ageFrom=22&ageTo=22",
-    "proposer": "김현정의원 등 16인"
    }
   ],
   "source": {

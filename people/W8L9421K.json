@@ -53,18 +53,14 @@
  ],
  "bills": {
   "ages": [
-   "17",
-   "18",
-   "19",
-   "20",
-   "21",
    "22"
   ],
-  "lead_count": 63,
-  "co_count": 921,
+  "lead_count": 64,
+  "co_count": 930,
   "passed": 6,
   "by_result": {
    "계류": 57,
+   "철회": 1,
    "대안반영폐기": 6
   },
   "by_month": {
@@ -91,16 +87,28 @@
    "2026-08": 3,
    "2026-09": 2,
    "2026-11": 2,
-   "2026-12": 4
+   "2026-12": 5
   },
   "recent": [
+   {
+    "id": "PRC_B04F9E742C5A457A8B7672E5B69179",
+    "no": "2223969",
+    "name": "항공우주산업개발 촉진법 일부개정법률안",
+    "date": "2026-12-15",
+    "age": 22,
+    "committee": null,
+    "result": "계류",
+    "proc_date": null,
+    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_B04F9E742C5A457A8B7672E5B69179&ageFrom=22&ageTo=22",
+    "proposer": "안태준의원 등 10인"
+   },
    {
     "id": "PRC_53C005601C464975AD908F3C2BAD13",
     "no": "2223935",
     "name": "국가유산수리 등에 관한 법률 일부개정법률안",
     "date": "2026-12-14",
     "age": 22,
-    "committee": null,
+    "committee": "문화체육관광위원회",
     "result": "계류",
     "proc_date": null,
     "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_53C005601C464975AD908F3C2BAD13&ageFrom=22&ageTo=22",
@@ -112,7 +120,7 @@
     "name": "건강기능식품에 관한 법률 일부개정법률안",
     "date": "2026-12-14",
     "age": 22,
-    "committee": null,
+    "committee": "보건복지위원회",
     "result": "계류",
     "proc_date": null,
     "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_6E962340159A4C50A1DA5213CE1A7D&ageFrom=22&ageTo=22",
@@ -124,7 +132,7 @@
     "name": "자동차관리법 일부개정법률안",
     "date": "2026-12-14",
     "age": 22,
-    "committee": null,
+    "committee": "국토교통위원회",
     "result": "계류",
     "proc_date": null,
     "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_C9A991938F024E9C9779AA057BD7CC&ageFrom=22&ageTo=22",
@@ -161,8 +169,8 @@
     "date": "2026-11-11",
     "age": 22,
     "committee": "국토교통위원회",
-    "result": "계류",
-    "proc_date": null,
+    "result": "철회",
+    "proc_date": "2026-12-15",
     "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_076F60AC8A054432AB630F397BF5BB&ageFrom=22&ageTo=22",
     "proposer": "안태준의원 등 10인"
    },
@@ -441,18 +449,6 @@
     "proc_date": null,
     "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_S2S5R1N1N1L9M1K2L0J2K5S7S3Q9R5&ageFrom=22&ageTo=22",
     "proposer": "안태준의원 등 10인"
-   },
-   {
-    "id": "PRC_J2I5I1Q2Q0P2N0O9M2N5I3J2H9I4G1",
-    "no": "2215144",
-    "name": "주택도시기금법 일부개정법률안",
-    "date": "2025-12-11",
-    "age": 22,
-    "committee": "국토교통위원회",
-    "result": "계류",
-    "proc_date": null,
-    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_J2I5I1Q2Q0P2N0O9M2N5I3J2H9I4G1&ageFrom=22&ageTo=22",
-    "proposer": "안태준의원 등 12인"
    }
   ],
   "source": {
