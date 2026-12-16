@@ -294,10 +294,11 @@
   /* 오늘의 키워드: G20 같은 행사·인물·주제가 여러 사건 묶음에 걸쳐 나오면 키워드로 잡아
      관련 기사 묶음을 화제도순으로 보여준다. 그날 데이터에서만 뽑는 결정적 규칙(LLM 없음). */
   var KW_STOP = {};
-  ('오늘 어제 내일 기사 속보 단독 종합 영상 인터뷰 사진 포토 기자 뉴스 보도 포착 현장 이후 대한 위해 통해 대해 따르면 밝혔다 말했다 전했다 나타났다 확인 가능 예정 계획 추진 발표 진행 개최 지난 올해 내년 최근 오전 오후 이날 정도 이상 이하 가장 매우 모든 다시 또한 한편 현재 우리 한국 국내 대통령 장관 정부 경찰 검찰 법원 국회 여당 야당 대표 후보 위원장 총리 의원 시장 도지사 검사 판사 변호사 관계자 논란 관련 문제 상황 이번 최대 최고 해외 전국 지역 업계 기업 발언 규탄 여성 남성 공방 아냐 사망 넘어 확대 사고 시간 임명 회동 정세 진전 정권 폭행 구속 수사 조사 재판 선고 판결 혐의 의혹 비판 주장 요구 촉구 반발 항의 집회 시위 방문 참석 회의 회담 모두 내가 사람 협력 연구 허용 각국 고백 공부 올라 전면 다음 먼저 직접 정치 경제 사회 세계 스포츠 건강 문화 연예 환경 과학 TV 아파트 화재 학교 병원 학생 시민 주민').split(' ').forEach(function (w) { KW_STOP[w] = 1; });
+  ('오늘 어제 내일 기사 속보 단독 종합 영상 인터뷰 사진 포토 기자 뉴스 보도 포착 현장 이후 대한 위해 통해 대해 따르면 밝혔다 말했다 전했다 나타났다 확인 가능 예정 계획 추진 발표 진행 개최 지난 올해 내년 최근 오전 오후 이날 정도 이상 이하 가장 매우 모든 다시 또한 한편 현재 우리 한국 국내 대통령 장관 정부 경찰 검찰 법원 국회 여당 야당 대표 후보 위원장 총리 의원 시장 도지사 검사 판사 변호사 관계자 논란 관련 문제 상황 이번 최대 최고 해외 전국 지역 업계 기업 발언 규탄 여성 남성 공방 아냐 사망 넘어 확대 사고 시간 임명 회동 정세 진전 정권 폭행 구속 수사 조사 재판 선고 판결 혐의 의혹 비판 주장 요구 촉구 반발 항의 집회 시위 방문 참석 회의 회담 모두 내가 사람 협력 연구 허용 각국 고백 공부 올라 전면 다음 먼저 직접 정치 경제 사회 세계 스포츠 건강 문화 연예 환경 과학 TV 아파트 화재 학교 병원 학생 시민 주민 만에 결국 끝내 이어 연속 최초 역대 기록 오히려 드디어 다만 하지만 그러나 또다시 급락 급등 급증 확인 이르면 사실상 사태 가운데 대신 여전히 아직 벌써 이미 계속 처음 앞서 이어서 그대로 곧바로 갑자기 사이 때문 경우 앞으로 지금 모두 함께 이제').split(' ').forEach(function (w) { KW_STOP[w] = 1; });
   var KW_JOSA = ['에서는', '에서', '으로', '에게', '까지', '부터', '이라고', '라고', '하며', '하고', '에는', '에도', '이다', '이', '가', '은', '는', '을', '를', '의', '에', '로', '와', '과', '도', '만', '들'];
   function kwStem(w) {
     if (/^[A-Za-z0-9]+$/.test(w)) return w.toUpperCase();
+    if (/(한반도|독도|제주도|경기도|강원도|인도|제도|속도|강도|온도|태도|지도|국도|고도|농도|만도|미도|건도)$/.test(w)) return w;
     for (var i = 0; i < KW_JOSA.length; i++) {
       var j = KW_JOSA[i];
       if (w.length - j.length >= 2 && w.slice(-j.length) === j) return w.slice(0, -j.length);
@@ -313,20 +314,31 @@
     }
     return Object.keys(out);
   }
+  /* 키워드는 '명사'만: 수집기가 이슈·기사에서 뽑은 키워드·인물·단어 목록에 있는 말(또는 영문 약어)만 후보로 쓴다.
+     '만에'·'결국' 같은 부사·조사형 낱말이 제목에서 잡히는 것을 막는다. */
+  function kwAllowed() {
+    var a = {};
+    function add(w) { w = kwStem(String(w || '')); if (w.length >= 2) a[w] = 1; }
+    arr(D && D.issues).forEach(function (i) { arr(i.keywords).forEach(add); arr(i.entities).forEach(add); });
+    arr(D && D.more).forEach(function (m) { arr(m.keywords).forEach(add); });
+    arr(D && D.entities).forEach(function (e) { add(e && e.name); });
+    arr(D && D.words).forEach(function (w) { add(w && w.word); });
+    return Object.keys(a).length > 10 ? a : null;
+  }
   function kwClusters() {
     var sg = V && V.story_groups;
     if (!sg || !arr(sg.groups).length) return [];
-    var hero = sg.home && sg.home.hero, map = {};
+    var hero = sg.home && sg.home.hero, map = {}, OK = kwAllowed();
     arr(sg.groups).forEach(function (g) {
       if (!g || g.id === hero || !sgHomeOk(g)) return;
       var ev = {};
-      kwTokens(g.title).forEach(function (w) { ev[w] = (ev[w] || 0) + 3; });
+      kwTokens(g.title).forEach(function (w) { if (OK && !OK[w] && !/^[A-Z0-9]+$/.test(w)) return; ev[w] = (ev[w] || 0) + 3; });
       if (g.focus) {
         var f = kwStem(String(g.focus));
         if (f.length >= 2 && !KW_STOP[f]) ev[f] = (ev[f] || 0) + 3;
       }
       arr(g.items).forEach(function (x) {
-        kwTokens(x && x.title).forEach(function (w) { ev[w] = (ev[w] || 0) + 1; });
+        kwTokens(x && x.title).forEach(function (w) { if (OK && !OK[w] && !/^[A-Z0-9]+$/.test(w)) return; ev[w] = (ev[w] || 0) + 1; });
       });
       Object.keys(ev).forEach(function (w) {
         if (ev[w] < 3) return;
@@ -342,15 +354,7 @@
       c.score = c.hot + 20 * (c.groups.length - 1) + c.hits + (/^(G\d{1,2}|APEC|ASEAN|COP\d*|UN|EU|NATO|WHO|IMF|OECD|CES|MWC|IFA|WTO|IAEA)$/.test(c.word) ? 100 : 0);
     });
     list.sort(function (a, b) { return b.score - a.score || b.hot - a.hot || (a.word < b.word ? -1 : 1); });
-    var picked = [];
-    list.forEach(function (c) {
-      if (picked.length >= 5 || (picked.length >= 3 && c.score < 60)) return;
-      var dup = picked.some(function (p) {
-        var inter = c.groups.filter(function (g) { return p.groups.indexOf(g) >= 0; }).length;
-        return inter >= Math.min(c.groups.length, p.groups.length) * 0.75;
-      });
-      if (!dup) picked.push(c);
-    });
+    var picked = list.slice(0, 14);
     return picked;
   }
   /* ══ v6 화면(2026-12-16 시안 리뉴얼): 오늘 · 분야별 · 추적 · 검색 · 마이페이지 ══════════════════ */
@@ -518,12 +522,18 @@
   function hKeywords(used) {
     KW.list = kwClusters(); KW.cards = [];
     if (!KW.list.length) return '';
-    var pool = allHomeGroups().sort(byHotDesc), mine = {};
-    KW.list.forEach(function (c) {
-      var gs = c.groups.filter(function (g) { return !used[g.id]; }).slice(0, 3);
-      pool.forEach(function (p) { if (gs.length < 3 && !used[p.id] && !mine[p.id] && gs.indexOf(p) < 0) gs.push(p); });
-      gs.forEach(function (g) { mine[g.id] = 1; }); KW.cards.push(gs);
+    var pool = allHomeGroups().sort(byHotDesc), mine = {}, keep = [], cards = [];
+    /* 키워드마다 서로 다른 기사: 앞 순위 키워드가 쓴 묶음은 뒤 키워드에서 뺀다. 기사가 2개 미만이면 그 키워드는 접는다. */
+    [2, 1].forEach(function (min) {
+      KW.list.forEach(function (c) {
+        if (keep.length >= 5 || keep.indexOf(c) >= 0 || (min === 1 && keep.length >= 3)) return;
+        var gs = c.groups.filter(function (g) { return !used[g.id] && !mine[g.id]; }).slice(0, 3);
+        if (gs.length < min) return;
+        gs.forEach(function (g) { mine[g.id] = 1; }); keep.push(c); cards.push(gs);
+      });
     });
+    KW.list = keep; KW.cards = cards;
+    if (!KW.list.length) return '';
     Object.keys(mine).forEach(function (id) { used[id] = 1; });
     return '<section class="sec6" aria-labelledby="h-kw"><div class="sec6-h"><h2 id="h-kw">오늘의 핵심 키워드 ' + info('같은 단어가 여러 사건 제목에 걸쳐 나오면 키워드로 묶습니다. 화제도순입니다.') + '</h2></div>' +
       '<div class="h-kws" role="group" aria-label="핵심 키워드">' + KW.list.map(function (c, i) {
@@ -531,7 +541,8 @@
       }).join('') + '</div><div class="h-cards" id="kwCards">' + kwCardsHTML(0) + '</div></section>';
   }
   function hPhotos(used) {
-    var rows = arr(V.story_groups.groups).filter(function (g) { return !used[g.id] && groupImg(g); }).sort(byHotDesc).slice(0, 10);
+    var kws = KW.list.map(function (c) { return c.word; });
+    var rows = arr(V.story_groups.groups).filter(function (g) { return !used[g.id] && groupImg(g) && !kws.some(function (w) { return g.title.indexOf(w) >= 0; }); }).sort(byHotDesc).slice(0, 10);
     if (rows.length < 4) return '';
     rows.forEach(function (g) { used[g.id] = 1; });
     return '<section class="sec6" aria-labelledby="h-ph"><div class="sec6-h"><h2 id="h-ph">오늘의 포토 저널리즘</h2><div class="h-arrows"><button type="button" data-scroll="-1" aria-label="이전 사진">' + ic('i-chev-l') + '</button><button type="button" data-scroll="1" aria-label="다음 사진">' + ic('i-chev-r') + '</button></div></div>' +
@@ -569,8 +580,9 @@
     var rest = all.filter(function (g) { return g.id !== hero.id && groupImg(g); }).sort(byHotDesc);
     var withSeries = rest.filter(function (g) { return trendSeries(g); });
     HERO.list = [hero].concat(withSeries.concat(rest.filter(function (g) { return withSeries.indexOf(g) < 0; })).slice(0, 3));
-    var used = {}; HERO.list.forEach(function (g) { used[g.id] = 1; });
-    var kw = hKeywords(used), ph = hPhotos(used), dr = hDeepRank(used);
+    var used = {}, kw = hKeywords(used);
+    HERO.list.forEach(function (g) { used[g.id] = 1; });
+    var ph = hPhotos(used), dr = hDeepRank(used);
     return '<div class="v6"><div id="missionBar"></div><div class="h-top"><div id="heroBox">' + hHero(hero) + '</div><div class="h-side">' + hBrief(HERO.list) +
       '<section class="h-box h-trend" id="trendBox" aria-label="보도량 추이">' + trendHTML(hero) + '</section></div></div>' + kw + ph + dr + '</div>';
   }
