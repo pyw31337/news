@@ -90,8 +90,8 @@
       '<input id="gh-q" type="search" name="q" placeholder="검색" autocomplete="off" enterkeyhint="search" maxlength="60"></form>' +
       '<a class="gh-ib gh-bell" href="' + ROOT + 'me.html#alerts" aria-label="추적 알림" title="추적 알림">' + ic('bell') + '<i class="gh-dot" hidden></i></a>' +
       '<a class="gh-av" href="' + ROOT + 'me.html" aria-label="마이페이지" title="마이페이지"><span class="gh-av-i">' + ic('user') + '</span></a>' +
-      '</div>' +
-      '<div class="gh-sub"><div class="wrap gh-sub-in"><span id="subL"></span><span id="subR"></span></div></div>';
+      '</div>'
+      ;
   }
   function footer() {
     return '<div class="wrap gf-in"><div class="gf-l"><b class="gf-brand">렛츠뉴스</b><small>Copyright © Let\'s News. All rights reserved.</small></div>' +
