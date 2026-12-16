@@ -1,18 +1,47 @@
 <!DOCTYPE html>
-<html lang="ko" data-lets-app="news" data-lets-nobar data-lets-noview>
+<html lang="ko" data-lets-app="news" data-lets-nobell data-lets-noaccount data-nb-view="me">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<script>window.LETS_SEARCH={};</script>
+<script defer src="https://pyw31337.github.io/lets/sdk/lets-auth.js?v=20261215a"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="nb-base" content="./">
 <meta name="theme-color" content="#ffffff">
-<title>마이페이지 · 렛츠뉴스</title>
-<meta name="description" content="렛츠뉴스에서 하트한 기사와 최근 본·메모·취향, 계정을 봅니다.">
 <meta name="robots" content="noindex">
+<title>마이페이지 · 렛츠뉴스</title>
+<meta name="description" content="추적 중인 이슈, 관심 키워드, 스크랩한 기사와 읽은 뉴스 분석을 한 곳에서 봅니다.">
 <link rel="canonical" href="https://pyw31337.github.io/news/me.html">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<script defer src="https://pyw31337.github.io/lets/sdk/lets-auth.js?v=20261215a"></script>
+<link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-tokens.css?v=1.0.0">
+<link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-base.css?v=1.0.0">
+<link rel="stylesheet" href="https://pyw31337.github.io/lets/css/spacing.css">
+<link rel="stylesheet" href="assets/nbp/tokens.css?v=20261212b">
+<link rel="stylesheet" href="assets/v5/news.css?v=20261216d">
+<link rel="stylesheet" href="assets/v6/news6.css?v=20261216a">
+<link rel="stylesheet" href="https://pyw31337.github.io/lets/css/lds-info.css">
+<script src="https://pyw31337.github.io/lets/js/lds-info.js" defer></script>
+<link rel="icon" href="/news/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/news/icons/favicon-32.png">
+<link rel="icon" type="image/svg+xml" href="/news/icons/favicon.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="/news/icons/apple-touch-icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
 </head>
 <body>
-<main id="lets-mypage"></main>
-<script src="https://pyw31337.github.io/lets/sdk/lets-mypage.js?v=20261211b"></script>
+<svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;overflow:hidden">
+  <symbol id="i-news" viewBox="0 0 24 24"><path d="M4 5h12v15H6a2 2 0 0 1-2-2z"/><path d="M16 9h2a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2"/><path d="M7 9h6M7 12.5h6M7 16h4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.6 6.6 0 0 0 10.7 10.7z"/></symbol>
+  <symbol id="i-hourglass" viewBox="0 0 24 24"><path d="M7 3.5h10M7 20.5h10"/><path d="M8 3.5v2.2c0 2.6 4 3.8 4 6.3 0-2.5 4-3.7 4-6.3V3.5"/><path d="M8 20.5v-2.2c0-2.6 4-3.8 4-6.3 0 2.5 4 3.7 4 6.3v2.2"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c1.2-3.4 3.8-5 7-5s5.8 1.6 7 5"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.6 2H4.4z"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/></symbol>
+  <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6.5 4h11a1 1 0 0 1 1 1v15l-6.5-4.2L5.5 20V5a1 1 0 0 1 1-1z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.8"/></symbol>
+  <symbol id="i-flame-f" viewBox="0 0 24 24"><path d="M13.5.67s.74 2.65.74 4.8c0 2.06-1.35 3.73-3.41 3.73-2.07 0-3.63-1.67-3.63-3.73l.03-.36C5.21 7.51 4 10.62 4 14c0 4.42 3.58 8 8 8s8-3.58 8-8C20 8.61 17.41 3.8 13.5.67zM11.71 19c-1.78 0-3.22-1.4-3.22-3.14 0-1.62 1.05-2.76 2.81-3.12 1.77-.36 3.6-1.21 4.62-2.58.39 1.29.59 2.65.59 4.04 0 2.65-2.15 4.8-4.8 4.8z"/></symbol>
+</svg>
+<a class="skip" href="#main">본문으로</a>
+<header id="gh" data-active="me"></header>
+<main id="main"><div class="wrap"><div class="skel" aria-busy="true"><i></i><i></i><i></i></div></div></main>
+<footer id="gf"></footer>
+<script src="assets/v6/shell.js?v=20261216a"></script>
+<script src="assets/v5/news.js?v=20261216-v6" defer></script>
 </body>
 </html>
