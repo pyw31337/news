@@ -149,12 +149,34 @@ def _build_search_index(site):
     except Exception as ex:
         print('  [search] 색인 예외:', ex)
 
+def _build_track_threads(site):
+    """누적 추적(날짜별 아카이브를 이어 붙인 사건 줄기) → _site/data/v4_tracks.json. 로컬 파일만 읽는다."""
+    import subprocess
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    try:
+        r = subprocess.run([sys.executable, os.path.join(root, 'scripts', 'v4', 'track_threads.py'), '--data', os.path.join(os.getcwd(), 'data'),
+                            '--out', os.path.join(site, 'data')], capture_output=True, text=True, timeout=180)
+        if r.stdout.strip():
+            print('  ' + r.stdout.strip().splitlines()[-1])
+        if r.returncode != 0:
+            print('  [track] 실패:', (r.stderr or '').strip()[:300])
+    except Exception as ex:
+        print('  [track] 예외:', ex)
+
 def _build_entity_lite(site):
     """추적·일정 카드용 인물 사진 목록(이름 → 공개 사진 주소). data/entity_media.json의 인물만 가볍게 뽑는다."""
     try:
         src = os.path.join(os.getcwd(), 'data', 'entity_media.json')
         d = json.load(open(src, encoding='utf-8'))
         out = {k[7:]: v['url'] for k, v in d.items() if k.startswith('person:') and isinstance(v, dict) and v.get('url')}
+        try:                                  # 추적·일정 카드 인물은 사이트 안 WebP로 내려받아 그 주소를 우선 쓴다
+            import sys as _sys
+            _sys.path.insert(0, os.path.join(os.getcwd(), 'scripts', 'v4'))
+            import person_photos
+            v4 = json.load(open(os.path.join(site, 'data', 'v4_home.json'), encoding='utf-8'))
+            out.update(person_photos.build(site, v4, out))
+        except Exception as ex:
+            print('  [person] 내려받기 건너뜀:', ex)
         dst = os.path.join(site, 'data', 'entity_lite.json')
         os.makedirs(os.path.dirname(dst), exist_ok=True)
         json.dump(out, open(dst, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
@@ -165,6 +187,7 @@ def _build_entity_lite(site):
 _build_v4_home(SITE)
 _build_v4_archive(SITE)
 _build_entity_lite(SITE)
+_build_track_threads(SITE)
 _build_search_index(SITE)
 _build_taste(SITE)
 T = open(os.path.join(SITE, 'index.html'), encoding='utf-8').read()
