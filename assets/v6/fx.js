@@ -112,7 +112,7 @@
     ['사건 1건 추적하기', function (s) { return [Math.min(s.fol, 1), 1]; }, '+30']
   ];
   function xpChip() {
-    var s = stats(), host = doc.querySelector('.gh-bell'); if (!s || !host) return;
+    var s = stats(), host = doc.querySelector('.gh-av'); if (!s || !host) return;
     var a = doc.getElementById('ghXp');
     if (!a) { a = doc.createElement('a'); a.id = 'ghXp'; a.className = 'gh-xp'; a.href = '/news/me.html#xp'; host.parentNode.insertBefore(a, host); }
     a.title = s.title + ' · ' + s.xp + ' XP' + (s.max ? '' : ' (다음 레벨까지 ' + (s.hi - s.xp) + ' XP)');

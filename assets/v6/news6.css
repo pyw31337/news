@@ -50,7 +50,7 @@ a:hover>.ph img,.ph:hover img{transform:scale(1.03)}
 .gh .brand{gap:9px;font-size:20px;min-height:44px}
 .gh .brand-sym{width:30px;height:30px;border-radius:7px}
 .gh .brand b{color:var(--c-head)}
-.gh-nav{display:flex;align-items:stretch;gap:4px;height:100%;margin-right:auto}
+.gh-nav{display:flex;align-items:stretch;gap:4px;height:100%}
 .gh-nav a{position:relative;display:inline-flex;align-items:center;padding:0 14px;font-size:15px;font-weight:600;color:var(--c-ink-3);transition:color .14s}
 .gh-nav a:hover{color:var(--c-head)}
 .gh-nav a[aria-current=page]{color:var(--c-head);font-weight:800}
@@ -649,3 +649,11 @@ html[data-lets-theme=dark] .sw[aria-checked=true]{background:var(--c-accent)}
 .fx-mission{flex-wrap:nowrap}
 .fx-mission .mx{margin-left:auto;white-space:nowrap}
 @media(max-width:1023px){.fx-mission{flex-wrap:wrap}.fx-mission .mx{margin-left:0}.t-up.solo .t-up-ph{width:100%;margin:6px 0 0}}
+/* 머리글: 검색·레벨·마이페이지는 오른쪽 끝으로 */
+.gh-search{margin-left:auto}
+.gh-av{position:relative;border-radius:50%;transition:box-shadow .18s}
+.gh-av[aria-current=page] .gh-av-i{background:var(--c-accent-soft,#e6edfc);color:var(--c-accent);box-shadow:0 0 0 2px var(--c-accent)}
+.gh-av .gh-dot{position:absolute;top:1px;right:1px;width:9px;height:9px;border-radius:50%;background:var(--c-hot);border:2px solid var(--c-surface)}
+@media(max-width:719px){.gh-search{margin-left:0}}
+@media(max-width:719px){.fx-mission{display:grid;gap:8px;padding:12px 14px}.fx-mission .mh{display:flex;gap:8px;align-items:baseline}.fx-mission ul{display:grid;gap:8px}}
+.gh-row .lauth-slot{margin-left:0!important}

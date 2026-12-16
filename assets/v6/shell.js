@@ -77,8 +77,7 @@
   var MENU = [
     ['today', '오늘', ROOT, 'news'],
     ['sections', '분야별', ROOT + '#/sections', 'live'],
-    ['track', '추적', ROOT + '#/track', 'track'],
-    ['me', '마이페이지', ROOT + 'me.html', 'user']
+    ['track', '추적', ROOT + '#/track', 'track']
   ];
   function header(active) {
     return '<div class="gh-row wrap">' +
@@ -88,8 +87,7 @@
       }).join('') + '</nav>' +
       '<form class="gh-search" role="search" action="' + ROOT + '" method="get"><label class="sr-only" for="gh-q">뉴스 검색</label>' + ic('search') +
       '<input id="gh-q" type="search" name="q" placeholder="검색" autocomplete="off" enterkeyhint="search" maxlength="60"></form>' +
-      '<a class="gh-ib gh-bell" href="' + ROOT + 'me.html#alerts" aria-label="추적 알림" title="추적 알림">' + ic('bell') + '<i class="gh-dot" hidden></i></a>' +
-      '<a class="gh-av" href="' + ROOT + 'me.html" aria-label="마이페이지" title="마이페이지"><span class="gh-av-i">' + ic('user') + '</span></a>' +
+      '<a class="gh-av" href="' + ROOT + 'me.html" aria-label="마이페이지" title="마이페이지 · 알림"' + (active === 'me' ? ' aria-current="page"' : '') + '><span class="gh-av-i">' + ic('user') + '</span><i class="gh-dot" hidden></i></a>' +
       '</div>'
       ;
   }
@@ -107,7 +105,7 @@
   /* 벨 점: 추적 중인 사건에 오늘 보도가 있으면 켠다(news.js·me.js가 계산해 부른다). */
   S.bell = function (n) {
     var d = doc.querySelector('.gh-dot'); if (d) d.hidden = !n;
-    var b = doc.querySelector('.gh-bell'); if (b) b.setAttribute('aria-label', n ? '추적 알림 ' + n + '건' : '추적 알림');
+    var b = doc.querySelector('.gh-av'); if (b) b.setAttribute('aria-label', n ? '마이페이지, 새 알림 ' + n + '건' : '마이페이지');
   };
   S.setSub = function (left, right) {
     S._sub = [left, right];
@@ -115,6 +113,7 @@
     if (l) l.innerHTML = left || ''; if (r) r.innerHTML = right || '';
   };
   S.setActive = function (m) {
+    var av = doc.querySelector('.gh-av'); if (av) { if (m === 'me') av.setAttribute('aria-current', 'page'); else av.removeAttribute('aria-current'); }
     doc.querySelectorAll('.gh-nav [data-menu]').forEach(function (a) {
       if (a.getAttribute('data-menu') === m) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });
