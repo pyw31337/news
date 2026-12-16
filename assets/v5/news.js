@@ -72,14 +72,20 @@
   function fd(v, o) {
     o = o || {};
     if (v == null || v === '') return '';
-    /* 시각까지 0인 값(T00:00:00)은 날짜만 아는 값으로 본다 — '00:00:00'을 붙이지 않는다. */
-    var s = String(v).trim(), dateOnly = /^\d{4}-\d{2}-\d{2}$/.test(s) || /^\d{4}-\d{2}-\d{2}[T ]00:00:00(?:\.0+)?(?:Z|[+-]\d{2}:?\d{2})?$/.test(s), only = dateOnly, ms = dateOnly ? Date.parse(s.slice(0, 10) + 'T00:00:00+09:00') : (typeof v === 'number' ? v : Date.parse(s));
+    /* 시각까지 0인 값(T00:00:00)·시간 없는 날짜('2024. 11. 26.' 포함)는 날짜만 아는 값으로 본다 — '00:00:00'을 붙이지 않는다. */
+    var s = String(v).trim();
+    var dm = /^(\d{4})\.\s*(\d{1,2})\.\s*(\d{1,2})\.?$/.exec(s);
+    if (dm) s = dm[1] + '-' + p2(dm[2]) + '-' + p2(dm[3]);
+    var dateOnly = /^\d{4}-\d{2}-\d{2}$/.test(s) || /^\d{4}-\d{2}-\d{2}[T ]00:00:00(?:\.0+)?(?:Z|[+-]\d{2}:?\d{2})?$/.test(s);
+    var only = dateOnly, ms = dateOnly ? Date.parse(s.slice(0, 10) + 'T00:00:00+09:00') : (typeof v === 'number' ? v : Date.parse(s));
     if (isNaN(ms)) return s;
     var k = new Date(ms + 9 * 3600000), p = function (n) { return (n < 10 ? '0' : '') + n; };
     var out = (o.short ? p(k.getUTCFullYear() % 100) : k.getUTCFullYear()) + '.' + p(k.getUTCMonth() + 1) + '.' + p(k.getUTCDate()) + ' (' + '일월화수목금토'.charAt(k.getUTCDay()) + ')';
-    if (!only && o.time !== false) out += ' ' + p(k.getUTCHours()) + ':' + p(k.getUTCMinutes()) + ':' + p(k.getUTCSeconds());
+    var midnight = k.getUTCHours() === 0 && k.getUTCMinutes() === 0 && k.getUTCSeconds() === 0;
+    if (!only && o.time !== false && !(midnight && o.time !== true)) out += ' ' + p(k.getUTCHours()) + ':' + p(k.getUTCMinutes()) + ':' + p(k.getUTCSeconds());
     return out;
   }
+  function p2(n) { return ('0' + n).slice(-2); }
   function dateKo(s) { return fd(s || today(), { time: false }); }
   function getJSON(path, opt) {
     return fetch(BASE + path, opt || {}).then(function (r) {
@@ -808,7 +814,7 @@
     var hd = headline ? (has ? '<a class="hd" href="' + url(x.url) + '" target="_blank" rel="noopener noreferrer">' + esc(headline) + '</a>' : '<span class="hd">' + esc(headline) + '</span>') : '';
     var q = quote ? '<blockquote class="qt">' + (hd ? quote : (has ? '<a href="' + url(x.url) + '" target="_blank" rel="noopener noreferrer">' + quote + '</a>' : quote)) + '</blockquote>' : '';
     var who = x.press || x.src;
-    return '<section class="pside ' + kind + '"><div class="pl"><b>' + (kind === 'then' ? '발언 · 당시 보도' : '같은 쟁점 · 이후 보도') + '</b><span class="num">' + esc(fd(x.date || '', { short: true })) + (rel ? ' · ' + esc(rel) : '') + '</span></div>' +
+    return '<section class="pside ' + kind + '"><div class="pl"><b>' + (kind === 'then' ? '발언 · 당시 보도' : '같은 쟁점 · 이후 보도') + '</b><span class="num">' + esc(fd(x.iso || x.date || '', { short: true })) + (rel ? ' · ' + esc(rel) : '') + '</span></div>' +
       hd + q + (x.note ? '<p class="nt">' + esc(x.note) + '</p>' : '') +
       (who ? '<div class="bd">' + pressMark(who) + (x.bureau ? '<span class="by">' + esc(x.bureau) + '</span>' : '') + (headline ? hotMark(hotForTitle(headline), 'hot-sm') : '') + '</div>' : '') + '</section>';
   }
@@ -1336,7 +1342,7 @@
         return '<li class="trail-art">' + thumb(c) + '<span class="art-b"><time class="num">' + esc(fd(c.date, { short: true })) + (c.stage ? ' · ' + esc(c.stage) : '') + '</time>' + (c.press ? pressMark(c.press) : '') + '<a href="' + url(c.url) + '" target="_blank" rel="noopener noreferrer">' + esc(c.title) + ' ' + hotMark(hotForTitle(c.title), 'hot-sm') + '</a></span></li>';
       }).join('') + '</ol>';
       if (past.length) s += '<h3 class="sub" style="margin:20px 0 8px">비슷한 지난 보도</h3><ul class="plain">' + past.slice(0, 6).map(function (p) {
-        return '<li>' + artRow(p, '· ' + esc(fd(p.date, { short: true })), hotMark(hotForTitle(p.title), 'hot-sm')) + '</li>';
+        return '<li>' + artRow(p, '· ' + esc(fd(p.date || '', { short: true })), hotMark(hotForTitle(p.title), 'hot-sm')) + '</li>';
       }).join('') + '</ul>';
       return s;
     }
