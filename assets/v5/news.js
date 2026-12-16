@@ -412,7 +412,9 @@
     var last = keys[keys.length - 1], first = Math.max(keys[0], last - 7), pts = [];
     for (var k = first; k <= last; k++) {
       var iso = new Date(k * bucket).toISOString();
-      pts.push({ v: cnt[k] || 0, l: hourly ? iso.slice(11, 13) + ':00' : (+iso.slice(5, 7)) + '.' + (+iso.slice(8, 10)) });
+      var dd = (+iso.slice(5, 7)) + '.' + (+iso.slice(8, 10)), h0 = +iso.slice(11, 13);
+      pts.push({ v: cnt[k] || 0, l: hourly ? iso.slice(11, 13) + ':00' : dd,
+        f: hourly ? dd + ' ' + iso.slice(11, 13) + ':00~' + String((h0 + 1) % 24).replace(/^(\d)$/, '0$1') + ':00' : dd + ' (' + '일월화수목금토'.charAt(new Date(k * bucket).getUTCDay()) + ')' });
     }
     return pts.length >= 3 ? { pts: pts, hourly: hourly } : null;
   }
@@ -426,9 +428,47 @@
     var step = Math.ceil(pts.length / 4), ax = '';
     pts.forEach(function (p, i) { if (i % step === 0 || i === pts.length - 1) ax += '<text class="ax" x="' + xy[i][0].toFixed(1) + '" y="' + (H - 6) + '">' + p.l + '</text>'; });
     var grid = [0, .5, 1].map(function (f) { var y = (T + (H - T - B) * f).toFixed(1); return '<line class="gl" x1="' + L + '" x2="' + (W - R) + '" y1="' + y + '" y2="' + y + '"/>'; }).join('');
-    var dots = xy.map(function (q, i) { return '<circle class="pt' + (i === xy.length - 1 ? ' last' : '') + '" cx="' + q[0].toFixed(1) + '" cy="' + q[1].toFixed(1) + '" r="' + (i === xy.length - 1 ? 4 : 3) + '"/>'; }).join('');
-    return head + '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="시간대별 보도량 꺾은선 그래프">' + grid + '<path class="ln" d="' + path + '"/>' + dots + ax + '</svg>';
+    var dots = xy.map(function (q, i) { return '<circle class="pt' + (i === xy.length - 1 ? ' last' : '') + '" style="--i:' + i + '" cx="' + q[0].toFixed(1) + '" cy="' + q[1].toFixed(1) + '" r="' + (i === xy.length - 1 ? 4 : 3) + '"/>'; }).join('');
+    var base = (H - B).toFixed(1), area = path + ' L' + xy[xy.length - 1][0].toFixed(1) + ' ' + base + ' L' + xy[0][0].toFixed(1) + ' ' + base + ' Z';
+    var bw = (W - L - R) / (pts.length - 1);
+    var hit = xy.map(function (q, i) { return '<rect class="hit" data-i="' + i + '" x="' + (q[0] - bw / 2).toFixed(1) + '" y="0" width="' + bw.toFixed(1) + '" height="' + (H - B + 6) + '"/>'; }).join('');
+    var peak = 0; pts.forEach(function (p, i) { if (p.v > pts[peak].v) peak = i; });
+    var tip = pts.map(function (p, i) {
+      var d = i ? p.v - pts[i - 1].v : null;
+      return { f: p.f, v: p.v, d: d, pk: i === peak && p.v > 0, x: xy[i][0] / W, y: xy[i][1] / H };
+    });
+    return head + '<div class="h-tr-w" data-tip="' + esc(JSON.stringify(tip)) + '"><svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + (ser.hourly ? '1시간' : '하루') + ' 단위 보도량 꺾은선 그래프. 마우스를 올리거나 눌러 시간대별 건수를 볼 수 있어요.">' +
+      '<defs><linearGradient id="trg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--c-accent)" stop-opacity=".22"/><stop offset="1" stop-color="var(--c-accent)" stop-opacity="0"/></linearGradient></defs>' +
+      grid + '<path class="ar" d="' + area + '"/><path class="ln" pathLength="1" d="' + path + '"/><line class="cx" x1="0" x2="0" y1="' + T + '" y2="' + base + '"/>' + dots + ax + hit + '</svg><div class="h-tip" role="status" aria-live="polite" hidden></div></div>';
   }
+  function trTip(w, i) {
+    var T = JSON.parse(w.getAttribute('data-tip') || '[]'), t = T[i], tip = w.querySelector('.h-tip'), svg = w.querySelector('svg');
+    if (!t) return;
+    var dl = t.d == null ? '' : t.d > 0 ? '<em class="up2">▲ ' + t.d + '</em>' : t.d < 0 ? '<em class="dn2">▼ ' + (-t.d) + '</em>' : '<em>변동 없음</em>';
+    tip.innerHTML = '<span class="tf">' + esc(t.f) + '</span><b class="num">' + t.v + '<small>건</small></b>' + (t.pk ? '<span class="tk">최다 보도</span>' : '') + dl;
+    tip.hidden = false;
+    var wr = w.getBoundingClientRect(), sr = svg.getBoundingClientRect(), x = sr.left - wr.left + t.x * sr.width, y = sr.top - wr.top + t.y * sr.height;
+    var tw = tip.offsetWidth, left = Math.max(0, Math.min(wr.width - tw, x - tw / 2));
+    tip.style.left = left + 'px'; tip.style.top = Math.max(0, y - tip.offsetHeight - 12) + 'px';
+    w.style.setProperty('--tx', (t.x * 300).toFixed(1));
+    w.setAttribute('data-on', i);
+    svg.querySelector('.cx').setAttribute('x1', (t.x * 300).toFixed(1)); svg.querySelector('.cx').setAttribute('x2', (t.x * 300).toFixed(1));
+    svg.querySelectorAll('.pt').forEach(function (c, k) { c.classList.toggle('on', k === i); });
+  }
+  function trOff(w) {
+    var tip = w.querySelector('.h-tip'); if (tip) tip.hidden = true; w.removeAttribute('data-on');
+    w.querySelectorAll('.pt.on').forEach(function (c) { c.classList.remove('on'); });
+  }
+  function trAt(e) {
+    var h = e.target.closest && e.target.closest('.h-tr-w'); if (!h) return;
+    var svg = h.querySelector('svg'), r = svg.getBoundingClientRect(), T = JSON.parse(h.getAttribute('data-tip') || '[]'), fx = (e.clientX - r.left) / r.width, best = 0, bd = 9;
+    T.forEach(function (t, i) { var d = Math.abs(t.x - fx); if (d < bd) { bd = d; best = i; } });
+    trTip(h, best);
+  }
+  document.addEventListener('pointermove', trAt);
+  document.addEventListener('pointerdown', trAt);
+  document.addEventListener('pointerout', function (e) { var h = e.target.closest && e.target.closest('.h-tr-w'); if (h && !(e.relatedTarget && h.contains(e.relatedTarget)) && e.pointerType !== 'touch') trOff(h); });
+  document.addEventListener('pointerdown', function (e) { if (e.pointerType === 'touch') document.querySelectorAll('.h-tr-w[data-on]').forEach(function (w) { if (!w.contains(e.target)) trOff(w); }); });
 
   function hHero(g) {
     var sum = groupSummary(g, 2), art = gArt(g);
