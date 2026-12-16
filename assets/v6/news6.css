@@ -728,7 +728,7 @@ html[data-lets-theme=dark] .sw[aria-checked=true]{background:var(--c-accent)}
 @media (max-width:1023px){.ta-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:719px){.ta-grid{grid-template-columns:minmax(0,1fr)}}
 .t-case .t-ph.person{height:210px}
-.t-ph.person img,.t-up-ph.person img{object-position:50% 14%}
+.t-ph.person img,.t-up-ph.person img{object-position:50% 32%}
 .t-row[hidden]{display:none}
 
 /* 장부 분석(2026-12-16): 추적 사건 이력 · 지난 오늘 */
