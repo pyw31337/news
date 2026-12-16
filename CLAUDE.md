@@ -171,3 +171,8 @@
 - 워크플로 `news-ledger.yml`(매시 25분)이 돌리고, `pages.yml`·`collect.yml`이 브랜치를 받아 `build_pages.py::_build_news_ledger`로 `_site/data/ledger/`에 싣는다. 검색은 최근 6개월만 먼저 읽고 기간 선택·‘전체 기간 찾기’에서 나머지 달을 읽는다.
 - 데이터 소유 정리(인물·기관=렛츠피플, 시세=렛츠에셋, 보험=렛츠인슈)는 `docs/DATA_OWNERSHIP.md`의 점검표와 절차를 따른다.
 
+## 14. 장부 분석(2026-12-16)
+- 수집이 쌓인 뒤에는 분석으로 화면 품질을 올린다. `scripts/news_ledger/analyze.py`(LLM·외부 호출 없음)가 `build_pages.py::_build_news_ledger`에서 장부를 읽어 `_site/data/ledger/analysis/`에 낸다: `trends.json`(말 400개 월별 건수·최근 급상승), `onthisday.json`(‘지난 오늘’, 여러 언론이 낸 기사만), `track_history.json`(추적 사건 대표 인물·주제의 사건 이전 보도 이력).
+- 화면: 오늘 하단 ‘지난 오늘’, 추적 카드의 이력 줄(연도별 막대·첫 보도 달). 값은 모두 장부에서 센 실측이며, 흔한 말(전체 제목의 0.4% 초과)은 이력 근거에서 뺀다.
+- 장부 용량은 `news_ledger.py <폴더> stats`로 실측한다(워크플로 로그). 같은 제목은 달 안에서 합쳐 늘지 않는다.
+

@@ -25,3 +25,11 @@
 2. 뉴스가 필요한 부분(개체 이름 목록, 인물 사진 190명)만 렛츠피플이 내는 경량 JSON을 읽기 전용으로 가져오게 바꾼다.
 3. 소비 화면(`/person/`, `/e/`, `/persons/`)은 렛츠피플 주소로 넘김(이미 `/persons/`는 안내 화면).
 4. 워크플로를 해당 저장소로 옮기고 이 저장소에서 제거, 마지막에 `data` 브랜치에서 파일 삭제(이력 정리 포함).
+
+## 진행 상황 (2026-12-16)
+- **이관 완료(사본 보존)**: 아래 브랜치에 `data` 브랜치의 해당 자료를 그대로 올렸다.
+  - 렛츠에셋 `pyw31337/asset` 브랜치 `news-legacy-data` → `legacy_from_news/market/` (SEC 회사 자료 등 213MB)
+  - 렛츠인슈 `pyw31337/insu` 브랜치 `news-legacy-data` → `legacy_from_news/insu/` (약관·문서 143MB)
+  - 렛츠피플 `pyw31337/people` 브랜치 `news-legacy-data` → `legacy_from_news/` (db/entities·db/people·people_bio.gz·entity_pool.gz·ontology_graph·elite_network·reporter_history·people_public, 381MB)
+- **뉴스에서 정리**: `sec-market.yml`은 정기 실행을 멈췄고(수동 실행만), `ontology.yml`에서 보험 수집 단계와 `insu/` 커밋 대상을 뺐다. `market/`·`insu/`는 `data` 브랜치에서 삭제한다(소비처 없음 확인).
+- **남김(소비처가 아직 이 저장소 안에 있음)**: `people_bio`·`db/entities`·`entity_pool`·`ontology_graph`·`elite_network`·`db/people` — `/person/`·`/e/` 화면과 `collect.py` 개체 인식이 직접 읽는다. 사본은 렛츠피플에 있으니, 화면을 렛츠피플 주소로 돌린 뒤 삭제한다.

@@ -570,6 +570,25 @@
       '<a class="h-map" href="' + ROOT + '#/track"><svg viewBox="0 0 72 60" aria-hidden="true"><line class="ln" x1="36" y1="30" x2="12" y2="14"/><line class="ln" x1="36" y1="30" x2="60" y2="12"/><line class="ln" x1="36" y1="30" x2="14" y2="48"/><line class="ln" x1="36" y1="30" x2="62" y2="46"/><circle class="nd" cx="12" cy="14" r="6"/><circle class="nd" cx="60" cy="12" r="5"/><circle class="nd" cx="14" cy="48" r="5"/><circle class="nd" cx="62" cy="46" r="6"/><circle class="nd c" cx="36" cy="30" r="9"/></svg><div><b>이슈 맵 탐색</b><span>이어지는 사건이 며칠째 계속되는지 추적 화면에서 한눈에 확인하세요.</span></div></a></aside></div>';
     return s;
   }
+  /* 장부 분석: 지난 해 같은 날 가장 널리 보도된 기사 */
+  var OTD = { d: null, st: 'idle' };
+  function loadOtd() {
+    var box = document.getElementById('otdBox'); if (!box) return;
+    if (OTD.d) return fillOtd(box);
+    if (OTD.st === 'loading') return; OTD.st = 'loading';
+    getJSON('data/ledger/analysis/onthisday.json?ts=' + Math.floor(Date.now() / 86400000)).then(function (j) { OTD.d = j || {}; }).catch(function () { OTD.d = {}; })
+      .then(function () { OTD.st = 'done'; fillOtd(document.getElementById('otdBox')); });
+  }
+  function fillOtd(box) {
+    if (!box) return;
+    var t = today(), rows = arr(OTD.d && OTD.d[t.slice(5)]).filter(function (r) { return r[0] < +t.slice(0, 4); }).sort(function (a, b) { return b[0] - a[0]; });
+    if (!rows.length) { box.remove(); return; }
+    box.innerHTML = '<section class="sec6" aria-labelledby="h-otd"><div class="sec6-h"><h2 id="h-otd">지난 오늘 ' + info('수집해 둔 기사 장부에서, 지난 해 같은 날 여러 언론이 다룬 기사를 골랐습니다.') + '</h2></div><ul class="otd">' +
+      rows.slice(0, 8).map(function (r) {
+        var href = /^https?:/.test(r[3]) ? r[3] : 'https://search.naver.com/search.naver?where=news&query=' + encodeURIComponent(r[1]);
+        return '<li><b class="num">' + (+t.slice(0, 4) - r[0]) + '년 전</b><a href="' + url(href) + '" target="_blank" rel="noopener noreferrer" class="clamp1">' + esc(r[1]) + '</a><span>' + esc(r[2]) + ' · ' + r[0] + '</span></li>';
+      }).join('') + '</ul></section>';
+  }
   function viewToday() {
     var sg = V && V.story_groups;
     if (!sg || !arr(sg.groups).length || !sg.home) return '<div class="v6">' + empty('오늘의 사건을 모으는 중이에요', '') + '</div>';
@@ -583,8 +602,9 @@
     var used = {}, kw = hKeywords(used);
     HERO.list.forEach(function (g) { used[g.id] = 1; });
     var ph = hPhotos(used), dr = hDeepRank(used);
+    setTimeout(loadOtd, 0);
     return '<div class="v6"><div id="missionBar"></div><div class="h-top"><div id="heroBox">' + hHero(hero) + '</div><div class="h-side">' + hBrief(HERO.list) +
-      '<section class="h-box h-trend" id="trendBox" aria-label="보도량 추이">' + trendHTML(hero) + '</section></div></div>' + kw + ph + dr + '</div>';
+      '<section class="h-box h-trend" id="trendBox" aria-label="보도량 추이">' + trendHTML(hero) + '</section></div></div>' + kw + ph + dr + '<div id="otdBox"></div></div>';
   }
 
   /* ── 분야별 ── */
@@ -801,7 +821,8 @@
   function loadThreads() {
     if (TA.list) return fillThreads();
     if (TA.state === 'loading') return; TA.state = 'loading';
-    getJSON('data/v4_tracks.json?ts=' + Math.floor(Date.now() / 1800000)).then(function (j) { TA.list = arr(j.threads); }).catch(function () { TA.list = []; TA.err = 1; })
+    getJSON('data/ledger/analysis/track_history.json?ts=' + Math.floor(Date.now() / 3600000)).then(function (h) { TA.hist = h || {}; }).catch(function () { TA.hist = {}; })
+      .then(function () { return getJSON('data/v4_tracks.json?ts=' + Math.floor(Date.now() / 1800000)); }).then(function (j) { TA.list = arr(j.threads); }).catch(function () { TA.list = []; TA.err = 1; })
       .then(function () { TA.state = 'done'; fillThreads(); });
   }
   function taState(t) { var d = daysFrom(t.last); if (d == null) return 'old'; d = -d >= 0 ? d : d; return d <= 3 ? 'live' : d <= 30 ? 'recent' : 'old'; }
@@ -816,13 +837,20 @@
     var dots = arr(t.ev).map(function (e) { var x = 4 + (isNaN(Date.parse(e[0])) ? 0 : (Date.parse(e[0]) - a) / span) * 92; return '<circle cx="' + x.toFixed(1) + '" cy="8" r="3.2"/>'; }).join('');
     return '<svg class="ta-sp" viewBox="0 0 100 16" aria-hidden="true" preserveAspectRatio="none"><line x1="4" x2="96" y1="8" y2="8"/>' + dots + '</svg>';
   }
+  /* 장부 분석: 이 사건의 대표 인물·주제가 사건 이전에 보도된 이력(첫 보도 달·연도별 보도량) */
+  function taHist(t) {
+    var h = TA.hist && TA.hist[t.id]; if (!h || !h.years) return '';
+    var ys = Object.keys(h.years), mx = Math.max.apply(null, ys.map(function (y) { return h.years[y]; })) || 1;
+    var bars = ys.map(function (y, i) { var v = h.years[y], hh = Math.max(2, Math.round(v / mx * 14)); return '<rect x="' + (i * 7) + '" y="' + (16 - hh) + '" width="5" height="' + hh + '"><title>' + y + '년 ' + v + '건</title></rect>'; }).join('');
+    return '<div class="ta-hist"><svg viewBox="0 0 ' + (ys.length * 7) + ' 16" width="' + (ys.length * 7) + '" height="16" aria-hidden="true">' + bars + '</svg><span><b>' + esc(h.ent) + '</b> 보도는 <b class="num">' + esc(String(h.first).replace('-', '.')) + '</b>부터 · 이전 <b class="num">' + n(h.n) + '</b>건</span></div>';
+  }
   function taCard(t) {
     var st = taState(t), lab = st === 'live' ? '이어지는 중' : st === 'recent' ? '최근 30일' : '지난 사건';
     var ev = arr(t.ev), last = ev[ev.length - 1] || [], first = last[2] || '';
     var d0 = daysFrom(t.last);
     return '<article class="t-th stl" data-st="' + st + '" data-art="' + artAttr({ u: first, t: t.title, p: last[3] || '', i: t.img || '', c: '추적', s: '' }) + '">' + taPhoto(t) +
       '<div class="t-bd"><div class="ta-m"><span class="pill ' + (st === 'live' ? 'blue' : '') + '">' + (st === 'live' ? '<i class="d"></i>' : '') + lab + '</span>' + (t.cat ? '<span class="ta-c">' + esc(t.cat) + '</span>' : '') + (t.new ? '<span class="ta-c nw">새로 시작</span>' : '') + '</div>' +
-      '<h3 class="clamp2">' + (/^https?:/.test(first) ? '<a href="' + url(first) + '" target="_blank" rel="noopener noreferrer">' + esc(t.title) + '</a>' : esc(t.title)) + '</h3>' + taSpark(t) +
+      '<h3 class="clamp2">' + (/^https?:/.test(first) ? '<a href="' + url(first) + '" target="_blank" rel="noopener noreferrer">' + esc(t.title) + '</a>' : esc(t.title)) + '</h3>' + taSpark(t) + taHist(t) +
       '<ol class="ta-ev">' + ev.slice(-3).map(function (e) { return '<li><time class="num">' + esc(String(e[0]).slice(5).replace('-', '.')) + '</time><span class="clamp1">' + esc(e[1]) + '</span></li>'; }).join('') + '</ol>' +
       '<div class="ta-ft"><span class="num">' + esc(String(t.start).slice(2).replace(/-/g, '.')) + ' 시작</span><span>보도 <b class="num">' + t.days + '</b>일</span><span>기사 <b class="num">' + n(t.n) + '</b>건</span>' + (t.pr ? '<span>언론사 <b class="num">' + t.pr + '</b>곳</span>' : '') + '</div></div></article>';
   }
