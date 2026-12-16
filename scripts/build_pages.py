@@ -163,6 +163,20 @@ def _build_track_threads(site):
     except Exception as ex:
         print('  [track] 예외:', ex)
 
+def _build_news_ledger(site):
+    """뉴스 기사 장부(news-ledger 브랜치의 n/*.json) → _site/data/ledger. 이미 만든 파일만 복사한다(외부 호출 없음)."""
+    import shutil
+    src = os.path.join(os.getcwd(), 'news_ledger', 'n')
+    if not os.path.isfile(os.path.join(src, 'manifest.json')):
+        print('  [ledger] 장부 브랜치 없음 — 건너뜀'); return
+    dst = os.path.join(site, 'data', 'ledger')
+    os.makedirs(dst, exist_ok=True)
+    n = 0
+    for fn in os.listdir(src):
+        if fn.endswith('.json') and fn != 'state.json':
+            shutil.copy(os.path.join(src, fn), os.path.join(dst, fn)); n += 1
+    print('  [ledger] 기사 장부 샤드 %d개 복사' % n)
+
 def _build_entity_lite(site):
     """추적·일정 카드용 인물 사진 목록(이름 → 공개 사진 주소). data/entity_media.json의 인물만 가볍게 뽑는다."""
     try:
@@ -188,6 +202,7 @@ _build_v4_home(SITE)
 _build_v4_archive(SITE)
 _build_entity_lite(SITE)
 _build_track_threads(SITE)
+_build_news_ledger(SITE)
 _build_search_index(SITE)
 _build_taste(SITE)
 T = open(os.path.join(SITE, 'index.html'), encoding='utf-8').read()

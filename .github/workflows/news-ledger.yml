@@ -1,0 +1,40 @@
+name: news-ledger
+# 뉴스 기사 장부(제목·언론사·날짜, 중복 없음): ① data/archive 기사 합치기 ② 구글뉴스 기간 검색으로 2005년~ 과거 백필(체크포인트로 이어서)
+# 저장: 'news-ledger' 브랜치 정적 JSON(D1·R2 쓰기 없음). 스크립트 scripts/news_ledger/news_ledger.py
+on:
+  schedule:
+    - cron: '25 * * * *'
+  workflow_dispatch:
+    inputs:
+      minutes: { description: '백필 시간(분)', default: '35' }
+permissions: { contents: write }
+concurrency: { group: news-ledger, cancel-in-progress: false }
+jobs:
+  ledger:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: scripts/news_ledger }
+      - name: news-ledger 브랜치 가져오기(없으면 새로 만듦)
+        run: |
+          if git ls-remote --exit-code --heads origin news-ledger >/dev/null; then
+            git clone --depth 1 --branch news-ledger "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" led
+          else
+            mkdir led && cd led && git init -b news-ledger && git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          fi
+      - uses: actions/checkout@v4
+        with: { ref: data, path: data, sparse-checkout: archive, sparse-checkout-cone-mode: true }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: data/archive 기사 합치기(중복 제거)
+        run: python scripts/news_ledger/news_ledger.py led ingest data
+      - name: 과거 백필(남은 시간)
+        run: python scripts/news_ledger/news_ledger.py led backfill ${{ github.event.inputs.minutes || '35' }} 2005
+      - name: 실측
+        run: python scripts/news_ledger/news_ledger.py led stats
+      - name: 저장
+        run: |
+          cd led && git config user.name newsboard-bot && git config user.email bot@users.noreply.github.com
+          git add -A && git commit -qm "news-ledger $(date -u +%FT%H:%MZ)" || exit 0
+          for i in 1 2 3; do git push origin HEAD:news-ledger && break; git pull --rebase -X theirs origin news-ledger; done

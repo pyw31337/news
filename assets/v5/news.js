@@ -895,18 +895,26 @@
     return pool;
   }
   /* ── 누적 기사 검색(월별 샤드) + 상세검색(서버 전문) ── */
-  var PAST = { man: null, shards: {}, state: 'idle', cbs: [] };
+  var PAST = { man: null, shards: {}, state: 'idle', cbs: [], all: false, base: 'data/ledger/' };
   var ADV = { open: false, from: '', to: '', press: '', server: false, srv: null };
   var WORKER = 'https://newsboard-sync.pyw213.workers.dev';
+  /* 기사 장부(data/ledger, 2005~) 우선, 없으면 예전 색인(data/search). 최근 6개월만 먼저 읽고, 기간을 고르거나 '전체 기간'을 누르면 필요한 달만 더 읽는다. */
+  function pastNeed() {
+    var ms = arr(PAST.man && PAST.man.months);
+    if (PAST.all) return ms;
+    if (ADV.from || ADV.to) return ms.filter(function (x) { return (!ADV.from || x.m >= ADV.from) && (!ADV.to || x.m <= ADV.to); });
+    return ms.slice(0, 6);
+  }
   function loadPast(cb) {
-    if (PAST.state === 'done') return cb();
     PAST.cbs.push(cb); if (PAST.state === 'loading') return; PAST.state = 'loading';
-    getJSON('data/search/manifest.json?ts=' + Math.floor(Date.now() / 3600000)).then(function (m) {
-      PAST.man = m; var ms = arr(m.months);
-      return Promise.all(ms.map(function (x) {
-        return getJSON('data/search/' + x.f + '?ts=' + Math.floor(Date.now() / 3600000)).then(function (d) { PAST.shards[x.m] = arr(d.items); }).catch(function () {});
+    var ts = '?ts=' + Math.floor(Date.now() / 3600000);
+    (PAST.man ? Promise.resolve(PAST.man) : getJSON('data/ledger/manifest.json' + ts).then(function (m) { PAST.base = 'data/ledger/'; return m; })
+      .catch(function () { PAST.base = 'data/search/'; return getJSON('data/search/manifest.json' + ts); })).then(function (m) {
+      PAST.man = m;
+      return Promise.all(pastNeed().filter(function (x) { return !PAST.shards[x.m]; }).map(function (x) {
+        return getJSON(PAST.base + x.f + ts).then(function (d) { PAST.shards[x.m] = arr(d.items); }).catch(function () { PAST.shards[x.m] = []; });
       }));
-    }).catch(function () { PAST.man = null; }).then(function () { PAST.state = 'done'; var c = PAST.cbs; PAST.cbs = []; c.forEach(function (f) { f(); }); });
+    }).catch(function () { PAST.man = null; }).then(function () { PAST.state = 'idle'; var c = PAST.cbs; PAST.cbs = []; c.forEach(function (f) { f(); }); });
   }
   function pastFind(toks, adv) {
     var out = [], months = Object.keys(PAST.shards).sort().reverse();
@@ -923,6 +931,7 @@
     return out;
   }
   function pastRow(x, toks) {
+    if (!x.i && !x.u) x = Object.assign({}, x, { u: 'https://search.naver.com/search.naver?where=news&query=' + encodeURIComponent(x.t) });   // 장부에 원문 주소가 없으면 제목 검색 링크
     var href = x.i ? ROOT + '?issue=' + encodeURIComponent(x.i) : x.u, ext = !x.i;
     var link = ext ? ' target="_blank" rel="noopener noreferrer" href="' + url(x.u) + '"' : ' href="' + esc(href) + '"';
     return '<article class="q-it stl rel-pos" data-art="' + artAttr({ u: ext ? x.u : siteHref(href), t: x.t, p: x.p, i: '', c: '지난 기사', s: '' }) + '"><div><span class="pill">' + esc(x.d) + '</span><h3 class="clamp2" style="margin-top:6px"><a' + link + '>' + hl(x.t, toks) + '</a></h3><div class="src"><span class="pm">' + pressMark(x.p) + '</span></div></div></article>';
@@ -965,7 +974,11 @@
         res.length ? '<div class="q-list">' + res.slice(0, PASTCTX.limit).map(function (x) { return pastRow(x, toks); }).join('') + '</div>' +
           (res.length > PASTCTX.limit ? '<button type="button" class="btn q-more" data-adv="more">더 보기 (' + n(res.length - PASTCTX.limit) + '건 남음)</button>' : '') :
         '<p class="q-note">' + (ADV.from || ADV.to || ADV.press ? '조건에 맞는 지난 기사가 없어요.' : '지난 기사에서도 찾지 못했어요.') + '</p>';
-      var rng = PAST.man && arr(PAST.man.months).length ? '<p class="q-note">' + arr(PAST.man.months)[arr(PAST.man.months).length - 1].m + ' ~ ' + arr(PAST.man.months)[0].m + ' 수집분의 제목·언론사·키워드를 찾습니다.</p>' : '';
+      var ms = arr(PAST.man && PAST.man.months), loaded = Object.keys(PAST.shards).sort(), rng = '';
+      if (ms.length) {
+        rng = '<p class="q-note">' + (loaded[0] || '') + ' ~ ' + (loaded[loaded.length - 1] || '') + ' 기사 ' + n(loaded.reduce(function (a, m) { return a + PAST.shards[m].length; }, 0)) + '건의 제목·언론사·키워드를 찾았어요.' +
+          (loaded.length < ms.length ? ' <button type="button" class="btn q-more" data-adv="all">' + ms[ms.length - 1].m.slice(0, 4) + '년까지 전체 기간 찾기</button>' : '') + '</p>';
+      }
       box.innerHTML = head + rng + body + srvRows(toks);
       fetchSrv(toks);
     });
@@ -1389,7 +1402,7 @@
       var row = document.getElementById('phRow'); if (row) row.scrollBy({ left: +t.getAttribute('data-scroll') * (row.clientWidth * 0.8), behavior: 'smooth' });
     } else if (t.matches('[data-adv]')) {
       var av = t.getAttribute('data-adv');
-      if (av === 'toggle') ADV.open = !ADV.open; else if (av === 'more' && PASTCTX) PASTCTX.limit += 60;
+      if (av === 'toggle') ADV.open = !ADV.open; else if (av === 'more' && PASTCTX) PASTCTX.limit += 60; else if (av === 'all') PAST.all = true;
       fillPast();
     } else if (t.matches('[data-hero]')) {
       var hg = HERO.list[+t.getAttribute('data-hero')]; if (!hg) return;
