@@ -703,6 +703,82 @@
     });
     return pool;
   }
+  /* ── 누적 기사 검색(월별 샤드) + 상세검색(서버 전문) ── */
+  var PAST = { man: null, shards: {}, state: 'idle', cbs: [] };
+  var ADV = { open: false, from: '', to: '', press: '', server: false, srv: null };
+  var WORKER = 'https://newsboard-sync.pyw213.workers.dev';
+  function loadPast(cb) {
+    if (PAST.state === 'done') return cb();
+    PAST.cbs.push(cb); if (PAST.state === 'loading') return; PAST.state = 'loading';
+    getJSON('data/search/manifest.json?ts=' + Math.floor(Date.now() / 3600000)).then(function (m) {
+      PAST.man = m; var ms = arr(m.months);
+      return Promise.all(ms.map(function (x) {
+        return getJSON('data/search/' + x.f + '?ts=' + Math.floor(Date.now() / 3600000)).then(function (d) { PAST.shards[x.m] = arr(d.items); }).catch(function () {});
+      }));
+    }).catch(function () { PAST.man = null; }).then(function () { PAST.state = 'done'; var c = PAST.cbs; PAST.cbs = []; c.forEach(function (f) { f(); }); });
+  }
+  function pastFind(toks, adv) {
+    var out = [], months = Object.keys(PAST.shards).sort().reverse();
+    adv = adv || {};
+    months.forEach(function (m) {
+      if (adv.from && m < adv.from) return; if (adv.to && m > adv.to) return;
+      PAST.shards[m].forEach(function (x) {
+        if (adv.press && String(x.p).toLowerCase().indexOf(adv.press.toLowerCase()) < 0) return;
+        var h = (x.t + ' ' + x.p + ' ' + x.k).toLowerCase();
+        for (var i = 0; i < toks.length; i++) if (h.indexOf(toks[i]) < 0) return;
+        out.push(x);
+      });
+    });
+    return out;
+  }
+  function pastRow(x, toks) {
+    var href = x.i ? ROOT + '?issue=' + encodeURIComponent(x.i) : x.u, ext = !x.i;
+    var link = ext ? ' target="_blank" rel="noopener noreferrer" href="' + url(x.u) + '"' : ' href="' + esc(href) + '"';
+    return '<article class="q-it stl rel-pos" data-art="' + artAttr({ u: ext ? x.u : siteHref(href), t: x.t, p: x.p, i: '', c: '지난 기사', s: '' }) + '"><div><span class="pill">' + esc(x.d) + '</span><h3 class="clamp2" style="margin-top:6px"><a' + link + '>' + hl(x.t, toks) + '</a></h3><div class="src"><span class="pm">' + pressMark(x.p) + '</span></div></div></article>';
+  }
+  function advHTML() {
+    var ms = PAST.man ? arr(PAST.man.months).map(function (x) { return x.m; }) : [];
+    var opt = function (sel) { return '<option value="">전체</option>' + ms.map(function (m) { return '<option' + (m === sel ? ' selected' : '') + '>' + m + '</option>'; }).join(''); };
+    return '<button type="button" class="btn q-advb" data-adv="toggle" aria-expanded="' + ADV.open + '">상세검색</button>' +
+      (ADV.open ? '<form class="q-adv" id="advForm"><label>기간 <select name="from">' + opt(ADV.from) + '</select> ~ <select name="to">' + opt(ADV.to) + '</select></label>' +
+        '<label>언론사 <input type="text" name="press" value="' + esc(ADV.press) + '" maxlength="20" placeholder="예: 한겨레"></label>' +
+        '<label class="chk"><input type="checkbox" name="server"' + (ADV.server ? ' checked' : '') + '> 전문검색 포함 (인물·사건 연표 전체, 서버 조회)</label>' +
+        '<button type="submit" class="btn">검색</button></form>' : '');
+  }
+  function srvRows(toks) {
+    var r = ADV.srv; if (!ADV.server) return '';
+    if (!r || r.q !== toks.join(' ')) return '<p class="q-note">서버 전문검색 중…</p>';
+    if (r.err) return '<p class="q-note">서버 전문검색에 연결하지 못했어요. 잠시 뒤 다시 시도해 주세요.</p>';
+    if (!r.items.length) return '<p class="q-note">서버 전문검색(인물·사건 연표)에서는 찾지 못했어요.</p>';
+    return '<h2 class="q-sub">인물·사건 연표 전문검색 ' + r.items.length + '건</h2><div class="q-list">' + r.items.map(function (e) {
+      var l = e.url ? ' target="_blank" rel="noopener noreferrer" href="' + url(e.url) + '"' : '';
+      return '<article class="q-it rel-pos"><div><span class="pill">' + esc(e.d || '') + (e.name ? ' · ' + esc(e.name) : '') + '</span><h3 class="clamp2" style="margin-top:6px">' + (l ? '<a' + l + '>' : '') + hl(e.title, toks) + (l ? '</a>' : '') + '</h3>' + (e.src ? '<div class="src"><span class="pm">' + esc(e.src) + '</span></div>' : '') + '</div></article>';
+    }).join('') + '</div>';
+  }
+  function fetchSrv(toks) {
+    var q = toks.join(' '); if (!ADV.server || (ADV.srv && ADV.srv.q === q)) return;
+    ADV.srv = null;
+    fetch(WORKER + '/archive/search?q=' + encodeURIComponent(toks.join(' ')) + '&n=40').then(function (r) { if (!r.ok) throw 0; return r.json(); })
+      .then(function (j) { ADV.srv = { q: q, items: arr(j.items) }; }).catch(function () { ADV.srv = { q: q, items: [], err: 1 }; })
+      .then(function () { fillPast(); });
+  }
+  var PASTCTX = null;
+  function fillPast() {
+    var box = document.getElementById('pastBox'); if (!box || !PASTCTX) return;
+    var toks = PASTCTX.toks;
+    loadPast(function () {
+      var res = pastFind(toks, ADV), tot = res.length, today = PASTCTX.todayTitles || {};
+      res = res.filter(function (x) { return !today[x.t]; });
+      var head = '<div class="q-pasth"><h2 class="q-sub">지난 기사 ' + (PAST.man ? n(tot) + '건' : '') + '</h2>' + advHTML() + '</div>';
+      var body = !PAST.man ? '<p class="q-note">지난 기사 색인을 불러오지 못했어요.</p>' :
+        res.length ? '<div class="q-list">' + res.slice(0, PASTCTX.limit).map(function (x) { return pastRow(x, toks); }).join('') + '</div>' +
+          (res.length > PASTCTX.limit ? '<button type="button" class="btn q-more" data-adv="more">더 보기 (' + n(res.length - PASTCTX.limit) + '건 남음)</button>' : '') :
+        '<p class="q-note">' + (ADV.from || ADV.to || ADV.press ? '조건에 맞는 지난 기사가 없어요.' : '지난 기사에서도 찾지 못했어요.') + '</p>';
+      var rng = PAST.man && arr(PAST.man.months).length ? '<p class="q-note">' + arr(PAST.man.months)[arr(PAST.man.months).length - 1].m + ' ~ ' + arr(PAST.man.months)[0].m + ' 수집분의 제목·언론사·키워드를 찾습니다.</p>' : '';
+      box.innerHTML = head + rng + body + srvRows(toks);
+      fetchSrv(toks);
+    });
+  }
   function viewSearch(q) {
     var toks = String(q || '').toLowerCase().split(/\s+/).filter(Boolean).slice(0, 5);
     var head = '<div class="q-head"><h1>' + (toks.length ? '“<em>' + esc(q) + '</em>” 검색 결과' : '검색') + '</h1>';
@@ -714,17 +790,31 @@
       o.sc = (inTitle ? 2 : 1); return o;
     }).filter(Boolean).sort(function (a, b) { return b.sc - a.sc || String(b.t).localeCompare(String(a.t)); });
     var total = res.length; res = res.slice(0, 40);
-    head += '<p>' + (total ? '오늘 모은 기사·사건 중 ' + n(total) + '건이 맞아요.' : '오늘 모은 기사에서 찾지 못했어요. 다른 단어로 검색하거나 누적 아카이브를 확인해 보세요.') + '</p></div>';
-    if (!total) return '<div class="v6">' + head + '<div class="state"><a class="btn" href="' + ROOT + 'archive/">누적 아카이브 열기</a></div></div>';
+    var tt = {}; res.forEach(function (o) { tt[o.title] = 1; });
+    PASTCTX = { toks: toks, limit: 40, todayTitles: tt };
+    head += '<p>' + (total ? '오늘 모은 기사·사건 중 ' + n(total) + '건이 맞아요.' : '오늘 모은 기사에서는 찾지 못했어요.') + ' 아래에서 지난 기사도 함께 찾아요.</p></div>';
+    var pb = '<section id="pastBox" class="q-past"><p class="q-note">지난 기사 찾는 중…</p></section>';
+    if (!total) return '<div class="v6">' + head + pb + '</div>';
     return '<div class="v6">' + head + '<div class="q-list">' + res.map(function (o) {
       var link = o.ext ? ' target="_blank" rel="noopener noreferrer" href="' + url(o.href) + '"' : ' href="' + esc(o.href) + '"';
       return '<article class="q-it stl rel-pos" data-art="' + artAttr({ u: o.ext ? o.href : siteHref(o.href), t: o.title, p: o.press, i: o.img, c: o.kind, s: '' }) + '"><div><span class="pill blue">' + esc(o.kind) + '</span><h3 class="clamp2" style="margin-top:6px"><a' + link + '>' + hl(o.title, toks) + '</a></h3><div class="src">' + pressMark(o.press) + (o.t ? '<span class="num">' + esc(md(o.t)) + '</span>' : '') + '</div></div><span class="ph">' + img(o.img, o.press) + '</span></article>';
-    }).join('') + '</div></div>';
+    }).join('') + '</div>' + pb + '</div>';
   }
 
   /* ── 마이페이지 ── */
   var ME = { kw: '' };
   var DONUT = ['#2450e0', '#5d7ff0', '#f59e42', '#e0432f', '#b0b7c3'];
+  function fillKwPast() {
+    var box = document.getElementById('kwPast'); if (!box) return;
+    var w = box.getAttribute('data-kw'), toks = [String(w).toLowerCase()];
+    var tt = {}; kwMatch(w).forEach(function (g) { tt[g.title] = 1; });
+    loadPast(function () {
+      if (!PAST.man) return;
+      var res = pastFind(toks, {}).filter(function (x) { return !tt[x.t]; });
+      box.innerHTML = '<h3 class="q-sub">“' + esc(w) + '” 지난 기사 ' + n(res.length) + '건</h3>' +
+        (res.length ? '<div class="q-list">' + res.slice(0, 6).map(function (x) { return pastRow(x, toks); }).join('') + '</div><a class="btn q-more" href="' + ROOT + '?q=' + encodeURIComponent(w) + '">지난 기사 모두 보기·상세검색</a>' : '<p class="q-note">지난 기사에서도 찾지 못했어요.</p>');
+    });
+  }
   function kwMatch(w) {
     var t = String(w).toLowerCase();
     return arr(V && V.story_groups && V.story_groups.groups).filter(function (g) {
@@ -798,6 +888,7 @@
       return '<article class="m-fc stl rel-pos" data-art="' + artAttr(art) + '"><span><span class="pill blue">' + esc(g.lane_name || '이슈') + '</span></span><h3 class="clamp2">' + sgTitle(g) + '</h3>' + (sum ? '<p class="clamp2">' + esc(sum) + '</p>' : '') + '<div class="src">' + pressLine(g) + '</div></article>';
     }).join('') + '</div>';
     else if (kws.length) s += '<p class="m-guide" style="margin-top:14px">“' + esc(ME.kw || kws[0]) + '”이(가) 들어간 오늘 보도는 아직 없어요.</p>';
+    if (ME.kw) s += '<div id="kwPast" class="q-past" data-kw="' + esc(ME.kw) + '"></div>';
     s += '</section>';
 
     /* 스크랩 · 읽은 뉴스 분석 */
@@ -1074,6 +1165,10 @@
       document.getElementById('kwCards').innerHTML = kwCardsHTML(ki);
     } else if (t.matches('[data-scroll]')) {
       var row = document.getElementById('phRow'); if (row) row.scrollBy({ left: +t.getAttribute('data-scroll') * (row.clientWidth * 0.8), behavior: 'smooth' });
+    } else if (t.matches('[data-adv]')) {
+      var av = t.getAttribute('data-adv');
+      if (av === 'toggle') ADV.open = !ADV.open; else if (av === 'more' && PASTCTX) PASTCTX.limit += 60;
+      fillPast();
     } else if (t.matches('[data-hero]')) {
       var hg = HERO.list[+t.getAttribute('data-hero')]; if (!hg) return;
       document.querySelectorAll('.h-bi').forEach(function (b) { b.setAttribute('aria-pressed', String(b === t)); });
@@ -1117,6 +1212,11 @@
       if (document.documentElement.getAttribute('data-nb-view') === 'me' || !$main) return;
       e.preventDefault(); if (!qv) return;
       history.pushState(null, '', ROOT + '?q=' + encodeURIComponent(qv)); render();
+    } else if (f.id === 'advForm') {
+      e.preventDefault();
+      ADV.from = f.from.value; ADV.to = f.to.value; ADV.press = (f.press.value || '').trim(); ADV.server = f.server.checked; ADV.srv = null;
+      if (ADV.from && ADV.to && ADV.from > ADV.to) { var tmp = ADV.from; ADV.from = ADV.to; ADV.to = tmp; }
+      if (PASTCTX) PASTCTX.limit = 40; fillPast();
     } else if (f.id === 'kwForm') {
       e.preventDefault();
       var w = (f.querySelector('input').value || '').trim();
@@ -1181,6 +1281,7 @@
       NB().setSub(sb[0], sb[1]); NB().bell(D ? bellCount() : 0); searchBox();
     }
     if (!soft && rn !== 'issue') window.scrollTo(0, 0);
+    if (rn === 'search') fillPast(); else if (rn === 'me') fillKwPast();
     document.dispatchEvent(new Event('lds:rendered'));
     if (window.LdsInfo && window.LdsInfo.init) { try { window.LdsInfo.init(); } catch (x) {} }
     var rb = document.getElementById('retry'); if (rb) rb.onclick = load;

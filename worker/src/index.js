@@ -460,6 +460,17 @@ async function archive(env, req, url, p) {
     const runs = (await A.prepare('SELECT at,persons,events,edges FROM runs ORDER BY at DESC LIMIT 30').all()).results;
     return AJ(env, req, { persons: await c('SELECT count(*) n FROM persons'), events: await c('SELECT count(*) n FROM events'), edges: await c('SELECT count(*) n FROM edges'), runs });
   }
+  if (p === '/archive/search') {
+    // 상세검색(전문): 인물 연표 사건 제목·출처에서 찾는다. 'LIKE %q%'는 전체를 훑으므로
+    // ① 두 글자 이상만, ② 최신 사건 2만 줄까지만 훑고(한 번에 읽는 줄 상한), ③ 결과는 엣지에 1시간 캐시한다.
+    const q = (url.searchParams.get('q') || '').trim().slice(0, 40), lim = Math.min(+url.searchParams.get('n') || 30, 60);
+    if ([...q].length < 2) return AJ(env, req, { q, items: [] }, 200, 60);
+    const like = '%' + q.replace(/[\\%_]/g, c => '\\' + c) + '%';
+    try {
+      const r = (await A.prepare("SELECT e.d,e.typ,e.title,e.src,e.url,e.pid,p.name FROM (SELECT d,typ,title,src,url,pid FROM events ORDER BY d DESC LIMIT 20000) e LEFT JOIN persons p ON p.id=e.pid WHERE e.title LIKE ? ESCAPE '\\' ORDER BY e.d DESC LIMIT ?").bind(like, lim).all()).results;
+      return AJ(env, req, { q, scanned: 20000, items: r }, 200, 3600);
+    } catch (e) { return AJ(env, req, { q, items: [], error: 'busy' }, 200, 60); }
+  }
   if (p === '/archive/done') return AJ(env, req, (await A.prepare('SELECT id,updated FROM persons').all()).results, 200, 0);
   if (p === '/archive/people') {
     const q = (url.searchParams.get('q') || '').trim(), lim = Math.min(+url.searchParams.get('n') || 60, 200);
