@@ -26,10 +26,15 @@
 3. 소비 화면(`/person/`, `/e/`, `/persons/`)은 렛츠피플 주소로 넘김(이미 `/persons/`는 안내 화면).
 4. 워크플로를 해당 저장소로 옮기고 이 저장소에서 제거, 마지막에 `data` 브랜치에서 파일 삭제(이력 정리 포함).
 
-## 진행 상황 (2026-12-16)
-- **이관 완료(사본 보존)**: 아래 브랜치에 `data` 브랜치의 해당 자료를 그대로 올렸다.
-  - 렛츠에셋 `pyw31337/asset` 브랜치 `news-legacy-data` → `legacy_from_news/market/` (SEC 회사 자료 등 213MB)
-  - 렛츠인슈 `pyw31337/insu` 브랜치 `news-legacy-data` → `legacy_from_news/insu/` (약관·문서 143MB)
-  - 렛츠피플 `pyw31337/people` 브랜치 `news-legacy-data` → `legacy_from_news/` (db/entities·db/people·people_bio.gz·entity_pool.gz·ontology_graph·elite_network·reporter_history·people_public, 381MB)
-- **뉴스에서 정리**: `sec-market.yml`은 정기 실행을 멈췄고(수동 실행만), `ontology.yml`에서 보험 수집 단계와 `insu/` 커밋 대상을 뺐다. `market/`·`insu/`는 `data` 브랜치에서 삭제한다(소비처 없음 확인).
-- **남김(소비처가 아직 이 저장소 안에 있음)**: `people_bio`·`db/entities`·`entity_pool`·`ontology_graph`·`elite_network`·`db/people` — `/person/`·`/e/` 화면과 `collect.py` 개체 인식이 직접 읽는다. 사본은 렛츠피플에 있으니, 화면을 렛츠피플 주소로 돌린 뒤 삭제한다.
+## 진행 상황·활용 점검 (2026-12-16)
+이관만으로는 의미가 없어서, 각 서비스가 실제로 그 자료를 쓰는지 코드를 열어 확인했다.
+
+| 서비스 | 이관한 자료 | 점검 결과 | 조치 |
+|---|---|---|---|
+| 렛츠에셋 | `market/` SEC 회사 자료(상장사 10,348곳 목록·1,400곳 상세) | 에셋은 SEC 자료를 쓰지 않았다. 있던 `sec_tickers_index.json`은 ‘예전 고정값(가짜)’로 표시된 10종목짜리. | **반영 완료**: 1,394곳을 압축해 `data/intel/sec_profiles.json`으로 넣고, 해외 종목 상세에 ‘회사 개요’(업종·거래소·결산 월일·본사·홈페이지)를 추가. 수집은 에셋 `collect_sec.yml`(하루 150곳)이 이어 받는다(asset#90). |
+| 렛츠인슈 | `insu/` 약관·문서 수집분 | 인슈가 이미 상위 자료를 갖고 있다: 문서 색인 8,814건(뉴스 쪽 284건), 약관 DB 11건(뉴스 쪽 3건), 보험사 목록 동일. 문서 본문 325건 중 273건은 인슈 색인에 이미 있다. | 가져올 것 없음. 뉴스 쪽 보험 수집은 중단한 상태 그대로 둔다. 사본은 참고용. |
+| 렛츠피플 | `db/entities`·`people_bio`·`ontology_graph` 등 | **방향이 반대였다.** 피플 화면이 뉴스가 배포하는 `data/p/x/<슬롯>.json`(인물별 보도·이력 묶음)을 읽는다(`js/people-nbp.js`, `people-news.js`, 코드 주석에도 ‘원장으로 이전 예정’). 이 묶음은 뉴스의 `person_pages.py`가 `people_bio`·`db/entities`로 만든다. `db/entities`는 기사에서 뽑은 개체별 보도 타임라인이라 성격상 뉴스 소유다. | **뉴스에서 지우지 않는다.** 지우면 피플 인물 페이지의 뉴스·이력이 비게 된다. 피플 쪽 사본(`news-legacy-data`)은 지금 쓰이지 않는다. |
+
+### 남은 과제(렛츠피플)
+1. 피플 원장(`data/profiles`, 64개 묶음 120,275명)에는 경력(`positions`) 필드가 없고, 뉴스 `people_bio`는 이름이 겹치는 41,754명 중 41,194명에 경력 이벤트가 있다. 이 이력을 피플 원장으로 옮기면 피플이 뉴스 묶음에 기대지 않아도 된다.
+2. 그때까지 `person_pages.py`의 입력(`people_bio`·`db/entities`·`mentions`)은 뉴스에 둔다. 이전은 ① 피플에서 같은 묶음을 만드는 스크립트·워크플로 추가 → ② `js/people-nbp.js` 주소를 피플 자체로 전환 → ③ 뉴스에서 삭제 순서로 한다.
