@@ -177,7 +177,7 @@
     if (document.documentElement.getAttribute('data-nb-view') === 'me') return { name: 'me' };
     if (q.get('q') != null && !id && !gid) return { name: 'search', q: q.get('q') };
     if (gid && !id) return { name: 'group', id: gid };
-    if (id) return { name: 'issue', id: decodeURIComponent(id), tab: (location.hash.match(/^#(flow|press|context|voice)$/) || [])[1] || 'flow' };
+    if (id) return { name: 'issue', id: decodeURIComponent(id), tab: (location.hash.match(/^#(flow|press|context|voice)$/) || [])[1] || '' };
     if (rest[0] === 'market') return { name: 'moved', to: 'asset' };
     if (rest[0] === 'persons' || rest[0] === 'person' || rest[0] === 'politicians') return { name: 'moved', to: 'people' };
     if (rest[0] === 'archive' || rest[0] === 'timeline') return { name: 'home' };
@@ -1303,9 +1303,12 @@
       s += '<section class="sec"><div class="sec-h"><h2>관련 인물 ' + info('인물 정보는 렛츠피플의 DB를 그대로 씁니다. 눌러서 약력·관계를 확인하세요.') + '</h2></div><div class="rel">' +
         rel.map(function (p) { return '<a href="' + PEOPLE + encodeURIComponent(p) + '" target="_blank" rel="noopener">' + esc(p) + ' <small>렛츠피플 ↗</small></a>'; }).join('') + '</div></section>';
     }
-    s += '<div class="tabs" role="tablist" aria-label="이슈 정보">' + tabs.map(function (t) {
-      return '<button type="button" role="tab" class="chip" id="t-' + t[0] + '" data-tab="' + t[0] + '" aria-selected="' + (r.tab === t[0]) + '" aria-controls="panel">' + t[1] + '</button>';
-    }).join('') + '</div><div id="panel" role="tabpanel" tabindex="0">' + panel(it, r.tab) + '</div>';
+    /* 보도 흐름·언론사별·지난 맥락·독자 반응은 탭으로 가리지 않고 모두 펼쳐 보여 준다. */
+    tabs.forEach(function (t) {
+      var inner = t[0] === 'voice' ? voiceHTML(it) : panel(it, t[0]);
+      s += '<section class="sec dsec" id="sec-' + t[0] + '"><div class="sec-h"><h2>' + t[1] + '</h2></div>' + inner + '</section>';
+    });
+    setTimeout(function () { loadVoice(it); if (r.tab) { var el = document.getElementById('sec-' + r.tab); if (el && el.scrollIntoView) el.scrollIntoView(); } }, 0);
     var relIss = relatedIssues(it);
     if (relIss.length) {
       s += '<section class="sec"><div class="sec-h"><h2>관련 이슈</h2><small>같은 분야 · 겹치는 인물</small></div><div class="list">' + relIss.map(rowHTML).join('') + '</div></section>';
@@ -1334,22 +1337,67 @@
       }).join('') + '</ul>';
       return s;
     }
-    if (tab === 'voice') {
-      var o = it.opinion; if (!o || !o.total) return empty('아직 모인 반응이 없어요', '댓글이 달리면 연령·성별과 많이 쓰인 말을 보여드립니다.');
-      var ages = o.ages || {}, ak = Object.keys(ages).filter(function (k) { return ages[k] > 0; });
-      var st = it.ai && it.ai.opinion && arr(it.ai.opinion.stances);
-      var s2 = '<div class="kv"><div><b class="num">' + n(o.total) + '</b><span>댓글 수(' + n(o.articles) + '개 기사)</span></div>' +
-        (o.gender ? '<div><b class="num">' + o.gender.male + ':' + o.gender.female + '</b><span>남성:여성(%)</span></div>' : '') + '</div>';
-      if (ak.length) s2 += '<div class="bars" style="margin-bottom:20px">' + ak.map(function (k) { return bar(k + '대', ages[k] + '%', ages[k], ''); }).join('') + '</div>';
-      if (arr(o.words).length) s2 += '<h3 class="sub" style="margin-bottom:8px">댓글에 많이 쓰인 말</h3><div class="chips">' + o.words.slice(0, 12).map(function (w) { return '<span class="chip">' + esc(w[0]) + '</span>'; }).join('') + '</div>';
-      if (st && st.length) s2 += '<h3 class="sub" style="margin:20px 0 8px">반응의 갈래 ' + info('댓글을 AI가 묶은 요약입니다. 참고용이며 원문 댓글에서 확인하세요.') + '</h3><div class="bars">' + st.map(function (x) { return bar(x.label, x.share + '%', x.share, x.desc); }).join('') + '</div>';
-      return s2;
-    }
     var tl = arr(it.timeline).slice().sort(function (a, b) { return String(b.t).localeCompare(String(a.t)); });
     if (!tl.length) return empty('보도 흐름이 아직 없어요', '기사가 더 모이면 시간순으로 이어서 보여드립니다.');
     return '<ol class="tl">' + tl.slice(0, 20).map(function (t) {
       return '<li><time class="num">' + esc(hm(t.t)) + '</time>' + artRow(t, '', hotMark(it, 'hot-sm')) + '</li>';
     }).join('') + '</ol>' + (tl.length > 20 ? '<p class="sub" style="margin-top:12px">최근 20건만 보여드립니다. 전체 ' + n(tl.length) + '건</p>' : '');
+  }
+
+  /* ── 독자 반응: 실제 수집한 네이버 댓글(베스트·성별·연령·공감)과 블로그·카페 민심 ── */
+  var VOICE = { d: null, st: 'idle' };
+  function cmtLink(u) { return /^https?:/.test(u || '') ? url(u) : '#'; }
+  function voiceHTML(it) {
+    var o = it.opinion, s2 = '';
+    if (o && o.total) {
+      var g = o.gender || null, ages = o.ages || {}, ak = Object.keys(ages).filter(function (k) { return ages[k] > 0; });
+      var lk = +o.like || 0, dk = +o.dislike || 0, lt = lk + dk;
+      s2 += '<h3 class="sub">네이버 댓글 ' + info('네이버 뉴스 댓글을 공감순으로 수집했습니다. 성별·연령은 네이버가 공개한 댓글 작성자 통계이며, 댓글을 쓴 사람의 분포일 뿐 전체 여론이 아닙니다.') + '</h3>' +
+        '<div class="kv"><div><b class="num">' + n(o.total) + '</b><span>댓글 수(' + n(o.articles) + '개 기사)</span></div>' +
+        (lt ? '<div><b class="num">' + n(lk) + '</b><span>공감 합계</span></div><div><b class="num">' + n(dk) + '</b><span>비공감 합계</span></div>' : '') + '</div>';
+      if (g && (g.male != null || g.female != null)) {
+        var m = +g.male || 0, f = +g.female || 0;
+        s2 += '<h4 class="sub2">성별 참여율</h4><div class="gbar" role="img" aria-label="남성 ' + m + '%, 여성 ' + f + '%"><span class="g-m" style="width:' + m + '%"><b class="num">남성 ' + m + '%</b></span><span class="g-f" style="width:' + f + '%"><b class="num">여성 ' + f + '%</b></span></div>';
+      }
+      if (ak.length) s2 += '<h4 class="sub2">연령대별 참여율</h4><div class="bars">' + ak.map(function (k) { return bar(k + '대', ages[k] + '%', ages[k], ''); }).join('') + '</div>';
+      var top = arr(o.top).slice(0, 10);
+      if (top.length) {
+        s2 += '<h4 class="sub2">베스트 댓글 ' + info('공감 수가 많은 순입니다. 원문에서 달린 그대로 옮겼습니다.') + '</h4><ol class="bestc">' + top.map(function (c, i) {
+          return '<li><span class="rk num">' + (i + 1) + '</span><p>' + esc(c.text) + '</p><span class="cm"><b class="num lk">공감 ' + n(c.like) + '</b><b class="num dk">비공감 ' + n(c.dislike) + '</b><a href="' + cmtLink(c.src) + '" target="_blank" rel="noopener noreferrer">댓글 원문 ' + ic('i-external') + '</a></span></li>';
+        }).join('') + '</ol>';
+      }
+      if (arr(o.words).length) s2 += '<h4 class="sub2">댓글에 많이 쓰인 말</h4><div class="chips">' + o.words.slice(0, 14).map(function (w) { return '<span class="chip">' + esc(w[0]) + '</span>'; }).join('') + '</div>';
+      var st = it.ai && it.ai.opinion && arr(it.ai.opinion.stances);
+      if (st && st.length) s2 += '<h4 class="sub2">반응의 갈래 ' + info('댓글을 AI가 묶은 요약입니다. 참고용이며 원문 댓글에서 확인하세요.') + '</h4><div class="bars">' + st.map(function (x) { return bar(x.label, x.share + '%', x.share, x.desc); }).join('') + '</div>';
+    } else {
+      s2 += empty('아직 모인 댓글이 없어요', '네이버 뉴스에 댓글이 달리면 베스트 댓글과 성별·연령 참여율을 보여드립니다.');
+    }
+    return s2 + '<div id="voiceCom" data-id="' + esc(it.id) + '"></div>';
+  }
+  function loadVoice(it) {
+    var box = document.getElementById('voiceCom'); if (!box) return;
+    if (VOICE.d) return fillVoice(box, it);
+    if (VOICE.st === 'loading') return; VOICE.st = 'loading';
+    getJSON('data/voice.json?ts=' + Math.floor(Date.now() / 1800000)).then(function (j) { VOICE.d = j || {}; }).catch(function () { VOICE.d = {}; })
+      .then(function () { VOICE.st = 'done'; fillVoice(document.getElementById('voiceCom'), it); });
+  }
+  function fillVoice(box, it) {
+    if (!box || box.getAttribute('data-id') !== it.id) return;
+    var v = arr(VOICE.d && VOICE.d.issues).filter(function (x) { return x.id === it.id; })[0];
+    if (!v || !v.n) { box.remove(); return; }
+    var sn = v.sent || {}, pos = +sn.pos || 0, neu = +sn.neu || 0, neg = +sn.neg || 0, tot = pos + neu + neg || 1;
+    var PN = { blog: '네이버 블로그', cafe: '네이버 카페', tistory: '티스토리', daumblog: '다음 블로그', daumcafe: '다음 카페' };
+    var by = v.by || {};
+    var h = '<h3 class="sub" style="margin-top:28px">블로그·카페 민심 ' + info('공개된 블로그·카페 글 ' + n(v.n) + '건에서 말투를 기준으로 긍정·중립·부정을 나눈 결과입니다. 글을 쓴 사람의 입장이 아니라 글의 분위기입니다.') + '</h3>' +
+      '<div class="gbar mood" role="img" aria-label="긍정 ' + pos + '%, 중립 ' + neu + '%, 부정 ' + neg + '%"><span class="gp" style="width:' + (pos / tot * 100) + '%"><b class="num">긍정 ' + pos + '%</b></span><span class="gn" style="width:' + (neu / tot * 100) + '%"><b class="num">중립 ' + neu + '%</b></span><span class="gx" style="width:' + (neg / tot * 100) + '%"><b class="num">부정 ' + neg + '%</b></span></div>' +
+      '<div class="chips" style="margin-top:10px">' + Object.keys(by).filter(function (k) { return by[k] > 0; }).map(function (k) { return '<span class="chip">' + esc(PN[k] || k) + ' <small class="num">' + n(by[k]) + '건</small></span>'; }).join('') + '</div>';
+    var posts = arr(v.posts).filter(function (p) { return p && p.q && /^https?:/.test(p.url || ''); }).slice(0, 4);
+    if (posts.length) h += '<h4 class="sub2">대표 의견 글</h4><ul class="vposts">' + posts.map(function (p) {
+      return '<li><q>' + esc(p.q) + '</q><a href="' + url(p.url) + '" target="_blank" rel="noopener noreferrer">' + esc(PN[p.src] || p.src || '원문') + ' · ' + esc(p.title || '') + ' ' + ic('i-external') + '</a></li>';
+    }).join('') + '</ul>';
+    if (arr(v.words).length) h += '<h4 class="sub2">블로그·카페에서 많이 쓰인 말</h4><div class="chips">' + v.words.filter(function (w) { return !/^https?|^www/i.test(w[0]); }).slice(0, 12).map(function (w) { return '<span class="chip">' + esc(w[0]) + '</span>'; }).join('') + '</div>';
+    box.innerHTML = h;
+    if (window.LdsInfo && window.LdsInfo.init) window.LdsInfo.init();
   }
   function bar(t, v, pct, desc) {
     return '<div class="bar"><div class="bar-t"><span>' + esc(t) + '</span><span class="num">' + esc(v) + '</span></div><i><b style="width:' + Math.max(2, Math.min(100, Number(pct) || 0)) + '%"></b></i>' + (desc ? '<p>' + esc(desc) + '</p>' : '') + '</div>';
@@ -1454,12 +1502,6 @@
     } else if (t.id === 'moreBtn') {
       var ul = document.getElementById('more'), op = ul.classList.toggle('open');
       t.setAttribute('aria-expanded', String(op)); t.textContent = op ? '접기' : (ul.querySelectorAll('.fold').length + '건 더 보기');
-    } else if (t.matches('[data-tab]')) {
-      var it = arr(D.issues).filter(function (x) { return x.id === currentRoute.id; })[0], tab = t.getAttribute('data-tab');
-      document.querySelectorAll('[data-tab]').forEach(function (b) { b.setAttribute('aria-selected', String(b === t)); });
-      document.getElementById('panel').innerHTML = panel(it, tab);
-      history.replaceState(null, '', '#' + tab);
-      if (window.LdsInfo && window.LdsInfo.init) window.LdsInfo.init();
     }
   });
   document.addEventListener('submit', function (e) {
