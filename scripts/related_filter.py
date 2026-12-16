@@ -20,6 +20,7 @@ GENERIC = {
     "검찰", "경찰", "법원", "재판", "선거", "정치", "경제", "사회", "세계", "문화", "연예",
     "스포츠", "날씨", "오전", "오후", "오늘날씨", "내일날씨", "밝혀", "말해", "예정", "진행",
     "누구", "질문", "설명", "확인", "문제", "상황", "결과", "영향", "대응", "마련", "검토",
+    "연인", "시기", "연예인", "화제", "인기", "논의",
 }
 
 _WORD = re.compile(r"[0-9A-Za-z가-힣]{2,}")
@@ -67,14 +68,15 @@ def past_relevant(issue_entities, issue_keywords, past_entities, past_keywords):
 def strong_text_match(text, issue_entities, issue_keywords):
     """제목·본문 한 덩어리가 이 이슈와 실제로 관련 있는가(흐름 필터용).
 
-    - 고유 인물/기관(엔티티)이 본문에 있고 고유 주제어도 하나 이상 → 관련
+    - 고유 인물/기관(엔티티)이 본문에 있고, 그 이름을 뺀 고유 주제어도 하나 이상 → 관련
     - 고유 주제어가 둘 이상 → 관련
     """
     t = _low(text)
     if not t:
         return False
     ents = [e for e, l in ((e, _low(e)) for e in (issue_entities or [])) if l and not is_generic(e)]
-    hits = {_low(k) for k in (issue_keywords or []) if _low(k) and not is_generic(k) and _low(k) in t}
+    names = {_low(e) for e in (issue_entities or []) if _low(e)}
+    hits = {_low(k) for k in (issue_keywords or []) if _low(k) and not is_generic(k) and _low(k) not in names and _low(k) in t}
     if any(_low(e) in t for e in ents) and hits:
         return True
     return len(hits) >= 2

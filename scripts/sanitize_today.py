@@ -95,6 +95,11 @@ def clean_images(d, deny=None):
 def clean_past_flow(d):
     """흔한 말·이름만 겹치는 past와 오래된 무관 flow 항목을 뺀다."""
     today = str(d.get('date') or '')[:10]
+    old_cut = ''
+    try:
+        old_cut = (dt.date.fromisoformat(today) - dt.timedelta(days=400)).isoformat()
+    except Exception:
+        old_cut = ''
     n_past = n_flow = 0
     for iss in d.get('issues') or []:
         ents = iss.get('entities') or []
@@ -115,12 +120,20 @@ def clean_past_flow(d):
                 if not isinstance(f, dict):
                     continue
                 items = f.get('items') or []
-                if str(f.get('date') or '')[:10] == today:
+                fday = str(f.get('date') or '')[:10]
+                if old_cut and fday and fday < old_cut:
+                    n_flow += len(items) or 1
+                    continue
+                if fday == today:
                     kept = items
                 else:
                     kept = []
                     for x in items:
                         if not isinstance(x, dict):
+                            continue
+                        xday = str(x.get('date') or x.get('t') or fday or '')[:10]
+                        if old_cut and xday and xday < old_cut:
+                            n_flow += 1
                             continue
                         text = (x.get('title') or '') + ' ' + (x.get('body') or '')
                         if strong_text_match(text, ents, kws):

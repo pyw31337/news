@@ -20,7 +20,7 @@ ROOT = os.path.dirname(P)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from related_filter import GENERIC as _REL_GENERIC, is_generic  # noqa: E402
 GENERIC = set(_REL_GENERIC) | {'여성', '남성', '민주당', '국민의힘', '국힘', '전국', '대통령', '정부', '국회', '검찰', '경찰', '법원', '재판', '선거'}
-ARCHIVE_DAYS = 365
+ARCHIVE_DAYS = 400
 
 STAGE_PATTERNS = [
     ('파장·후속', 5, re.compile(r'파장|후속|여파|영향|재발|개선|개혁|전망|대책')),
@@ -70,10 +70,19 @@ def build(issue, today):
     entities = issue.get('entities') or []
     by_date = {}
     duplicate = 0
-    
+    today_d = None
+    try:
+        today_d = dt.date.fromisoformat(str(today or '')[:10])
+    except Exception:
+        today_d = None
+    cutoff = (today_d - dt.timedelta(days=ARCHIVE_DAYS)).isoformat() if today_d else ''
+
     def add(e, origin):
         nonlocal duplicate
         text = f"{e.get('title','')} || {e.get('body','')}"
+        date = str(e.get('date') or '')[:10]
+        if cutoff and date and date < cutoff:
+            return
         if not relevant(text, ts, entities):
             return
             
@@ -118,11 +127,6 @@ def build(issue, today):
         ), 'today.sources')
 
     # 3. 아카이브 시계열 대조(최근 ARCHIVE_DAYS일 안의 보도만 — 몇 년 전 무관 기사 혼입 방지)
-    today_d = None
-    try:
-        today_d = dt.date.fromisoformat(str(today or '')[:10])
-    except Exception:
-        today_d = None
     for path in archive_files():
         date = os.path.basename(path)[:10]
         if date >= (today or '9999-99-99'): continue
