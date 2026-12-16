@@ -121,3 +121,16 @@
   S.esc = esc;
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', mount); else mount();
 })();
+
+/* 서비스워커 등록 — /news/ 스코프. 이 셸 스크립트 위치(assets/v6/) 기준으로 sw.js 를 찾는다. */
+(function () {
+  if (!('serviceWorker' in navigator)) return;
+  var go = function () {
+    try {
+      var s = document.currentScript || document.querySelector('script[src*="assets/v6/shell.js"]');
+      var url = new URL('../../sw.js', (s && s.src) || location.href).href;
+      navigator.serviceWorker.register(url).catch(function () {});
+    } catch (e) {}
+  };
+  if (document.readyState === 'complete') go(); else window.addEventListener('load', go);
+})();
