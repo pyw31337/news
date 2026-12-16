@@ -142,106 +142,19 @@
  ],
  "bills": {
   "ages": [
-   "17",
-   "18",
-   "19",
-   "20",
-   "21",
    "22"
   ],
-  "lead_count": 576,
-  "co_count": 2413,
-  "passed": 173,
+  "lead_count": 141,
+  "co_count": 619,
+  "passed": 34,
   "by_result": {
-   "임기만료폐기": 293,
-   "대안반영폐기": 121,
-   "수정가결": 28,
-   "폐기": 5,
-   "원안가결": 24,
-   "계류": 104,
-   "철회": 1
+   "계류": 106,
+   "철회": 1,
+   "대안반영폐기": 25,
+   "수정가결": 7,
+   "원안가결": 2
   },
   "by_month": {
-   "2012-07": 2,
-   "2012-08": 1,
-   "2012-09": 2,
-   "2012-11": 1,
-   "2013-01": 1,
-   "2013-02": 1,
-   "2013-06": 5,
-   "2013-11": 1,
-   "2013-12": 1,
-   "2014-01": 1,
-   "2014-04": 1,
-   "2014-07": 2,
-   "2014-12": 1,
-   "2015-01": 2,
-   "2015-02": 1,
-   "2015-04": 5,
-   "2015-06": 2,
-   "2015-09": 2,
-   "2015-10": 1,
-   "2015-11": 1,
-   "2015-12": 1,
-   "2016-08": 25,
-   "2016-10": 7,
-   "2016-11": 8,
-   "2016-12": 17,
-   "2017-03": 22,
-   "2017-04": 2,
-   "2017-05": 3,
-   "2017-06": 4,
-   "2017-08": 5,
-   "2017-09": 4,
-   "2017-11": 23,
-   "2018-02": 3,
-   "2018-03": 6,
-   "2018-04": 2,
-   "2018-08": 4,
-   "2018-09": 1,
-   "2018-10": 3,
-   "2018-11": 6,
-   "2018-12": 31,
-   "2019-02": 4,
-   "2019-03": 35,
-   "2019-04": 1,
-   "2019-05": 10,
-   "2019-07": 3,
-   "2019-08": 5,
-   "2019-10": 1,
-   "2019-11": 1,
-   "2020-01": 2,
-   "2020-06": 7,
-   "2020-07": 7,
-   "2020-08": 5,
-   "2020-09": 1,
-   "2020-11": 4,
-   "2020-12": 29,
-   "2021-02": 3,
-   "2021-03": 7,
-   "2021-04": 3,
-   "2021-05": 3,
-   "2021-06": 1,
-   "2021-07": 7,
-   "2021-11": 8,
-   "2021-12": 5,
-   "2022-02": 3,
-   "2022-04": 4,
-   "2022-06": 1,
-   "2022-08": 2,
-   "2022-09": 3,
-   "2022-10": 4,
-   "2022-11": 3,
-   "2022-12": 6,
-   "2023-02": 4,
-   "2023-03": 4,
-   "2023-04": 12,
-   "2023-05": 2,
-   "2023-06": 1,
-   "2023-07": 2,
-   "2023-09": 2,
-   "2024-01": 19,
-   "2024-02": 2,
    "2024-06": 6,
    "2024-07": 16,
    "2024-08": 21,
@@ -265,16 +178,40 @@
    "2026-07": 5,
    "2026-09": 2,
    "2026-10": 2,
-   "2026-12": 18
+   "2026-12": 20
   },
   "recent": [
+   {
+    "id": "PRC_0C13AFCD60C845FAA21687BD1A54E4",
+    "no": "2223998",
+    "name": "아동복지법 일부개정법률안",
+    "date": "2026-12-16",
+    "age": 22,
+    "committee": null,
+    "result": "계류",
+    "proc_date": null,
+    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_0C13AFCD60C845FAA21687BD1A54E4&ageFrom=22&ageTo=22",
+    "proposer": "김도읍의원 등 10인"
+   },
+   {
+    "id": "PRC_648CD6797D74408FBA298622255D57",
+    "no": "2223994",
+    "name": "철도사업법 일부개정법률안",
+    "date": "2026-12-16",
+    "age": 22,
+    "committee": null,
+    "result": "계류",
+    "proc_date": null,
+    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_648CD6797D74408FBA298622255D57&ageFrom=22&ageTo=22",
+    "proposer": "김도읍의원 등 10인"
+   },
    {
     "id": "PRC_4B3CB4C8F39D42189BBDD03CF69C66",
     "no": "2223989",
     "name": "철도사업법 일부개정법률안",
     "date": "2026-12-15",
     "age": 22,
-    "committee": null,
+    "committee": "국토교통위원회",
     "result": "계류",
     "proc_date": null,
     "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_4B3CB4C8F39D42189BBDD03CF69C66&ageFrom=22&ageTo=22",
@@ -286,7 +223,7 @@
     "name": "청년고용촉진 특별법 일부개정법률안",
     "date": "2026-12-15",
     "age": 22,
-    "committee": null,
+    "committee": "기후에너지환경노동위원회",
     "result": "계류",
     "proc_date": null,
     "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_91250294D77C433A96EEB059B26B00&ageFrom=22&ageTo=22",
@@ -298,7 +235,7 @@
     "name": "동물원 및 수족관의 관리에 관한 법률 일부개정법률안",
     "date": "2026-12-15",
     "age": 22,
-    "committee": null,
+    "committee": "기후에너지환경노동위원회",
     "result": "계류",
     "proc_date": null,
     "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_FFE01DB1CA76412C894CF2A9BBAC3A&ageFrom=22&ageTo=22",
@@ -603,30 +540,6 @@
     "proc_date": null,
     "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_D2S6R0Q3W1V7U1T0P5O0N2Y5X9D4C3&ageFrom=22&ageTo=22",
     "proposer": "김도읍의원 등 10인"
-   },
-   {
-    "id": "PRC_F2E6E0C3L1Y7Y1G0F5E2D5J3I2H8P0",
-    "no": "2217744",
-    "name": "한국교육방송공사법 일부개정법률안",
-    "date": "2026-03-25",
-    "age": 22,
-    "committee": "과학기술정보방송통신위원회",
-    "result": "계류",
-    "proc_date": null,
-    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_F2E6E0C3L1Y7Y1G0F5E2D5J3I2H8P0&ageFrom=22&ageTo=22",
-    "proposer": "김도읍의원 등 10인"
-   },
-   {
-    "id": "PRC_I2I6H0H3F1G1O1P5N5N4M2K7L6T6T8",
-    "no": "2217532",
-    "name": "도시교통정비 촉진법 일부개정법률안",
-    "date": "2026-03-17",
-    "age": 22,
-    "committee": "국토교통위원회",
-    "result": "대안반영폐기",
-    "proc_date": "2026-05-07",
-    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_I2I6H0H3F1G1O1P5N5N4M2K7L6T6T8&ageFrom=22&ageTo=22",
-    "proposer": "김도읍의원 등 11인"
    }
   ],
   "source": {
@@ -636,6 +549,15 @@
   }
  },
  "news": [
+  {
+   "date": "2026-12-11",
+   "title": "김도읍 \"부산 노후 신도시 재건축·재개발 규제 완화 근거 마련\"",
+   "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE02TFRRN0FacDloVkVfTmZsNEFjRnNYOWJUODdnOFZ0cExwUDhBY1JHTmxNVzVBd1RvTmxVZGt5RkE5M2FEMVc3YTBIQmFEUlFt?oc=5",
+   "press": "매일경제 마켓",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2026-12-17"
+  },
   {
    "date": "2026-12-05",
    "title": "김도읍 의원, ′27년 부산 강서구 주요 58개 사업 국비 6,747억 원 확보",
@@ -1240,6 +1162,15 @@
    "linked": "2026-12-10"
   },
   {
+   "date": "2026-10-12",
+   "title": "전략물자 불법수출 4년 새 134배…김도읍 의원 “대응역량 강화 시급”",
+   "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1XWjRMTWFZVHdEQUpUWno1QVdQYWhKZks2YzNVVG5DYjZXV1Fma21ndmd2X3EwV3VnOU45OWZ4eXhqajUzak44YjFTTk5talBjcG9odU9PVXBhYXRqWXRzZjRhZDVOWFpVVlZkOGtR?oc=5",
+   "press": "서울Pn",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2026-12-17"
+  },
+  {
    "date": "2026-10-08",
    "title": "김도읍 국감서 최승호에 호통 \"자가당착!\" [현장영상] / 채널A",
    "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1ET2wzOW9sVmJqMWxwSG9YZnpBQzlLZnEzMWZvY0o4eWdrSXhXa1djWVBiOWE3eV9yQVNzVDM5a0VqU0FvYkJwYUNnZi13eWlLOUZFSU9jQ2Z1Ync3N0dnY1NHaUc4VkpRVjZ6X3B6Skk?oc=5",
@@ -1319,6 +1250,15 @@
    "img": "",
    "via": "구글 뉴스 검색",
    "linked": "2026-11-27"
+  },
+  {
+   "date": "2026-09-29",
+   "title": "김도읍 \"청와대 가덕도신공항 공사비 증액 `선 계약, 후 특별법 반영`으로 결론",
+   "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQTTRVdS1qRWV5dThpX3FNN1RfbU9rNlB4eTdBNktyQXJUd3dzaXFuWUVsX1BDYnV6NWRfWnFsaWoxWmlKOGZ1MjRwUjN6dElVNWZkWkJYSU04bFdkRFZ1Q01FRDFaWnEzX19Zek1QYmxVZWxYVDRVczZFOS1qZEFWeUJmeWQwOUMzVUVIUFBR?oc=5",
+   "press": "국제신문",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2026-12-17"
   },
   {
    "date": "2026-09-18",
@@ -2331,7 +2271,7 @@
  ],
  "incidents": {
   "method": "자동 분류(기사 제목 키워드) — 사실 확인 전 단계 포함, 유무죄를 뜻하지 않음",
-  "updated": "2026-12-14",
+  "updated": "2026-12-17",
   "items": [
    {
     "date": "2026-11-05",
@@ -2358,7 +2298,7 @@
  },
  "media": {
   "method": "통계(연결된 기사 헤드라인 단어 빈도)",
-  "updated": "2026-12-14",
+  "updated": "2026-12-17",
   "top_words": [
    [
     "국민의힘",
@@ -2378,7 +2318,7 @@
    ],
    [
     "부산",
-    24
+    25
    ],
    [
     "국힘",
@@ -2405,15 +2345,15 @@
     12
    ],
    [
+    "가덕도신공항",
+    11
+   ],
+   [
     "선거",
     11
    ],
    [
     "확보",
-    10
-   ],
-   [
-    "가덕도신공항",
     10
    ],
    [
@@ -2482,6 +2422,12 @@
    ]
   ],
   "quotes": [
+   {
+    "date": "2026-12-11",
+    "quote": "부산 노후 신도시 재건축·재개발 규제 완화 근거 마련",
+    "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE02TFRRN0FacDloVkVfTmZsNEFjRnNYOWJUODdnOFZ0cExwUDhBY1JHTmxNVzVBd1RvTmxVZGt5RkE5M2FEMVc3YTBIQmFEUlFt?oc=5",
+    "press": "매일경제 마켓"
+   },
    {
     "date": "2026-11-17",
     "quote": "가덕도신공항 2035년 적기개항 반드시 지킨다",
@@ -2637,6 +2583,12 @@
     "quote": "시장 편드는 이중잣대",
     "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1DbnpVbFllUGgzd3hhTkFyX2NFWXFad0ZGVG02WXBMR203ZnBxdXhLUFlzdGdzeVRWN1BfZVl3VXNXLUNta2JNaVRzVHFHX0Ft?oc=5",
     "press": "부산노컷"
+   },
+   {
+    "date": "2026-10-12",
+    "quote": "대응역량 강화 시급",
+    "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1XWjRMTWFZVHdEQUpUWno1QVdQYWhKZks2YzNVVG5DYjZXV1Fma21ndmd2X3EwV3VnOU45OWZ4eXhqajUzak44YjFTTk5talBjcG9odU9PVXBhYXRqWXRzZjRhZDVOWFpVVlZkOGtR?oc=5",
+    "press": "서울Pn"
    },
    {
     "date": "2026-10-07",
@@ -2829,18 +2781,6 @@
     "quote": "국민의힘 원내대표 경선 출마하지 않는다",
     "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBoeVZlWVQwUTd2andsYUpiMmlKcG91akkySDNZem0zNFFrV2pxNkcyYy1zc0hNdHFKUzR4d0NxTEZrNms0eU1icWc1V1RKLUtZYUNBT2hyeU9adw?oc=5",
     "press": "한국경제"
-   },
-   {
-    "date": "2024-04-11",
-    "quote": "다시 4년간 고향 위해 일할 것",
-    "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE9zOWZCUXhXckNVczZlb1FsdU5nOGxBcDRXWFA1dGIwQktnMndrMWREQ2FqU2NQMWh0Ri1JRXE3RlhPSzQ5UEZLSGVPZExFdVloNWdGVFBaRzd1VUViVVBET0RNUlQtV0RsUGNJZ3lqRl9BcUZ0?oc=5",
-    "press": "부산일보"
-   },
-   {
-    "date": "2020-11-08",
-    "quote": "윤석열 국감 답변, 전혀 예상 못 했다",
-    "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE4wSFByc0d5d1k0aHNXeDBxcUxncWpaYnVHcl85dERMMnpUc1MwRG1nbEFaQ2hvZnBxLUpaYWt6WXplcFBTSC1vWVdaa0ZpazRuWVBaTXhIN055QQ?oc=5",
-    "press": "한국경제"
    }
   ],
   "by_month": {
@@ -2862,10 +2802,10 @@
    "2026-06": 46,
    "2026-07": 1,
    "2026-08": 2,
-   "2026-09": 18,
-   "2026-10": 48,
+   "2026-09": 19,
+   "2026-10": 49,
    "2026-11": 20,
-   "2026-12": 7
+   "2026-12": 8
   },
   "presses": [
    [
@@ -2894,7 +2834,7 @@
    ],
    [
     "국제신문",
-    6
+    7
    ],
    [
     "이투데이",

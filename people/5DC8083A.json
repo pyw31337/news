@@ -54,11 +54,6 @@
  ],
  "bills": {
   "ages": [
-   "17",
-   "18",
-   "19",
-   "20",
-   "21",
    "22"
   ],
   "lead_count": 3,
@@ -117,6 +112,26 @@
   }
  },
  "news": [
+  {
+   "date": "2026-12-17",
+   "title": "국힘 대변인, '봉변' 당한 한동훈에 \"민주당 특급도우미\"",
+   "url": "https://n.news.naver.com/article/661/0000088140",
+   "press": "JIBS",
+   "img": "",
+   "via": "렛츠뉴스 수집",
+   "issue": "ifa0de68b",
+   "linked": "2026-12-17"
+  },
+  {
+   "date": "2026-12-17",
+   "title": "\"한동훈 아쉽더라…李대통령 칼 맞아도 의연\" 민주당 대변인의 말",
+   "url": "https://n.news.naver.com/article/448/0000657829",
+   "press": "TV조선",
+   "img": "https://imgnews.pstatic.net/image/448/2026/12/16/2026121690220_0_171610_20261216172014036.jpg?type=w800",
+   "via": "렛츠뉴스 수집",
+   "issue": "ifa0de68b",
+   "linked": "2026-12-17"
+  },
   {
    "date": "2026-12-16",
    "title": "경찰, 한동훈 의원에 에코백 휘두른 70대 여성 입건",
@@ -9599,7 +9614,7 @@
  ],
  "incidents": {
   "method": "자동 분류(기사 제목 키워드) — 사실 확인 전 단계 포함, 유무죄를 뜻하지 않음",
-  "updated": "2026-12-16",
+  "updated": "2026-12-17",
   "items": [
    {
     "date": "2026-12-16",
@@ -10340,7 +10355,7 @@
  },
  "media": {
   "method": "통계(연결된 기사 헤드라인 단어 빈도)",
-  "updated": "2026-12-16",
+  "updated": "2026-12-17",
   "top_words": [
    [
     "장동혁",
@@ -10372,19 +10387,19 @@
    ],
    [
     "국힘",
-    60
+    61
    ],
    [
     "대통령",
-    56
+    57
+   ],
+   [
+    "민주당",
+    53
    ],
    [
     "조작",
     52
-   ],
-   [
-    "민주당",
-    51
    ],
    [
     "징계",
@@ -10464,6 +10479,12 @@
    ]
   ],
   "quotes": [
+   {
+    "date": "2026-12-17",
+    "quote": "민주당 특급도우미",
+    "url": "https://n.news.naver.com/article/661/0000088140",
+    "press": "JIBS"
+   },
    {
     "date": "2026-12-16",
     "quote": "李대통령은 얼마나 의연했냐",
@@ -10817,12 +10838,6 @@
     "quote": "이유 없는 스탈린 방식",
     "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBWNmJjeVc0bGNQNmJXcVBOdnRYSDc3dTE3MkQwUXdfaHl2MlpIekNnZC1LcldvTWpybFdBb2s5OE1ZSFZBY0RUbXI5TGpRNkMzczY0ZGduYUVjbjVPSGRqSUkyMlNadWtLTlM5eTlKMFlVaW9iTUE?oc=5",
     "press": "YTN"
-   },
-   {
-    "date": "2026-12-09",
-    "quote": "안 갈테니 집회 방해 마라",
-    "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE40Um11MmQxMm1ldG9zY0ZzZkx2cGIxcU4tTHZzRG9QQmltcFRSaUJXWnZER1oyU0Rja2lpUFBVUXhQdmtzdktKSE9ma1lvdGlVNzFsVDQ3M1NTYktISVE?oc=5",
-    "press": "주간경향"
    }
   ],
   "by_month": {
@@ -10831,7 +10846,7 @@
    "2026-09": 5,
    "2026-10": 121,
    "2026-11": 622,
-   "2026-12": 283
+   "2026-12": 285
   },
   "presses": [
    [
