@@ -134,8 +134,24 @@ def _build_v4_archive(site):
     except Exception as ex:
         print('  [archive] 누적 갱신 예외:', ex)
 
+def _build_search_index(site):
+    """누적 기사 검색 색인(월별 샤드) → _site/data/search. 로컬 파일만 읽는다."""
+    import subprocess
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    script = os.path.join(root, 'scripts', 'v4', 'search_index.py')
+    try:
+        r = subprocess.run([sys.executable, script, '--data', os.path.join(os.getcwd(), 'data'),
+                            '--out', os.path.join(site, 'data', 'search')], capture_output=True, text=True, timeout=120)
+        if r.stdout.strip():
+            print('  ' + r.stdout.strip().splitlines()[-1])
+        if r.returncode != 0:
+            print('  [search] 색인 실패:', (r.stderr or '').strip()[:300])
+    except Exception as ex:
+        print('  [search] 색인 예외:', ex)
+
 _build_v4_home(SITE)
 _build_v4_archive(SITE)
+_build_search_index(SITE)
 _build_taste(SITE)
 T = open(os.path.join(SITE, 'index.html'), encoding='utf-8').read()
 DEF_IMG = ORIGIN + 'og-image.png?v=12'

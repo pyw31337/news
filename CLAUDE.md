@@ -149,3 +149,8 @@
 - 공통 셸(머리글·바닥글)과 이 기기 저장소는 `assets/v6/shell.js`, 디자인 레이어는 `assets/v6/news6.css`(news.css 뒤에 로드). 화면(오늘·분야별·추적·검색·마이페이지)은 `assets/v5/news.js`가 그린다. `me.html`도 같은 news.js를 `data-nb-view="me"`로 쓴다.
 - 시안에서 새로 둔 색은 `--c-head`(제목 남색)·`--c-hot`(속보·LIVE) 두 가지뿐이다(news6.css `:root`).
 - 마이페이지의 추적 구독·스크랩·읽은 기사·관심 키워드·설정은 localStorage(`nb6:*`)에만 저장한다(외부 서비스 쓰기 없음, RULE #79). 시안의 가짜 값(등급·읽기 지수 등)은 만들지 않고 실측 값만 쓴다.
+
+## 10. 누적 기사 검색(2026-12-16)
+- `scripts/v4/search_index.py`가 `data/archive/*.json`(그날 이슈 + 더 많은 기사)에서 제목·언론사·날짜·키워드만 뽑아 월별 샤드 `data/search/YYYY-MM.json` + `manifest.json`을 만든다(`build_pages.py`의 `_build_search_index`, 배포마다 재생성·외부 호출 없음).
+- 검색·마이페이지 관심 키워드는 오늘 데이터를 먼저 찾고, 아래에 ‘지난 기사’를 샤드에서 보여 준다. **상세검색** 버튼: 기간·언론사 필터 + ‘전문검색 포함’(Worker `/archive/search`, 인물·사건 연표 제목을 D1에서 최신 2만 줄 범위로 조회, 엣지 1시간 캐시, 결과 40건 상한 — D1 읽기 한도 보호).
+- 원본 수집분(R2 ledger·맥미니)은 아직 색인에 연결되지 않았다. 연결하려면 수집기가 같은 형식(`t,u,p,d,k`)의 월별 샤드를 `data/archive` 또는 별도 경로에 내도록 확장한다.
