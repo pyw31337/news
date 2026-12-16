@@ -31,7 +31,7 @@ body.hx{background:var(--ds-bg);font-family:var(--ds-sans);color:var(--ds-ink)}
 .hx-kpi .ico{width:var(--ds-ic-m);height:var(--ds-ic-m);color:var(--c)}.hx-kpi b{display:block;font-size:1.35rem;font-weight:var(--ds-w-black);margin-top:4px}.hx-kpi span{font-size:var(--ds-t-cap);color:var(--ds-mute);font-weight:var(--ds-w-med)}
 .hx-card,.hx-quotes{background:var(--ds-card);border-radius:var(--ds-r-l);padding:16px;box-shadow:var(--ds-sh-1);margin-bottom:12px}
 .hx-card h3,.hx-quotes h3{display:flex;align-items:center;gap:6px;font-size:var(--ds-t-h3);font-weight:var(--ds-w-bold);margin:0 0 10px}.hx-card h3 .ico,.hx-quotes h3 .ico{width:var(--ds-ic-m);height:var(--ds-ic-m);color:var(--ds-brand)}
-.hx-bars{width:100%;height:auto;display:block}.hx-bars text{font-size:10px;fill:var(--ds-mute);font-family:var(--ds-sans)}
+.hx-bars{width:100%;height:auto;display:block}.hx-bars text{font-size:12px;fill:var(--ds-mute);font-family:var(--ds-sans)}
 .hx-quotes blockquote{margin:0;padding:12px 0;border-top:1px solid var(--ds-line)}.hx-quotes blockquote:first-of-type{border:0;padding-top:0}
 .hx-quotes q{font-family:var(--ds-serif);font-size:1.12rem;line-height:1.5;color:var(--ds-ink)}.hx-quotes cite{display:block;font-style:normal;font-size:var(--ds-t-cap);color:var(--ds-mute);margin-top:6px}
 .hx-tl{list-style:none;margin:0;padding:0 0 0 4px;position:relative}
@@ -175,7 +175,7 @@ body.hx{background:var(--ds-bg);font-family:var(--ds-sans);color:var(--ds-ink)}
 .hx-nodes p{margin:0;line-height:1.55;color:var(--ds-ink-2)}
 .hx-heat .row{display:grid;grid-template-columns:56px minmax(0,1fr);align-items:center;gap:8px;margin-bottom:4px}.hx-heat .row b{font-size:var(--ds-t-cap);color:var(--ds-ink-2)}
 .hx-heat .row div{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:3px;min-width:0}
-.hx-heat button{aspect-ratio:1;border:0;border-radius:6px;font:inherit;font-size:10px;font-weight:var(--ds-w-bold);cursor:pointer;background:rgba(255,77,46,calc(.08 + var(--a)*.85));color:var(--ds-ink)}
+.hx-heat button{aspect-ratio:1;border:0;border-radius:6px;font:inherit;font-size:12px;font-weight:var(--ds-w-bold);cursor:pointer;background:rgba(255,77,46,calc(.08 + var(--a)*.85));color:var(--ds-ink)}
 .hx-heat button.on{outline:2px solid var(--ds-ink);outline-offset:1px}.hx-heat button:disabled{background:var(--ds-line);opacity:.4}
 @keyframes hxin{from{opacity:0;transform:translateY(8px)}}@keyframes hxpop{from{transform:scale(0)}}@keyframes hxdraw{to{stroke-dashoffset:0}}
 @media(min-width:900px){.hx-pc{grid-template-columns:40px 1fr 160px 60px}}
