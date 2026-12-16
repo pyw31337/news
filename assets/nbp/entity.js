@@ -123,7 +123,7 @@
     const finHtml = `<div class="card" style="padding:var(--s-4, 16px);background:var(--paper-soft, #f8f9fc);border-radius:var(--r-md, 12px);border:1px solid var(--line, #e2e8f0);margin-bottom:var(--s-4, 16px)">
       <div style="font-size:13px;color:var(--ink-muted, #64748b);margin-bottom:12px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px">
         <span><b>${cf.length}개년</b> 일대기 재무 시계열 성장 추이 (단위: 억원)</span>
-        <span class="src-chip" style="font-size:11px">금융감독원 OpenDART 공시 원장</span>
+        <span class="src-chip" style="font-size:12px">금융감독원 OpenDART 공시 원장</span>
       </div>
       <div style="display:grid;gap:8px;max-height:420px;overflow-y:auto;padding-right:4px">
         ${cf.map(r => {
@@ -140,7 +140,7 @@
             </div>
             <div style="text-align:right">매출 <b>${(s/10000).toFixed(1)}조</b></div>
           </div>
-          <div style="display:grid;grid-template-columns:55px 1fr 110px;font-size:11px;color:var(--ink-muted, #64748b);padding-bottom:6px;border-bottom:1px dashed #e2e8f0">
+          <div style="display:grid;grid-template-columns:55px 1fr 110px;font-size:12px;color:var(--ink-muted, #64748b);padding-bottom:6px;border-bottom:1px dashed #e2e8f0">
             <span></span>
             <span>영업익 ${(op/10000).toFixed(2)}조 (${mg}%) · 순익 ${(ni/10000).toFixed(2)}조</span>
             <span style="text-align:right">${asst ? `자산 ${(asst/10000).toFixed(1)}조` : ''}</span>
@@ -154,14 +154,14 @@
       const bbHtml = `<div class="card" style="padding:var(--s-4, 16px);background:var(--paper-soft, #f8f9fc);border-radius:var(--r-md, 12px);border:1px solid var(--line, #e2e8f0);margin-bottom:var(--s-4, 16px)">
         <div style="font-size:13px;color:var(--ink-muted, #64748b);margin-bottom:12px;display:flex;justify-content:space-between">
           <span>창립부터 현재까지 기업 명맥을 관통하는 중대 사건 블랙박스</span>
-          <span class="src-chip" style="font-size:11px">역사적 변곡점 ${bmilestones.length}선</span>
+          <span class="src-chip" style="font-size:12px">역사적 변곡점 ${bmilestones.length}선</span>
         </div>
         <div style="position:relative;padding-left:18px;border-left:2px solid #3b82f6;margin-left:6px;display:grid;gap:12px">
           ${bmilestones.map(m => `
             <div style="position:relative">
               <div style="position:absolute;left:-24px;top:4px;width:10px;height:10px;border-radius:50%;background:#2563eb;border:2px solid #fff"></div>
               <div style="font-size:13px;font-weight:700;color:var(--ink, #0f172a)">
-                <span class="src-chip" style="font-size:11px;margin-right:6px">${m.year}년</span> ${esc(m.event)}
+                <span class="src-chip" style="font-size:12px;margin-right:6px">${m.year}년</span> ${esc(m.event)}
               </div>
               <div style="font-size:12px;color:var(--ink-muted, #64748b);margin-top:2px;line-height:1.5">${esc(m.impact)}</div>
             </div>
@@ -174,7 +174,7 @@
               ${hnames.map(hn => `
                 <div style="background:#fff;border:1px solid #cbd5e1;border-radius:6px;padding:6px 10px;font-size:12px">
                   <b>${esc(hn.name)}</b> <span style="color:#64748b">(${esc(hn.period)})</span>
-                  <div style="font-size:11px;color:#94a3b8">${esc(hn.reason)}</div>
+                  <div style="font-size:12px;color:#94a3b8">${esc(hn.reason)}</div>
                 </div>
               `).join('')}
             </div>
@@ -207,7 +207,7 @@
         <table class="tbl" style="width:100%;border-collapse:collapse;font-size:13px">
           <thead><tr><th style="text-align:left;padding:8px">성명</th><th style="text-align:left;padding:8px">직위/역할</th><th style="text-align:right;padding:8px">재직 기간</th><th style="text-align:right;padding:8px">출생</th><th style="text-align:left;padding:8px">주요 이력 및 치적</th></tr></thead>
           <tbody>
-            ${cexec.map(x => `<tr style="border-bottom:1px solid var(--line, #e2e8f0)"><td style="padding:8px"><b>${esc(x.name)}</b></td><td style="padding:8px"><span class="src-chip" style="font-size:11px">${esc(x.role || '대표이사')}</span></td><td style="text-align:right;padding:8px">${esc(x.period)}</td><td style="text-align:right;padding:8px">${esc(x.birth_year || '—')}</td><td style="padding:8px;font-size:12px;color:var(--ink-muted, #64748b)">${esc(x.achievement || x.note || '')}</td></tr>`).join('')}
+            ${cexec.map(x => `<tr style="border-bottom:1px solid var(--line, #e2e8f0)"><td style="padding:8px"><b>${esc(x.name)}</b></td><td style="padding:8px"><span class="src-chip" style="font-size:12px">${esc(x.role || '대표이사')}</span></td><td style="text-align:right;padding:8px">${esc(x.period)}</td><td style="text-align:right;padding:8px">${esc(x.birth_year || '—')}</td><td style="padding:8px;font-size:12px;color:var(--ink-muted, #64748b)">${esc(x.achievement || x.note || '')}</td></tr>`).join('')}
           </tbody>
         </table>
       </div>`;
@@ -218,19 +218,19 @@
     const dartHtml = `<div class="card" style="padding:var(--s-4, 16px);background:var(--paper-soft, #f8f9fc);border-radius:var(--r-md, 12px);border:1px solid var(--line, #e2e8f0);margin-bottom:var(--s-4, 16px)">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;font-size:13px">
         <span><b>${esc(corpFilings.name)}</b> DART 전자공시 및 사건사고 타임라인 (총 ${corpFilings.filings_count}건 · 사건사고/소송 ${corpFilings.incidents_count}건)</span>
-        <span class="src-chip" style="font-size:11px">DART 전자공시</span>
+        <span class="src-chip" style="font-size:12px">DART 전자공시</span>
       </div>
       <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px">
-        ${Object.entries(corpFilings.categories || {}).map(([cat, cnt]) => `<span class="src-chip" style="font-size:11px">${esc(cat)} <b>${cnt}</b></span>`).join('')}
+        ${Object.entries(corpFilings.categories || {}).map(([cat, cnt]) => `<span class="src-chip" style="font-size:12px">${esc(cat)} <b>${cnt}</b></span>`).join('')}
       </div>
       <div style="display:grid;gap:6px">
         ${(corpFilings.recent_filings || []).map(f => `
           <div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid #edf2f7;font-size:12.5px">
             <div style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-right:8px">
-              <span class="src-chip" style="font-size:10px;padding:2px 6px;margin-right:6px">${esc(f.category)}</span>
+              <span class="src-chip" style="font-size:12px;padding:2px 6px;margin-right:6px">${esc(f.category)}</span>
               <a href="${esc(f.url)}" target="_blank" rel="noopener" style="font-weight:600;color:inherit">${esc(f.title)}</a>
             </div>
-            <time style="font-size:11px;color:var(--ink-muted, #64748b);flex:none">${esc(f.date)}</time>
+            <time style="font-size:12px;color:var(--ink-muted, #64748b);flex:none">${esc(f.date)}</time>
           </div>
         `).join('')}
       </div>
@@ -290,7 +290,7 @@
     let ontoBody = `<div class="card" style="padding:var(--s-4, 16px);background:var(--paper-soft, #f8f9fc);border-radius:var(--r-md, 12px);border:1px solid var(--line, #e2e8f0);margin-bottom:var(--s-4, 16px)">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px">
         <span style="font-size:13px;font-weight:700">다차원 온톨로지 지식망 (총 ${ontoLinks.length}개 직결 관계망)</span>
-        <span class="src-chip" style="font-size:11px">정재계·법조·공시·여론 온톨로지 v3</span>
+        <span class="src-chip" style="font-size:12px">정재계·법조·공시·여론 온톨로지 v3</span>
       </div>
       <p style="font-size:12px;color:var(--ink-muted, #64748b);margin:0 0 12px">
         인물·기업·혈연·학연·지연·사법연수원·DART 공시·대법원 양형기준이 상호 유기적으로 결합된 온톨로지 연결 체계입니다. 클릭하여 연계 엔티티로 즉시 이동할 수 있습니다.
@@ -302,11 +302,11 @@
           <div style="display:flex;flex-direction:column;gap:6px">
             ${multiHopPaths.slice(0, 4).map(p => `
               <div style="font-size:12px;display:flex;align-items:center;flex-wrap:wrap;gap:6px;line-height:1.4">
-                <span class="src-chip is-on" style="font-weight:700;font-size:11px">${esc(ontoNode.name)}</span>
+                <span class="src-chip is-on" style="font-weight:700;font-size:12px">${esc(ontoNode.name)}</span>
                 <span style="color:#94a3b8">➔</span>
-                <a href="${href.e(p.via.name)}" class="src-chip" style="font-size:11px;font-weight:600">${esc(p.via.name)} <small style="color:#64748b">(${esc(p.viaRel.replace('REV_', ''))})</small></a>
+                <a href="${href.e(p.via.name)}" class="src-chip" style="font-size:12px;font-weight:600">${esc(p.via.name)} <small style="color:#64748b">(${esc(p.viaRel.replace('REV_', ''))})</small></a>
                 <span style="color:#94a3b8">➔</span>
-                <a href="${href.e(p.to.name)}" class="src-chip" style="font-size:11px;border-color:#3b82f6;color:#1d4ed8;font-weight:600">${esc(p.to.name)} <small style="color:#3b82f6">(${esc(p.toRel)})</small></a>
+                <a href="${href.e(p.to.name)}" class="src-chip" style="font-size:12px;border-color:#3b82f6;color:#1d4ed8;font-weight:600">${esc(p.to.name)} <small style="color:#3b82f6">(${esc(p.toRel)})</small></a>
               </div>
             `).join('')}
           </div>
@@ -318,7 +318,7 @@
           <div style="background:#fff;border:1px solid #fbcfe8;border-radius:8px;padding:10px">
             <div style="font-size:12px;font-weight:700;color:#be185d;margin-bottom:6px">👪 정재계 혈연·혼맥 지식망 (${kinships.length}명)</div>
             <div style="display:flex;flex-wrap:wrap;gap:4px">
-              ${kinships.map(k => `<a href="${href.e(k.node.name)}" class="src-chip" style="font-size:11.5px;border-color:#f472b6;color:#be185d;background:#fdf2f8">${esc(k.node.name)} <small>가족</small></a>`).join('')}
+              ${kinships.map(k => `<a href="${href.e(k.node.name)}" class="src-chip" style="font-size:12px;border-color:#f472b6;color:#be185d;background:#fdf2f8">${esc(k.node.name)} <small>가족</small></a>`).join('')}
             </div>
           </div>
         ` : ''}
@@ -326,7 +326,7 @@
           <div style="background:#fff;border:1px solid var(--line, #e2e8f0);border-radius:8px;padding:10px">
             <div style="font-size:12px;font-weight:700;color:var(--ink, #0f172a);margin-bottom:6px">🎓 학연 네트워크 (${schools.length}개)</div>
             <div style="display:flex;flex-wrap:wrap;gap:4px">
-              ${schools.map(s => `<a href="${href.e(s.node.name)}" class="src-chip" style="font-size:11.5px">${esc(s.node.name)}</a>`).join('')}
+              ${schools.map(s => `<a href="${href.e(s.node.name)}" class="src-chip" style="font-size:12px">${esc(s.node.name)}</a>`).join('')}
             </div>
           </div>
         ` : ''}
@@ -334,7 +334,7 @@
           <div style="background:#fff;border:1px solid var(--line, #e2e8f0);border-radius:8px;padding:10px">
             <div style="font-size:12px;font-weight:700;color:var(--ink, #0f172a);margin-bottom:6px">⚖️ 사법시험·연수원 기수 동기</div>
             <div style="display:flex;flex-wrap:wrap;gap:4px">
-              ${exams.map(x => `<a href="${href.e(x.node.name)}" class="src-chip is-on" style="font-size:11.5px">${esc(x.node.name)}</a>`).join('')}
+              ${exams.map(x => `<a href="${href.e(x.node.name)}" class="src-chip is-on" style="font-size:12px">${esc(x.node.name)}</a>`).join('')}
             </div>
           </div>
         ` : ''}
@@ -342,7 +342,7 @@
           <div style="background:#fff;border:1px solid var(--line, #e2e8f0);border-radius:8px;padding:10px">
             <div style="font-size:12px;font-weight:700;color:var(--ink, #0f172a);margin-bottom:6px">🏛️ 소속·재직 및 지배구조 관계망 (${execs.length}건)</div>
             <div style="display:flex;flex-wrap:wrap;gap:4px">
-              ${execs.slice(0, 10).map(x => `<a href="${href.e(x.node.name)}" class="src-chip" style="font-size:11.5px">${esc(x.node.name)} <small>${esc(x.meta?.role || x.rel)}</small></a>`).join('')}
+              ${execs.slice(0, 10).map(x => `<a href="${href.e(x.node.name)}" class="src-chip" style="font-size:12px">${esc(x.node.name)} <small>${esc(x.meta?.role || x.rel)}</small></a>`).join('')}
             </div>
           </div>
         ` : ''}
@@ -351,8 +351,8 @@
             <div style="font-size:12px;font-weight:700;color:#1e40af;margin-bottom:6px">📋 DART 주요 경영·공시 연계 (${dartFilings.length}건)</div>
             <div style="display:flex;flex-direction:column;gap:4px">
               ${dartFilings.slice(0, 4).map(df => `
-                <div style="font-size:11.5px;line-height:1.4">
-                  <span class="src-chip" style="font-size:10px;padding:1px 5px;background:#eff6ff;color:#1e40af">${esc(df.node.name)}</span>
+                <div style="font-size:12px;line-height:1.4">
+                  <span class="src-chip" style="font-size:12px;padding:1px 5px;background:#eff6ff;color:#1e40af">${esc(df.node.name)}</span>
                   ${df.meta.title ? `<a href="${esc(df.meta.url || '#')}" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">${esc(df.meta.title)}</a>` : ''}
                 </div>
               `).join('')}
@@ -363,7 +363,7 @@
           <div style="background:#fff;border:1px solid var(--line, #e2e8f0);border-radius:8px;padding:10px">
             <div style="font-size:12px;font-weight:700;color:var(--ink, #0f172a);margin-bottom:6px">📌 연관 테마·사건사고 타임라인 (${themes.length}건)</div>
             <div style="display:flex;flex-direction:column;gap:4px">
-              ${themes.slice(0, 4).map(t => `<div style="font-size:12px;line-height:1.4"><span class="src-chip" style="font-size:10px;padding:1px 5px">${esc(t.node.type)}</span> <b>${esc(t.node.name)}</b></div>`).join('')}
+              ${themes.slice(0, 4).map(t => `<div style="font-size:12px;line-height:1.4"><span class="src-chip" style="font-size:12px;padding:1px 5px">${esc(t.node.type)}</span> <b>${esc(t.node.name)}</b></div>`).join('')}
             </div>
           </div>
         ` : ''}
@@ -372,7 +372,7 @@
         <div style="margin-top:12px;background:#fff5f5;border:1px solid #fed7d7;border-radius:8px;padding:12px">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
             <span style="font-size:13px;font-weight:700;color:#c53030">⚖️ 로테크(LegalTech) 대법원 양형기준 통계 연동</span>
-            <span class="src-chip" style="font-size:10.5px;background:#fff;color:#c53030;border-color:#feb2b2;font-weight:600">대법원 양형위원회 공식</span>
+            <span class="src-chip" style="font-size:12px;background:#fff;color:#c53030;border-color:#feb2b2;font-weight:600">대법원 양형위원회 공식</span>
           </div>
           ${crimes.map(c => {
             const cp = c.node.props || {};
@@ -388,7 +388,7 @@
                   ${disq ? `<div>• 당선무효/임원결격 위험: <b style="color:#e53e3e">${esc(disq)}</b></div>` : ''}
                   <div>• 집행유예율: <b>${esc(prob)}</b></div>
                 </div>
-                ${cp.key_mitigation_factors ? `<div style="margin-top:4px;font-size:11px;color:#4a5568">• 주요 감경 인자: ${esc(cp.key_mitigation_factors)}</div>` : ''}
+                ${cp.key_mitigation_factors ? `<div style="margin-top:4px;font-size:12px;color:#4a5568">• 주요 감경 인자: ${esc(cp.key_mitigation_factors)}</div>` : ''}
               </div>
             `;
           }).join('')}
