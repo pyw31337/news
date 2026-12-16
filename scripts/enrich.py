@@ -10,6 +10,9 @@ ROOT = os.path.join(os.path.dirname(__file__), '..', 'data')
 UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124 Safari/537.36'
 kiwi = Kiwi()
 D = json.load(open(os.path.join(ROOT, 'today.json')))
+import sys as _rsys
+_rsys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from related_filter import is_generic, shared_terms, past_relevant  # noqa: E402
 
 
 import atexit as _ax, collections as _co, urllib.parse as _up
@@ -322,12 +325,12 @@ def verify_categories(issues):
         except Exception: pass
 
 def filter_semantic_flow(iss, items):
-    """사건 일관성 필터: 인물 단독 매칭을 차단하고 사건 행동/쟁점 키워드가 반드시 1개 이상 공존해야 타임라인으로 채택."""
-    title_terms = [re.sub(r'\W', '', w) for w in iss.get('title', '').split() if len(w) >= 2]
-    core_kw = set(iss.get('keywords', []) + iss.get('entities', []) + title_terms)
-    stop_kw = {'오늘', '어제', '최근', '단독', '종합', '속보', '포토', '뉴스', '논란', '의혹', '관련', '밝혀', '말해', '주장', '예정', '진행', '누구', '결국'}
-    core_kw = {k for k in core_kw if k not in stop_kw and len(k) >= 2}
-    entities = set(iss.get('entities', []))
+    """사건 일관성 필터: 인물 단독 매칭을 차단하고 사건 행동/쟁점 키워드가 반드시 1개 이상 공존해야 타임라인으로 채택.
+    '여성'·'민주당' 같은 흔한 말은 근거에서 뺀다(related_filter.GENERIC) — 2022 지방선거 기사가
+    한동훈 폭행 사건 흐름에 섞이던 오탐 방지."""
+    raw = list(iss.get('keywords', [])) + list(iss.get('entities', [])) + [re.sub(r'\W', '', w) for w in iss.get('title', '').split()]
+    core_kw = {k for k in raw if len(k) >= 2 and not is_generic(k)}
+    entities = {str(e).strip() for e in iss.get('entities', [])}
     action_kw = {k for k in core_kw if k not in entities}
 
     scored = []
@@ -696,11 +699,10 @@ for i in D['issues']:
         r = refs[u]
         past_entities = set(r.get('entities', []))
         past_keywords = set(r.get('keywords', []))
-        shared_kw = [k for k in issue_keywords if k in past_keywords]
-        shared_ent = [e for e in issue_entities if e in past_entities]
-        # 인물 단독 매칭 원천 차단: 공통 아젠다/사건 키워드가 최소 1개 이상 존재해야만 과거 기록으로 채택
-        if not shared_kw:
+        # 인물 이름·흔한 말만 겹치는 다른 사건은 과거 기록으로 채택하지 않는다(related_filter).
+        if not past_relevant(issue_entities, issue_keywords, past_entities, past_keywords):
             continue
+        shared_ent, shared_kw = shared_terms(issue_entities, issue_keywords, past_entities, past_keywords)
         if v >= 4:
             valid_past.append(dict(r, score=v, shared=(shared_ent + shared_kw)[:4]))
             if len(valid_past) >= 6:

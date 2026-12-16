@@ -9,7 +9,7 @@ from concurrent.futures import ThreadPoolExecutor
 from collections import defaultdict
 import threading
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from image_hires import page_image_candidates, upgrade_candidates
+from image_hires import article_image_candidates, upgrade_candidates
 
 UA = 'NewsBoardThumb/1.0 (+https://github.com/pyw31337/news)'
 NOW = dt.datetime.now(dt.timezone(dt.timedelta(hours=9)))
@@ -84,7 +84,7 @@ def og_image(u):
             if re.match(r'^\d{4}-\d{2}-\d{2}', raw): meta['t'] = raw[:19]
     sm = META_DESC.search(text)
     if sm: meta['desc'] = html.unescape(sm.group(1)).strip()[:300]
-    cands = page_image_candidates(text, final)  # 대표 메타 큰 것부터, 없으면 srcset·본문 사진
+    cands = article_image_candidates(text, final)  # og:url 일치하는 기사 자신의 대표 메타만(관련 기사·목록 사진 제외)
     if not cands:
         return None, 'no_og', meta
     img = cands[0]

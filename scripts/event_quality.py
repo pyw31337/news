@@ -17,7 +17,10 @@ import sys
 
 P = sys.argv[1] if len(sys.argv) > 1 else 'data/today.json'
 ROOT = os.path.dirname(P)
-GENERIC = {'ai', '뉴스', '기사', '논란', '관련', '오늘', '현재', '정부', '한국', '사람', '이슈', '사건', '보도', '속보', '종합', '단독'}
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from related_filter import GENERIC as _REL_GENERIC, is_generic  # noqa: E402
+GENERIC = set(_REL_GENERIC) | {'여성', '남성', '민주당', '국민의힘', '국힘', '전국', '대통령', '정부', '국회', '검찰', '경찰', '법원', '재판', '선거'}
+ARCHIVE_DAYS = 365
 
 STAGE_PATTERNS = [
     ('파장·후속', 5, re.compile(r'파장|후속|여파|영향|재발|개선|개혁|전망|대책')),
@@ -36,7 +39,7 @@ def load(path, default):
 
 def terms(issue):
     raw = list(issue.get('keywords') or []) + list(issue.get('entities') or []) + re.split(r'[\s·“”‘’\'"…,:!?()[\]{}]+', issue.get('title', ''))
-    return {str(x).strip().lower() for x in raw if len(str(x).strip()) >= 2 and str(x).strip().lower() not in GENERIC}
+    return {str(x).strip().lower() for x in raw if len(str(x).strip()) >= 2 and str(x).strip().lower() not in GENERIC and not is_generic(x)}
 
 def stage(title):
     t = title or ''
@@ -46,22 +49,14 @@ def stage(title):
     return '일반 보도', 1
 
 def relevant(text, ts, entities):
+    """흔한 말(여성·민주당·경찰…)이나 인물 이름만으로는 연결하지 않는다."""
     t = (text or '').lower()
-    
-    # 1. 이슈 고유 엔티티(인물명, 기업명)가 포함되어 있으면 높은 관련성
-    for ent in entities:
-        ent_clean = str(ent).strip().lower()
-        if len(ent_clean) >= 2 and ent_clean in t:
-            # 엔티티 + 키워드 1개 이상이면 확실한 관련 기사
-            if any(k in t for k in ts if k != ent_clean):
-                return True
-                
-    # 2. 키워드 교집합이 2개 이상이면 관련 기사
     hits = {x for x in ts if x in t}
-    if len(hits) >= 2:
+    ents = [str(ent).strip().lower() for ent in (entities or [])
+            if len(str(ent).strip()) >= 2 and not is_generic(str(ent)) and str(ent).strip().lower() not in GENERIC]
+    if any(e in t for e in ents) and hits:
         return True
-        
-    return False
+    return len(hits) >= 2
 
 def score(text, ts):
     t = (text or '').lower()
@@ -122,10 +117,20 @@ def build(issue, today):
             img=src.get('img')
         ), 'today.sources')
 
-    # 3. 아카이브 시계열 대조
+    # 3. 아카이브 시계열 대조(최근 ARCHIVE_DAYS일 안의 보도만 — 몇 년 전 무관 기사 혼입 방지)
+    today_d = None
+    try:
+        today_d = dt.date.fromisoformat(str(today or '')[:10])
+    except Exception:
+        today_d = None
     for path in archive_files():
         date = os.path.basename(path)[:10]
         if date >= (today or '9999-99-99'): continue
+        if today_d:
+            try:
+                if (today_d - dt.date.fromisoformat(date)).days > ARCHIVE_DAYS: continue
+            except Exception:
+                pass
         archive = load(path, {})
         for old_issue in archive.get('issues') or []:
             old_terms = terms(old_issue)

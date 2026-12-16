@@ -639,7 +639,7 @@ html[data-lets-theme=dark] .sw[aria-checked=true]{background:var(--c-accent)}
 @media(max-width:719px){.gh-xp .xp-t{display:none}.gh-xp{padding:0 4px;height:34px}.fx-mission{gap:10px}.fx-mission ul{gap:10px}.fx-toast{bottom:74px}}
 @media(prefers-reduced-motion:reduce){.fx-r{opacity:1;transform:none}.xp-bar i,.xp-bd .bd.on svg{animation:none}.fx-toast{transition:none}}
 
-.t-ph,.t-up-ph{display:grid;place-items:center}
+.t-ph,.t-up-ph{display:grid;place-items:center;grid-template-rows:100%}
 .t-ph>img,.t-up-ph>img{grid-area:1/1;position:relative;z-index:1}
 .t-ph>.fb,.t-up-ph>.fb{grid-area:1/1;width:52px;height:52px;fill:none;stroke:var(--c-accent);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;opacity:.6}
 .t-ph:not(.nophoto)>.fb,.t-up-ph:not(.nophoto)>.fb{display:none}

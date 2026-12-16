@@ -8,7 +8,7 @@
 import os, json, gzip, glob, hashlib, re, io, time, html, datetime as dt, urllib.request, urllib.parse
 from concurrent.futures import ThreadPoolExecutor
 from identity_conflict import identity_conflict
-from image_hires import page_image_candidates, upgrade_candidates as upgrade
+from image_hires import article_image_candidates, upgrade_candidates as upgrade
 BASE = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 ROOT = os.path.join(BASE, 'data'); MEDIA = os.path.join(BASE, 'media')
 KST = dt.timezone(dt.timedelta(hours=9)); NOW = dt.datetime.now(KST); DAY = NOW.strftime('%Y-%m-%d')
@@ -136,9 +136,9 @@ def gdecode(u,timeout=10):
     return _json.loads(x[0][2])[1]
 
 def page_imgs(url):
-    # 기사 페이지의 대표 메타(큰 것부터)·srcset·본문 사진 후보
+    # 기사 자신의 대표 이미지(og:image·twitter:image)만. og:url이 다른 페이지(추천·목록)의 큰 사진은 버린다.
     t = get(url, timeout=10) if url and url.startswith('http') and 'news.google.com' not in url else ''
-    return page_image_candidates(t, url)[:12] if t else []
+    return article_image_candidates(t, url)[:12] if t else []
 if Image and os.path.isdir(MEDIA):
     M = load(MAP_P, {}) or {}   # 원본URL -> {f, h, used, b, w, h0(원본 높이), v, small}
     BYH = {v['h']: v['f'] for v in M.values() if v.get('h') and v.get('f')}

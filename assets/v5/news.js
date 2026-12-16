@@ -72,7 +72,8 @@
   function fd(v, o) {
     o = o || {};
     if (v == null || v === '') return '';
-    var s = String(v).trim(), only = /^\d{4}-\d{2}-\d{2}$/.test(s), ms = only ? Date.parse(s + 'T00:00:00+09:00') : (typeof v === 'number' ? v : Date.parse(s));
+    /* 시각까지 0인 값(T00:00:00)은 날짜만 아는 값으로 본다 — '00:00:00'을 붙이지 않는다. */
+    var s = String(v).trim(), dateOnly = /^\d{4}-\d{2}-\d{2}$/.test(s) || /^\d{4}-\d{2}-\d{2}[T ]00:00:00(?:\.0+)?(?:Z|[+-]\d{2}:?\d{2})?$/.test(s), only = dateOnly, ms = dateOnly ? Date.parse(s.slice(0, 10) + 'T00:00:00+09:00') : (typeof v === 'number' ? v : Date.parse(s));
     if (isNaN(ms)) return s;
     var k = new Date(ms + 9 * 3600000), p = function (n) { return (n < 10 ? '0' : '') + n; };
     var out = (o.short ? p(k.getUTCFullYear() % 100) : k.getUTCFullYear()) + '.' + p(k.getUTCMonth() + 1) + '.' + p(k.getUTCDate()) + ' (' + '일월화수목금토'.charAt(k.getUTCDay()) + ')';
@@ -738,6 +739,8 @@
     return { pill: 'warn', txt: d + '일째 조용', f: 'warn' };
   }
   function trailDate(t) { return String(t.date || '').replace(/\s/g, '').replace(/\.$/, ''); }
+  /* 원문 주소가 없는 추적 이력은 빈 '#"' 대신 제목 검색 링크로 보낸다(다른 화면과 같은 규칙). */
+  function trailHref(t) { return /^https?:\/\//i.test((t && t.url) || '') ? url(t.url) : 'https://search.naver.com/search.naver?where=news&query=' + encodeURIComponent((t && t.title) || ''); }
   /* ── 추적·일정 카드 사진: 기사 보도 사진 → 인물 사진 → 일러스트 ── */
   var ENT = {};
   function personIn(title) {
@@ -787,7 +790,7 @@
       '<h3>' + esc(c.title) + '</h3><div class="t-age">' + (d != null ? '<b class="num"><span data-count="' + d + '">' + d + '</span>일째</b>' : '') + (st.txt ? '<span class="pill ' + st.pill + '">' + (st.f === 'live' ? '<i class="d"></i>' : '') + esc(st.txt) + '</span>' : '') + '</div>' +
       laneSteps(c.lane, V && V.tracked && V.tracked.lanes) +
       '<ol class="t-tl">' + tr.map(function (t) {
-        return '<li data-art="' + artAttr({ u: t.url, t: t.title, p: '', i: '', c: '추적', s: c.title }) + '"><time class="num">' + esc(trailDate(t)) + '</time><a href="' + url(t.url) + '" target="_blank" rel="noopener noreferrer" class="clamp1">' + esc(t.title) + '</a>' + hotMark(hotForTitle(t.title), 'hot-sm') + '</li>';
+        return '<li data-art="' + artAttr({ u: t.url, t: t.title, p: '', i: '', c: '추적', s: c.title }) + '"><time class="num">' + esc(trailDate(t)) + '</time><a href="' + trailHref(t) + '" target="_blank" rel="noopener noreferrer" class="clamp1">' + esc(t.title) + '</a>' + hotMark(hotForTitle(t.title), 'hot-sm') + '</li>';
       }).join('') + '</ol><div class="t-foot ' + st.f + '"><i></i><span>' + esc(st.txt || '') + (c.start ? ' · 시작 ' + esc(fd(c.start, { short: true })) : '') + '</span></div></div></article>';
   }
   function spanLabel(a, b) {

@@ -555,6 +555,82 @@ def build_cases(seed_cases, items, today, issue_items_=None, target=8):
     return ordered
 
 
+TRAIL_STOP = set("그리고 하지만 그러나 이번 오늘 어제 내일 관련 단독 속보 종합 인터뷰 사진 영상 기자 뉴스 보도".split())
+
+
+def _trail_tokens(s):
+    return {w for w in re.findall(r"[0-9A-Za-z가-힣]{2,}", str(s or "")) if w not in TRAIL_STOP}
+
+
+def _trail_match(title, cand):
+    nt = re.sub(r"[^0-9a-z가-힣]+", "", str(title or "").lower())
+    nc = re.sub(r"[^0-9a-z가-힣]+", "", str(cand or "").lower())
+    if len(nt) >= 8 and nc and (nt[:12] in nc or nc[:12] in nt):
+        return True
+    T, C = _trail_tokens(title), _trail_tokens(cand)
+    if len(T) < 2 or not C:
+        return False
+    hit = len(T & C)
+    return hit >= 2 and hit / len(T) >= 0.75
+
+
+def _archive_rows(path):
+    """하루치 아카이브 파일에서 (제목, url) 목록을 꺼낸다. 편집 앵커의 짧은 이력 문구를 원문 기사와 잇는 데만 쓴다."""
+    rec = load_json(path, {}) or {}
+    out = []
+
+    def walk(x):
+        if isinstance(x, dict):
+            if x.get("title") and x.get("url") and str(x.get("url")).startswith("http"):
+                out.append((x.get("title"), x.get("url")))
+            for v in x.values():
+                walk(v)
+        elif isinstance(x, list):
+            for v in x:
+                walk(v)
+
+    walk(rec.get("issues") or [])
+    walk(rec.get("more") or [])
+    return out
+
+
+def fill_trail_urls(cases, items, archive_dir=None):
+    """추적 이력(trail)의 빈 원문 url을 오늘 문서·과거 아카이브에서 같은 기사 제목으로 찾아 채운다.
+    끝내 못 찾은 항목은 화면(news.js::trailHref)이 제목 검색 링크로 연결한다(빈 '#' 금지)."""
+    pool = [(it.get("title"), it.get("url")) for it in items if it.get("url") and it.get("title")]
+    seen_pool = {u for _, u in pool}
+    files = {}
+    for c in cases or []:
+        for t in c.get("trail") or []:
+            if re.match(r"^https?://", t.get("url") or ""):
+                continue
+            found = ""
+            for title, u in pool:
+                if _trail_match(t.get("title"), title):
+                    found = u
+                    break
+            if not found and archive_dir:
+                iso = (t.get("iso") or "")[:10]
+                dt0 = d(iso)
+                if dt0:
+                    for k in (0, -1, 1, -2, 2):
+                        fp = os.path.join(archive_dir, (dt0 + timedelta(days=k)).isoformat() + ".json")
+                        if fp not in files:
+                            files[fp] = _archive_rows(fp) if os.path.exists(fp) else []
+                        for title, u in files[fp]:
+                            if _trail_match(t.get("title"), title):
+                                found = u
+                                break
+                        if found:
+                            break
+            if found:
+                t["url"] = found
+                if found not in seen_pool:
+                    pool.append((t.get("title"), found))
+                    seen_pool.add(found)
+    return cases
+
+
 # ── 프레임 대조 ──────────────────────────────────────────────
 def nkey(s):
     """비교용 키: 공백·구두점 제거(같은 카드가 두 번 실리지 않게)."""
@@ -1117,6 +1193,7 @@ def main():
 
     issues = issue_level(today_doc, today)
     cases = build_cases(ed.get("cases", []), items, today, issues)
+    fill_trail_urls(cases, items, os.path.join(data_dir, "archive"))
     lane_counts = {l["id"]: sum(1 for c in cases if c["lane"] == l["id"]) for l in LANES}
     quiet = sum(1 for c in cases if c["last_quiet"])
     within3 = sum(1 for c in cases if not c["last_quiet"])

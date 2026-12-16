@@ -210,6 +210,13 @@ def _build_entity_lite(site):
     except Exception as ex:
         print('  [entity] 인물 사진 목록 건너뜀:', ex)
 
+# 배포 직전 한 번 더: merge_article_meta·enrich_section_images가 다시 채운 이미지까지
+# 공유·금지 이미지와 무관한 past/flow 항목을 거른다.
+try:
+    import sanitize_today as _san
+    _san.clean_file(os.path.join(SITE, 'data', 'today.json'), log=True)
+except Exception as _ex:
+    print('  [sanitize] clean_file skip:', _ex)
 _build_v4_home(SITE)
 _build_v4_archive(SITE)
 _build_entity_lite(SITE)

@@ -118,6 +118,59 @@ def meta_image_candidates(text, base=""):
     return _dedupe(u for _, u in found)
 
 
+def _norm_page_url(url):
+    """기사 주소 비교용: 스킴·쿼리·www./m.·/mnews/·끝슬래시 차이만 무시한다."""
+    u = html.unescape(str(url or "").strip())
+    if not u:
+        return ""
+    pu = urllib.parse.urlsplit(u)
+    host = (pu.hostname or "").lower()
+    for pre in ("www.", "m."):
+        if host.startswith(pre):
+            host = host[len(pre):]
+    path = re.sub(r"/+", "/", pu.path or "/").rstrip("/")
+    path = re.sub(r"^/mnews/", "/", path)
+    return host + path
+
+
+def page_identity_url(text, base=""):
+    """페이지가 스스로 밝힌 대표 주소(og:url → canonical)."""
+    for tag in re.findall(r"<meta\b[^>]*>", text or "", re.I):
+        a = _attrs(tag)
+        prop = (a.get("property") or a.get("name") or "").lower()
+        if prop == "og:url" and a.get("content"):
+            u = html.unescape(a["content"].strip())
+            return urllib.parse.urljoin(base, u) if base else u
+    for tag in re.findall(r"<link\b[^>]*>", text or "", re.I):
+        a = _attrs(tag)
+        rel = (a.get("rel") or "").lower().split()
+        if "canonical" in rel and a.get("href"):
+            u = html.unescape(a["href"].strip())
+            return urllib.parse.urljoin(base, u) if base else u
+    return ""
+
+
+def page_identity_status(text, url):
+    """'match' = og:url/canonical이 요청 주소와 같다 · 'mismatch' = 다른 기사·목록 페이지 · 'unknown' = 표시 없음."""
+    ident = page_identity_url(text, url)
+    if not ident:
+        return "unknown"
+    return "match" if _norm_page_url(ident) == _norm_page_url(url) else "mismatch"
+
+
+def article_image_candidates(text, url):
+    """기사 자신의 대표 이미지(og:image·twitter:image)만 고른다.
+
+    페이지 전체 <img>/srcset를 훑으면 같은 언론사의 다른 기사·추천 목록 이미지가
+    더 큰 화면이라 '가장 큰 이미지'로 뽑히는 사고가 난다(MC몽 기사에 이재명 사진).
+    og:url/canonical이 요청 주소와 다른 페이지면 후보를 버린다."""
+    if not text or not url:
+        return []
+    if page_identity_status(text, url) == "mismatch":
+        return []
+    return meta_image_candidates(text, url)
+
+
 def page_image_candidates(text, base=""):
     """기사 페이지의 보도사진 후보: 대표 메타 -> srcset 큰 것 -> 본문 img."""
     text = text or ""
