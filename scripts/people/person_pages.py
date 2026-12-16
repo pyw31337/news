@@ -317,7 +317,7 @@ def bundle(cid):
                     L[p] = card(p)
         else:
             L[o] = card(o)
-    for f in FAMILIES.get(cid, FAMILIES.get(nm, []) if not ambiguous else []):
+    for f in (FAMILIES.get(cid) or FAMILIES.get(nm, [])):
         fid = fix_curated_id(f['id'])
         k = (fid, 'family', relation_class(f['sub']))
         if k in seen:
@@ -375,7 +375,7 @@ def bundle(cid):
            'b': w.get('b') or birth(cid), 'dd': w.get('dd'), 'bp': (w.get('bp') or [None, None])[1],
            'ph': PHOTO.get(cid), 'src': src, 'pol': pp if pj else None, 'h': hist, 'ev': ev, 'car': car, 'ns': ambiguous, 'hr': ARTICLE_ROLES.get(cid) if ambiguous else None,
            'ea': ehash(nm) if not ambiguous and names.get(nm) == cid and ehash(nm) in ENT else None,
-           'rel': rel, 'fam': [{**f, 'id': fix_curated_id(f['id'])} for f in FAMILIES.get(cid, FAMILIES.get(nm, []) if not ambiguous else [])], 'L': L, 'gp': gp, 'ar': ar, 'pa': pa, 'iss': iss, 'al': sorted(alias[cid])}
+           'rel': rel, 'fam': [{**f, 'id': fix_curated_id(f['id'])} for f in (FAMILIES.get(cid) or FAMILIES.get(nm, []))], 'L': L, 'gp': gp, 'ar': ar, 'pa': pa, 'iss': iss, 'al': sorted(alias[cid])}
     gks = {x[3] for v in car.values() for x in v} | {x[0] for x in rel if x[0].startswith('g:')}
     if pj and pj.get('party'):
         gks.add('g:party:' + pj['party'])
