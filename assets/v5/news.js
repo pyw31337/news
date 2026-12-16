@@ -102,9 +102,9 @@
     var score = typeof x === 'number' ? Math.max(1, Math.round(x)) : hotScore(x);
     var lv = score >= 80 ? 4 : score >= 40 ? 3 : score >= 12 ? 2 : score >= 4 ? 1 : 0;
     var cls = lv >= 4 ? ' flame-peak' : lv >= 2 ? ' flame-high' : lv === 0 ? ' flame-subtle' : '';
-    var sparks = lv === 0 ? '' : '<i class="flame-sparks" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></i>';
-    return '<span class="hot-mark lv' + lv + (extra ? ' ' + extra : '') + '" data-hot="' + score + '" style="--hd:-' + ((score * 37) % 120 / 100) + 's" role="img" aria-label="화제도 ' + score + '">' +
-      '<span class="flame-fx' + cls + '" aria-hidden="true"><svg class="flame-live" viewBox="0 0 24 24" aria-hidden="true"><path class="fl-o" d="M12.8 1.6c.9 3.6-.6 5.9-2.4 8.2C8.7 12 6.8 13.6 6.8 16a5.2 5.2 0 0 0 10.4 0c0-2.1-.9-3.9-2.1-5.5-.4 1.2-1.1 2.1-2.1 2.7.8-4 .7-8.1-.2-11.6z"/><path class="fl-m" d="M12.3 7.2c.5 2.3-.4 3.8-1.6 5.3-1.1 1.4-2.3 2.5-2.3 4.3a3.6 3.6 0 0 0 7.2 0c0-1.5-.6-2.7-1.4-3.8-.3.8-.8 1.4-1.5 1.8.6-2.7.5-5.3-.4-7.6z"/><path class="fl-c" d="M12.1 12.4c.3 1.4-.2 2.3-1 3.2-.7.9-1.4 1.6-1.4 2.7a2.3 2.3 0 0 0 4.6 0c0-.9-.4-1.7-.9-2.4-.2.5-.5.9-.9 1.1.3-1.6.2-3.2-.4-4.6z"/><path class="fl-w" d="M12 15.6c.7.9 1.2 1.6 1.2 2.5a1.25 1.25 0 0 1-2.5 0c0-.9.6-1.6 1.3-2.5z"/></svg>' + sparks + '</span>' +
+    var sparks = lv < 2 ? '' : '<i class="flame-sparks" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></i>';
+    return '<span class="hot-mark lv' + lv + (extra ? ' ' + extra : '') + '" data-hot="' + score + '" role="img" aria-label="화제도 ' + score + '">' +
+      '<span class="flame-fx' + cls + '" aria-hidden="true"><svg class="flame-live" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-flame-f"/></svg>' + sparks + '</span>' +
       '<b class="num">' + n(score) + '</b></span>';
   }
   var HOT_INDEX = null;
