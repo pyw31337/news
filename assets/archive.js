@@ -76,13 +76,20 @@
     return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null;
   }
   function today() { var n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate()); }
+  /* 날짜 표기(LDS §27): 2026.12.16 (수) · 축약 26.12.16 (수) · 시각 포함 2026.12.16 (수) 17:02:21 */
+  var DOW = '일월화수목금토';
   function fmt(iso) {
     var d = parse(iso);
-    return d ? d.getFullYear() + '. ' + pad(d.getMonth() + 1) + '. ' + pad(d.getDate()) + '.' : '';
+    return d ? d.getFullYear() + '.' + pad(d.getMonth() + 1) + '.' + pad(d.getDate()) + ' (' + DOW.charAt(d.getDay()) + ')' : '';
   }
   function fmtCompact(iso) {
     var d = parse(iso);
-    return d ? d.getFullYear() + '.' + pad(d.getMonth() + 1) + '.' + pad(d.getDate()) : '';
+    return d ? pad(d.getFullYear() % 100) + '.' + pad(d.getMonth() + 1) + '.' + pad(d.getDate()) + ' (' + DOW.charAt(d.getDay()) + ')' : '';
+  }
+  function fmtAt(iso) {
+    var ms = Date.parse(iso); if (isNaN(ms)) return fmt(iso);
+    var k = new Date(ms + 9 * 3600000);
+    return k.getUTCFullYear() + '.' + pad(k.getUTCMonth() + 1) + '.' + pad(k.getUTCDate()) + ' (' + DOW.charAt(k.getUTCDay()) + ') ' + pad(k.getUTCHours()) + ':' + pad(k.getUTCMinutes()) + ':' + pad(k.getUTCSeconds());
   }
   function pad(n) { return (n < 10 ? '0' : '') + n; }
   function days(a, b) { return Math.round((b - a) / 86400000); }
@@ -521,7 +528,7 @@
     ];
     var meta = [];
     if (r.from && r.to) meta.push('<span>' + esc(fmt(r.from)) + ' ~ ' + esc(fmt(r.to)) + '</span>');
-    if (DATA.updated) meta.push('<span>최근 갱신 ' + esc(fmt(DATA.updated)) + ' ' + esc(String(DATA.updated).slice(11, 16)) + '</span>');
+    if (DATA.updated) meta.push('<span>최근 갱신 ' + esc(fmtAt(DATA.updated)) + '</span>');
     document.getElementById('sumline').innerHTML =
       '<span class="sumgrp">' + counts.join('') + '</span>' +
       (meta.length ? '<span class="sumgrp">' + meta.join('') + '</span>' : '');
