@@ -117,3 +117,13 @@ def test_event_quality_rejects_unrelated_generic_overlap():
         "[6·1 지방선거]“경북을 살리는 마지막 기회”···‘전국 유일’ 민주당 여성 광역단체장 후보 임미애 출마 선언",
         ts, issue["entities"])
     assert EQ.relevant("한동훈 의원에게 에코백 휘두른 70대 여성 입건", ts, issue["entities"])
+
+
+def test_event_quality_rejects_other_weddings_and_month_matches():
+    issue = {"title": "MC몽, 내년 1월 연인과 결혼…소중한 사람과 예쁘게 살겠다",
+             "entities": ["MC몽"], "keywords": ["MC몽", "결혼", "연인", "연예인", "시기"]}
+    ts = EQ.terms(issue)
+    assert not EQ.relevant("'순풍산부인과 정배' 이태리, 오늘 비연예인 연인과 결혼", ts, issue["entities"])
+    assert not EQ.relevant("루시 최상엽, 이달 결혼…\"비연예인 연인과 새로운 출발\"", ts, issue["entities"])
+    assert not EQ.relevant("'12·3 계엄 지지글' 황교안에 징역 10년 구형…내년 1월28일 1심 선고", ts, issue["entities"])
+    assert EQ.relevant("MC몽 내년 1월 결혼…비연예인 연인과 백년가약", ts, issue["entities"])

@@ -127,6 +127,7 @@ def build(issue, today):
         ), 'today.sources')
 
     # 3. 아카이브 시계열 대조(최근 ARCHIVE_DAYS일 안의 보도만 — 몇 년 전 무관 기사 혼입 방지)
+    cur_ents = {str(e).strip().lower() for e in entities if len(str(e).strip()) >= 2 and not is_generic(str(e)) and str(e).strip().lower() not in GENERIC}
     for path in archive_files():
         date = os.path.basename(path)[:10]
         if date >= (today or '9999-99-99'): continue
@@ -140,6 +141,11 @@ def build(issue, today):
             old_terms = terms(old_issue)
             overlap = len(ts & old_terms)
             if overlap < 2: continue
+            # 같은 인물/기관이 겹치지 않으면 주제어 3개 이상이 겹쳐야만 잇는다
+            # (다른 연예인의 '결혼' 기사, '내년 1월' 같은 시기 표현만 겹치는 기사 차단)
+            old_ents = {str(e).strip().lower() for e in (old_issue.get('entities') or [])
+                        if len(str(e).strip()) >= 2 and not is_generic(str(e)) and str(e).strip().lower() not in GENERIC}
+            if not (cur_ents & old_ents) and overlap < 3: continue
             sources = old_issue.get('sources') or []
             if not sources: continue
             source = max(sources, key=lambda s: (stage(s.get('title',''))[1], score(s.get('title',''), ts)))

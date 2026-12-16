@@ -20,7 +20,8 @@ GENERIC = {
     "검찰", "경찰", "법원", "재판", "선거", "정치", "경제", "사회", "세계", "문화", "연예",
     "스포츠", "날씨", "오전", "오후", "오늘날씨", "내일날씨", "밝혀", "말해", "예정", "진행",
     "누구", "질문", "설명", "확인", "문제", "상황", "결과", "영향", "대응", "마련", "검토",
-    "연인", "시기", "연예인", "화제", "인기", "논의",
+    "연인", "시기", "연예인", "화제", "인기", "논의", "내년", "올해", "작년", "지난해",
+    "이번", "당시", "이달", "올해", "예비",
 }
 
 _WORD = re.compile(r"[0-9A-Za-z가-힣]{2,}")
@@ -30,9 +31,22 @@ def _low(x):
     return str(x or "").strip().lower()
 
 
+_JOSA = ("에서는", "에서", "으로", "에게", "까지", "부터", "이라고", "라고", "하며", "하고",
+         "에는", "에도", "이다", "이", "가", "은", "는", "을", "를", "의", "에", "로", "와", "과", "도", "만", "들")
+
+
 def is_generic(word):
     w = _low(word)
-    return not w or w in GENERIC
+    if not w or w in GENERIC:
+        return True
+    if re.fullmatch(r"\d{1,2}(?:월|일)", w):
+        return True
+    base = w
+    for j in _JOSA:
+        if w.endswith(j) and len(w) - len(j) >= 2:
+            base = w[:-len(j)]
+            break
+    return base != w and (base in GENERIC or bool(re.fullmatch(r"\d{1,2}(?:월|일)", base)))
 
 
 def shared_terms(issue_entities, issue_keywords, past_entities, past_keywords):
