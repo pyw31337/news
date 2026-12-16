@@ -376,12 +376,21 @@
   function gArt(g) {
     return { u: siteHref(groupHref(g)), t: g.title, p: pressOf(g), i: groupImg(g), c: g.lane_name || '', s: groupSummary(g, 2).slice(0, 150) };
   }
-  function pressLine(g) {
-    var more = Math.max(0, (g.press_count || 0) - 1);
-    return pressMark(pressOf(g)) + (more ? '<span>외 ' + n(more) + '곳</span>' : '') + (g.latest ? '<span class="num">' + esc(hm(g.latest)) + '</span>' : '');
-  }
   function dayLine(left, right) {
     return '<span class="sb-date">' + esc(left) + '</span>' + (right ? '<span class="sb-sep" aria-hidden="true"></span>' + right : '');
+  }
+  /* 같은 날 안의 시각은 '방금·N분 전·N시간 전', 하루 이상 지나면 '12.15 14:20' */
+  function relTime(iso) {
+    var ms = Date.parse(iso); if (isNaN(ms)) return '';
+    var m = Math.round((Date.now() - ms) / 60000);
+    if (m < 1) return '방금'; if (m < 60) return m + '분 전'; if (m < 1440) return Math.floor(m / 60) + '시간 전';
+    return md(iso).replace('월', '.').replace('일', '') + ' ' + hm(iso);
+  }
+  /* 출처(언론사·외 N곳)는 왼쪽에 묶고, 화제도 불꽃과 시각은 같은 줄 오른쪽 끝에 둔다 */
+  function pressLine(g) {
+    var more = Math.max(0, (g.press_count || 0) - 1);
+    return '<span class="pm">' + pressMark(pressOf(g)) + (more ? '<span>외 ' + n(more) + '곳</span>' : '') + '</span>' +
+      '<span class="mt">' + hotMark(g, 'hot-sm') + (g.latest ? '<span class="num">' + esc(relTime(g.latest)) + '</span>' : '') + '</span>';
   }
   function allHomeGroups() {
     var sg = V && V.story_groups, by = sgIndex(), seen = {}, out = [];
@@ -392,58 +401,48 @@
   }
   function byHotDesc(a, b) { return hotScore(b) - hotScore(a); }
 
-  /* 시간대별 보도량: 오늘 이슈 타임라인의 기사 시각을 1시간 단위로 센다(실측). 3개 시간대 미만이면 그리지 않는다. */
-  function trendCard() {
-    var day = (D && D.date) || today(), cnt = {};
-    arr(D && D.issues).forEach(function (it) {
-      arr(it.timeline).forEach(function (t) {
-        var ms = Date.parse(t.t); if (isNaN(ms)) return;
-        var k = new Date(ms + 32400000).toISOString();
-        if (k.slice(0, 10) !== day) return;
-        var h = +k.slice(11, 13); cnt[h] = (cnt[h] || 0) + 1;
-      });
-    });
-    var hs = Object.keys(cnt).map(Number).sort(function (a, b) { return a - b; });
-    if (hs.length < 3) return '';
-    var last = hs[hs.length - 1], first = Math.max(hs[0], last - 7), pts = [];
-    for (var h = first; h <= last; h++) pts.push({ h: h, v: cnt[h] || 0 });
-    if (pts.length < 3) return '';
-    var W = 300, H = 112, L = 8, R = 8, T = 10, B = 24, mx = Math.max.apply(null, pts.map(function (p) { return p.v; })) || 1;
+  /* 선택한 사건의 시간대별 보도량: 이슈 타임라인 기사 시각을 센다(실측). 36시간 안이면 1시간, 아니면 하루 단위. */
+  function trendSeries(g) {
+    var it = g.seed && findIssue(g.id);
+    var ts = arr(it && it.timeline).map(function (t) { return Date.parse(t.t); }).filter(function (x) { return !isNaN(x); }).sort(function (a, b) { return a - b; });
+    if (ts.length < 3) return null;
+    var hourly = ts[ts.length - 1] - ts[0] <= 36 * 3600000, bucket = hourly ? 3600000 : 86400000, OFF = 32400000, cnt = {};
+    ts.forEach(function (m) { var k = Math.floor((m + OFF) / bucket); cnt[k] = (cnt[k] || 0) + 1; });
+    var keys = Object.keys(cnt).map(Number).sort(function (a, b) { return a - b; });
+    var last = keys[keys.length - 1], first = Math.max(keys[0], last - 7), pts = [];
+    for (var k = first; k <= last; k++) {
+      var iso = new Date(k * bucket).toISOString();
+      pts.push({ v: cnt[k] || 0, l: hourly ? iso.slice(11, 13) + ':00' : (+iso.slice(5, 7)) + '.' + (+iso.slice(8, 10)) });
+    }
+    return pts.length >= 3 ? { pts: pts, hourly: hourly } : null;
+  }
+  function trendHTML(g) {
+    var ser = trendSeries(g);
+    var head = '<div class="h-trend-h"><h3>보도량 추이 ' + info('선택한 이슈를 다룬 기사를 ' + (ser && !ser.hourly ? '하루' : '1시간') + ' 단위로 센 값입니다. 수집된 기사 기준이에요.') + '</h3><span class="pill hot"><i class="d"></i>LIVE</span></div><p class="h-trend-t clamp1">' + esc(g.title) + '</p>';
+    if (!ser) return head + '<p class="h-trend-n">이 사건은 아직 시간대별 보도 기록이 적어요.</p>';
+    var pts = ser.pts, W = 300, H = 112, L = 8, R = 8, T = 10, B = 24, mx = Math.max.apply(null, pts.map(function (p) { return p.v; })) || 1;
     var xy = pts.map(function (p, i) { return [L + i * (W - L - R) / (pts.length - 1), T + (H - T - B) * (1 - p.v / mx)]; });
     var path = xy.map(function (q, i) { return (i ? 'L' : 'M') + q[0].toFixed(1) + ' ' + q[1].toFixed(1); }).join(' ');
     var step = Math.ceil(pts.length / 4), ax = '';
-    pts.forEach(function (p, i) { if (i % step === 0 || i === pts.length - 1) ax += '<text class="ax" x="' + xy[i][0].toFixed(1) + '" y="' + (H - 6) + '">' + (p.h < 10 ? '0' : '') + p.h + ':00</text>'; });
+    pts.forEach(function (p, i) { if (i % step === 0 || i === pts.length - 1) ax += '<text class="ax" x="' + xy[i][0].toFixed(1) + '" y="' + (H - 6) + '">' + p.l + '</text>'; });
     var grid = [0, .5, 1].map(function (f) { var y = (T + (H - T - B) * f).toFixed(1); return '<line class="gl" x1="' + L + '" x2="' + (W - R) + '" y1="' + y + '" y2="' + y + '"/>'; }).join('');
     var dots = xy.map(function (q, i) { return '<circle class="pt' + (i === xy.length - 1 ? ' last' : '') + '" cx="' + q[0].toFixed(1) + '" cy="' + q[1].toFixed(1) + '" r="' + (i === xy.length - 1 ? 4 : 3) + '"/>'; }).join('');
-    return '<section class="h-box h-trend" aria-label="시간대별 보도량"><div class="h-trend-h"><h3>보도량 실시간 추이 ' + info('오늘 TOP 이슈 기사를 1시간 단위로 센 값입니다. 수집된 기사 기준이에요.') + '</h3><span class="pill hot"><i class="d"></i>LIVE</span></div>' +
-      '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="시간대별 보도량 꺾은선 그래프">' + grid + '<path class="ln" d="' + path + '"/>' + dots + ax + '</svg></section>';
-  }
-  /* 순위 옆 작은 추이선: 이슈 타임라인이 5건 이상이고 1시간 넘게 이어질 때만 그린다. */
-  function sparkFor(g) {
-    var it = g.seed && findIssue(g.id);
-    var ts = arr(it && it.timeline).map(function (t) { return Date.parse(t.t); }).filter(function (x) { return !isNaN(x); }).sort(function (a, b) { return a - b; });
-    if (ts.length < 5) return '<span class="spk" aria-hidden="true"></span>';
-    var a = ts[0], b = ts[ts.length - 1]; if (b - a < 3600000) return '<span class="spk" aria-hidden="true"></span>';
-    var bins = 8, c = []; for (var i = 0; i < bins; i++) c.push(0);
-    ts.forEach(function (t) { c[Math.min(bins - 1, Math.floor((t - a) / (b - a + 1) * bins))]++; });
-    var mx = Math.max.apply(null, c) || 1;
-    var xy = c.map(function (v, i) { return [1 + i * 60 / (bins - 1), 23 - (v / mx) * 19]; });
-    return '<svg class="spk" viewBox="0 0 62 26" aria-hidden="true"><path d="' + xy.map(function (q, i) { return (i ? 'L' : 'M') + q[0].toFixed(1) + ' ' + q[1].toFixed(1); }).join(' ') + '"/><circle cx="' + xy[bins - 1][0].toFixed(1) + '" cy="' + xy[bins - 1][1].toFixed(1) + '" r="2.4"/></svg>';
+    return head + '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="시간대별 보도량 꺾은선 그래프">' + grid + '<path class="ln" d="' + path + '"/>' + dots + ax + '</svg>';
   }
 
   function hHero(g) {
     var sum = groupSummary(g, 2), art = gArt(g);
-    return '<article class="h-hero stl" data-art="' + artAttr(art) + '"><span class="ph">' + img(groupImg(g), g.title) + '</span>' +
-      scrapBtn(art) +
+    return '<article class="h-hero stl" data-art="' + artAttr(art) + '"><span class="ph">' + img(groupImg(g), g.title) + '</span>' + scrapBtn(art) +
       '<div class="h-hero-b"><span class="h-tag"><i></i>핵심 · 실시간 집중 보도</span><h2>' + sgTitle(g) + '</h2>' +
       (sum ? '<p class="clamp2">' + esc(sum) + '</p>' : '') +
-      '<div class="h-chips"><span class="h-chip">' + ic('i-news') + n(g.press_count) + '개 언론사 집중 보도</span><span class="h-chip">관련 기사 <b class="num">' + n(g.article_count) + '</b>건</span>' +
-      (g.latest ? '<span class="h-chip">' + ic('i-trend') + '최근 보도 <b class="num">' + esc(hm(g.latest)) + '</b></span>' : '') + '</div></div></article>';
+      '<div class="h-chips"><span class="h-chip">' + ic('i-news') + n(g.press_count) + '개 언론사 집중 보도</span><span class="h-chip">관련 기사 <b class="num">' + n(g.article_count) + '</b>건</span>' + hotMark(g, 'hot-chip') +
+      (g.latest ? '<span class="h-chip">' + ic('i-trend') + esc(relTime(g.latest)) + ' 보도</span>' : '') + '</div></div></article>';
   }
+  var HERO = { list: [] };
   function hBrief(list) {
     if (!list.length) return '';
-    return '<section class="h-box" aria-label="이슈 브리핑"><h3>히어로 이슈 브리핑</h3>' + list.map(function (g) {
-      return '<article class="h-bi stl" data-art="' + artAttr(gArt(g)) + '"><span class="ph">' + img(groupImg(g), g.title) + '</span><div><h4 class="clamp2">' + sgTitle(g) + '</h4><div class="src">' + pressLine(g) + '</div></div></article>';
+    return '<section class="h-box" aria-label="이슈 브리핑"><h3>이슈 브리핑</h3>' + list.map(function (g, i) {
+      return '<button type="button" class="h-bi" data-hero="' + i + '" aria-pressed="' + (i === 0) + '"><span class="ph">' + img(groupImg(g), g.title) + '</span><span class="bt"><span class="h4 clamp2">' + esc(g.title) + '</span><span class="src">' + pressLine(g) + '</span></span></button>';
     }).join('') + '</section>';
   }
   function hCard(g) {
@@ -451,50 +450,49 @@
     return '<article class="h-c stl" data-art="' + artAttr(art) + '"><span class="ph">' + img(groupImg(g), g.title) + (g.lane_name ? '<span class="h-lab">' + esc(g.lane_name) + '</span>' : '') + scrapBtn(art) + '</span>' +
       '<h3 class="clamp2">' + sgTitle(g) + '</h3>' + (sum ? '<p class="clamp3">' + esc(sum) + '</p>' : '') + '<div class="src">' + pressLine(g) + '</div></article>';
   }
-  var KW = { list: [], pad: [], sel: 0 };
-  function kwCardsHTML(i) {
-    var c = KW.list[i], gs = c ? c.groups.slice(0, 3) : [];
-    KW.pad.forEach(function (g) { if (gs.length < 3 && gs.indexOf(g) < 0) gs.push(g); });
-    return gs.map(hCard).join('');
-  }
-  function hKeywords(hero) {
-    KW.list = kwClusters(); KW.sel = 0;
-    var pool = allHomeGroups().filter(function (g) { return !hero || g.id !== hero.id; }).sort(byHotDesc);
-    KW.pad = pool;
+  var KW = { list: [], cards: [] };
+  function kwCardsHTML(i) { return arr(KW.cards[i]).map(hCard).join(''); }
+  /* 같은 기사가 화면에 두 번 나오지 않도록 쓴 묶음은 used에 적어 둔다(키워드 → 포토 → 심층 순) */
+  function hKeywords(used) {
+    KW.list = kwClusters(); KW.cards = [];
     if (!KW.list.length) return '';
+    var pool = allHomeGroups().sort(byHotDesc), mine = {};
+    KW.list.forEach(function (c) {
+      var gs = c.groups.filter(function (g) { return !used[g.id]; }).slice(0, 3);
+      pool.forEach(function (p) { if (gs.length < 3 && !used[p.id] && !mine[p.id] && gs.indexOf(p) < 0) gs.push(p); });
+      gs.forEach(function (g) { mine[g.id] = 1; }); KW.cards.push(gs);
+    });
+    Object.keys(mine).forEach(function (id) { used[id] = 1; });
     return '<section class="sec6" aria-labelledby="h-kw"><div class="sec6-h"><h2 id="h-kw">오늘의 핵심 키워드 ' + info('같은 단어가 여러 사건 제목에 걸쳐 나오면 키워드로 묶습니다. 화제도순입니다.') + '</h2></div>' +
       '<div class="h-kws" role="group" aria-label="핵심 키워드">' + KW.list.map(function (c, i) {
         return '<button type="button" class="h-kw" data-kw="' + i + '" aria-pressed="' + (i === 0) + '"><span class="n num">#' + (i + 1) + '</span><span>' + esc(c.word) + '</span></button>';
       }).join('') + '</div><div class="h-cards" id="kwCards">' + kwCardsHTML(0) + '</div></section>';
   }
-  function hPhotos(hero) {
-    var sg = V.story_groups, by = sgIndex(), seen = {}, rows = [];
-    function add(g) { if (g && !seen[g.id] && arr(g.photos).some(function (p) { return p && p.url; })) { seen[g.id] = 1; rows.push(g); } }
-    arr(sg.home && sg.home.photos).forEach(function (id) { add(by[id]); });
-    allHomeGroups().sort(byHotDesc).forEach(add);
-    rows = rows.filter(function (g) { return !hero || g.id !== hero.id; }).slice(0, 10);
+  function hPhotos(used) {
+    var rows = arr(V.story_groups.groups).filter(function (g) { return !used[g.id] && arr(g.photos).some(function (p) { return p && p.url; }); }).sort(byHotDesc).slice(0, 10);
     if (rows.length < 4) return '';
+    rows.forEach(function (g) { used[g.id] = 1; });
     return '<section class="sec6" aria-labelledby="h-ph"><div class="sec6-h"><h2 id="h-ph">오늘의 포토 저널리즘</h2><div class="h-arrows"><button type="button" data-scroll="-1" aria-label="이전 사진">' + ic('i-chev-l') + '</button><button type="button" data-scroll="1" aria-label="다음 사진">' + ic('i-chev-r') + '</button></div></div>' +
       '<div class="h-ph" id="phRow">' + rows.map(function (g) {
         var art = gArt(g);
         return '<figure class="stl" data-art="' + artAttr(art) + '"><span class="ph">' + img(groupImg(g), g.title) + scrapBtn(art) + '</span><figcaption><h3 class="clamp2">' + sgTitle(g) + '</h3><div class="src">' + pressLine(g) + '</div></figcaption></figure>';
       }).join('') + '</div></section>';
   }
-  function hDeepRank(hero) {
-    var sg = V.story_groups, by = sgIndex(), deep = [];
-    arr(sg.home && sg.home.lanes).forEach(function (ln) {
-      var g = arr(ln.groups).map(function (id) { return by[id]; }).filter(function (x) { return x && sgHomeOk(x) && (!hero || x.id !== hero.id); })[0];
-      if (g) deep.push(g);
+  function hDeepRank(used) {
+    var by = sgIndex(), deep = [];
+    arr(V.story_groups.home && V.story_groups.home.lanes).forEach(function (ln) {
+      var cand = arr(ln.groups).map(function (id) { return by[id]; }).filter(function (x) { return x && sgHomeOk(x) && !used[x.id]; });
+      var g = cand.filter(groupImg)[0] || cand[0];
+      if (g) { used[g.id] = 1; deep.push(g); }
     });
     deep = deep.slice(0, 6);
-    var rank = allHomeGroups().sort(byHotDesc).slice(0, 5);
-    if (hero && rank.indexOf(hero) < 0) rank = [hero].concat(rank).slice(0, 5);
+    var rank = allHomeGroups().filter(groupImg).sort(byHotDesc).slice(0, 5);
     var s = '<div class="sec6 h-dr"><section aria-labelledby="h-deep"><div class="sec6-h"><h2 id="h-deep">분야별 심층 보도</h2></div><div class="h-deep">' + deep.map(function (g) {
-      var sum = groupSummary(g, 2);
-      return '<article class="h-di stl rel-pos" data-art="' + artAttr(gArt(g)) + '"><span class="lab">' + esc(g.lane_name) + '</span><h3 class="clamp2">' + sgTitle(g) + '</h3>' + (sum ? '<p class="clamp3">' + esc(sum) + '</p>' : '') + '<div class="src">' + pressLine(g) + '</div></article>';
+      var sum = groupSummary(g, 2), art = gArt(g);
+      return '<article class="h-di stl" data-art="' + artAttr(art) + '"><div class="bd"><span class="lab">' + esc(g.lane_name) + '</span><h3 class="clamp3">' + sgTitle(g) + '</h3>' + (sum ? '<p class="clamp2">' + esc(sum) + '</p>' : '') + '<div class="src">' + pressLine(g) + '</div></div><span class="ph">' + img(groupImg(g), g.title) + scrapBtn(art) + '</span></article>';
     }).join('') + '</div></section>';
     s += '<aside aria-labelledby="h-rk"><div class="sec6-h"><h2 id="h-rk">실시간 이슈 맵 랭킹</h2></div><div class="h-rk-cap">화제도순 · 지금 가장 많이 다뤄진 사건</div><ol class="h-rk">' + rank.map(function (g, i) {
-      return '<li class="stl rel-pos" data-art="' + artAttr(gArt(g)) + '"><span class="no">' + (i < 9 ? '0' : '') + (i + 1) + '</span><div><h4 class="clamp2">' + sgTitle(g) + '</h4><div class="src"><span>기사 <b class="num">' + n(g.article_count) + '</b>건</span></div></div>' + sparkFor(g) + '</li>';
+      return '<li class="stl" data-art="' + artAttr(gArt(g)) + '"><span class="no">' + (i < 9 ? '0' : '') + (i + 1) + '</span><span class="ph">' + img(groupImg(g), g.title) + '</span><div><h4 class="clamp2">' + sgTitle(g) + '</h4><div class="src"><span class="pm">기사 <b class="num">' + n(g.article_count) + '</b>건</span><span class="mt">' + hotMark(g, 'hot-sm') + '</span></div></div></li>';
     }).join('') + '</ol>' +
       '<a class="h-map" href="' + ROOT + '#/track"><svg viewBox="0 0 72 60" aria-hidden="true"><line class="ln" x1="36" y1="30" x2="12" y2="14"/><line class="ln" x1="36" y1="30" x2="60" y2="12"/><line class="ln" x1="36" y1="30" x2="14" y2="48"/><line class="ln" x1="36" y1="30" x2="62" y2="46"/><circle class="nd" cx="12" cy="14" r="6"/><circle class="nd" cx="60" cy="12" r="5"/><circle class="nd" cx="14" cy="48" r="5"/><circle class="nd" cx="62" cy="46" r="6"/><circle class="nd c" cx="36" cy="30" r="9"/></svg><div><b>이슈 맵 탐색</b><span>이어지는 사건이 며칠째 계속되는지 추적 화면에서 한눈에 확인하세요.</span></div></a></aside></div>';
     return s;
@@ -502,23 +500,22 @@
   function viewToday() {
     var sg = V && V.story_groups;
     if (!sg || !arr(sg.groups).length || !sg.home) return '<div class="v6">' + empty('오늘의 사건을 모으는 중이에요', '') + '</div>';
-    var by = sgIndex(), hero = by[sg.home.hero];
-    var all = allHomeGroups();
+    var by = sgIndex(), hero = by[sg.home.hero], all = allHomeGroups();
     if (!hero || !sgHomeOk(hero)) hero = all[0];
     if (!hero) return '<div class="v6">' + empty('오늘의 사건을 모으는 중이에요', '') + '</div>';
-    /* 브리핑: 화제도가 높은 순으로, 같은 분야가 겹치지 않게 사진이 있는 사건 3개 */
-    var seenLane = {}, brief = [];
-    all.filter(function (g) { return g.id !== hero.id && groupImg(g); }).sort(byHotDesc).forEach(function (g) {
-      if (brief.length < 3 && !seenLane[g.lane]) { seenLane[g.lane] = 1; brief.push(g); }
-    });
-    return '<div class="v6"><div class="h-top">' + hHero(hero) + '<div class="h-side">' + hBrief(brief) + trendCard() + '</div></div>' +
-      hKeywords(hero) + hPhotos(hero) + hDeepRank(hero) + '</div>';
+    /* 이슈 브리핑 = 히어로 + 화제도 높은 사건 3개(사진·시간대 기록이 있는 것 우선). 누르면 큰 화면과 추이가 함께 바뀐다. */
+    var rest = all.filter(function (g) { return g.id !== hero.id && groupImg(g); }).sort(byHotDesc);
+    var withSeries = rest.filter(function (g) { return trendSeries(g); });
+    HERO.list = [hero].concat(withSeries.concat(rest.filter(function (g) { return withSeries.indexOf(g) < 0; })).slice(0, 3));
+    var used = {}; HERO.list.forEach(function (g) { used[g.id] = 1; });
+    var kw = hKeywords(used), ph = hPhotos(used), dr = hDeepRank(used);
+    return '<div class="v6"><div class="h-top"><div id="heroBox">' + hHero(hero) + '</div><div class="h-side">' + hBrief(HERO.list) +
+      '<section class="h-box h-trend" id="trendBox" aria-label="보도량 추이">' + trendHTML(hero) + '</section></div></div>' + kw + ph + dr + '</div>';
   }
 
   /* ── 분야별 ── */
   var SEC_ORDER = ['주요', '정치', '경제', '사회', '세계', 'IT·과학', '건강', '환경', '문화·연예', '스포츠'];
-  var SEC_NARROW = ['환경', '문화·연예', '스포츠'];
-  var SEC_SEL = '전체';
+  var SEC_SEL = '전체', SECALL = [];
   function secData() {
     var raw = (D && D.sections) || {}, out = {}, alias = { '과학': 'IT·과학', '문화': '문화·연예', '연예': '문화·연예' };
     Object.keys(raw).forEach(function (k) {
@@ -527,6 +524,11 @@
       o.forEach(function (x) { seen[x.title] = 1; });
       list.forEach(function (x) { if (x && x.title && !seen[x.title]) { seen[x.title] = 1; o.push(Object.assign({}, x, { cat: nk })); } });
     });
+    /* 사진이 있는 기사를 앞에 둔다(모든 기사에 썸네일을 붙이기 위해) */
+    Object.keys(out).forEach(function (k) {
+      out[k] = out[k].filter(function (x) { return x.img; }).concat(out[k].filter(function (x) { return !x.img; }));
+    });
+    SECALL = []; Object.keys(out).forEach(function (k) { SECALL = SECALL.concat(out[k]); });
     return out;
   }
   function secKeys(S) {
@@ -534,86 +536,77 @@
       var ia = SEC_ORDER.indexOf(a), ib = SEC_ORDER.indexOf(b); return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
     });
   }
+  function itemHot(x) { return Math.max(x.related || 1, hotForTitle(x.title, SECALL)); }
   function sArt(x, cat) { return { u: x.url, t: x.title, p: x.press, i: x.img, c: cat || x.cat || '', s: '' }; }
   function sMeta(x) {
-    var t = x.time ? hm(x.time) : '';
-    return pressMark(x.press) + (t ? '<span class="num">' + esc(t) + '</span>' : '') + (x.related > 1 ? '<span>관련 <b class="num">' + n(x.related) + '</b>건</span>' : '');
+    var t = x.time ? relTime(x.time) : '';
+    return '<span class="pm">' + pressMark(x.press) + '</span><span class="mt">' + hotMark(itemHot(x), 'hot-sm') + (t ? '<span class="num">' + esc(t) + '</span>' : '') + '</span>';
   }
   function sLead(x) {
-    /* 같은 기사가 이슈 묶음에 있으면 그 묶음의 도입 문장을 쓴다(없으면 비워 둔다 — 지어내지 않는다). */
     var hit = arr(V && V.story_groups && V.story_groups.groups).filter(function (g) {
       return g.lead && arr(g.items).some(function (it) { return it.url === x.url || it.title === x.title; });
     })[0];
     return hit ? hit.lead : '';
   }
   function sCard(x, cls, catLabel, body) {
-    var art = sArt(x, catLabel);
-    return '<article class="s-c stl ' + cls + '" data-art="' + artAttr(art) + '">' + body + '</article>';
+    return '<article class="s-c stl ' + cls + '" data-art="' + artAttr(sArt(x, catLabel)) + '">' + body + '</article>';
   }
-  function sHot(x) { return x.related > 1 ? '<span class="s-hot">' + ic('i-flame-f') + '관련 ' + n(x.related) + '건</span>' : ''; }
   function sLive(x) { var ms = Date.parse(x.time); return !isNaN(ms) && Date.now() - ms < 3 * 3600000 ? '<span class="pill hot"><i class="d"></i>LIVE 업데이트</span>' : ''; }
   function catOfTitle(S, x) {
     if (x.cat && x.cat !== '주요') return x.cat;
     var hit = Object.keys(S).filter(function (k) { return k !== '주요' && S[k].some(function (y) { return y.title === x.title; }); })[0];
     return hit || x.cat || '주요';
   }
+  function sThumb(x, cat) { return '<span class="ph">' + img(x.img, x.press) + scrapBtn(sArt(x, cat)) + '</span>'; }
+  function sLink(x, tag, cls) { return '<' + tag + ' class="' + cls + '"><a href="' + url(x.url) + '" target="_blank" rel="noopener noreferrer">' + esc(x.title) + '</a></' + tag + '>'; }
+  function sSide(x, cat, cls) {
+    return sCard(x, cls, cat, '<div class="bd"><span class="cat">' + esc(cat) + '</span>' + sLink(x, 'h3', 'clamp3') + '<div class="src">' + sMeta(x) + '</div></div>' + sThumb(x, cat));
+  }
+  function sSmall(x, cat) {
+    return sCard(x, 's-sm', cat, sThumb(x, cat) + '<div class="bd"><span class="cat">' + esc(cat) + '</span>' + sLink(x, 'h3', 'clamp2') + '<div class="src">' + sMeta(x) + '</div></div>');
+  }
+  function sBig(x, cat) {
+    var sum = sLead(x);
+    return sCard(x, 's-big', cat, '<div class="bd"><span class="cat">' + esc(cat) + '</span>' + sLink(x, 'h3', 'clamp3') + (sum ? '<p class="clamp2">' + esc(sum) + '</p>' : '') + '<div class="src">' + sMeta(x) + sLive(x) + '</div></div>' + sThumb(x, cat));
+  }
   function sFlash(S) {
     var used = {};
-    function take(keys, needImg) {
-      for (var i = 0; i < keys.length; i++) {
+    function take(keys) {
+      for (var pass = 0; pass < 2; pass++) for (var i = 0; i < keys.length; i++) {
         var list = arr(S[keys[i]]);
-        for (var j = 0; j < list.length; j++) {
-          var x = list[j]; if (used[x.title] || (needImg && !x.img)) continue;
-          used[x.title] = 1; return x;
-        }
+        for (var j = 0; j < list.length; j++) { var x = list[j]; if (used[x.title] || (pass === 0 && !x.img)) continue; used[x.title] = 1; return x; }
       }
       return null;
     }
-    var big = take(['주요', '정치'], true) || take(['주요', '정치'], false); if (!big) return '';
-    var s1 = take(['경제', '정치'], false), s2 = take(['사회', '세계', '정치'], false), ph = take(['세계', '정치', '경제'], true);
-    var st = take(['주요', '경제', '정치'], false), a = take(['IT·과학'], false), b = take(['문화·연예'], false), c = take(['스포츠', '건강'], false);
-    var s = '<div class="s-flash">';
-    var cat = catOfTitle(S, big), sum = sLead(big);
-    s += sCard(big, 's-big', cat, '<div class="bd"><span class="cat">' + esc(cat) + '</span><h3 class="clamp3"><a href="' + url(big.url) + '" target="_blank" rel="noopener noreferrer">' + esc(big.title) + '</a></h3>' + (sum ? '<p class="clamp2">' + esc(sum) + '</p>' : '') + '<div class="src">' + sMeta(big) + sLive(big) + '</div></div><span class="ph">' + img(big.img, big.press) + scrapBtn(sArt(big, cat)) + '</span>');
-    function small(x, cls) {
-      if (!x) return '';
-      var cc = catOfTitle(S, x);
-      return sCard(x, cls, cc, '<span class="cat">' + esc(cc) + '</span><h3 class="clamp2"><a href="' + url(x.url) + '" target="_blank" rel="noopener noreferrer">' + esc(x.title) + '</a></h3><div class="src">' + pressMark(x.press) + '</div>' + sHot(x));
-    }
-    s += small(s1, 's-side') + small(s2, 's-side');
-    if (ph) { var pc = catOfTitle(S, ph); s += sCard(ph, 's-photo', pc, '<span class="ph">' + img(ph.img, ph.press) + scrapBtn(sArt(ph, pc)) + '</span><div class="bd"><span class="cat">' + esc(pc) + '</span><h3 class="clamp3"><a href="' + url(ph.url) + '" target="_blank" rel="noopener noreferrer">' + esc(ph.title) + '</a></h3><div class="src">' + sMeta(ph) + '</div></div>'); }
-    if (st) { var tc = catOfTitle(S, st); s += sCard(st, 's-strip', tc, ic('i-live') + '<div class="bd"><small>' + esc(tc) + '</small><b class="clamp1"><a href="' + url(st.url) + '" target="_blank" rel="noopener noreferrer">' + esc(st.title) + '</a></b></div>' + sHot(st) + ic('i-chev-r')); }
-    s += small(a, 's-sm') + small(b, 's-sm') + small(c, 's-sm');
+    var big = take(['주요', '정치']); if (!big) return '';
+    var s1 = take(['경제', '정치']), s2 = take(['사회', '세계', '정치']), ph = take(['세계', '정치', '경제']);
+    var st = take(['주요', '경제', '정치']), a = take(['IT·과학']), b = take(['문화·연예']), c = take(['스포츠', '건강']);
+    var s = '<div class="s-flash">' + sBig(big, catOfTitle(S, big));
+    if (s1) s += sSide(s1, catOfTitle(S, s1), 's-side');
+    if (s2) s += sSide(s2, catOfTitle(S, s2), 's-side');
+    if (ph) { var pc = catOfTitle(S, ph); s += sCard(ph, 's-photo', pc, sThumb(ph, pc) + '<div class="bd"><span class="cat">' + esc(pc) + '</span>' + sLink(ph, 'h3', 'clamp3') + '<div class="src">' + sMeta(ph) + '</div></div>'); }
+    if (st) { var tc = catOfTitle(S, st); s += sCard(st, 's-strip', tc, sThumb(st, tc) + '<div class="bd"><small>' + esc(tc) + '</small>' + sLink(st, 'b', 'clamp2') + '</div><span class="mt">' + hotMark(itemHot(st), 'hot-sm') + '</span>' + ic('i-chev-r')); }
+    [a, b, c].forEach(function (x) { if (x) s += sSmall(x, catOfTitle(S, x)); });
     return s + '</div>';
   }
   function sRow(x, cat) {
-    return '<li class="it stl" data-art="' + artAttr(sArt(x, cat)) + '"><div><h4 class="clamp2"><a href="' + url(x.url) + '" target="_blank" rel="noopener noreferrer">' + esc(x.title) + '</a></h4><div class="src">' + sMeta(x) + '</div></div><span class="ph">' + img(x.img, x.press) + scrapBtn(sArt(x, cat)) + '</span></li>';
+    return '<li class="it stl" data-art="' + artAttr(sArt(x, cat)) + '"><div><h4 class="clamp2"><a href="' + url(x.url) + '" target="_blank" rel="noopener noreferrer">' + esc(x.title) + '</a></h4><div class="src">' + sMeta(x) + '</div></div>' + sThumb(x, cat) + '</li>';
   }
+  /* 매트릭스: 분야 카드는 2열. 카드 수가 홀수면 마지막 카드는 가로로 펼쳐 빈칸을 없앤다. */
   function sMatrix(S, keys) {
-    var wide = keys.filter(function (k) { return k !== '주요' && SEC_NARROW.indexOf(k) < 0; });
-    var narrow = keys.filter(function (k) { return SEC_NARROW.indexOf(k) >= 0; });
-    var s = '<section class="sec6" aria-labelledby="s-mx"><div class="sec6-h"><h2 id="s-mx">분야별 실시간 뉴스 매트릭스</h2></div>';
-    if (wide.length) s += '<div class="s-mx">' + wide.map(function (k) {
-      return '<article class="s-mc"><h3>' + esc(k) + '</h3><ul>' + S[k].slice(0, 3).map(function (x) { return sRow(x, k); }).join('') + '</ul></article>';
-    }).join('') + '</div>';
-    if (narrow.length) s += '<div class="s-mx s-mx3">' + narrow.map(function (k) {
-      var list = S[k], withImg = list.filter(function (x) { return x.img; }), top = list[0], art = sArt(top, k);
-      var two = (withImg.length >= 2 ? withImg : list).slice(0, 2);
-      return '<article class="s-mc n3"><h3>' + esc(k) + '</h3><div class="s-pair">' + two.map(function (x) { return '<span class="ph">' + img(x.img, x.press) + '</span>'; }).join('') + '</div>' +
-        '<div class="stl rel-pos" data-art="' + artAttr(art) + '"><a class="tt clamp2" href="' + url(top.url) + '" target="_blank" rel="noopener noreferrer">' + esc(top.title) + '</a><div class="src">' + sMeta(top) + '</div></div>' +
-        (list.length > 1 ? '<div class="more">' + list.slice(1, 3).map(function (x) { return '<a class="clamp1" href="' + url(x.url) + '" target="_blank" rel="noopener noreferrer">' + esc(x.title) + '</a>'; }).join('') + '</div>' : '') + '</article>';
-    }).join('') + '</div>';
-    return s + '</section>';
+    var ks = keys.filter(function (k) { return k !== '주요'; });
+    if (!ks.length) return '';
+    return '<section class="sec6" aria-labelledby="s-mx"><div class="sec6-h"><h2 id="s-mx">분야별 실시간 뉴스 매트릭스</h2></div><div class="s-mx">' + ks.map(function (k, i) {
+      var wide = i === ks.length - 1 && ks.length % 2 === 1;
+      return '<article class="s-mc' + (wide ? ' span2' : '') + '"><h3>' + esc(k) + '</h3><ul' + (wide ? ' class="s-list"' : '') + '>' + S[k].slice(0, wide ? 6 : 3).map(function (x) { return sRow(x, k); }).join('') + '</ul></article>';
+    }).join('') + '</div></section>';
   }
   function sCategory(S, k) {
-    var list = S[k] || [], big = list[0]; if (!big) return '';
-    var sum = sLead(big);
-    var s = '<div class="s-flash">' + sCard(big, 's-big', k, '<div class="bd"><span class="cat">' + esc(k) + '</span><h3 class="clamp3"><a href="' + url(big.url) + '" target="_blank" rel="noopener noreferrer">' + esc(big.title) + '</a></h3>' + (sum ? '<p class="clamp2">' + esc(sum) + '</p>' : '') + '<div class="src">' + sMeta(big) + sLive(big) + '</div></div><span class="ph">' + img(big.img, big.press) + scrapBtn(sArt(big, k)) + '</span>');
-    list.slice(1, 3).forEach(function (x) {
-      s += sCard(x, 's-side', k, '<span class="cat">' + esc(k) + '</span><h3 class="clamp2"><a href="' + url(x.url) + '" target="_blank" rel="noopener noreferrer">' + esc(x.title) + '</a></h3><div class="src">' + pressMark(x.press) + '</div>' + sHot(x));
-    });
+    var list = S[k] || []; if (!list[0]) return '';
+    var s = '<div class="s-flash">' + sBig(list[0], k);
+    list.slice(1, 3).forEach(function (x) { s += sSide(x, k, 's-side'); });
     s += '</div>';
-    var rest = list.slice(3, 15);
+    var rest = list.slice(3, 21);
     if (rest.length) s += '<section class="sec6" aria-label="' + esc(k) + ' 기사 더 보기"><div class="sec6-h"><h2>' + esc(k) + ' 실시간 기사</h2></div><div class="s-mc"><ul class="s-list">' + rest.map(function (x) { return sRow(x, k); }).join('') + '</ul></div></section>';
     return s;
   }
@@ -649,7 +642,7 @@
       '<button type="button" class="t-follow" data-follow="' + esc(c.id) + '" aria-pressed="' + (on ? 'true' : 'false') + '" aria-label="' + esc(c.title) + ' 추적 알림 받기" title="' + (on ? '추적 중 · 누르면 해제' : '추적 알림 받기') + '">' + ic('i-bell') + '</button>' +
       '<h3>' + esc(c.title) + '</h3><div class="t-age">' + (d != null ? '<b class="num">' + d + '일째</b>' : '') + (st.txt ? '<span class="pill ' + st.pill + '">' + (st.f === 'live' ? '<i class="d"></i>' : '') + esc(st.txt) + '</span>' : '') + '</div>' +
       '<ol class="t-tl">' + tr.map(function (t) {
-        return '<li data-art="' + artAttr({ u: t.url, t: t.title, p: '', i: '', c: '추적', s: c.title }) + '"><time class="num">' + esc(trailDate(t)) + '</time><a href="' + url(t.url) + '" target="_blank" rel="noopener noreferrer" class="clamp1">' + esc(t.title) + '</a></li>';
+        return '<li data-art="' + artAttr({ u: t.url, t: t.title, p: '', i: '', c: '추적', s: c.title }) + '"><time class="num">' + esc(trailDate(t)) + '</time><a href="' + url(t.url) + '" target="_blank" rel="noopener noreferrer" class="clamp1">' + esc(t.title) + '</a>' + hotMark(hotForTitle(t.title), 'hot-sm') + '</li>';
       }).join('') + '</ol><div class="t-foot ' + st.f + '"><i></i><span>' + esc(st.txt || '') + (c.start ? ' · 시작 ' + esc(md(c.start + 'T00:00:00+09:00')) : '') + '</span></div></article>';
   }
   function pairCard(x, head, sub, hidden) {
@@ -662,7 +655,7 @@
         : (x.src && has ? '<a class="q" href="' + url(x.url) + '" target="_blank" rel="noopener noreferrer">' + esc(x.src) + ' 원문 보기</a>' : '');
     return '<article class="t-pc' + (hidden ? ' fold-c' : '') + '"' + (hidden ? ' hidden' : '') + '><h3>' + esc(head) + '</h3>' + (sub ? '<div class="rl">' + esc(sub) + '</div>' : '') +
       '<div class="dt num">' + esc(x.date || '') + (rel ? ' · ' + esc(rel) : '') + '</div>' + body +
-      ((x.press || x.src) && headline ? '<div class="bd">' + pressMark(x.press || x.src) + '</div>' : (x.src && quote ? '<div class="bd">' + esc(x.src) + '</div>' : '')) + '</article>';
+      ((x.press || x.src) && headline ? '<div class="bd">' + pressMark(x.press || x.src) + hotMark(hotForTitle(headline), 'hot-sm') + '</div>' : (x.src && quote ? '<div class="bd">' + esc(x.src) + '</div>' : '')) + '</article>';
   }
   function viewTrack() {
     if (!V) return '<div class="v6">' + empty('추적 데이터를 불러오지 못했어요', '') + '</div>';
@@ -680,8 +673,7 @@
     var pairs = story.filter(function (x) { return x.kind === 'pair'; });
     if (pairs.length) {
       s += '<section class="sec6" aria-labelledby="t-pr"><div class="sec6-h"><h2 id="t-pr">같은 곳, 다른 보도 ' + info('같은 인물·언론사·단체가 같은 쟁점을 다룬 두 시점의 보도를 나란히 놓았습니다. 판단은 독자의 몫이에요.') + '</h2></div><div class="t-pairs" id="pairs">' +
-        pairs.map(function (p, i) { return pairCard(p.old, p.heading, p.role, i >= 3) + pairCard(p.new, '같은 쟁점 · 이후 보도', p.context || '', i >= 3); }).join('') + '</div>' +
-        (pairs.length > 3 ? '<div class="t-more"><button type="button" class="btn" id="pairBtn" aria-expanded="false">' + (pairs.length - 3) + '건 더 보기</button></div>' : '') + '</section>';
+        pairs.slice(0, 50).map(function (p) { return pairCard(p.old, p.heading, p.role) + pairCard(p.new, '같은 쟁점 · 이후 보도', p.context || ''); }).join('') + '</div></section>';
     }
     return s + '</div>';
   }
@@ -817,7 +809,7 @@
     s += '<section class="sec6" aria-labelledby="m-sc"><div class="sec6-h"><h2 id="m-sc">최근 스크랩한 기사 &amp; 읽은 뉴스 분석</h2></div><div class="m-two"><div class="m-box">' +
       (list.length ? list.slice(0, 3).map(function (x) {
         var link = /^https?:/.test(x.u) ? ' target="_blank" rel="noopener noreferrer" href="' + url(x.u) + '"' : ' href="' + esc(x.u) + '"';
-        return '<article class="m-sc stl"><span class="ph">' + img(x.i, x.p || x.t) + '</span><div><h3 class="clamp2"><a' + link + '>' + esc(x.t) + '</a></h3>' + (x.s ? '<p class="clamp2">' + esc(x.s) + '</p>' : '') + '<div class="src"><span><b>' + esc(x.c || '기사') + '</b> · ' + (scraps.length ? '스크랩 ' : '읽음 ') + ago2(x.ts) + '</span>' + (x.p ? pressMark(x.p) : '') + '</div></div>' + (scraps.length ? '<button type="button" class="rm" data-unscrap="' + esc(x.u) + '" aria-label="스크랩 해제">×</button>' : '') + '</article>';
+        return '<article class="m-sc stl"><span class="ph">' + img(x.i, x.p || x.t) + '</span><div><h3 class="clamp2"><a' + link + '>' + esc(x.t) + '</a></h3>' + (x.s ? '<p class="clamp2">' + esc(x.s) + '</p>' : '') + '<div class="src"><span><b>' + esc(x.c || '기사') + '</b> · ' + (scraps.length ? '스크랩 ' : '읽음 ') + ago2(x.ts) + '</span>' + (x.p ? pressMark(x.p) : '') + hotMark(hotForTitle(x.t), 'hot-sm') + '</div></div>' + (scraps.length ? '<button type="button" class="rm" data-unscrap="' + esc(x.u) + '" aria-label="스크랩 해제">×</button>' : '') + '</article>';
       }).join('') : '<div class="m-empty" style="border:0;padding:22px 0"><b>아직 스크랩한 기사가 없어요</b><span>기사 카드 사진의 북마크 버튼을 누르면 이곳에 모여요. 읽은 기사도 여기에 쌓입니다.</span><a class="m-btn pri" href="' + ROOT + '">오늘의 뉴스 보러 가기</a></div>') +
       '</div><aside class="m-box m-donut"><h3>나의 관심 분야 분포</h3>' +
       (tot ? donut(dn) + '<ul class="m-lg">' + dn.map(function (x, i) { return '<li><i style="background:' + DONUT[i % DONUT.length] + '"></i>' + esc(x.k) + '<b class="num">' + Math.round(x.v / tot * 100) + '%</b></li>'; }).join('') + '</ul><p class="sum">스크랩·읽은 기사 ' + tot + '건 중 ‘' + esc(dn[0].k) + '’ 분야를 가장 많이 봤어요.</p>' :
@@ -1082,10 +1074,12 @@
       document.getElementById('kwCards').innerHTML = kwCardsHTML(ki);
     } else if (t.matches('[data-scroll]')) {
       var row = document.getElementById('phRow'); if (row) row.scrollBy({ left: +t.getAttribute('data-scroll') * (row.clientWidth * 0.8), behavior: 'smooth' });
-    } else if (t.id === 'pairBtn') {
-      var host2 = document.getElementById('pairs'), hid = host2.querySelectorAll('.fold-c'), open = t.getAttribute('aria-expanded') !== 'true';
-      hid.forEach(function (x) { x.hidden = !open; });
-      t.setAttribute('aria-expanded', String(open)); t.textContent = open ? '접기' : ((hid.length / 2) + '건 더 보기');
+    } else if (t.matches('[data-hero]')) {
+      var hg = HERO.list[+t.getAttribute('data-hero')]; if (!hg) return;
+      document.querySelectorAll('.h-bi').forEach(function (b) { b.setAttribute('aria-pressed', String(b === t)); });
+      document.getElementById('heroBox').innerHTML = hHero(hg);
+      document.getElementById('trendBox').innerHTML = trendHTML(hg);
+      if (window.LdsInfo && window.LdsInfo.init) window.LdsInfo.init();
     } else if (t.matches('[data-kwdel]')) {
       e.stopPropagation(); NB().removeKeyword(t.getAttribute('data-kwdel')); softRender(); NB().bell(bellCount());
     } else if (t.matches('[data-kwadd]')) {
