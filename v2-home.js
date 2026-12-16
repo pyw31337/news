@@ -331,16 +331,16 @@
         <article class="agenda-card" data-issue-id="${esc(iss.id)}">
           ${mediaHtml}
           <div class="agenda-card-head" style="margin-top:2px; margin-bottom:8px;">
-            <span class="badge" style="background:${color(iss.category || iss.cat)}18; color:${color(iss.category || iss.cat)}; padding:2px 8px; font-size:11px;">
+            <span class="badge" style="background:${color(iss.category || iss.cat)}18; color:${color(iss.category || iss.cat)}; padding:2px 8px; font-size:12px;">
               ${catIcon(iss.category || iss.cat, false)} ${esc(iss.category || iss.cat || '종합')}
             </span>
-            <span style="font-size:11px; color:var(--muted); font-weight:700;">${esc(iss.press || '주요 언론')}</span>
+            <span style="font-size:12px; color:var(--muted); font-weight:700;">${esc(iss.press || '주요 언론')}</span>
           </div>
           <h3><a href="${root}?issue=${esc(iss.id)}">${esc(iss.title)}</a></h3>
           <p class="agenda-summary-preview">${esc(short(issSummary, 110))}</p>
           
           <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:12px;">
-            ${issEntities.map(e => `<a class="entity-chip" style="font-size:11px; padding:3px 7px;" href="${hrefEntity(e)}">${esc(e)}</a>`).join('')}
+            ${issEntities.map(e => `<a class="entity-chip" style="font-size:12px; padding:3px 7px;" href="${hrefEntity(e)}">${esc(e)}</a>`).join('')}
           </div>
 
           <div class="agenda-card-foot">
@@ -383,7 +383,7 @@
                 ${rawPhotos.slice(0, 6).map(p => `
                   <div style="flex:0 0 110px; height:72px; border-radius:6px; overflow:hidden; position:relative; border:1px solid var(--line); background:var(--sunken);">
                     <img src="${esc(p.img)}" alt="" style="width:100%; height:100%; object-fit:cover;" loading="lazy" referrerpolicy="no-referrer">
-                    <span style="position:absolute; bottom:2px; left:2px; font-size:9px; background:rgba(0,0,0,.75); color:#fff; padding:1px 4px; border-radius:3px;">${esc(p.press)}</span>
+                    <span style="position:absolute; bottom:2px; left:2px; font-size:12px; background:rgba(0,0,0,.75); color:#fff; padding:1px 4px; border-radius:3px;">${esc(p.press)}</span>
                   </div>
                 `).join('')}
               </div>
@@ -1141,7 +1141,7 @@
 
       let html = '';
       if (matchIssues.length) {
-        html += '<div style="padding:6px 20px; font-size:11px; font-weight:800; color:var(--accent);">이슈 목록</div>';
+        html += '<div style="padding:6px 20px; font-size:12px; font-weight:800; color:var(--accent);">이슈 목록</div>';
         matchIssues.forEach(i => {
           html += `
             <a class="search-result-item" href="${root}?issue=${esc(i.id)}">
@@ -1152,7 +1152,7 @@
         });
       }
       if (matchEntities.length) {
-        html += '<div style="padding:8px 20px 4px; font-size:11px; font-weight:800; color:var(--accent);">인물 및 기관</div>';
+        html += '<div style="padding:8px 20px 4px; font-size:12px; font-weight:800; color:var(--accent);">인물 및 기관</div>';
         matchEntities.forEach(e => {
           html += `
             <a class="search-result-item" href="${hrefEntity(e.name)}">
