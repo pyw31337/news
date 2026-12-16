@@ -21,6 +21,17 @@ import sys
 from datetime import date, datetime, timedelta, timezone
 
 KST = timezone(timedelta(hours=9))
+
+
+def _dow(d):
+    """요일 한 글자를 괄호로 — LDS §27 날짜 표기."""
+    return "(" + "월화수목금토일"[d.weekday()] + ")"
+
+
+def _kfmt(d):
+    """2026.12.16 (수) 17:02:21 (한국 시각, LDS §27). 시간대 없는 값은 한국 시각으로 본다."""
+    d = d.replace(tzinfo=KST) if d.tzinfo is None else d.astimezone(KST)
+    return d.strftime("%Y.%m.%d") + " " + _dow(d) + " " + d.strftime("%H:%M:%S")
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 EDITORIAL = os.environ.get("V4_EDITORIAL") or os.path.join(ROOT, "scripts", "v4", "editorial.json")
 
@@ -1133,12 +1144,12 @@ def main():
     mk = market_by_name(today_doc.get("market"))
     market_at = (mk.get("KOSPI") or {}).get("at", "")
     try:
-        market_at_s = datetime.fromisoformat(market_at).strftime("%Y. %m. %d. %H:%M") if market_at else ""
+        market_at_s = _kfmt(datetime.fromisoformat(market_at)) if market_at else ""
     except Exception:
         market_at_s = ""
     foot = {
-        "date": today.strftime("%Y년 %m월 %d일"),
-        "fine": f"시세 {market_at_s} · 기준 {now.strftime('%Y. %m. %d. %H:%M')} · 상대 시간은 화면에서 다시 계산 · 기사 링크는 각 언론사 원문",
+        "date": today.strftime("%Y.%m.%d") + " " + _dow(today),
+        "fine": f"시세 {market_at_s} · 기준 {_kfmt(now)} · 상대 시간은 화면에서 다시 계산 · 기사 링크는 각 언론사 원문",
     }
 
     money_count = len(money_cards)
