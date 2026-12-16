@@ -549,7 +549,7 @@
     HERO.list = [hero].concat(withSeries.concat(rest.filter(function (g) { return withSeries.indexOf(g) < 0; })).slice(0, 3));
     var used = {}; HERO.list.forEach(function (g) { used[g.id] = 1; });
     var kw = hKeywords(used), ph = hPhotos(used), dr = hDeepRank(used);
-    return '<div class="v6"><div class="h-top"><div id="heroBox">' + hHero(hero) + '</div><div class="h-side">' + hBrief(HERO.list) +
+    return '<div class="v6"><div id="missionBar"></div><div class="h-top"><div id="heroBox">' + hHero(hero) + '</div><div class="h-side">' + hBrief(HERO.list) +
       '<section class="h-box h-trend" id="trendBox" aria-label="보도량 추이">' + trendHTML(hero) + '</section></div></div>' + kw + ph + dr + '</div>';
   }
 
@@ -675,15 +675,56 @@
     return { pill: 'warn', txt: d + '일째 조용', f: 'warn' };
   }
   function trailDate(t) { return String(t.date || '').replace(/\s/g, '').replace(/\.$/, ''); }
+  /* ── 추적·일정 카드 사진: 기사 보도 사진 → 인물 사진 → 일러스트 ── */
+  var ENT = {};
+  function personIn(title) {
+    var best = ''; Object.keys(ENT).forEach(function (nm) { if (nm.length >= 2 && String(title).indexOf(nm) >= 0 && nm.length > best.length) best = nm; });
+    return best;
+  }
+  function trackPhoto(title, trail) {
+    var t = String(title || ''), nm = personIn(t), words = hotWords(t).filter(function (w) { return w.length >= 3; });
+    var urls = {}; arr(trail).forEach(function (x) { urls[x.url] = 1; });
+    var gs = arr(V && V.story_groups && V.story_groups.groups), pick = null;
+    gs.forEach(function (g) {                       // 1) 이 추적의 보도 링크가 들어 있는 묶음의 사진
+      if (pick) return; var im = groupImg(g);
+      if (im && arr(g.items).some(function (x) { return urls[x.url]; })) pick = { src: im, kind: 'news' };
+    });
+    if (!pick) gs.forEach(function (g) {            // 2) 같은 인물·핵심어가 제목에 들어간 오늘 보도 사진
+      if (pick) return; var im = groupImg(g); if (!im) return;
+      var hay = g.title + ' ' + arr(g.items).map(function (x) { return x.title; }).join(' ');
+      if ((nm && hay.indexOf(nm) >= 0) || (!nm && words.length && words.slice(0, 2).every(function (w) { return hay.indexOf(w) >= 0; }))) pick = { src: im, kind: 'news' };
+    });
+    if (!pick) {                                     // 2-b) 사건 제목·보도 제목의 긴 핵심어(4자 이상)가 들어간 오늘 보도 사진
+      var ws = []; hotWords(t + ' ' + arr(trail).map(function (x) { return x.title; }).join(' ')).forEach(function (w) { if (w.length >= 4 && ws.indexOf(w) < 0) ws.push(w); });
+      ws.some(function (w) { return gs.some(function (g) { var im = groupImg(g); if (im && (g.title + ' ' + arr(g.items).map(function (x) { return x.title; }).join(' ')).indexOf(w) >= 0) { pick = { src: im, kind: 'news' }; return true; } return false; }); });
+    }
+    if (!pick && nm && ENT[nm]) pick = { src: ENT[nm], kind: 'person', name: nm };   // 3) 인물 사진
+    return pick;
+  }
+  var LANE_IC = { announce: 'M4 5v14M4 6h12l-2 3.5L16 13H4', investigate: 'M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.2 15.2 20 20', court: 'M12 4v16M6 20h12M5 8h14M5 8l-2.5 6a3 3 0 0 0 5 0zM19 8l-2.5 6a3 3 0 0 0 5 0z', closed: 'M5 12.5l4.5 4.5L19 7' };
+  function laneSteps(lane, lanes) {
+    var L = arr(lanes), idx = Math.max(0, L.map(function (l) { return l.id; }).indexOf(lane));
+    if (L.length < 2) return '';
+    var w = 100 / (L.length - 1);
+    return '<svg class="t-steps" viewBox="0 0 220 34" role="img" aria-label="진행 단계: ' + esc((L[idx] || {}).name || '') + '"><line class="bg" x1="12" x2="208" y1="11" y2="11"/><line class="fg" x1="12" x2="' + (12 + 196 * idx / (L.length - 1)).toFixed(1) + '" y1="11" y2="11" style="--len:' + (196 * idx / (L.length - 1)).toFixed(1) + '"/>' +
+      L.map(function (l, i) { var x = 12 + 196 * i / (L.length - 1); return '<g class="st' + (i < idx ? ' done' : i === idx ? ' now' : '') + '" style="--i:' + i + '"><circle cx="' + x.toFixed(1) + '" cy="11" r="' + (i === idx ? 6 : 4.5) + '"/>' + (i === idx ? '<circle class="rg" cx="' + x.toFixed(1) + '" cy="11" r="6"/>' : '') + '<text x="' + x.toFixed(1) + '" y="31">' + esc(String(l.name).replace(/·.*/, '')) + '</text></g>'; }).join('') + '</svg>';
+  }
+  function tPhoto(ph, title, lane) {
+    var ico = '<svg class="fb" viewBox="0 0 24 24" aria-hidden="true"><path d="' + (LANE_IC[lane] || LANE_IC.announce) + '"/></svg>';
+    if (ph) return '<div class="t-ph' + (ph.kind === 'person' ? ' person' : '') + '">' + ico + '<img src="' + url(ph.src) + '" alt="' + esc(ph.kind === 'person' ? ph.name + ' 사진' : '') + '" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add(\'nophoto\');this.remove()"></div>';
+    return '<div class="t-ph ph-art"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + (LANE_IC[lane] || LANE_IC.announce) + '"/></svg></div>';
+  }
   function caseCard(c) {
     var d = daysFrom(c.start), st = caseState(c), on = NB() && NB().isFollow(c.id);
     var tr = arr(c.trail).slice(-3);
     return '<article class="t-case" data-lane="' + esc(c.lane) + '" data-case="' + esc(c.id) + '"' + (TRK_LANE && c.lane !== TRK_LANE ? ' hidden' : '') + '>' +
       '<button type="button" class="t-follow" data-follow="' + esc(c.id) + '" aria-pressed="' + (on ? 'true' : 'false') + '" aria-label="' + esc(c.title) + ' 추적 알림 받기" title="' + (on ? '추적 중 · 누르면 해제' : '추적 알림 받기') + '">' + ic('i-bell') + '</button>' +
-      '<h3>' + esc(c.title) + '</h3><div class="t-age">' + (d != null ? '<b class="num">' + d + '일째</b>' : '') + (st.txt ? '<span class="pill ' + st.pill + '">' + (st.f === 'live' ? '<i class="d"></i>' : '') + esc(st.txt) + '</span>' : '') + '</div>' +
+      tPhoto(trackPhoto(c.title, c.trail), c.title, c.lane) + '<div class="t-bd">' +
+      '<h3>' + esc(c.title) + '</h3><div class="t-age">' + (d != null ? '<b class="num"><span data-count="' + d + '">' + d + '</span>일째</b>' : '') + (st.txt ? '<span class="pill ' + st.pill + '">' + (st.f === 'live' ? '<i class="d"></i>' : '') + esc(st.txt) + '</span>' : '') + '</div>' +
+      laneSteps(c.lane, V && V.tracked && V.tracked.lanes) +
       '<ol class="t-tl">' + tr.map(function (t) {
         return '<li data-art="' + artAttr({ u: t.url, t: t.title, p: '', i: '', c: '추적', s: c.title }) + '"><time class="num">' + esc(trailDate(t)) + '</time><a href="' + url(t.url) + '" target="_blank" rel="noopener noreferrer" class="clamp1">' + esc(t.title) + '</a>' + hotMark(hotForTitle(t.title), 'hot-sm') + '</li>';
-      }).join('') + '</ol><div class="t-foot ' + st.f + '"><i></i><span>' + esc(st.txt || '') + (c.start ? ' · 시작 ' + esc(md(c.start + 'T00:00:00+09:00')) : '') + '</span></div></article>';
+      }).join('') + '</ol><div class="t-foot ' + st.f + '"><i></i><span>' + esc(st.txt || '') + (c.start ? ' · 시작 ' + esc(md(c.start + 'T00:00:00+09:00')) : '') + '</span></div></div></article>';
   }
   function pairCard(x, head, sub, hidden) {
     x = x || {};
@@ -697,6 +738,11 @@
       '<div class="dt num">' + esc(x.date || '') + (rel ? ' · ' + esc(rel) : '') + '</div>' + body +
       ((x.press || x.src) && headline ? '<div class="bd">' + pressMark(x.press || x.src) + hotMark(hotForTitle(headline), 'hot-sm') + '</div>' : (x.src && quote ? '<div class="bd">' + esc(x.src) + '</div>' : '')) + '</article>';
   }
+  function upPhoto(u) {
+    var ph = trackPhoto(u.title, []);
+    return ph ? '<div class="t-up-ph' + (ph.kind === 'person' ? ' person' : '') + '"><svg class="fb" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M8 3v4M16 3v4"/></svg><img src="' + url(ph.src) + '" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add(\'nophoto\');this.remove()"></div>' :
+      '<div class="t-up-ph ph-art"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M8 3v4M16 3v4"/></svg></div>';
+  }
   function viewTrack() {
     if (!V) return '<div class="v6">' + empty('추적 데이터를 불러오지 못했어요', '') + '</div>';
     var trk = V.tracked, cases = arr(trk && trk.cases), lanes = arr(trk && trk.lanes), story = arr(V.storylines);
@@ -706,7 +752,7 @@
       lanes.map(function (l) { return '<button type="button" role="tab" class="t-tab" data-lane="' + esc(l.id) + '" aria-selected="' + (TRK_LANE === l.id) + '">' + esc(l.name) + ' <span class="c num">' + l.count + '</span></button>'; }).join('') + '</div>';
     if (up.length) {
       var u0 = up[0], dn = -daysFrom(u0.date);
-      s += '<section class="sec6" aria-labelledby="t-up"><div class="sec6-h"><h2 id="t-up">앞으로 일정 &amp; 긴급 일정</h2></div><div class="t-up"><div class="t-up-main"><div class="dd"><span class="num">' + esc(md(u0.date + 'T00:00:00+09:00').replace('월', '.').replace('일', '.')) + '</span>' + (dn > 0 ? '<em class="num">D-' + dn + '</em>' : '<em>오늘</em>') + '</div><div><b>' + esc(u0.title) + '</b>' + (u0.note ? '<small>' + esc(u0.note) + '</small>' : '') + '</div></div>' +
+      s += '<section class="sec6" aria-labelledby="t-up"><div class="sec6-h"><h2 id="t-up">앞으로 일정 &amp; 긴급 일정</h2></div><div class="t-up' + (up.length < 2 ? ' solo' : '') + '"><div class="t-up-main"><div class="dd"><span class="num">' + esc(md(u0.date + 'T00:00:00+09:00').replace('월', '.').replace('일', '.')) + '</span>' + (dn > 0 ? '<em class="num">D-' + dn + '</em>' : '<em>오늘</em>') + '</div><div class="t-up-t"><b>' + esc(u0.title) + '</b>' + (u0.note ? '<small>' + esc(u0.note) + '</small>' : '') + '</div>' + upPhoto(u0) + '</div>' +
         up.slice(1, 3).map(function (u) { return '<div class="o"><span class="dt">' + esc(md(u.date + 'T00:00:00+09:00').replace('월', '.').replace('일', '.')) + '</span><b>' + esc(u.title) + '</b></div>'; }).join('') + '</div></section>';
     }
     s += '<section class="sec6" aria-labelledby="t-cs"><div class="sec6-h"><h2 id="t-cs">추적 중인 사건</h2></div><div class="t-cases" id="cases">' + cases.map(caseCard).join('') + '</div></section>';
@@ -906,7 +952,7 @@
     var s = '<div class="v6"><section class="m-prof" aria-label="내 정보"><div class="m-who"><span class="m-av">' + (name ? esc(name.trim().charAt(0).toUpperCase()) : ic('i-user')) + '</span><div><h1>' + (name ? esc(name) + ' 회원님' : '나의 뉴스 대시보드') + '</h1><span class="pill ' + (name ? 'blue' : '') + '">' + (name ? '로그인 회원' : '이 기기에 저장 중') + '</span></div>' +
       (A ? '<button type="button" class="m-edit" data-act="account">' + ic('i-user') + (name ? '수정' : '로그인') + '</button>' : '') + '</div>' +
       '<div class="m-stats"><div class="m-stat"><span>추적 중인 이슈</span><b class="num">' + follows.length + '건</b></div><div class="m-stat"><span>스크랩 기사</span><b class="num">' + scraps.length + '건</b></div><div class="m-stat"><span>관심 키워드</span><b class="num">' + kws.length + '개</b></div><div class="m-stat"><span>읽은 기사</span><b class="num">' + reads.length + '건</b></div></div>' +
-      '<div class="m-note">' + ic('i-bell') + '<span>' + note + '</span></div></section>';
+      '<div class="m-note">' + ic('i-bell') + '<span>' + note + '</span></div></section><div id="xpBox"></div>';
 
     /* 추적 중인 이슈 */
     s += '<section class="sec6" id="alerts" aria-labelledby="m-al"><div class="sec6-h"><h2 id="m-al">내가 추적 중인 이슈 실시간 알림</h2><a class="m-btn" href="' + ROOT + '#/track">추적 관리하기</a></div><div class="m-alerts">';
@@ -1337,9 +1383,10 @@
     var bust = '?ts=' + Math.floor(Date.now() / 60000);
     Promise.all([
       getJSON('data/today_lite.json' + bust, { cache: 'no-store' }).catch(function () { return getJSON('data/today.json' + bust, { cache: 'no-store' }).catch(function () { return null; }); }),
-      getJSON('data/v4_home.json' + bust, { cache: 'no-store' }).catch(function () { return null; }), getJSON('assets/press/index.json?v=2').catch(function () { return {}; })
+      getJSON('data/v4_home.json' + bust, { cache: 'no-store' }).catch(function () { return null; }), getJSON('assets/press/index.json?v=2').catch(function () { return {}; }),
+      getJSON('data/entity_lite.json?ts=' + Math.floor(Date.now() / 86400000)).catch(function () { return {}; })
     ]).then(function (r) {
-      D = r[0]; V = r[1]; PRESS = r[2] || {}; render();
+      D = r[0]; V = r[1]; PRESS = r[2] || {}; ENT = r[3] || {}; render();
       var A = window.LetsAuth;
       if (A && A.on && !load.bound) { load.bound = true; ['ready', 'auth'].forEach(function (ev) { A.on(ev, function () { if (currentRoute.name === 'me') softRender(); }); }); }
     });
