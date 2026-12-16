@@ -101,10 +101,11 @@
   function hotMark(x, extra) {
     var score = typeof x === 'number' ? Math.max(1, Math.round(x)) : hotScore(x);
     var lv = score >= 80 ? 4 : score >= 40 ? 3 : score >= 12 ? 2 : score >= 4 ? 1 : 0;
-    var cls = lv >= 4 ? ' flame-peak' : lv >= 2 ? ' flame-high' : lv === 0 ? ' flame-subtle' : '';
-    var sparks = lv < 2 ? '' : '<i class="flame-sparks" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></i>';
-    return '<span class="hot-mark lv' + lv + (extra ? ' ' + extra : '') + '" data-hot="' + score + '" role="img" aria-label="화제도 ' + score + '">' +
-      '<span class="flame-fx' + cls + '" aria-hidden="true"><svg class="flame-live" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-flame-f"/></svg>' + sparks + '</span>' +
+    var tier = lv >= 4 ? 'peak' : lv >= 2 ? 'high' : 'normal';
+    var cls = ' flame-' + (tier === 'peak' ? 'peak' : tier === 'high' ? 'high' : 'subtle');
+    var sparks = '<i class="flame-sparks" aria-hidden="true"><span></span><span></span><span></span></i>';
+    return '<span class="hot-mark ' + tier + ' lv' + lv + (extra ? ' ' + extra : '') + '" data-hot="' + score + '" role="img" aria-label="화제도 ' + score + '">' +
+      '<span class="flame-fx' + cls + '" aria-hidden="true"><svg class="ico flame-live" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-flame-f"/></svg>' + sparks + '</span>' +
       '<b class="num">' + n(score) + '</b></span>';
   }
   var HOT_INDEX = null;
