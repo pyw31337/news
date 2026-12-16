@@ -41,7 +41,7 @@
     wrap.innerHTML = `
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; flex-wrap:wrap; gap:8px;">
         <div style="display:flex; align-items:center; gap:8px;">
-          <span style="background:#ff4d2e; color:#fff; font-size:11px; font-weight:800; padding:3px 8px; border-radius:4px;">화제성 1순위 심층 추적</span>
+          <span style="background:#ff4d2e; color:#fff; font-size:12px; font-weight:800; padding:3px 8px; border-radius:4px;">화제성 1순위 심층 추적</span>
           <span style="font-size:16px; font-weight:800; color:#f8fafc;">⏳ 10년~30년 장기 사건 전주기 타임라인</span>
         </div>
         <span style="font-size:12px; color:#94a3b8;">핵심 팩트 우선 ⇄ 상세 출처·법조문 접이식(i)</span>
@@ -61,9 +61,9 @@
             <!-- 10년 시계열 요약 바 -->
             <div style="display:flex; gap:8px; overflow-x:auto; padding-bottom:8px; margin-bottom:12px;">
               ${c.decade_timeline.map(t => `
-                <div style="flex:0 0 auto; background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.1); border-radius:6px; padding:6px 12px; font-size:11px; text-align:center;">
+                <div style="flex:0 0 auto; background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.1); border-radius:6px; padding:6px 12px; font-size:12px; text-align:center;">
                   <div style="color:#38bdf8; font-weight:700;">${t.year}</div>
-                  <div style="color:#94a3b8; font-size:11px; margin-top:2px;">${t.stage}</div>
+                  <div style="color:#94a3b8; font-size:12px; margin-top:2px;">${t.stage}</div>
                 </div>
               `).join('')}
             </div>
