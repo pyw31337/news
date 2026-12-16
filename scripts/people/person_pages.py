@@ -38,7 +38,7 @@ OGM = (load(os.path.join(DATA, 'db', 'og', 'map.json'), {}) or {}).get('u', {}) 
 DATED = (load(os.path.join(PD, 'photos_dated.json'), {}) or {}).get('items', {})   # wd_media.py --dated
 AIX = load(os.path.join(PD, 'index.json'), {}) or {}
 BIO = load(os.path.join(DATA, 'people_bio.json.gz'), None) or load(os.path.join(DATA, 'people_bio.json'), {}) or {}
-FAMILIES = load(os.path.join(PD, 'families.json'), {}) or load(os.path.join(DATA, 'db', 'people', 'families.json'), {}) or {}
+FAMILIES = load(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'curated', 'families.json'), {}) or load(os.path.join(PD, 'families.json'), {}) or {}  # curated families.json 단일 원천(data 사본은 폴백)
 
 for _members in FAMILIES.values():  # curated QID 4건 교정(김건희·윤기중·김정숙·문준용)
     for _m in _members or []:
@@ -325,7 +325,7 @@ def bundle(cid):
         else:
             seen[k] = len(rel)
             rel.append([fid, 'family', f['sub'], 0.95, f.get('src', '공직자 재산등록 및 인적사항 공보'), 1])
-            L[fid] = [f['name'], '가족', 3, f.get('photo'), 0]
+            L[fid] = [f['name'], '가족', 3, f.get('photo'), 1 if fid in T1 else 0]
     car = {}
     for k in WDG:
         if w.get(k):
@@ -375,7 +375,7 @@ def bundle(cid):
            'b': w.get('b') or birth(cid), 'dd': w.get('dd'), 'bp': (w.get('bp') or [None, None])[1],
            'ph': PHOTO.get(cid), 'src': src, 'pol': pp if pj else None, 'h': hist, 'ev': ev, 'car': car, 'ns': ambiguous, 'hr': ARTICLE_ROLES.get(cid) if ambiguous else None,
            'ea': ehash(nm) if not ambiguous and names.get(nm) == cid and ehash(nm) in ENT else None,
-           'rel': rel, 'L': L, 'gp': gp, 'ar': ar, 'pa': pa, 'iss': iss, 'al': sorted(alias[cid])}
+           'rel': rel, 'fam': [{**f, 'id': fix_curated_id(f['id'])} for f in FAMILIES.get(cid, FAMILIES.get(nm, []) if not ambiguous else [])], 'L': L, 'gp': gp, 'ar': ar, 'pa': pa, 'iss': iss, 'al': sorted(alias[cid])}
     gks = {x[3] for v in car.values() for x in v} | {x[0] for x in rel if x[0].startswith('g:')}
     if pj and pj.get('party'):
         gks.add('g:party:' + pj['party'])

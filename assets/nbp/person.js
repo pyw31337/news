@@ -105,75 +105,15 @@
   const glist = (items, max = 99) => items.slice(0, max).map(([label, , , k]) => gl(k, label)).join('<i class="sep">·</i>');
   const yr = (a, b) => a ? `${a}${b ? '–' + b : '–'}` : '';
 
-  /* 공직자 재산등록·공보 및 검증된 인적사항 기반 가족 레지스트리 */
-  const FAMILY_REGISTRY = {
-    '이재명': [
-      { name: '김혜경', sub: 'spouse', role: '배우자 · 숙명여대 피아노과', birth: 1966, id: 'wd:Q126683810', photo: 'data:image/webp;base64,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', summary: '1991년 결혼 이래 정치 여정을 함께해 온 평생의 반려자', points: [{ label: '결혼 및 가족', val: '1991년 변호사 개업 초기 결혼, 슬하 2남' }, { label: '학력 및 이력', val: '숙명여자대학교 피아노과 85학번' }] },
-      { name: '이경희', sub: 'father', role: '부친 (故 영양 이씨)', birth: 1932, death: 1986, id: 'fam:lee_kyung_hee', summary: '이재명 대표의 부친, 안동 삼계국교 교사 역임 후 광산 노무 및 환경미화', points: [{ label: '생몰 연도', val: '1932년 ~ 1986년 (향년 54세)' }, { label: '이력 및 연고', val: '경북 안동 삼계국민학교 교사 역임 후 1976년 가족과 경기 성남 이주' }, { label: '본관', val: '영양 이씨(英陽 李氏)' }] },
-      { name: '구호명', sub: 'mother', role: '모친 (故 평산 신씨)', birth: 1931, death: 2020, id: 'fam:koo_ho_myung', summary: '이재명 대표의 모친, 성남 상대원시장 공중화장실 청소 관리 등 헌신', points: [{ label: '생몰 연도', val: '1931년 ~ 2020년 3월 13일 (향년 89세)' }, { label: '헌신 이력', val: '성남 상대원공단 및 시장 환경미화·화장실 관리로 7남매 부양' }, { label: '본관', val: '평산 신씨(平山 申氏)' }] },
-      { name: '이동호', sub: 'son', role: '장남 (1992년생)', birth: 1992, id: 'fam:lee_dong_ho', summary: '이재명 대표의 장남으로 고려대학교 졸업', points: [{ label: '출생 및 학력', val: '1992년생 (만 34세) · 고려대학교 정경대학 정경학부 행정학과 졸업' }, { label: '공직자 재산신고', val: '국회공직자윤리위원회 재산공개 등록 대상' }] },
-      { name: '이연호', sub: 'son2', role: '차남 (1993년생)', birth: 1993, id: 'fam:lee_yeon_ho', summary: '이재명 대표의 차남으로 고려대학교 졸업', points: [{ label: '출생 및 학력', val: '1993년생 (만 33세) · 고려대학교 정경대학 정경학부 행정학과 졸업' }, { label: '공직자 재산신고', val: '국회공직자윤리위원회 재산공개 등록 대상' }] },
-      { name: '이재영', sub: 'elder_brother', role: '큰형 (장남)', birth: 1955, id: 'fam:lee_jae_young', summary: '이재명 7남매 중 장남, 건설현장 노동자', points: [{ label: '출생 및 이력', val: '1955년생 (만 71세) · 건설 현장 기능공 근로' }] },
-      { name: '이재국', sub: 'elder_brother', role: '둘째형 (차남)', birth: 1959, id: 'fam:lee_jae_guk', summary: '이재명 7남매 중 둘째형, 건설현장 노동자', points: [{ label: '출생 및 이력', val: '1959년생 (만 67세) · 건설 현장 근로' }] },
-      { name: '이재선', sub: 'elder_brother', role: '셋째형 (故 공인회계사)', birth: 1960, death: 2017, id: 'fam:lee_jae_sun', summary: '이재명 대표의 셋째 형, 공인회계사 및 박사모 성남지부장 역임', points: [{ label: '생몰 연도', val: '1960년 ~ 2017년 11월 2일 (향년 57세)' }, { label: '직업 및 활동', val: '공인회계사(한국공인회계사회) · 성남참여자치시민연대 집행위원장 · 박사모 성남지부장' }] },
-      { name: '박인복', sub: 'brother_in_law', role: '형수 (이재선 배우자)', id: 'fam:park_in_bok', summary: '셋째 형 고 이재선 회계사의 배우자', points: [{ label: '가족 관계', val: '고 이재선 회계사의 부인' }] },
-      { name: '이재순', sub: 'elder_sister', role: '큰누나 (장녀)', birth: 1957, id: 'fam:lee_jae_soon', summary: '이재명 7남매 중 장녀', points: [{ label: '출생', val: '1957년생 (만 69세)' }] },
-      { name: '이재옥', sub: 'younger_sister', role: '여동생 (故 환경미화원)', birth: 1965, death: 2014, id: 'fam:lee_jae_ok', summary: '이재명 대표의 여동생, 성남 야탑역 환경미화원 재직 중 별세', points: [{ label: '생몰 연도', val: '1965년 ~ 2014년 (향년 49세)' }, { label: '이력', val: '분당 야탑역 환경미화원으로 근무 중 뇌출혈로 안타깝게 작고' }] },
-      { name: '이재문', sub: 'younger_brother', role: '남동생 (성남시 환경미화원)', birth: 1966, id: 'fam:lee_jae_moon', summary: '이재명 대표의 막내 남동생, 성남시 환경미화원', points: [{ label: '출생 및 이력', val: '1966년생 (만 60세) · 성남시 환경미화원 재직' }] },
-      { name: '김종진', sub: 'father_in_law', role: '장인 (처가)', birth: 1936, id: 'fam:kim_jong_jin', summary: '김혜경 여사의 부친, 서울 송파구 거주 자영업', points: [{ label: '출생 및 연고', val: '1936년생 · 서울 송파구' }] },
-      { name: '이영숙', sub: 'mother_in_law', role: '장모 (처가)', id: 'fam:lee_young_sook', summary: '김혜경 여사의 모친', points: [{ label: '가족 관계', val: '김혜경 여사의 친모' }] }
-    ],
-    '윤석열': [
-      { name: '김건희', sub: 'spouse', role: '배우자 · 코바나컨텐츠 대표', birth: 1972, id: 'wd:Q107805133', photo: 'https://commons.wikimedia.org/wiki/Special:FilePath/Kim_Keon-hee_2023.jpg?width=240', summary: '2012년 결혼, 코바나컨텐츠 대표이사 역임', points: [{ label: '출생 및 학력', val: '1972년생 · 경기대 회화과 학사 · 국민대 테크노디자인대학원 박사' }] },
-      { name: '윤기중', sub: 'father', role: '부친 (故 연세대 명예교수)', birth: 1931, death: 2023, id: 'wd:Q111175072', summary: '연세대학교 응용통계학과 명예교수, 한국통계학회장·한국경제학회장 역임', points: [{ label: '생몰 연도', val: '1931년 ~ 2023년 8월 15일 (향년 92세)' }, { label: '학력 및 경력', val: '연세대 경제학과 · 일본 히토쓰바시대학 대학원 · 연세대 상경대학 교수' }] },
-      { name: '최성자', sub: 'mother', role: '모친 (이화여대 교수 역임)', birth: 1934, id: 'fam:yoon_choi_sung_ja', summary: '이화여자대학교 사범대학 교수 역임', points: [{ label: '학력 및 경력', val: '1934년생 · 이화여자대학교 사범대학 교수 역임' }] },
-      { name: '최은순', sub: 'mother_in_law', role: '장모 (사업가)', birth: 1946, id: 'fam:yoon_choi_eun_soon', summary: '김건희 여사의 모친, 요양병원 및 부동산 사업', points: [{ label: '출생', val: '1946년생' }] },
-      { name: '윤신원', sub: 'younger_sister', role: '여동생', birth: 1964, id: 'fam:yoon_shin_won', summary: '윤석열 대통령의 유일한 동생', points: [{ label: '출생', val: '1964년생' }] }
-    ],
-    '문재인': [
-      { name: '김정숙', sub: 'spouse', role: '배우자 · 성악가', birth: 1954, id: 'wd:Q29881198', photo: 'https://commons.wikimedia.org/wiki/Special:FilePath/Kim_Jung-sook_-_2019_%2840622605973%29_%28cropped%29.jpg?width=240', summary: '1981년 결혼, 서울시립합창단 단원 역임', points: [{ label: '출생 및 학력', val: '1954년생 · 경희대학교 성악과 74학번' }] },
-      { name: '문용형', sub: 'father', role: '부친 (故 흥남농업계장)', birth: 1920, death: 1978, id: 'fam:moon_yong_hyung', summary: '함경남도 함주 출신, 일제강점기 흥남읍사무소 농업계장, 한국전쟁 흥남철수 거제 피란', points: [{ label: '생몰 연도', val: '1920년 ~ 1978년 (향년 58세)' }] },
-      { name: '강한옥', sub: 'mother', role: '모친', birth: 1928, death: 2019, id: 'fam:moon_kang_han_ok', summary: '문재인 전 대통령의 모친, 부산 영도 거주', points: [{ label: '생몰 연도', val: '1928년 ~ 2019년 10월 29일 (향년 91세)' }] },
-      { name: '문준용', sub: 'son', role: '장남 · 미디어아트 작가', birth: 1982, id: 'wd:Q74499817', summary: '건국대 시각디자인과 · 파슨스 디자인스쿨 석사, 미디어아티스트', points: [{ label: '출생 및 학력', val: '1982년생 · 파슨스 디자인스쿨 MFA' }] },
-      { name: '문다혜', sub: 'daughter', role: '장녀 · 갤러리 큐레이터', birth: 1983, id: 'fam:moon_da_hye', summary: '문재인 전 대통령의 장녀', points: [{ label: '출생', val: '1983년생' }] }
-    ],
-    '한동훈': [
-      { name: '진은정', sub: 'spouse', role: '배우자 · 김앤장 미국변호사', birth: 1975, id: 'fam:han_jin_eun_jung', summary: '김앤장 법률사무소 미국변호사, 컬럼비아 로스쿨 LL.M.', points: [{ label: '출생 및 학력', val: '1975년생 · 서울대 법대 93학번 · 컬럼비아 로스쿨' }] },
-      { name: '한명수', sub: 'father', role: '부친 (故 AMK 대표이사)', birth: 1947, death: 2004, id: 'fam:han_myung_soo', summary: '어플라이드 머티어리얼즈 코리아(AMK) 대표이사 역임', points: [{ label: '생몰 연도', val: '1947년 ~ 2004년' }] },
-      { name: '허수옥', sub: 'mother', role: '모친', birth: 1949, id: 'fam:han_heo_soo_ok', summary: '한동훈 전 대표의 모친', points: [{ label: '출생', val: '1949년생' }] },
-      { name: '진형구', sub: 'father_in_law', role: '장인 (전 대검 공안부장)', birth: 1944, id: 'wd:Q61100689', summary: '제21대 대검찰청 공안부장 · 대전고등검찰청 검사장 역임', points: [{ label: '출생 및 경력', val: '1944년생 · 서울대 법대 63학번 · 사법시험 11회' }] }
-    ],
-    '오세훈': [
-      { name: '송현옥', sub: 'spouse', role: '배우자 · 세종대 영화예술학과 교수', birth: 1961, id: 'wd:Q116694691', summary: '오세훈 서울시장의 배우자, 연극연출가 겸 세종대학교 영화예술학과 교수', points: [{ label: '결혼 및 가족', val: '고등학교 시절 만나 결혼, 슬하 2녀(오주원, 오승원)' }, { label: '학력 및 이력', val: '고려대학교 영문학과 학사·석사·박사, 극단 물결 대표' }] },
-      { name: '오봉섭', sub: 'father', role: '부친 (故 건설업)', birth: 1933, death: 2003, id: 'fam:oh_bong_seop', summary: '오세훈 시장의 부친, 건설회사 등 재직', points: [{ label: '생몰 연도', val: '1933년 ~ 2003년 (향년 70세)' }, { label: '본관', val: '해주 오씨(海州 吳氏)' }] },
-      { name: '사봉은', sub: 'mother', role: '모친 (故)', birth: 1936, death: 2020, id: 'fam:oh_sa_bong_eun', summary: '오세훈 시장의 모친', points: [{ label: '생몰 연도', val: '1936년 ~ 2020년 (향년 84세)' }] },
-      { name: '오주원', sub: 'daughter', role: '장녀 · 뮤지컬 배우', birth: 1986, id: 'fam:oh_joo_won', summary: '오세훈 시장의 장녀, 뮤지컬 및 무대 배우로 활동', points: [{ label: '출생 및 학력', val: '1986년생 · 이화여자대학교 무용과 학사' }] },
-      { name: '오승원', sub: 'daughter2', role: '차녀', birth: 1988, id: 'fam:oh_seung_won', summary: '오세훈 시장의 차녀', points: [{ label: '출생', val: '1988년생' }] },
-      { name: '오세현', sub: 'younger_sister', role: '여동생 · 전 KT 전무', birth: 1963, id: 'fam:oh_se_hyun', summary: '오세훈 시장의 여동생, IT 전문가이자 전 KT·SK텔레콤 전무', points: [{ label: '출생 및 학력', val: '1963년생 · 서울대 컴퓨터공학 학사 · 카네기멜론대 컴퓨터공학 박사' }, { label: '주요 경력', val: 'KT 신사업개발본부장(전무) · SKT 코어엔진TF장(전무)' }] }
-    ],
-    '김동연': [
-      { name: '정우영', sub: 'spouse', role: '배우자', id: 'fam:kim_jung_woo_young', summary: '김동연 경기도지사의 배우자', points: [{ label: '결혼 및 가족', val: '한국신탁은행 재직 시절 인연으로 결혼, 슬하 2남' }] },
-      { name: '김진형', sub: 'father', role: '부친 (故)', death: 1968, id: 'fam:kim_jin_hyung', summary: '김동연 지사의 부친, 김 지사가 11세 때 조기 별세', points: [{ label: '가족사', val: '부친의 조기 별세로 청계천 판자촌과 성남 광주대단지 천막 생활을 거치며 소년 가장으로 성장' }] },
-      { name: '양인석', sub: 'mother', role: '모친', birth: 1936, id: 'fam:kim_yang_in_seok', summary: '김동연 지사의 모친, 어려운 환경에서 4남매를 홀로 헌신 부양', points: [{ label: '출생 및 가족', val: '1936년생 · 남편 사별 후 청계천·성남 등지에서 노역하며 4남매 양육' }] },
-      { name: '김상완', sub: 'son', role: '장남 (故)', birth: 1986, death: 2013, id: 'fam:kim_sang_wan', summary: '김동연 지사의 장남, 2013년 급성 백혈병으로 작고', points: [{ label: '생몰 연도', val: '1986년 ~ 2013년 10월 6일 (향년 28세)' }, { label: '일화', val: '국무조정실장 재직 중 아들의 투병과 부고를 외부에 알리지 않고 발인 직후 업무 복귀' }] },
-      { name: '김상훈', sub: 'son2', role: '차남', birth: 1993, id: 'fam:kim_sang_hoon', summary: '김동연 지사의 차남', points: [{ label: '출생', val: '1993년생' }] }
-    ],
-    '조국': [
-      { name: '정경심', sub: 'spouse', role: '배우자 · 전 동양대 교수', birth: 1962, id: 'wd:Q72291512', summary: '조국 대표의 배우자, 영문학자이자 전 동양대학교 교양학부 교수', points: [{ label: '출생 및 학력', val: '1962년생 · 서울대 영문학 학사/석사 · 영국 애버딘대 박사' }, { label: '가족', val: '1989년 조국 대표와 결혼, 슬하 1남 1녀' }] },
-      { name: '조변현', sub: 'father', role: '부친 (故 웅동학원 전 이사장)', birth: 1937, death: 2013, id: 'fam:cho_byun_hyun', summary: '조국 대표의 부친, 고려종합건설 대표 및 학교법인 웅동학원 이사장 역임', points: [{ label: '생몰 연도', val: '1937년 ~ 2013년 (향년 76세)' }, { label: '본관', val: '창녕 조씨(昌寧 曺氏)' }] },
-      { name: '박정숙', sub: 'mother', role: '모친 · 웅동학원 현 이사장', birth: 1938, id: 'fam:cho_park_jung_sook', summary: '조국 대표의 모친, 학교법인 웅동학원 현 이사장', points: [{ label: '출생 및 활동', val: '1938년생 · 한국화가 및 교육자' }] },
-      { name: '조민', sub: 'daughter', role: '장녀 · 크리에이터', birth: 1991, id: 'wd:Q107617686', summary: '조국 대표의 장녀, 크리에이터 및 인플루언서 활동', points: [{ label: '출생 및 학력', val: '1991년생 · 고려대학교 환경생태공학부 학사' }] },
-      { name: '조원', sub: 'son', role: '장남', birth: 1996, id: 'fam:cho_won', summary: '조국 대표의 장남, 연세대학교 대학원 석사', points: [{ label: '출생 및 학력', val: '1996년생 · 조지워싱턴대학교 학사 · 연세대학교 대학원 석사' }] },
-      { name: '조권', sub: 'younger_brother', role: '남동생 · 전 웅동학원 사무국장', birth: 1967, id: 'fam:cho_kwon', summary: '조국 대표의 남동생, 전 웅동학원 사무국장', points: [{ label: '출생', val: '1967년생' }] }
-    ]
-  };
+  /* 가족 관계는 curated families.json 단일 원천에서 번들(B.fam)로 받는다 */
+  const FAMILY = Array.isArray(B.fam) ? B.fam : [];
 
   /* 가족 관계 보강 (직계존비속, 형제자매, 처가 등 공적 인적사항 기반) */
   B.rel = B.rel || [];
-  if (FAMILY_REGISTRY[nm]) {
+  if (FAMILY.length) {
     const existingIds = new Set(B.rel.map(r => r[0]));
     const existingNames = new Set(B.rel.map(r => (L[r[0]] || [])[0]).filter(Boolean));
-    for (const f of FAMILY_REGISTRY[nm]) {
+    for (const f of FAMILY) {
       const prev = L[f.id];
       const photo = f.photo || (prev && prev[3]) || null;
       const hasPage = (prev && prev[4] != null) ? prev[4] : (f.id.startsWith('wd:') ? 1 : 0);
@@ -555,8 +495,8 @@
     const targetRole = tInfo.role || (c && c[1] ? (c[1] + (c[2] ? ' · ' + c[2] + '계층' : '')) : '');
 
     let targetPhoto = c && c[3] ? (/^https?:/.test(c[3]) ? c[3] : B0 + c[3]) : null;
-    if (!targetPhoto && FAMILY_REGISTRY[subject]) {
-      const fam = FAMILY_REGISTRY[subject].find(x => x.name === target || x.id === targetId);
+    if (!targetPhoto && FAMILY.length) {
+      const fam = FAMILY.find(x => x.name === target || x.id === targetId);
       if (fam && fam.photo) targetPhoto = fam.photo;
     }
 
@@ -575,7 +515,7 @@
     }
 
     if (groupKey === '가족' || groupKey === 'family' || sub === 'family' || (c && c[1] === 'family')) {
-      const famList = FAMILY_REGISTRY[subject] || [];
+      const famList = FAMILY;
       const famItem = famList.find(x => x.name === target || x.id === targetId);
       if (famItem) {
         badgeText = famItem.role;
