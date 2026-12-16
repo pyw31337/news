@@ -23,6 +23,7 @@
   var ESC = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
   function esc(v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) { return ESC[c]; }); }
   function url(u) { return /^https?:\/\//i.test(u || '') ? esc(u) : '#'; }
+  function surl(u) { u = String(u || ''); return /^https?:\/\//i.test(u) || /^(?:img|data|assets)\/[\w\-./%]+$/.test(u) ? esc(u) : '#'; }
   function n(v) { return Number(v || 0).toLocaleString('ko-KR'); }
   function ic(id) { return '<svg class="ic" aria-hidden="true"><use href="#' + id + '"/></svg>'; }
   function arr(v) { return Array.isArray(v) ? v : []; }
@@ -231,7 +232,7 @@
       (g.flags && g.flags.press_release ? '<span class="sg-pr">보도자료로 보임 ' + info('여러 전문지가 거의 같은 제목·사진으로 낸 기사예요. 같은 자료를 받아 쓴 것으로 보여 한 묶음으로 보여드립니다.') + '</span>' : '') + '</span>';
   }
   function sgPhotos(g, max) {
-    var ph = arr(g.photos).slice(0, max || 1); if (!ph.length) { var it0 = arr(g.items).filter(function (x) { return x && x.img; })[0]; if (it0) ph = [{ url: it0.img, press: it0.press || '' }]; }
+    var ph = groupPhotos(g).slice(0, max || 1);
     if (!ph.length) { var fx = arr(g.items)[0] || {}; return '<div class="sg-ph n1"><figure>' + img('', fx.press || g.title) + (fx.press ? '<figcaption>' + pressMark(fx.press) + '</figcaption>' : '') + '</figure></div>'; }
     return '<div class="sg-ph n' + ph.length + '">' + ph.map(function (p) {
       return '<figure>' + img(p.url, p.press || g.title) + (p.press ? '<figcaption>' + pressMark(p.press) + '</figcaption>' : '') + '</figure>';
@@ -286,7 +287,7 @@
      이미 생성된 데이터에도 적용되도록 화면에서도 거른다(선정 단계는 story_groups.select_home). */
   function sgHomeOk(g) {
     if (hotScore(g) >= 4) return true;
-    return arr(g.photos).some(function (p) { return p && p.url; }) ||
+    return groupImg(g) ||
       arr(g.items).some(function (x) { return x && x.img; });
   }
   
@@ -363,11 +364,30 @@
   }
   function pressOf(g) { var p = arr(g.presses)[0]; return (p && p.name) || (arr(g.items)[0] || {}).press || ''; }
   function groupHref(g) { return (g.seed && findIssue(g.id)) ? issueHref(g.id) : '?group=' + encodeURIComponent(g.id); }
+  /* 묶음 사진은 '이 사건을 다룬 기사'의 사진만 쓴다: 대표 기사 사진 → 제목 핵심어가 겹치는 기사 사진.
+     (묶음 안에 느슨하게 들어온 다른 주제 기사의 사진이 대표가 되던 문제 방지) */
+  function tkOverlap(a, b) {
+    var wa = hotWords(a), wb = hotWords(b), c = 0;
+    wa.forEach(function (x) { if (wb.some(function (y) { return x === y || (x.length >= 3 && y.length >= 3 && (x.indexOf(y) === 0 || y.indexOf(x) === 0)); })) c++; });
+    return c;
+  }
+  function groupPhotos(g) {
+    var items = arr(g.items), byImg = {};
+    items.forEach(function (x) { if (x && x.img && !byImg[x.img]) byImg[x.img] = x; });
+    var out = [], seen = {};
+    function add(u, press) { if (u && !seen[u]) { seen[u] = 1; out.push({ url: u, press: press || '' }); } }
+    var lead = items.filter(function (x) { return x && x.img && x.title === g.title; })[0];
+    if (lead) add(lead.img, lead.press);
+    arr(g.photos).filter(function (p) { return p && p.url; }).forEach(function (p) {
+      var it = byImg[p.url];
+      if (it ? tkOverlap(it.title, g.title) >= 1 : !items.length) add(p.url, p.press);
+    });
+    items.forEach(function (x) { if (x && x.img && tkOverlap(x.title, g.title) >= 1) add(x.img, x.press); });
+    return out;
+  }
   function groupImg(g) {
-    var p = arr(g.photos).filter(function (x) { return x && x.url; })[0];
-    if (p) return p.url;
-    var it = arr(g.items).filter(function (x) { return x && x.img; })[0];
-    return it ? it.img : '';
+    if (g._gi === undefined) { var p = groupPhotos(g)[0]; g._gi = p ? p.url : ''; }
+    return g._gi;
   }
   function groupSummary(g, k) {
     if (g.lead) return g.lead;
@@ -466,6 +486,7 @@
     T.forEach(function (t, i) { var d = Math.abs(t.x - fx); if (d < bd) { bd = d; best = i; } });
     trTip(h, best);
   }
+  document.addEventListener('input', function (e) { if (e.target && e.target.id === 'tq') { TA.q = e.target.value; TA.shown = 24; fillThreads(); } });
   document.addEventListener('pointermove', trAt);
   document.addEventListener('pointerdown', trAt);
   document.addEventListener('pointerout', function (e) { var h = e.target.closest && e.target.closest('.h-tr-w'); if (h && !(e.relatedTarget && h.contains(e.relatedTarget)) && e.pointerType !== 'touch') trOff(h); });
@@ -510,7 +531,7 @@
       }).join('') + '</div><div class="h-cards" id="kwCards">' + kwCardsHTML(0) + '</div></section>';
   }
   function hPhotos(used) {
-    var rows = arr(V.story_groups.groups).filter(function (g) { return !used[g.id] && arr(g.photos).some(function (p) { return p && p.url; }); }).sort(byHotDesc).slice(0, 10);
+    var rows = arr(V.story_groups.groups).filter(function (g) { return !used[g.id] && groupImg(g); }).sort(byHotDesc).slice(0, 10);
     if (rows.length < 4) return '';
     rows.forEach(function (g) { used[g.id] = 1; });
     return '<section class="sec6" aria-labelledby="h-ph"><div class="sec6-h"><h2 id="h-ph">오늘의 포토 저널리즘</h2><div class="h-arrows"><button type="button" data-scroll="-1" aria-label="이전 사진">' + ic('i-chev-l') + '</button><button type="button" data-scroll="1" aria-label="다음 사진">' + ic('i-chev-r') + '</button></div></div>' +
@@ -528,11 +549,11 @@
     });
     deep = deep.slice(0, 6);
     var rank = allHomeGroups().filter(groupImg).sort(byHotDesc).slice(0, 5);
-    var s = '<div class="sec6 h-dr"><section aria-labelledby="h-deep"><div class="sec6-h"><h2 id="h-deep">분야별 심층 보도</h2></div><div class="h-deep">' + deep.map(function (g) {
+    var s = '<div class="sec6 h-dr"><section aria-labelledby="h-deep"><div class="sec6-h"><h2 id="h-deep">분야별 심층 보도</h2><a class="sec6-more" href="' + ROOT + '#/sections">더보기 ' + ic('i-chev-r') + '</a></div><div class="h-deep">' + deep.map(function (g) {
       var sum = groupSummary(g, 2), art = gArt(g);
       return '<article class="h-di stl" data-art="' + artAttr(art) + '"><div class="bd"><span class="lab">' + esc(g.lane_name) + '</span><h3 class="clamp3">' + sgTitle(g) + '</h3>' + (sum ? '<p class="clamp2">' + esc(sum) + '</p>' : '') + '<div class="src">' + pressLine(g) + '</div></div><span class="ph">' + img(groupImg(g), g.title) + scrapBtn(art) + '</span></article>';
     }).join('') + '</div></section>';
-    s += '<aside aria-labelledby="h-rk"><div class="sec6-h"><h2 id="h-rk">실시간 이슈 맵 랭킹</h2></div><div class="h-rk-cap">화제도순 · 지금 가장 많이 다뤄진 사건</div><ol class="h-rk">' + rank.map(function (g, i) {
+    s += '<aside aria-labelledby="h-rk"><div class="sec6-h"><h2 id="h-rk">실시간 이슈 맵 랭킹</h2></div><div class="h-rk-cap">화제도순 · 가장 많이 다뤄진 사건</div><ol class="h-rk">' + rank.map(function (g, i) {
       return '<li class="stl" data-art="' + artAttr(gArt(g)) + '"><span class="no">' + (i < 9 ? '0' : '') + (i + 1) + '</span><span class="ph">' + img(groupImg(g), g.title) + '</span><div><h4 class="clamp2">' + sgTitle(g) + '</h4><div class="src"><span class="pm">기사 <b class="num">' + n(g.article_count) + '</b>건</span><span class="mt">' + hotMark(g, 'hot-sm') + '</span></div></div></li>';
     }).join('') + '</ol>' +
       '<a class="h-map" href="' + ROOT + '#/track"><svg viewBox="0 0 72 60" aria-hidden="true"><line class="ln" x1="36" y1="30" x2="12" y2="14"/><line class="ln" x1="36" y1="30" x2="60" y2="12"/><line class="ln" x1="36" y1="30" x2="14" y2="48"/><line class="ln" x1="36" y1="30" x2="62" y2="46"/><circle class="nd" cx="12" cy="14" r="6"/><circle class="nd" cx="60" cy="12" r="5"/><circle class="nd" cx="14" cy="48" r="5"/><circle class="nd" cx="62" cy="46" r="6"/><circle class="nd c" cx="36" cy="30" r="9"/></svg><div><b>이슈 맵 탐색</b><span>이어지는 사건이 며칠째 계속되는지 추적 화면에서 한눈에 확인하세요.</span></div></a></aside></div>';
@@ -684,6 +705,7 @@
   }
   function trackPhoto(title, trail) {
     var t = String(title || ''), nm = personIn(t), words = hotWords(t).filter(function (w) { return w.length >= 3; });
+    if (nm && ENT[nm]) return { src: ENT[nm], kind: 'person', name: nm };   // 인물이 제목에 있으면 그 인물 사진이 먼저
     var urls = {}; arr(trail).forEach(function (x) { urls[x.url] = 1; });
     var gs = arr(V && V.story_groups && V.story_groups.groups), pick = null;
     gs.forEach(function (g) {                       // 1) 이 추적의 보도 링크가 들어 있는 묶음의 사진
@@ -712,7 +734,7 @@
   }
   function tPhoto(ph, title, lane) {
     var ico = '<svg class="fb" viewBox="0 0 24 24" aria-hidden="true"><path d="' + (LANE_IC[lane] || LANE_IC.announce) + '"/></svg>';
-    if (ph) return '<div class="t-ph' + (ph.kind === 'person' ? ' person' : '') + '">' + ico + '<img src="' + url(ph.src) + '" alt="' + esc(ph.kind === 'person' ? ph.name + ' 사진' : '') + '" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add(\'nophoto\');this.remove()"></div>';
+    if (ph) return '<div class="t-ph' + (ph.kind === 'person' ? ' person' : '') + '">' + ico + '<img src="' + surl(ph.src) + '" alt="' + esc(ph.kind === 'person' ? ph.name + ' 사진' : '') + '" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add(\'nophoto\');this.remove()"></div>';
     return '<div class="t-ph ph-art"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + (LANE_IC[lane] || LANE_IC.announce) + '"/></svg></div>';
   }
   function caseCard(c) {
@@ -727,22 +749,89 @@
         return '<li data-art="' + artAttr({ u: t.url, t: t.title, p: '', i: '', c: '추적', s: c.title }) + '"><time class="num">' + esc(trailDate(t)) + '</time><a href="' + url(t.url) + '" target="_blank" rel="noopener noreferrer" class="clamp1">' + esc(t.title) + '</a>' + hotMark(hotForTitle(t.title), 'hot-sm') + '</li>';
       }).join('') + '</ol><div class="t-foot ' + st.f + '"><i></i><span>' + esc(st.txt || '') + (c.start ? ' · 시작 ' + esc(md(c.start + 'T00:00:00+09:00')) : '') + '</span></div></div></article>';
   }
-  function pairCard(x, head, sub, hidden) {
+  function spanLabel(a, b) {
+    var x = Date.parse(a), y = Date.parse(b); if (isNaN(x) || isNaN(y)) return '';
+    var d = Math.round((y - x) / 86400000); if (d < 1) return '같은 날';
+    if (d < 31) return d + '일 뒤';
+    var m = Math.round(d / 30.44), yr = Math.floor(m / 12), mm = m % 12;
+    return (yr ? yr + '년 ' : '') + (mm ? mm + '개월 ' : '') + '뒤';
+  }
+  /* 한 줄 = 한 사안: 왼쪽 '발언·당시 보도' → 가운데 시간 간격 → 오른쪽 '같은 쟁점 이후 보도' */
+  function pairSide(x, kind) {
     x = x || {};
-    var rel = relLabel(x), headline = String(x.headline || '').trim();
+    var rel = relLabel(x), headline = String(x.headline || '').trim(), has = /^https?:\/\//i.test(x.url || '');
     var quote = esc(x.quote_html || '').replace(/&lt;em&gt;/g, '<em>').replace(/&lt;\/em&gt;/g, '</em>');
-    var has = /^https?:\/\//i.test(x.url || '');
-    var body = headline ? (has ? '<a class="q" href="' + url(x.url) + '" target="_blank" rel="noopener noreferrer">' + esc(headline) + '</a>' : '<span class="q">' + esc(headline) + '</span>')
-      : quote ? (has ? '<a class="q" href="' + url(x.url) + '" target="_blank" rel="noopener noreferrer">' + quote + '</a>' : '<span class="q">' + quote + '</span>')
-        : (x.src && has ? '<a class="q" href="' + url(x.url) + '" target="_blank" rel="noopener noreferrer">' + esc(x.src) + ' 원문 보기</a>' : '');
-    return '<article class="t-pc' + (hidden ? ' fold-c' : '') + '"' + (hidden ? ' hidden' : '') + '><h3>' + esc(head) + '</h3>' + (sub ? '<div class="rl">' + esc(sub) + '</div>' : '') +
-      '<div class="dt num">' + esc(x.date || '') + (rel ? ' · ' + esc(rel) : '') + '</div>' + body +
-      ((x.press || x.src) && headline ? '<div class="bd">' + pressMark(x.press || x.src) + hotMark(hotForTitle(headline), 'hot-sm') + '</div>' : (x.src && quote ? '<div class="bd">' + esc(x.src) + '</div>' : '')) + '</article>';
+    var hd = headline ? (has ? '<a class="hd" href="' + url(x.url) + '" target="_blank" rel="noopener noreferrer">' + esc(headline) + '</a>' : '<span class="hd">' + esc(headline) + '</span>') : '';
+    var q = quote ? '<blockquote class="qt">' + (hd ? quote : (has ? '<a href="' + url(x.url) + '" target="_blank" rel="noopener noreferrer">' + quote + '</a>' : quote)) + '</blockquote>' : '';
+    var who = x.press || x.src;
+    return '<section class="pside ' + kind + '"><div class="pl"><b>' + (kind === 'then' ? '발언 · 당시 보도' : '같은 쟁점 · 이후 보도') + '</b><span class="num">' + esc(x.date || '') + (rel ? ' · ' + esc(rel) : '') + '</span></div>' +
+      hd + q + (x.note ? '<p class="nt">' + esc(x.note) + '</p>' : '') +
+      (who ? '<div class="bd">' + pressMark(who) + (x.bureau ? '<span class="by">' + esc(x.bureau) + '</span>' : '') + (headline ? hotMark(hotForTitle(headline), 'hot-sm') : '') + '</div>' : '') + '</section>';
+  }
+  function pairRow(p) {
+    var nm = p.subject_type === 'person' ? p.subject : '', av = nm && ENT[nm] ? '<img class="av" src="' + surl(ENT[nm]) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">' : '';
+    var ty = { person: '인물', press: '언론사', org: '단체·기관' }[p.subject_type] || '';
+    var gap = spanLabel(p.from || (p.old || {}).iso, p.to || (p.new || {}).iso);
+    return '<article class="t-row">' +
+      '<header class="pr-h">' + av + '<div><h3>' + esc(p.heading) + '</h3>' + (p.role ? '<span class="rl">' + esc(p.role) + '</span>' : '') + '</div>' + (ty ? '<span class="pill">' + ty + '</span>' : '') + (p.issue ? '<span class="pill hot">' + esc(p.issue) + '</span>' : '') + '</header>' +
+      '<div class="pr-b">' + pairSide(p.old, 'then') +
+      '<div class="pgap" aria-hidden="true"><svg viewBox="0 0 48 24"><path d="M2 12h40M34 4l8 8-8 8"/></svg>' + (gap ? '<span>' + esc(gap) + '</span>' : '') + '</div>' +
+      pairSide(p.new, 'now') + '</div>' +
+      (p.context ? '<p class="pr-c">' + esc(p.context) + (p.context_url ? ' <a href="' + url(p.context_url) + '" target="_blank" rel="noopener noreferrer">' + esc(p.context_label || '근거 보도') + '</a>' : '') + '</p>' : '') + '</article>';
   }
   function upPhoto(u) {
     var ph = trackPhoto(u.title, []);
-    return ph ? '<div class="t-up-ph' + (ph.kind === 'person' ? ' person' : '') + '"><svg class="fb" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M8 3v4M16 3v4"/></svg><img src="' + url(ph.src) + '" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add(\'nophoto\');this.remove()"></div>' :
+    return ph ? '<div class="t-up-ph' + (ph.kind === 'person' ? ' person' : '') + '"><svg class="fb" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M8 3v4M16 3v4"/></svg><img src="' + surl(ph.src) + '" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add(\'nophoto\');this.remove()"></div>' :
       '<div class="t-up-ph ph-art"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M8 3v4M16 3v4"/></svg></div>';
+  }
+  /* ── 누적 추적(날짜별 아카이브를 이은 사건 줄기) ── */
+  var TA = { list: null, cat: '', st: '', q: '', shown: 24, state: 'idle' };
+  function loadThreads() {
+    if (TA.list) return fillThreads();
+    if (TA.state === 'loading') return; TA.state = 'loading';
+    getJSON('data/v4_tracks.json?ts=' + Math.floor(Date.now() / 1800000)).then(function (j) { TA.list = arr(j.threads); }).catch(function () { TA.list = []; TA.err = 1; })
+      .then(function () { TA.state = 'done'; fillThreads(); });
+  }
+  function taState(t) { var d = daysFrom(t.last); if (d == null) return 'old'; d = -d >= 0 ? d : d; return d <= 3 ? 'live' : d <= 30 ? 'recent' : 'old'; }
+  function taPhoto(t) {
+    var nm = personIn(t.title) || arr(t.ent).filter(function (e) { return ENT[e]; })[0] || '';
+    var src = nm && ENT[nm] ? ENT[nm] : t.img, person = !!(nm && ENT[nm]);
+    if (!src) return '<div class="t-ph ph-art"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + LANE_IC.announce + '"/></svg></div>';
+    return '<div class="t-ph' + (person ? ' person' : '') + '"><svg class="fb" viewBox="0 0 24 24" aria-hidden="true"><path d="' + LANE_IC.announce + '"/></svg><img src="' + surl(src) + '" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add(\'nophoto\');this.remove()"></div>';
+  }
+  function taSpark(t) {
+    var a = Date.parse(t.start), b = Date.parse(t.last), span = Math.max(1, b - a);
+    var dots = arr(t.ev).map(function (e) { var x = 4 + (isNaN(Date.parse(e[0])) ? 0 : (Date.parse(e[0]) - a) / span) * 92; return '<circle cx="' + x.toFixed(1) + '" cy="8" r="3.2"/>'; }).join('');
+    return '<svg class="ta-sp" viewBox="0 0 100 16" aria-hidden="true" preserveAspectRatio="none"><line x1="4" x2="96" y1="8" y2="8"/>' + dots + '</svg>';
+  }
+  function taCard(t) {
+    var st = taState(t), lab = st === 'live' ? '이어지는 중' : st === 'recent' ? '최근 30일' : '지난 사건';
+    var ev = arr(t.ev), last = ev[ev.length - 1] || [], first = last[2] || '';
+    var d0 = daysFrom(t.last);
+    return '<article class="t-th stl" data-st="' + st + '" data-art="' + artAttr({ u: first, t: t.title, p: last[3] || '', i: t.img || '', c: '추적', s: '' }) + '">' + taPhoto(t) +
+      '<div class="t-bd"><div class="ta-m"><span class="pill ' + (st === 'live' ? 'blue' : '') + '">' + (st === 'live' ? '<i class="d"></i>' : '') + lab + '</span>' + (t.cat ? '<span class="ta-c">' + esc(t.cat) + '</span>' : '') + (t.new ? '<span class="ta-c nw">새로 시작</span>' : '') + '</div>' +
+      '<h3 class="clamp2">' + (/^https?:/.test(first) ? '<a href="' + url(first) + '" target="_blank" rel="noopener noreferrer">' + esc(t.title) + '</a>' : esc(t.title)) + '</h3>' + taSpark(t) +
+      '<ol class="ta-ev">' + ev.slice(-3).map(function (e) { return '<li><time class="num">' + esc(String(e[0]).slice(5).replace('-', '.')) + '</time><span class="clamp1">' + esc(e[1]) + '</span></li>'; }).join('') + '</ol>' +
+      '<div class="ta-ft"><span class="num">' + esc(String(t.start).slice(2).replace(/-/g, '.')) + ' 시작</span><span>보도 <b class="num">' + t.days + '</b>일</span><span>기사 <b class="num">' + n(t.n) + '</b>건</span>' + (t.pr ? '<span>언론사 <b class="num">' + t.pr + '</b>곳</span>' : '') + '</div></div></article>';
+  }
+  function taFilter() {
+    var q = TA.q.trim().toLowerCase(), toks = q ? q.split(/\s+/) : [];
+    return arr(TA.list).filter(function (t) {
+      if (TA.cat && (TA.cat === '기타' ? ['정치', '사회', '경제', '세계'].indexOf(t.cat) >= 0 : t.cat !== TA.cat)) return false;
+      if (TA.st && taState(t) !== TA.st) return false;
+      if (toks.length) { var h = (t.title + ' ' + arr(t.ent).join(' ') + ' ' + arr(t.ev).map(function (e) { return e[1]; }).join(' ')).toLowerCase(); for (var i = 0; i < toks.length; i++) if (h.indexOf(toks[i]) < 0) return false; }
+      return true;
+    });
+  }
+  function fillThreads() {
+    var box = document.getElementById('allTr'); if (!box) return;
+    var ch = document.getElementById('taChips');
+    if (TA.err || !arr(TA.list).length) { box.innerHTML = '<p class="q-note">이어지는 사건을 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.</p>'; return; }
+    var rows = taFilter(), cats = ['정치', '사회', '경제', '세계', '기타'];
+    if (ch) ch.innerHTML = '<span class="ta-g">' + [['', '전체']].concat(cats.map(function (c) { return [c, c]; })).map(function (c) { return '<button type="button" class="s-chip" data-tcat="' + c[0] + '" aria-pressed="' + (TA.cat === c[0]) + '">' + c[1] + '</button>'; }).join('') + '</span><span class="ta-g">' +
+      [['', '모든 상태'], ['live', '이어지는 중'], ['recent', '최근 30일'], ['old', '지난 사건']].map(function (c) { return '<button type="button" class="s-chip" data-tst="' + c[0] + '" aria-pressed="' + (TA.st === c[0]) + '">' + c[1] + '</button>'; }).join('') + '</span>';
+    box.innerHTML = rows.length ? '<p class="ta-sum"><b class="num">' + n(rows.length) + '</b>개 사건</p><div class="ta-grid">' + rows.slice(0, TA.shown).map(taCard).join('') + '</div>' +
+      (rows.length > TA.shown ? '<button type="button" class="btn ta-more" data-tmore="1">더 보기 · ' + n(Math.min(24, rows.length - TA.shown)) + '건 ↓</button>' : '') : '<p class="q-note">조건에 맞는 사건이 없어요.</p>';
   }
   function viewTrack() {
     if (!V) return '<div class="v6">' + empty('추적 데이터를 불러오지 못했어요', '') + '</div>';
@@ -757,10 +846,13 @@
         up.slice(1, 3).map(function (u) { return '<div class="o"><span class="dt">' + esc(md(u.date + 'T00:00:00+09:00').replace('월', '.').replace('일', '.')) + '</span><b>' + esc(u.title) + '</b></div>'; }).join('') + '</div></section>';
     }
     s += '<section class="sec6" aria-labelledby="t-cs"><div class="sec6-h"><h2 id="t-cs">추적 중인 사건</h2></div><div class="t-cases" id="cases">' + cases.map(caseCard).join('') + '</div></section>';
+    s += '<section class="sec6" aria-labelledby="t-al"><div class="sec6-h"><h2 id="t-al">이어지는 사건 모아보기 ' + info('날짜별로 쌓인 보도에서 같은 인물·핵심어로 이어지는 사건을 자동으로 묶었습니다. 보도일이 이틀 이상이거나 이번 주 새로 시작한 사건입니다.') + '</h2></div>' +
+      '<div class="ta-bar"><input type="search" id="tq" class="ta-q" placeholder="사건·인물 검색" aria-label="이어지는 사건 검색" maxlength="30" value="' + esc(TA.q) + '"><div class="ta-chips" id="taChips"></div></div><div id="allTr" class="ta-list"><p class="q-note">이어지는 사건을 불러오는 중…</p></div></section>';
+    setTimeout(loadThreads, 0);
     var pairs = story.filter(function (x) { return x.kind === 'pair'; });
     if (pairs.length) {
       s += '<section class="sec6" aria-labelledby="t-pr"><div class="sec6-h"><h2 id="t-pr">같은 곳, 다른 보도 ' + info('같은 인물·언론사·단체가 같은 쟁점을 다룬 두 시점의 보도를 나란히 놓았습니다. 판단은 독자의 몫이에요.') + '</h2></div><div class="t-pairs" id="pairs">' +
-        pairs.slice(0, 50).map(function (p) { return pairCard(p.old, p.heading, p.role) + pairCard(p.new, '같은 쟁점 · 이후 보도', p.context || ''); }).join('') + '</div></section>';
+        pairs.slice(0, 50).map(function (p, i) { return i < 6 ? pairRow(p) : pairRow(p).replace('<article class="t-row"', '<article class="t-row fold-r" hidden'); }).join('') + '</div>' + (pairs.length > 6 ? '<button type="button" class="btn ta-more" data-pmore="1">같은 곳, 다른 보도 더 보기 ↓</button>' : '') + '</section>';
     }
     return s + '</div>';
   }
@@ -1217,6 +1309,33 @@
   function softRender() {
     var y = window.scrollY; render(true); window.scrollTo(0, y);
   }
+  /* 카드 어디를 눌러도(사진·빈 곳) 제목 링크로 이동. 사진 줄을 끌다 놓은 경우는 제외 */
+  var DRAGGED = false;
+  document.addEventListener('click', function (e) {
+    if (DRAGGED) { DRAGGED = false; e.preventDefault(); e.stopPropagation(); return; }
+    if (e.target.closest && e.target.closest('button, a, input, select, label, [role=button]')) return;
+    var card = e.target.closest && e.target.closest('.stl');
+    var lk = card && card.querySelector('h2 > a, h3 > a, h4 > a, a.tt, b > a');
+    if (!lk || e.defaultPrevented) return;
+    if (e.metaKey || e.ctrlKey || e.shiftKey || lk.target === '_blank') { window.open(lk.href, '_blank', 'noopener'); return; }
+    lk.click();
+  }, true);
+  /* 포토 줄: 마우스로 끌어 좌우 이동(터치는 기본 스크롤) */
+  (function () {
+    var row = null, x0 = 0, sl0 = 0, moved = 0;
+    document.addEventListener('pointerdown', function (e) {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      row = e.target.closest && e.target.closest('.h-ph'); if (!row) return;
+      x0 = e.clientX; sl0 = row.scrollLeft; moved = 0;
+    });
+    document.addEventListener('pointermove', function (e) {
+      if (!row) return; var dx = e.clientX - x0; moved = Math.max(moved, Math.abs(dx));
+      if (moved > 5) { row.classList.add('drag'); row.scrollLeft = sl0 - dx; }
+    });
+    function end() { if (!row) return; if (moved > 5) DRAGGED = true; row.classList.remove('drag'); row = null; setTimeout(function () { DRAGGED = false; }, 0); }
+    document.addEventListener('dragstart', function (e) { if (e.target.closest && e.target.closest('.h-ph')) e.preventDefault(); });
+    document.addEventListener('pointerup', end); document.addEventListener('pointercancel', end);
+  })();
   document.addEventListener('click', function (e) {
     var t = e.target.closest && e.target.closest('button, a, [role=button]');
     if (!t) return;
@@ -1238,6 +1357,10 @@
       var fid = t.getAttribute('data-follow'), fon = NB().toggleFollow(fid);
       t.setAttribute('aria-pressed', fon ? 'true' : 'false'); t.title = fon ? '추적 중 · 누르면 해제' : '추적 알림 받기';
       NB().bell(bellCount());
+    } else if (t.matches('[data-tcat]')) { TA.cat = t.getAttribute('data-tcat'); TA.shown = 24; fillThreads();
+    } else if (t.matches('[data-tst]')) { TA.st = t.getAttribute('data-tst'); TA.shown = 24; fillThreads();
+    } else if (t.matches('[data-pmore]')) { document.querySelectorAll('.fold-r').forEach(function (x) { x.hidden = false; x.classList.remove('fold-r'); }); t.remove();
+    } else if (t.matches('[data-tmore]')) { TA.shown += 24; fillThreads();
     } else if (t.matches('.t-tab')) {
       TRK_LANE = t.getAttribute('data-lane') || '';
       document.querySelectorAll('.t-tab').forEach(function (b) { b.setAttribute('aria-selected', String(b === t)); });

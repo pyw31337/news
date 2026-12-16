@@ -1,0 +1,177 @@
+#!/usr/bin/env python3
+"""누적 추적 — 날짜별 아카이브(data/archive/*.json)의 이슈·기사를 이어 붙여 '며칠째 이어지는 사건'을 만든다.
+
+같은 사건이 날마다 새 이슈 id로 잡히므로, 날짜를 가로질러 같은 인물·핵심어를 나눠 가진 이슈를 한 줄로 잇는다.
+  - 흔한 말(대통령·이재명·코스피 …)은 연결 근거에서 뺀다(전체 이슈의 2% 이상에 나오는 말).
+  - 각 이슈는 앞선 60일 안에서 가장 많이 겹치는 이슈 하나에만 잇는다(사슬이 한 덩어리로 커지는 것 방지).
+  - 보도일이 2일 이상인 묶음 = 추적 사건. 최근 일주일 안에 새로 시작한 사건(아직 하루치)도 '새로 시작'으로 올려 앞으로 이어지는지 지켜본다.
+외부 호출·LLM 없음, 같은 입력이면 같은 출력(RULE #75·§7). 결과: <out>/v4_tracks.json
+사용: python scripts/v4/track_threads.py --data data --out _site/data
+"""
+import argparse, collections, hashlib, json, math, os, re, sys
+from datetime import date, datetime, timezone, timedelta
+
+KST = timezone(timedelta(hours=9))
+DAY = re.compile(r'^(\d{4}-\d{2}-\d{2})\.json$')
+JOSA = re.compile(r'(은|는|이|가|을|를|의|에|에서|로|으로|과|와|도|만)$')
+TAG = re.compile(r'^\s*(\[[^\]]*\]|【[^】]*】|\([^)]*\))\s*')
+MAX_EV = 6
+
+
+def _stem(w):
+    return JOSA.sub('', w) if len(w) > 2 else w
+
+
+def _ord(d):
+    y, m, dd = map(int, d.split('-'))
+    return date(y, m, dd).toordinal()
+
+
+def load_rows(src):
+    rows = []
+    for fn in sorted(os.listdir(src)):
+        m = DAY.match(fn)
+        if not m:
+            continue
+        try:
+            with open(os.path.join(src, fn), encoding='utf-8') as f:
+                x = json.load(f)
+        except Exception:
+            continue
+        if not isinstance(x, dict):
+            continue
+        day = m.group(1)
+        for it in x.get('issues') or []:
+            if it.get('title'):
+                rows.append((day, it, False))
+        for it in x.get('more') or []:
+            if it.get('title'):
+                rows.append((day, it, True))
+    return rows
+
+
+def clean_title(t):
+    t = TAG.sub('', str(t or '')).strip()
+    return re.sub(r'\s+', ' ', t)
+
+
+def build(rows, today=None):
+    N = len(rows)
+    if not N:
+        return {'threads': []}
+    toks, df = [], collections.Counter()
+    for _, it, _m in rows:
+        t = set()
+        for e in it.get('entities') or []:
+            t.add('E:' + _stem(str(e)))
+        for k in (it.get('keywords') or [])[:8]:
+            if len(str(k)) >= 2:
+                t.add('K:' + _stem(str(k)))
+        toks.append(t)
+        df.update(t)
+    idf = {w: math.log(N / c) for w, c in df.items()}
+    common = {w for w, c in df.items() if c > N * 0.02}
+    inv = collections.defaultdict(list)
+    for i, t in enumerate(toks):
+        for w in t:
+            if w not in common:
+                inv[w].append(i)
+    days = [_ord(d) for d, _, _ in rows]
+    parent = list(range(N))
+
+    def find(a):
+        while parent[a] != a:
+            parent[a] = parent[parent[a]]
+            a = parent[a]
+        return a
+
+    for i in range(N):
+        sc, sh = collections.Counter(), collections.Counter()
+        for w in toks[i]:
+            if w in common:
+                continue
+            for j in inv[w]:
+                if days[j] < days[i] and days[i] - days[j] <= 60:
+                    sc[j] += idf[w]
+                    sh[j] += 1
+        best, bs = None, 0
+        for j, s in sc.items():
+            if (sh[j] >= 3 and s >= 12) or (sh[j] >= 2 and s >= 10):
+                if s > bs:
+                    best, bs = j, s
+        if best is not None:
+            parent[find(i)] = find(best)
+    comp = collections.defaultdict(list)
+    for i in range(N):
+        comp[find(i)].append(i)
+
+    last_day = max(days)
+    out = []
+    for idx in comp.values():
+        idx.sort(key=lambda i: (days[i], -(rows[i][1].get('mentions') or 0)))
+        dset = sorted({rows[i][0] for i in idx})
+        fresh = len(dset) < 2
+        if fresh and days[idx[0]] < last_day - 6:
+            continue
+        # 대표 제목·사진: 보도가 가장 많았던 이슈
+        top = max(idx, key=lambda i: ((rows[i][1].get('mentions') or 0), days[i]))
+        it0 = rows[top][1]
+        img = ''
+        for i in sorted(idx, key=lambda i: -(rows[i][1].get('mentions') or 0)):
+            im = rows[i][1].get('image') or ''
+            if im:
+                img = im
+                break
+        cats = collections.Counter(rows[i][1].get('category') for i in idx if rows[i][1].get('category'))
+        ents = collections.Counter(e for i in idx for e in (rows[i][1].get('entities') or []))
+        # 하루에 하나씩 대표 보도를 이어 연표를 만든다
+        by_day = {}
+        for i in idx:
+            d = rows[i][0]
+            if d not in by_day or (rows[i][1].get('mentions') or 0) > (rows[by_day[d]][1].get('mentions') or 0):
+                by_day[d] = i
+        ev_idx = [by_day[d] for d in sorted(by_day)]
+        if len(ev_idx) > MAX_EV:
+            keep = [ev_idx[0]] + ev_idx[-(MAX_EV - 1):]
+            ev_idx = keep
+        ev = [[rows[i][0], clean_title(rows[i][1].get('title')), rows[i][1].get('url') or '', rows[i][1].get('press') or ''] for i in ev_idx]
+        out.append({
+            'id': 't' + hashlib.sha1((rows[idx[0]][0] + str(rows[idx[0]][1].get('id') or rows[idx[0]][1].get('title'))).encode('utf-8')).hexdigest()[:9],
+            'title': clean_title(it0.get('title')),
+            'cat': cats.most_common(1)[0][0] if cats else '',
+            'start': dset[0],
+            'last': dset[-1],
+            'days': len(dset),
+            'n': sum((rows[i][1].get('mentions') or 1) for i in idx),
+            'pr': max((rows[i][1].get('presses') or 0) for i in idx),
+            'img': img,
+            'ent': [e for e, _ in ents.most_common(3)],
+            'new': fresh,
+            'ev': ev,
+        })
+    out.sort(key=lambda t: (t['last'], t['n']), reverse=True)
+    return {'threads': out, 'range': {'from': min(r[0] for r in rows), 'to': max(r[0] for r in rows)}}
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--data', default='data')
+    ap.add_argument('--out', required=True)
+    a = ap.parse_args()
+    src = os.path.join(a.data, 'archive')
+    if not os.path.isdir(src):
+        print('[track] data/archive 없음 — 건너뜀')
+        return 0
+    res = build(load_rows(src))
+    res['updated'] = datetime.now(KST).isoformat(timespec='seconds')
+    os.makedirs(a.out, exist_ok=True)
+    p = os.path.join(a.out, 'v4_tracks.json')
+    with open(p, 'w', encoding='utf-8') as f:
+        json.dump(res, f, ensure_ascii=False, separators=(',', ':'))
+    th = res['threads']
+    print('[track] 누적 추적 %d건(2일 이상 %d, 새로 시작 %d) → %s (%.0fKB)' % (len(th), sum(1 for t in th if not t['new']), sum(1 for t in th if t['new']), p, os.path.getsize(p) / 1024))
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

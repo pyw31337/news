@@ -370,12 +370,30 @@ def load_denylist(path=DENYLIST_PATH) -> dict:
         return {"contains": [], "fingerprints": []}
 
 
-def pick_photos(arts: list, deny: dict, fps: dict, reuse: dict, gid: str) -> list:
-    """묶음 대표 사진 최대 3장. 금지·재사용·슬레이트·중복컷을 뺀다."""
+def _title_words(t: str) -> set:
+    t = re.sub(r"^\[[^\]]*\]\s*", "", t or "")
+    return {w for w in re.findall(r"[0-9A-Za-z가-힣]{2,}", t)}
+
+
+def _title_overlap(a: str, b: str) -> int:
+    wa, wb = _title_words(a), _title_words(b)
+    n = 0
+    for x in wa:
+        if any(x == y or (len(x) >= 3 and len(y) >= 3 and (x.startswith(y) or y.startswith(x))) for y in wb):
+            n += 1
+    return n
+
+
+def pick_photos(arts: list, deny: dict, fps: dict, reuse: dict, gid: str, lead: str = "") -> list:
+    """묶음 대표 사진 최대 3장. 금지·재사용·슬레이트·중복컷을 뺀다.
+    대표 기사 제목과 핵심어가 하나도 겹치지 않는 기사의 사진은 쓰지 않고, 대표 기사 사진을 먼저 둔다."""
     cands = []
     for a in arts:
         u = a.get("img")
         if not u:
+            continue
+        is_lead = bool(lead) and a.get("title") == lead
+        if lead and not is_lead and not a.get("photo_only") and _title_overlap(a.get("title", ""), lead) < 1:
             continue
         if any(s in u for s in deny["contains"]):
             continue
@@ -390,7 +408,7 @@ def pick_photos(arts: list, deny: dict, fps: dict, reuse: dict, gid: str) -> lis
         if w and h and (min(w, h) < 300 or max(w, h) / max(1, min(w, h)) > 3):
             continue
         score = (a.get("q") or 0) + (min(w * h, 1920 * 1080) / (1920 * 1080) * 30 if w and h else 10)
-        cands.append((score, a))
+        cands.append((score + (1000 if is_lead else 0), a))
     cands.sort(key=lambda x: -x[0])
     out, kept_fp = [], []
     for _, a in cands:
@@ -511,7 +529,7 @@ def build_story_groups(doc: dict, major_press=None, fp=None, denylist=None, now=
         n_major = sum(1 for p in presses if p in major)
         lane = lane_of(g, arts_all)
         gid = (g.seed or {}).get("id") or "g" + hashlib.sha1(nkey(lead).encode()).hexdigest()[:10]
-        photos = pick_photos(arts_all + [x for x in g.items if x.get("photo_only")], deny, fps, reuse, gid)
+        photos = pick_photos(arts_all + [x for x in g.items if x.get("photo_only")], deny, fps, reuse, gid, lead)
         if not photos and extra_photos and extra_photos.get(gid):
             ep = extra_photos[gid]                 # story_photos.py가 검색→og:image로 따로 확보한 사진
             if not any(k and k in ep.get("url", "") for k in deny.get("contains", [])):
