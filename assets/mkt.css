@@ -16,7 +16,7 @@
 /* 차트 */
 .xch{position:relative;width:100%;touch-action:pan-y;-webkit-user-select:none;user-select:none}.xch svg{display:block;width:100%;height:auto}
 .xch .gy line{stroke:#e6e9f1;stroke-dasharray:3 3}.xch .gx line{stroke:#eef0f5}
-.xch text{font-size:11px;fill:#8a91a8;font-variant-numeric:tabular-nums}
+.xch text{font-size:12px;fill:#8a91a8;font-variant-numeric:tabular-nums}
 .xch .base{stroke:#9aa2b8;stroke-width:1;stroke-dasharray:2 4}
 .xch .last text,.xch .cyt{fill:#fff;font-weight:700}.xch .cyl{fill:#191f28}
 .xch .cross line{stroke:#191f28;stroke-width:1;stroke-dasharray:4 3;opacity:.55}
