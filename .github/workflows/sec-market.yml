@@ -1,7 +1,7 @@
 name: sec-market-universe
+# 2026-12-16: 시세·SEC 자료는 렛츠에셋 소유라 정기 실행을 멈췄다(docs/DATA_OWNERSHIP.md).
+# 기존 자료 사본은 pyw31337/asset 의 news-legacy-data 브랜치에 있다.
 on:
-  schedule:
-    - cron: '15 20 * * *' # 05:15 KST
   workflow_dispatch:
 permissions: { contents: write }
 concurrency: { group: sec-market, cancel-in-progress: false }

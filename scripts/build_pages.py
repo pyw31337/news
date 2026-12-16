@@ -176,6 +176,18 @@ def _build_news_ledger(site):
         if fn.endswith('.json') and fn != 'state.json':
             shutil.copy(os.path.join(src, fn), os.path.join(dst, fn)); n += 1
     print('  [ledger] 기사 장부 샤드 %d개 복사' % n)
+    try:                                       # 쌓인 기사에서 화면용 분석(급상승 말·N년 전 오늘·추적 사건 이력)을 뽑는다
+        import subprocess
+        root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        tr = os.path.join(site, 'data', 'v4_tracks.json')
+        r = subprocess.run([sys.executable, os.path.join(root, 'scripts', 'news_ledger', 'analyze.py'), os.path.join(os.getcwd(), 'news_ledger'), dst, tr],
+                           capture_output=True, text=True, timeout=600)
+        if r.stdout.strip():
+            print('  [ledger] ' + r.stdout.strip().splitlines()[-1])
+        if r.returncode != 0:
+            print('  [ledger] 분석 실패:', (r.stderr or '').strip()[:300])
+    except Exception as ex:
+        print('  [ledger] 분석 예외:', ex)
 
 def _build_entity_lite(site):
     """추적·일정 카드용 인물 사진 목록(이름 → 공개 사진 주소). data/entity_media.json의 인물만 가볍게 뽑는다."""

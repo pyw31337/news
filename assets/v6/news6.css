@@ -730,3 +730,14 @@ html[data-lets-theme=dark] .sw[aria-checked=true]{background:var(--c-accent)}
 .t-case .t-ph.person{height:210px}
 .t-ph.person img,.t-up-ph.person img{object-position:50% 14%}
 .t-row[hidden]{display:none}
+
+/* 장부 분석(2026-12-16): 추적 사건 이력 · 지난 오늘 */
+.ta-hist{display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--c-ink-3);margin:2px 0 8px}
+.ta-hist svg rect{fill:var(--c-line-2,#cfd6e4)}
+.ta-hist b{color:var(--c-head)}
+.otd{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px}
+.otd li{display:grid;grid-template-columns:56px minmax(0,1fr);gap:2px 12px;padding:11px 0;border-bottom:1px solid var(--c-line)}
+.otd li b{grid-row:1/3;font-size:13px;color:var(--c-head);align-self:start;padding-top:2px}
+.otd li a{font-size:14px;font-weight:600;color:var(--c-ink)}
+.otd li span{font-size:11.5px;color:var(--c-ink-3)}
+@media(max-width:760px){.otd{grid-template-columns:minmax(0,1fr)}}
