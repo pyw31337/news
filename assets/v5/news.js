@@ -526,7 +526,21 @@ function trendHTML(g) {
     trTip(h, best);
   }
   document.addEventListener('input', function (e) { if (e.target && e.target.id === 'tq') { TA.q = e.target.value; TA.shown = 24; fillThreads(); } });
-  document.addEventListener('pointermove', trAt);
+  /* 모든 그래프·차트 공통 툴팁: data-ctip 요소에 hover/touch 하면 값을 띄운다 */
+function chartTip(e) {
+  var t = e.target.closest && e.target.closest('[data-ctip]');
+  var box = document.getElementById('ctip');
+  if (!t) { if (box && e.type === 'pointerdown') box.hidden = true; return; }
+  if (!box) { box = document.createElement('div'); box.id = 'ctip'; box.className = 'ctip'; box.setAttribute('role', 'status'); document.body.appendChild(box); }
+  box.textContent = t.getAttribute('data-ctip'); box.hidden = false;
+  var x = e.clientX || 0, y = e.clientY || 0;
+  box.style.left = Math.max(8, Math.min(window.innerWidth - box.offsetWidth - 8, x - box.offsetWidth / 2)) + 'px';
+  box.style.top = Math.max(8, y - box.offsetHeight - 14) + 'px';
+}
+document.addEventListener('pointermove', chartTip);
+document.addEventListener('pointerdown', chartTip);
+document.addEventListener('pointerout', function (e) { var b = document.getElementById('ctip'); if (b && e.pointerType !== 'touch' && !(e.relatedTarget && e.relatedTarget.closest && e.relatedTarget.closest('[data-ctip]'))) b.hidden = true; });
+document.addEventListener('pointermove', trAt);
   document.addEventListener('pointerdown', trAt);
   document.addEventListener('pointerout', function (e) { var h = e.target.closest && e.target.closest('.h-tr-w'); if (h && !(e.relatedTarget && h.contains(e.relatedTarget)) && e.pointerType !== 'touch') trOff(h); });
   document.addEventListener('pointerdown', function (e) { if (e.pointerType === 'touch') document.querySelectorAll('.h-tr-w[data-on]').forEach(function (w) { if (!w.contains(e.target)) trOff(w); }); });
@@ -799,7 +813,7 @@ function trendHTML(g) {
     if (L.length < 2) return '';
     var w = 100 / (L.length - 1);
     return '<svg class="t-steps" viewBox="0 0 220 34" role="img" aria-label="진행 단계: ' + esc((L[idx] || {}).name || '') + '"><line class="bg" x1="12" x2="208" y1="11" y2="11"/><line class="fg" x1="12" x2="' + (12 + 196 * idx / (L.length - 1)).toFixed(1) + '" y1="11" y2="11" style="--len:' + (196 * idx / (L.length - 1)).toFixed(1) + '"/>' +
-      L.map(function (l, i) { var x = 12 + 196 * i / (L.length - 1); return '<g class="st' + (i < idx ? ' done' : i === idx ? ' now' : '') + '" style="--i:' + i + '"><circle cx="' + x.toFixed(1) + '" cy="11" r="' + (i === idx ? 6 : 4.5) + '"/>' + (i === idx ? '<circle class="rg" cx="' + x.toFixed(1) + '" cy="11" r="6"/>' : '') + '<text x="' + x.toFixed(1) + '" y="31">' + esc(String(l.name).replace(/·.*/, '')) + '</text></g>'; }).join('') + '</svg>';
+      L.map(function (l, i) { var x = 12 + 196 * i / (L.length - 1); return '<g data-ctip="' + esc(l.name + (i === idx ? ' · 현재 단계' : '')) + '" class="st' + (i < idx ? ' done' : i === idx ? ' now' : '') + '" style="--i:' + i + '"><circle cx="' + x.toFixed(1) + '" cy="11" r="' + (i === idx ? 6 : 4.5) + '"/>' + (i === idx ? '<circle class="rg" cx="' + x.toFixed(1) + '" cy="11" r="6"/>' : '') + '<text x="' + x.toFixed(1) + '" y="31">' + esc(String(l.name).replace(/·.*/, '')) + '</text></g>'; }).join('') + '</svg>';
   }
   function tPhoto(ph, title, lane) {
     var ico = '<svg class="fb" viewBox="0 0 24 24" aria-hidden="true"><path d="' + (LANE_IC[lane] || LANE_IC.announce) + '"/></svg>';
@@ -809,13 +823,13 @@ function trendHTML(g) {
   function caseCard(c) {
     var d = daysFrom(c.start), st = caseState(c), on = NB() && NB().isFollow(c.id);
     var tr = arr(c.trail).slice(-3);
-    return '<article class="t-case" data-lane="' + esc(c.lane) + '" data-case="' + esc(c.id) + '"' + (TRK_LANE && c.lane !== TRK_LANE ? ' hidden' : '') + '>' +
+    return '<article class="t-case' + (c.auto ? ' auto' : '') + '" data-lane="' + esc(c.lane) + '" data-case="' + esc(c.id) + '"' + (TRK_LANE && c.lane !== TRK_LANE ? ' hidden' : '') + '>' +
       '<button type="button" class="t-follow" data-follow="' + esc(c.id) + '" aria-pressed="' + (on ? 'true' : 'false') + '" aria-label="' + esc(c.title) + ' 추적 알림 받기" title="' + (on ? '추적 중 · 누르면 해제' : '추적 알림 받기') + '">' + ic('i-bell') + '</button>' +
       tPhoto(trackPhoto(c.title, c.trail), c.title, c.lane) + '<div class="t-bd">' +
       '<h3>' + esc(c.title) + '</h3><div class="t-age">' + (d != null ? '<b class="num"><span data-count="' + d + '">' + d + '</span>일째</b>' : '') + (st.txt ? '<span class="pill ' + st.pill + '">' + (st.f === 'live' ? '<i class="d"></i>' : '') + esc(st.txt) + '</span>' : '') + '</div>' +
       laneSteps(c.lane, V && V.tracked && V.tracked.lanes) +
       '<ol class="t-tl">' + tr.map(function (t) {
-        return '<li data-art="' + artAttr({ u: t.url, t: t.title, p: '', i: '', c: '추적', s: c.title }) + '"><time class="num">' + esc(trailDate(t)) + '</time><a href="' + trailHref(t) + '" target="_blank" rel="noopener noreferrer" class="clamp1">' + esc(t.title) + '</a>' + hotMark(hotForTitle(t.title), 'hot-sm') + '</li>';
+        return '<li data-art="' + artAttr({ u: t.url, t: t.title, p: '', i: '', c: '추적', s: c.title }) + '"><time class="num">' + esc(trailDate(t)) + '</time><a href="' + trailHref(t) + '" target="_blank" rel="noopener noreferrer" class="clamp2">' + esc(t.title) + '</a>' + hotMark(hotForTitle(t.title), 'hot-sm') + '</li>';
       }).join('') + '</ol><div class="t-foot ' + st.f + '"><i></i><span>' + esc(st.txt || '') + (c.start ? ' · 시작 ' + esc(fd(c.start, { short: true })) : '') + '</span></div></div></article>';
   }
   function spanLabel(a, b) {
@@ -854,13 +868,13 @@ function trendHTML(g) {
       '<div class="t-up-ph ph-art"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M8 3v4M16 3v4"/></svg></div>';
   }
   /* ── 누적 추적(날짜별 아카이브를 이은 사건 줄기) ── */
-  var TA = { list: null, cat: '', st: '', q: '', shown: 24, state: 'idle' };
+  var TA = { list: null, cat: '', st: '', q: '', shown: 24, casesShown: 24, state: 'idle' };
   function loadThreads() {
-    if (TA.list) return fillThreads();
+    if (TA.list) { fillThreads(); fillCases(); return; }
     if (TA.state === 'loading') return; TA.state = 'loading';
     getJSON('data/ledger/analysis/track_history.json?ts=' + Math.floor(Date.now() / 3600000)).then(function (h) { TA.hist = h || {}; }).catch(function () { TA.hist = {}; })
       .then(function () { return getJSON('data/v4_tracks.json?ts=' + Math.floor(Date.now() / 1800000)); }).then(function (j) { TA.list = arr(j.threads); }).catch(function () { TA.list = []; TA.err = 1; })
-      .then(function () { TA.state = 'done'; fillThreads(); });
+      .then(function () { TA.state = 'done'; fillThreads(); fillCases(); });
   }
   function taState(t) { var d = daysFrom(t.last); if (d == null) return 'old'; d = -d >= 0 ? d : d; return d <= 3 ? 'live' : d <= 30 ? 'recent' : 'old'; }
   function taPhoto(t) {
@@ -871,14 +885,14 @@ function trendHTML(g) {
   }
   function taSpark(t) {
     var a = Date.parse(t.start), b = Date.parse(t.last), span = Math.max(1, b - a);
-    var dots = arr(t.ev).map(function (e) { var x = 4 + (isNaN(Date.parse(e[0])) ? 0 : (Date.parse(e[0]) - a) / span) * 92; return '<circle cx="' + x.toFixed(1) + '" cy="8" r="3.2"/>'; }).join('');
+    var dots = arr(t.ev).map(function (e) { var x = 4 + (isNaN(Date.parse(e[0])) ? 0 : (Date.parse(e[0]) - a) / span) * 92; return '<rect class="ta-dot" data-ctip="' + esc(fd(e[0], { short: true }) + ' · ' + e[1]) + '" x="' + (x - 1.7).toFixed(1) + '" y="5" width="3.4" height="6" rx="3"><title>' + esc(fd(e[0], { short: true }) + ' · ' + e[1]) + '</title></rect>'; }).join('');
     return '<svg class="ta-sp" viewBox="0 0 100 16" aria-hidden="true" preserveAspectRatio="none"><line x1="4" x2="96" y1="8" y2="8"/>' + dots + '</svg>';
   }
   /* 장부 분석: 이 사건의 대표 인물·주제가 사건 이전에 보도된 이력(첫 보도 달·연도별 보도량) */
   function taHist(t) {
-    var h = TA.hist && TA.hist[t.id]; if (!h || !h.years) return '';
-    var ys = Object.keys(h.years), mx = Math.max.apply(null, ys.map(function (y) { return h.years[y]; })) || 1;
-    var bars = ys.map(function (y, i) { var v = h.years[y], hh = Math.max(2, Math.round(v / mx * 14)); return '<rect x="' + (i * 7) + '" y="' + (16 - hh) + '" width="5" height="' + hh + '"><title>' + y + '년 ' + v + '건</title></rect>'; }).join('');
+    var h = TA.hist && TA.hist[t.id]; if (!h || !h.years) return ''; if (['삼성','삼성전자','코스피','유럽','강원','진주','보령','이란','민주당','우크라'].indexOf(h.ent) >= 0) return '';
+    var ys = Object.keys(h.years).filter(function (y) { return y <= String(t.start || '9999').slice(0, 4); }), mx = Math.max.apply(null, ys.map(function (y) { return h.years[y]; })) || 1;
+    var bars = ys.map(function (y, i) { var v = h.years[y], hh = Math.max(2, Math.round(v / mx * 14)); return '<rect data-ctip="' + y + '년 ' + v + '건" x="' + (i * 7) + '" y="' + (16 - hh) + '" width="5" height="' + hh + '"><title>' + y + '년 ' + v + '건</title></rect>'; }).join('');
     return '<div class="ta-hist"><svg viewBox="0 0 ' + (ys.length * 7) + ' 16" width="' + (ys.length * 7) + '" height="16" aria-hidden="true">' + bars + '</svg><span><b>' + esc(h.ent) + '</b> 보도는 <b class="num">' + esc(String(h.first).replace('-', '.')) + '</b>부터 · 이전 <b class="num">' + n(h.n) + '</b>건</span></div>';
   }
   function taCard(t) {
@@ -891,7 +905,20 @@ function trendHTML(g) {
       '<ol class="ta-ev">' + ev.slice(-3).map(function (e) { return '<li><time class="num">' + esc(fd(e[0], { short: true })) + '</time><span class="clamp1">' + esc(e[1]) + '</span></li>'; }).join('') + '</ol>' +
       '<div class="ta-ft"><span class="num">' + esc(fd(t.start, { short: true })) + ' 시작</span><span>보도 <b class="num">' + t.days + '</b>일</span><span>기사 <b class="num">' + n(t.n) + '</b>건</span>' + (t.pr ? '<span>언론사 <b class="num">' + t.pr + '</b>곳</span>' : '') + '</div></div></article>';
   }
-  function taFilter() {
+  /* 추적 중인 사건 모수: 편집 선정(8건)에 누적 추적 수백 건을 합쳐 보여준다 */
+function inferLane(t) { var s = t.title + ' ' + arr(t.ev).map(function (e) { return e[1]; }).join(' '); if (/법원|재판|선고|기소|구속|판결|소송/.test(s)) return 'court'; if (/수사|검찰|경찰|조사|압수|청문|감사/.test(s)) return 'investigate'; if (/종료|합의|사퇴|해결|완료|폐지/.test(s)) return 'closed'; return 'announce'; }
+function threadCase(t) { return { id: t.id, title: t.title, lane: inferLane(t), start: t.start, last_date: t.last, auto: true, trail: arr(t.ev).map(function (e) { return { date: fd(e[0], { short: true }), iso: e[0], title: e[1], url: e[2] }; }) }; }
+function allCases() { var cur = arr(V && V.tracked && V.tracked.cases), seen = {}; cur.forEach(function (c) { seen[String(c.title).replace(/[^0-9A-Za-z가-힣]/g, '')] = 1; }); var extra = arr(TA.list).filter(function (t) { return !seen[String(t.title).replace(/[^0-9A-Za-z가-힣]/g, '')]; }).map(threadCase); return cur.concat(extra); }
+function fillCases() {
+  var box = document.getElementById('cases'); if (!box) return;
+  var all = allCases(), rows = TRK_LANE ? all.filter(function (c) { return c.lane === TRK_LANE; }) : all;
+  document.querySelectorAll('[data-lane-count]').forEach(function (el) { var id = el.getAttribute('data-lane-count'); el.textContent = n(id ? all.filter(function (c) { return c.lane === id; }).length : all.length); });
+  var head = document.getElementById('tCasesCount'); if (head) head.textContent = n(all.length) + '건';
+  box.innerHTML = rows.slice(0, TA.casesShown).map(caseCard).join('') || '<p class="q-note">조건에 맞는 사건이 없어요.</p>';
+  var more = document.getElementById('casesMore');
+  if (more) more.innerHTML = rows.length > TA.casesShown ? '<button type="button" class="btn ta-more" data-cmore="1">추적 사건 더 보기 · ' + n(Math.min(24, rows.length - TA.casesShown)) + '건 ↓</button>' : '';
+}
+function taFilter() {
     var q = TA.q.trim().toLowerCase(), toks = q ? q.split(/\s+/) : [];
     return arr(TA.list).filter(function (t) {
       if (TA.cat && (TA.cat === '기타' ? ['정치', '사회', '경제', '세계'].indexOf(t.cat) >= 0 : t.cat !== TA.cat)) return false;
@@ -905,7 +932,7 @@ function trendHTML(g) {
     var ch = document.getElementById('taChips');
     if (TA.err || !arr(TA.list).length) { box.innerHTML = '<p class="q-note">이어지는 사건을 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.</p>'; return; }
     var rows = taFilter(), cats = ['정치', '사회', '경제', '세계', '기타'];
-    if (ch) ch.innerHTML = '<span class="ta-g">' + [['', '전체']].concat(cats.map(function (c) { return [c, c]; })).map(function (c) { return '<button type="button" class="s-chip" data-tcat="' + c[0] + '" aria-pressed="' + (TA.cat === c[0]) + '">' + c[1] + '</button>'; }).join('') + '</span><span class="ta-g">' +
+    if (ch) ch.innerHTML = '<span class="ta-g ta-g-l">' + [['', '전체']].concat(cats.map(function (c) { return [c, c]; })).map(function (c) { return '<button type="button" class="s-chip" data-tcat="' + c[0] + '" aria-pressed="' + (TA.cat === c[0]) + '">' + c[1] + '</button>'; }).join('') + '</span><span class="ta-g ta-g-r">' +
       [['', '모든 상태'], ['live', '이어지는 중'], ['recent', '최근 30일'], ['old', '지난 사건']].map(function (c) { return '<button type="button" class="s-chip" data-tst="' + c[0] + '" aria-pressed="' + (TA.st === c[0]) + '">' + c[1] + '</button>'; }).join('') + '</span>';
     box.innerHTML = rows.length ? '<p class="ta-sum"><b class="num">' + n(rows.length) + '</b>개 사건</p><div class="ta-grid">' + rows.slice(0, TA.shown).map(taCard).join('') + '</div>' +
       (rows.length > TA.shown ? '<button type="button" class="btn ta-more" data-tmore="1">더 보기 · ' + n(Math.min(24, rows.length - TA.shown)) + '건 ↓</button>' : '') : '<p class="q-note">조건에 맞는 사건이 없어요.</p>';
@@ -915,14 +942,14 @@ function trendHTML(g) {
     var trk = V.tracked, cases = arr(trk && trk.cases), lanes = arr(trk && trk.lanes), story = arr(V.storylines);
     var up = arr(V.upcoming).filter(function (u) { var d = daysFrom(u.date); return d != null && d <= 0; }).sort(function (a, b) { return String(a.date).localeCompare(String(b.date)); });
     var s = '<div class="v6"><div class="t-head"><h1>추적 <small>Issue Tracking</small></h1><p>사회의 주요 현안과 사건의 전개 과정을 실시간으로 추적합니다.</p></div>';
-    s += '<div class="t-tabs" role="tablist" aria-label="진행 단계"><button type="button" role="tab" class="t-tab" data-lane="" aria-selected="' + (!TRK_LANE) + '">전체 <span class="c num">' + cases.length + '</span></button>' +
-      lanes.map(function (l) { return '<button type="button" role="tab" class="t-tab" data-lane="' + esc(l.id) + '" aria-selected="' + (TRK_LANE === l.id) + '">' + esc(l.name) + ' <span class="c num">' + l.count + '</span></button>'; }).join('') + '</div>';
+    s += '<div class="t-tabs" role="tablist" aria-label="진행 단계"><button type="button" role="tab" class="t-tab" data-lane="" aria-selected="' + (!TRK_LANE) + '">전체 <span class="c num" data-lane-count="">' + cases.length + '</span></button>' +
+      lanes.map(function (l) { return '<button type="button" role="tab" class="t-tab" data-lane="' + esc(l.id) + '" aria-selected="' + (TRK_LANE === l.id) + '">' + esc(l.name) + ' <span class="c num" data-lane-count="' + esc(l.id) + '">' + l.count + '</span></button>'; }).join('') + '</div>';
     if (up.length) {
       var u0 = up[0], dn = -daysFrom(u0.date);
       s += '<section class="sec6" aria-labelledby="t-up"><div class="sec6-h"><h2 id="t-up">앞으로 일정 &amp; 긴급 일정</h2></div><div class="t-up' + (up.length < 2 ? ' solo' : '') + '"><div class="t-up-main"><div class="dd"><span class="num">' + esc(fd(u0.date, { short: true })) + '</span>' + (dn > 0 ? '<em class="num">D-' + dn + '</em>' : '<em>오늘</em>') + '</div><div class="t-up-t"><b>' + esc(u0.title) + '</b>' + (u0.note ? '<small>' + esc(u0.note) + '</small>' : '') + '</div>' + upPhoto(u0) + '</div>' +
         up.slice(1, 3).map(function (u) { return '<div class="o"><span class="dt">' + esc(fd(u.date, { short: true })) + '</span><b>' + esc(u.title) + '</b></div>'; }).join('') + '</div></section>';
     }
-    s += '<section class="sec6" aria-labelledby="t-cs"><div class="sec6-h"><h2 id="t-cs">추적 중인 사건</h2></div><div class="t-cases" id="cases">' + cases.map(caseCard).join('') + '</div></section>';
+    s += '<section class="sec6" aria-labelledby="t-cs"><div class="sec6-h"><h2 id="t-cs">추적 중인 사건 <span class="num" id="tCasesCount">' + cases.length + '건</span></h2></div><div class="t-cases" id="cases">' + cases.map(caseCard).join('') + '</div><div id="casesMore"></div></section>';
     s += '<section class="sec6" aria-labelledby="t-al"><div class="sec6-h"><h2 id="t-al">이어지는 사건 모아보기 ' + info('날짜별로 쌓인 보도에서 같은 인물·핵심어로 이어지는 사건을 자동으로 묶었습니다. 보도일이 이틀 이상이거나 이번 주 새로 시작한 사건입니다.') + '</h2></div>' +
       '<div class="ta-bar"><input type="search" id="tq" class="ta-q" placeholder="사건·인물 검색" aria-label="이어지는 사건 검색" maxlength="30" value="' + esc(TA.q) + '"><div class="ta-chips" id="taChips"></div></div><div id="allTr" class="ta-list"><p class="q-note">이어지는 사건을 불러오는 중…</p></div></section>';
     setTimeout(loadThreads, 0);
@@ -1113,12 +1140,12 @@ function trendHTML(g) {
     var f = nw ? '<div class="f new">' + ic('i-flame-f') + '오늘 새 보도 ' + nw + '건 추가</div>' : '<div class="f ok">' + ic('i-check') + esc(st.txt || '업데이트 완료') + '</div>';
     return '<article class="m-al"><span class="pill ' + (nw ? 'hot' : '') + '">' + (nw ? '<i class="d"></i>실시간 정보' : '업데이트') + '</span><h3 class="clamp2"><a href="' + ROOT + '#/track">' + esc(c.title) + '</a></h3>' +
       '<div class="src"><span>' + (lane.name ? '진행 단계 · ' + esc(lane.name) : '') + '</span><span class="num">' + (daysFrom(c.start) != null ? daysFrom(c.start) + '일째' : '') + '</span></div>' +
-      '<div class="m-bar" role="img" aria-label="진행 단계 ' + (idx + 1) + '/' + nl + '"><i style="width:' + (idx / nl * 100).toFixed(1) + '%"></i><i style="width:' + (100 / nl).toFixed(1) + '%"></i></div>' + f + '</article>';
+      '<div class="m-bar" data-ctip="진행 단계 ' + (idx + 1) + '/' + nl + ' · ' + esc(lane.name || '') + '" role="img" aria-label="진행 단계 ' + (idx + 1) + '/' + nl + '"><i style="width:' + (idx / nl * 100).toFixed(1) + '%"></i><i style="width:' + (100 / nl).toFixed(1) + '%"></i></div>' + f + '</article>';
   }
   function donut(items) {
     var tot = items.reduce(function (a, x) { return a + x.v; }, 0), R = 52, C = 2 * Math.PI * R, off = 0;
     var seg = items.map(function (x, i) {
-      var len = x.v / tot * C, s = '<circle cx="70" cy="70" r="' + R + '" fill="none" stroke="' + DONUT[i % DONUT.length] + '" stroke-width="22" stroke-dasharray="' + len.toFixed(2) + ' ' + (C - len).toFixed(2) + '" stroke-dashoffset="' + (-off).toFixed(2) + '" transform="rotate(-90 70 70)"/>';
+      var len = x.v / tot * C, s = '<circle data-ctip="' + esc(x.k + ' ' + Math.round(x.v / tot * 100) + '% · ' + x.v + '건') + '" cx="70" cy="70" r="' + R + '" fill="none" stroke="' + DONUT[i % DONUT.length] + '" stroke-width="22" stroke-dasharray="' + len.toFixed(2) + ' ' + (C - len).toFixed(2) + '" stroke-dashoffset="' + (-off).toFixed(2) + '" transform="rotate(-90 70 70)"/>';
       off += len; return s;
     }).join('');
     return '<svg viewBox="0 0 140 140" role="img" aria-label="관심 분야 분포 도넛 차트">' + seg + '</svg>';
@@ -1483,11 +1510,11 @@ function trendHTML(g) {
     } else if (t.matches('[data-tcat]')) { TA.cat = t.getAttribute('data-tcat'); TA.shown = 24; fillThreads();
     } else if (t.matches('[data-tst]')) { TA.st = t.getAttribute('data-tst'); TA.shown = 24; fillThreads();
     } else if (t.matches('[data-pmore]')) { document.querySelectorAll('.fold-r').forEach(function (x) { x.hidden = false; x.classList.remove('fold-r'); }); t.remove();
-    } else if (t.matches('[data-tmore]')) { TA.shown += 24; fillThreads();
+    } else if (t.matches('[data-tmore]')) { TA.shown += 24; fillThreads(); } else if (t.matches('[data-cmore]')) { TA.casesShown += 24; fillCases();
     } else if (t.matches('.t-tab')) {
       TRK_LANE = t.getAttribute('data-lane') || '';
       document.querySelectorAll('.t-tab').forEach(function (b) { b.setAttribute('aria-selected', String(b === t)); });
-      document.querySelectorAll('#cases .t-case').forEach(function (r) { r.hidden = !!TRK_LANE && r.getAttribute('data-lane') !== TRK_LANE; });
+      TA.casesShown = 24; fillCases();
     } else if (t.matches('.s-chip')) {
       SEC_SEL = t.getAttribute('data-sec');
       document.querySelectorAll('.s-chip').forEach(function (b) { b.setAttribute('aria-pressed', String(b === t)); });
