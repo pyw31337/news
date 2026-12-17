@@ -474,7 +474,7 @@ def issue_level(today_doc, today):
     return out
 
 
-def build_cases(seed_cases, items, today, issue_items_=None, target=8):
+def build_cases(seed_cases, items, today, issue_items_=None, target=300):  # 편집 선정 8건에 묶지 않는다 — 자동 편입으로 수백 건까지
     cases = []
     used_ids = set()
     for c in seed_cases:
@@ -519,7 +519,7 @@ def build_cases(seed_cases, items, today, issue_items_=None, target=8):
         for i in sorted(issue_items_ or [], key=lambda x: (x.get("rank") or 99)):
             if len(cases) >= target:
                 break
-            if i["cont_len"] < 5:
+            if i["cont_len"] < 3:
                 continue   # 연속 보도가 짧은 단발 이슈는 추적 대상이 아니다
             if i.get("category") in ("연예", "스포츠", "문화"):
                 continue   # 공적 사건만 추적한다
