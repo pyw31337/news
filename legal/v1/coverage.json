@@ -1,22 +1,22 @@
 {
   "schema": 1,
-  "updated": "2026-12-17T11:57+09:00",
+  "updated": "2026-12-17T20:21+09:00",
   "purpose": "개인 학습·검토용 법률정보 아카이브",
   "categories": {
     "court_precedent": {
       "label": "법원 판례",
-      "current": 19268,
+      "current": 19539,
       "official_catalog": 90000,
       "status": "collecting",
-      "coverage_pct": 21.41,
-      "remaining": 70732
+      "coverage_pct": 21.71,
+      "remaining": 70461
     },
     "constitutional": {
       "label": "헌재 결정례",
-      "current": 37844,
+      "current": 37928,
       "official_catalog": 34000,
       "status": "collecting",
-      "coverage_pct": 111.31,
+      "coverage_pct": 111.55,
       "remaining": 0
     },
     "interpretation": {
@@ -29,15 +29,15 @@
     },
     "administrative_appeal": {
       "label": "행정심판례",
-      "current": 7473,
+      "current": 7511,
       "official_catalog": 550000,
       "status": "new_target",
-      "coverage_pct": 1.36,
-      "remaining": 542527
+      "coverage_pct": 1.37,
+      "remaining": 542489
     },
     "news_cases": {
       "label": "판결 보도 구조화",
-      "current": 4515,
+      "current": 4562,
       "official_catalog": null,
       "status": "supplemental",
       "coverage_pct": null,
@@ -45,7 +45,7 @@
     },
     "judges_from_news": {
       "label": "판사·재판관 색인",
-      "current": 432,
+      "current": 436,
       "official_catalog": null,
       "status": "supplemental",
       "coverage_pct": null,
@@ -55,13 +55,13 @@
   "official_source": {
     "owner": "pyw31337/law",
     "branch": "legal",
-    "revision": "cf8b57ac74de1702618dea17e7a107b6d1031d70",
-    "updated": "2026-12-17T09:38:00+09:00",
+    "revision": "3f81bba40e1f5e5be9a56bd93f7263b35f5c8dd3",
+    "updated": "2026-12-17T15:41:00+09:00",
     "counts": {
-      "prec": 19268,
-      "detc": 37844,
+      "prec": 19539,
+      "detc": 37928,
       "expc": 9016,
-      "decc": 7473
+      "decc": 7511
     }
   },
   "planned_sources": [
@@ -104,7 +104,7 @@
   ],
   "local_counts": {
     "lawgo_files": 62788,
-    "news_case_files": 4515,
+    "news_case_files": 4562,
     "press_items": 68
   },
   "quality_rules": [
