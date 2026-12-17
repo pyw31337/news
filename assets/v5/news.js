@@ -787,7 +787,7 @@ document.addEventListener('pointermove', trAt);
     return best;
   }
   function trackPhoto(title, trail) {
-    var t = String(title || ''), nm = personIn(t), words = hotWords(t).filter(function (w) { return w.length >= 3; });
+    var t = String(title || ''), nm = (/이진우/.test(t) && /리트|만점|로스쿨/.test(t)) ? '' : personIn(t), words = hotWords(t).filter(function (w) { return w.length >= 3; });
     if (nm && ENT[nm]) return { src: ENT[nm], kind: 'person', name: nm };   // 인물이 제목에 있으면 그 인물 사진이 먼저
     var urls = {}; arr(trail).forEach(function (x) { urls[x.url] = 1; });
     var gs = arr(V && V.story_groups && V.story_groups.groups), pick = null;
@@ -873,20 +873,20 @@ document.addEventListener('pointermove', trAt);
     if (TA.list) { fillThreads(); fillCases(); return; }
     if (TA.state === 'loading') return; TA.state = 'loading';
     getJSON('data/ledger/analysis/track_history.json?ts=' + Math.floor(Date.now() / 3600000)).then(function (h) { TA.hist = h || {}; }).catch(function () { TA.hist = {}; })
-      .then(function () { return getJSON('data/v4_tracks.json?ts=' + Math.floor(Date.now() / 1800000)); }).then(function (j) { TA.list = arr(j.threads); }).catch(function () { TA.list = []; TA.err = 1; })
+      .then(function () { return getJSON('data/v4_tracks.json?ts=' + Math.floor(Date.now() / 1800000)); }).then(function (j) { TA.list = groupThreads(arr(j.threads)); }).catch(function () { TA.list = []; TA.err = 1; })
       .then(function () { TA.state = 'done'; fillThreads(); fillCases(); });
   }
   function taState(t) { var d = daysFrom(t.last); if (d == null) return 'old'; d = -d >= 0 ? d : d; return d <= 3 ? 'live' : d <= 30 ? 'recent' : 'old'; }
   function taPhoto(t) {
-    var nm = personIn(t.title) || arr(t.ent).filter(function (e) { return ENT[e]; })[0] || '';
+    var nm = (/이진우/.test(evText(t)) && /리트|만점|로스쿨/.test(evText(t))) ? '' : (personIn(t.title) || arr(t.ent).filter(function (e) { return ENT[e]; })[0] || '');
     var src = nm && ENT[nm] ? ENT[nm] : t.img, person = !!(nm && ENT[nm]);
     if (!src) return '<div class="t-ph ph-art"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + LANE_IC.announce + '"/></svg></div>';
     return '<div class="t-ph' + (person ? ' person' : '') + '"><svg class="fb" viewBox="0 0 24 24" aria-hidden="true"><path d="' + LANE_IC.announce + '"/></svg><img src="' + surl(src) + '" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add(\'nophoto\');this.remove()"></div>';
   }
   function taSpark(t) {
     var a = Date.parse(t.start), b = Date.parse(t.last), span = Math.max(1, b - a);
-    var dots = arr(t.ev).map(function (e) { var x = 4 + (isNaN(Date.parse(e[0])) ? 0 : (Date.parse(e[0]) - a) / span) * 92; return '<rect class="ta-dot" data-ctip="' + esc(fd(e[0], { short: true }) + ' · ' + e[1]) + '" x="' + (x - 1.7).toFixed(1) + '" y="5" width="3.4" height="6" rx="3"><title>' + esc(fd(e[0], { short: true }) + ' · ' + e[1]) + '</title></rect>'; }).join('');
-    return '<svg class="ta-sp" viewBox="0 0 100 16" aria-hidden="true" preserveAspectRatio="none"><line x1="4" x2="96" y1="8" y2="8"/>' + dots + '</svg>';
+    var dots = arr(t.ev).map(function (e) { var x = 4 + (isNaN(Date.parse(e[0])) ? 0 : (Date.parse(e[0]) - a) / span) * 92; return '<circle class="ta-dot" data-ctip="' + esc(fd(e[0], { short: true }) + ' · ' + e[1]) + '" cx="' + x.toFixed(1) + '" cy="8" r="2.6"><title>' + esc(fd(e[0], { short: true }) + ' · ' + e[1]) + '</title></circle>'; }).join('');
+    return '<svg class="ta-sp" viewBox="0 0 100 16" aria-hidden="true" ><line x1="4" x2="96" y1="8" y2="8"/>' + dots + '</svg>';
   }
   /* 장부 분석: 이 사건의 대표 인물·주제가 사건 이전에 보도된 이력(첫 보도 달·연도별 보도량) */
   function taHist(t) {
@@ -908,20 +908,29 @@ document.addEventListener('pointermove', trAt);
   /* 추적 중인 사건 모수: 편집 선정(8건)에 누적 추적 수백 건을 합쳐 보여준다 */
 function inferLane(t) { var s = t.title + ' ' + arr(t.ev).map(function (e) { return e[1]; }).join(' '); if (/법원|재판|선고|기소|구속|판결|소송/.test(s)) return 'court'; if (/수사|검찰|경찰|조사|압수|청문|감사/.test(s)) return 'investigate'; if (/종료|합의|사퇴|해결|완료|폐지/.test(s)) return 'closed'; return 'announce'; }
 function threadCase(t) { return { id: t.id, title: t.title, lane: inferLane(t), start: t.start, last_date: t.last, auto: true, trail: arr(t.ev).map(function (e) { return { date: fd(e[0], { short: true }), iso: e[0], title: e[1], url: e[2] }; }) }; }
-function allCases() { var cur = arr(V && V.tracked && V.tracked.cases), seen = {}; cur.forEach(function (c) { seen[String(c.title).replace(/[^0-9A-Za-z가-힣]/g, '')] = 1; }); var extra = arr(TA.list).filter(function (t) { return !seen[String(t.title).replace(/[^0-9A-Za-z가-힣]/g, '')]; }).map(threadCase); return cur.concat(extra); }
+var TOPIC_ORDER = ['정치', '사회', '경제', '세계', '과학', '문화·연예', '스포츠', '기타'];
+var TOPIC_RULES = [['정치', /대통령|국회|의원|정당|민주당|국민의힘|탄핵|선거|장관|청문|영부인|대법원장/g], ['경제', /코스피|주가|환율|금리|부동산|아파트|수출|기업|삼성전자|현대차|매출|영업이익/g], ['세계', /미국|중국|일본|러시아|우크라|이스라엘|트럼프|유럽|나토|관세/g], ['과학', /엔비디아|젠슨|GPU|인공지능|반도체|우주|누리호|로켓|로봇/g], ['문화·연예', /배우|가수|영화|드라마|방송|콘서트|아이돌|예능/g], ['스포츠', /축구|야구|농구|올림픽|월드컵|선수|감독|리그/g], ['사회', /수능|교육부|학교|학생|경찰|검찰|법원|재판|화재|사고|병원|리트|로스쿨|만점/g]];
+function topicOf(text, cat) { var s = String(text || ''), best = '', bs = 0; TOPIC_RULES.forEach(function (r) { var m = s.match(r[1]), n = m ? m.length : 0; if (n > bs) { bs = n; best = r[0]; } }); if (best) return best; if (['정치', '사회', '경제', '세계', '스포츠'].indexOf(cat) >= 0) return cat; if (cat === '과학' || cat === 'IT') return '과학'; if (cat === '문화' || cat === '연예') return '문화·연예'; return '기타'; }
+function coreToks(s) { var stop = { '오늘': 1, '보도': 1, '기자': 1, '뉴스': 1, '관련': 1, '정부': 1, '대통령': 1, '지난': 1, '이번': 1, '올해': 1 }, out = {}, m = String(s || '').match(/[0-9A-Za-z가-힣]{2,}/g) || []; m.forEach(function (w) { w = w.replace(/(으로|에서|에게|까지|부터|은|는|이|가|을|를|에|의|와|과|도|로)$/, ''); if (w.length >= 2 && !stop[w]) out[w] = 1; }); return out; }
+function evText(x) { return x.title + ' ' + arr(x.ent).join(' ') + ' ' + arr(x.ev || x.trail).map(function (e) { return Array.isArray(e) ? e[1] : e.title; }).join(' '); }
+function sameEvent(a, b) { var ua = {}, sharedUrl = false; arr(a.ev || a.trail).forEach(function (e) { var u = Array.isArray(e) ? e[2] : e.url; if (u) ua[u] = 1; }); arr(b.ev || b.trail).forEach(function (e) { var u = Array.isArray(e) ? e[2] : e.url; if (u && ua[u]) sharedUrl = true; }); if (sharedUrl) return true; var ta = coreToks(a.title + ' ' + arr(a.ent).join(' ')), tb = coreToks(b.title + ' ' + arr(b.ent).join(' ')), sh = Object.keys(ta).filter(function (w) { return tb[w]; }); if (sh.length >= 3) return true; if (sh.length === 2 && sh.some(function (w) { return w.length >= 3; })) return true; var ea = coreToks(evText(a)), eb = coreToks(evText(b)), es = Object.keys(ea).filter(function (w) { return eb[w] && w.length >= 3; }); return sh.length >= 1 && es.length >= 4; }
+function mergeThread(g, t) { var seen = {}; g.ev.concat(t.ev).forEach(function (e) { seen[e[0] + '|' + e[1]] = e; }); g.ev = Object.keys(seen).map(function (k) { return seen[k]; }).sort(function (a, b) { return String(a[0]).localeCompare(String(b[0])); }); g.n = (g.n || 0) + (t.n || 0); g.pr = Math.max(g.pr || 0, t.pr || 0); g.start = g.start < t.start ? g.start : t.start; g.last = g.last > t.last ? g.last : t.last; g.days = {}; g.ev.forEach(function (e) { g.days[e[0]] = 1; }); g.days = Object.keys(g.days).length; g.ent = arr(g.ent).concat(arr(t.ent)).filter(function (e, i, a) { return a.indexOf(e) === i; }).slice(0, 5); if (!g.img) g.img = t.img; g.new = !!(g.new && t.new); g.cat = topicOf(evText(g), g.cat); return g; }
+function groupThreads(list) { var out = []; arr(list).forEach(function (t) { var g = null; for (var i = 0; i < out.length; i++) { if (sameEvent(out[i], t)) { g = out[i]; break; } } if (g) mergeThread(g, t); else { t.cat = topicOf(evText(t), t.cat); out.push(t); } }); return out; }
+function groupedHtml(rows) { return TOPIC_ORDER.map(function (topic) { var rs = rows.filter(function (c) { return (c.topic || topicOf(evText(c), c.cat)) === topic; }); if (!rs.length) return ''; return '<section class="t-topic" aria-label="' + esc(topic) + '"><h3 class="t-topic-h">' + esc(topic) + ' <span class="num">' + rs.length + '건</span></h3><div class="t-cases">' + rs.map(caseCard).join('') + '</div></section>'; }).join(''); }
+function allCases() { var out = arr(V && V.tracked && V.tracked.cases).map(function (c) { c.topic = topicOf(evText(c), c.cat); return c; }); arr(TA.list).forEach(function (t) { var tc = threadCase(t); tc.topic = t.cat || topicOf(evText(t), t.cat); tc.ent = t.ent; var hit = null; for (var i = 0; i < out.length; i++) { if (sameEvent(out[i], tc)) { hit = out[i]; break; } } if (!hit) { out.push(tc); return; } var seen = {}; arr(hit.trail).concat(tc.trail).forEach(function (e) { seen[(e.iso || e.date) + '|' + e.title] = e; }); hit.trail = Object.keys(seen).map(function (k) { return seen[k]; }).sort(function (a, b) { return String(a.iso || a.date).localeCompare(String(b.iso || b.date)); }); if (tc.start && (!hit.start || tc.start < hit.start)) hit.start = tc.start; if (tc.last_date && (!hit.last_date || tc.last_date > hit.last_date)) hit.last_date = tc.last_date; }); return out; }
 function fillCases() {
   var box = document.getElementById('cases'); if (!box) return;
   var all = allCases(), rows = TRK_LANE ? all.filter(function (c) { return c.lane === TRK_LANE; }) : all;
   document.querySelectorAll('[data-lane-count]').forEach(function (el) { var id = el.getAttribute('data-lane-count'); el.textContent = n(id ? all.filter(function (c) { return c.lane === id; }).length : all.length); });
   var head = document.getElementById('tCasesCount'); if (head) head.textContent = n(all.length) + '건'; var sub = document.getElementById('tSubCount'); if (sub) sub.textContent = n(all.length);
-  box.innerHTML = rows.slice(0, TA.casesShown).map(caseCard).join('') || '<p class="q-note">조건에 맞는 사건이 없어요.</p>';
+  box.innerHTML = groupedHtml(rows.slice(0, TA.casesShown)) || '<p class="q-note">조건에 맞는 사건이 없어요.</p>';
   var more = document.getElementById('casesMore');
   if (more) more.innerHTML = rows.length > TA.casesShown ? '<button type="button" class="btn ta-more" data-cmore="1">추적 사건 더 보기 · ' + n(Math.min(24, rows.length - TA.casesShown)) + '건 ↓</button>' : '';
 }
 function taFilter() {
     var q = TA.q.trim().toLowerCase(), toks = q ? q.split(/\s+/) : [];
     return arr(TA.list).filter(function (t) {
-      if (TA.cat && (TA.cat === '기타' ? ['정치', '사회', '경제', '세계'].indexOf(t.cat) >= 0 : t.cat !== TA.cat)) return false;
+      if (TA.cat && t.cat !== TA.cat) return false;
       if (TA.st && taState(t) !== TA.st) return false;
       if (toks.length) { var h = (t.title + ' ' + arr(t.ent).join(' ') + ' ' + arr(t.ev).map(function (e) { return e[1]; }).join(' ')).toLowerCase(); for (var i = 0; i < toks.length; i++) if (h.indexOf(toks[i]) < 0) return false; }
       return true;
@@ -931,7 +940,7 @@ function taFilter() {
     var box = document.getElementById('allTr'); if (!box) return;
     var ch = document.getElementById('taChips');
     if (TA.err || !arr(TA.list).length) { box.innerHTML = '<p class="q-note">이어지는 사건을 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.</p>'; return; }
-    var rows = taFilter(), cats = ['정치', '사회', '경제', '세계', '기타'];
+    var rows = taFilter(), cats = TOPIC_ORDER;
     if (ch) ch.innerHTML = '<span class="ta-g ta-g-l">' + [['', '전체']].concat(cats.map(function (c) { return [c, c]; })).map(function (c) { return '<button type="button" class="s-chip" data-tcat="' + c[0] + '" aria-pressed="' + (TA.cat === c[0]) + '">' + c[1] + '</button>'; }).join('') + '</span><span class="ta-g ta-g-r">' +
       [['', '모든 상태'], ['live', '이어지는 중'], ['recent', '최근 30일'], ['old', '지난 사건']].map(function (c) { return '<button type="button" class="s-chip" data-tst="' + c[0] + '" aria-pressed="' + (TA.st === c[0]) + '">' + c[1] + '</button>'; }).join('') + '</span>';
     box.innerHTML = rows.length ? '<p class="ta-sum"><b class="num">' + n(rows.length) + '</b>개 사건</p><div class="ta-grid">' + rows.slice(0, TA.shown).map(taCard).join('') + '</div>' +
@@ -949,7 +958,7 @@ function taFilter() {
       s += '<section class="sec6" aria-labelledby="t-up"><div class="sec6-h"><h2 id="t-up">앞으로 일정 &amp; 긴급 일정</h2></div><div class="t-up' + (up.length < 2 ? ' solo' : '') + '"><div class="t-up-main"><div class="dd"><span class="num">' + esc(fd(u0.date, { short: true })) + '</span>' + (dn > 0 ? '<em class="num">D-' + dn + '</em>' : '<em>오늘</em>') + '</div><div class="t-up-t"><b>' + esc(u0.title) + '</b>' + (u0.note ? '<small>' + esc(u0.note) + '</small>' : '') + '</div>' + upPhoto(u0) + '</div>' +
         up.slice(1, 3).map(function (u) { return '<div class="o"><span class="dt">' + esc(fd(u.date, { short: true })) + '</span><b>' + esc(u.title) + '</b></div>'; }).join('') + '</div></section>';
     }
-    s += '<section class="sec6" aria-labelledby="t-cs"><div class="sec6-h"><h2 id="t-cs">추적 중인 사건 <span class="num" id="tCasesCount">' + cases.length + '건</span></h2></div><div class="t-cases" id="cases">' + cases.map(caseCard).join('') + '</div><div id="casesMore"></div></section>';
+    s += '<section class="sec6" aria-labelledby="t-cs"><div class="sec6-h"><h2 id="t-cs">추적 중인 사건 <span class="num" id="tCasesCount">' + cases.length + '건</span></h2></div><div id="cases">' + groupedHtml(cases.map(function (c) { c.topic = topicOf(evText(c), c.cat); return c; })) + '</div><div id="casesMore"></div></section>';
     s += '<section class="sec6" aria-labelledby="t-al"><div class="sec6-h"><h2 id="t-al">이어지는 사건 모아보기 ' + info('날짜별로 쌓인 보도에서 같은 인물·핵심어로 이어지는 사건을 자동으로 묶었습니다. 보도일이 이틀 이상이거나 이번 주 새로 시작한 사건입니다.') + '</h2></div>' +
       '<div class="ta-bar"><input type="search" id="tq" class="ta-q" placeholder="사건·인물 검색" aria-label="이어지는 사건 검색" maxlength="30" value="' + esc(TA.q) + '"><div class="ta-chips" id="taChips"></div></div><div id="allTr" class="ta-list"><p class="q-note">이어지는 사건을 불러오는 중…</p></div></section>';
     setTimeout(loadThreads, 0);

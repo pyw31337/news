@@ -122,3 +122,23 @@
   .lc-cat-btn{padding:0 10px;font-size:12.5px}
 }
 @media (prefers-reduced-motion:reduce){.lc-toggle .ic{transition:none}}
+
+/* 다른 페이지와 같은 폭·카드 디자인 시스템 */
+.wrap{max-width:var(--page-max)}
+.lc-body{max-width:none}
+.lc-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0 0 18px}
+.lc-stat{display:flex;align-items:center;gap:10px;padding:16px;border:1px solid var(--c-line);border-radius:var(--r-card);background:var(--c-surface);box-shadow:var(--sh-card);color:var(--c-ink-2);font-size:13px;font-weight:700}
+.lc-stat b{font-size:24px;color:var(--c-head);letter-spacing:-.03em}
+.lc-stat-ic{display:grid;place-items:center;width:40px;height:40px;flex:none;border-radius:12px;background:var(--c-accent-soft);color:var(--c-accent)}
+.lc-stat-ic .ic{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.lc-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.lc-law{border:1px solid var(--c-line);border-radius:var(--r-card);background:var(--c-surface);box-shadow:var(--sh-card);padding:0 20px 20px;overflow:hidden}
+.lc-law:first-child{border-top:1px solid var(--c-line)}
+.lc-visual{position:relative;height:148px;margin:0 -20px 18px;background:linear-gradient(135deg,var(--c-accent-soft),var(--c-sunken));overflow:hidden}
+.lc-visual img{width:100%;height:100%;object-fit:cover;display:block}
+.lc-visual-ic{position:absolute;left:16px;bottom:14px;display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:rgba(255,255,255,.94);color:var(--c-accent);box-shadow:var(--sh-card)}
+.lc-visual-ic .ic{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.lc-visual-n{position:absolute;right:14px;bottom:14px;padding:5px 10px;border-radius:999px;background:rgba(20,34,79,.82);color:#fff;font-size:12px;font-weight:800}
+.lc-kind .ic{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;margin-right:4px;vertical-align:-2px}
+@media (max-width:900px){.lc-list{grid-template-columns:1fr}.lc-stats{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:520px){.lc-stats{grid-template-columns:1fr 1fr}.lc-visual{height:118px}}

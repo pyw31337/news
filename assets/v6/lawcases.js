@@ -11,7 +11,7 @@
   var $empty = document.getElementById('lcEmpty');
   var $more = document.getElementById('lcMore');
 
-  var S = { doc: null, laws: [], q: '', cat: '', shown: PAGE, open: {} };
+  var S = { doc: null, laws: [], q: '', cat: '', shown: PAGE, open: {}, photos: [] };
 
   function esc(v) {
     return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) {
@@ -47,6 +47,10 @@
       (c.snippet ? '<p class="lc-snip">' + esc(c.snippet) + '</p>' : '') + more + '</li>';
   }
 
+  function icon(name) { var map = { '선거·정치': 'i-vote', '노동·산업': 'i-hardhat', '경제·금융': 'i-chart', '의료·보건': 'i-heart', '식품·환경': 'i-leaf', '교통·안전': 'i-car', '형사·치안': 'i-shield', '판결': 'i-gavel', '기소·구속': 'i-lock', '수사·단속': 'i-search', '행정처분': 'i-doc' }; return '<svg class="ic" aria-hidden="true"><use href="#' + (map[name] || 'i-scale') + '"/></svg>'; }
+  function photoFor(law) { var words = [String(law.law || '').replace(/법$/, '')].concat((law.cases || []).slice(0, 3).map(function (c) { return c.title || ''; })); var toks = words.join(' ').match(/[가-힣]{3,}/g) || []; for (var i = 0; i < S.photos.length; i++) { var g = S.photos[i]; if (toks.some(function (w) { return g.hay.indexOf(w) >= 0; })) return g.img; } return ''; }
+  function visual(law) { var img = photoFor(law), n = (law.cases || []).length; return '<div class="lc-visual' + (img ? '' : ' art') + '">' + (img ? '<img src="' + esc(img) + '" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add(&quot;art&quot;);this.remove()">' : '') + '<span class="lc-visual-ic">' + icon(law.re_category) + '</span><span class="lc-visual-n">사례 ' + n + '건</span></div>'; }
+  function drawStats() { var el = document.getElementById('lcStats'); if (!el) return; var cases = S.laws.reduce(function (a, l) { return a + (l.cases || []).length; }, 0); var today = S.laws.reduce(function (a, l) { return a + (l.cases || []).filter(function (c) { return rel(c.date) === '오늘'; }).length; }, 0); var cats = {}; S.laws.forEach(function (l) { if (l.re_category) cats[l.re_category] = 1; }); el.innerHTML = [['i-scale', S.laws.length, '개 법'], ['i-gavel', cases, '건 처벌 사례'], ['i-clock', today, '건 오늘 보도'], ['i-tag', Object.keys(cats).length, '개 분야']].map(function (x) { return '<div class="lc-stat"><span class="lc-stat-ic"><svg class="ic" aria-hidden="true"><use href="#' + x[0] + '"/></svg></span><b class="num">' + x[1].toLocaleString('ko-KR') + '</b><span>' + x[2] + '</span></div>'; }).join(''); }
   function lawNode(law) {
     var cases = law.cases || [];
     var shown = S.open[law.law] ? cases.length : Math.min(FIRST, cases.length);
@@ -76,7 +80,7 @@
         (S.open[law.law] ? '접기' : '사례 ' + rest + '건 더') +
         '<svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg></button>';
     }
-    return '<article class="lc-law" data-law="' + esc(law.law) + '">' +
+    return '<article class="lc-law" data-law="' + esc(law.law) + '">' + visual(law) +
       '<div class="lc-law-h"><h2><a href="' + esc(links.cases || links.bills || '#') + '" target="_blank" rel="noopener">' +
       esc(law.law) + '</a></h2>' +
       (law.re_category ? '<span class="lc-pill">' + esc(law.re_category) + '</span>' : '') +
@@ -135,7 +139,8 @@
       return String(b.latest || '').localeCompare(String(a.latest || '')) ||
         (b.cases || []).length - (a.cases || []).length;
     });
-    chips();
+    chips(); drawStats();
+    fetch('../data/v4_home.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (h) { S.photos = ((h.story_groups || {}).groups || []).map(function (g) { var img = g.image || g.img || ((g.items || []).filter(function (x) { return x.image || x.img; })[0] || {}).image || ((g.items || []).filter(function (x) { return x.image || x.img; })[0] || {}).img || ''; return { img: img, hay: (g.title || '') + ' ' + (g.items || []).map(function (x) { return x.title || ''; }).join(' ') }; }).filter(function (g) { return g.img; }); draw(); }).catch(function () {});
     draw();
     if (window.NBStore && window.NBStore.setActive) window.NBStore.setActive('lawcases');
   }

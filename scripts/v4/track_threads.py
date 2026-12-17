@@ -57,6 +57,28 @@ def clean_title(t):
     return re.sub(r'\s+', ' ', t)
 
 
+TOPICS = [
+    ('정치', '대통령 국회 의원 정당 민주당 국민의힘 탄핵 선거 장관 청문 영부인 대법원장'),
+    ('경제', '코스피 주가 환율 금리 부동산 아파트 수출 기업 삼성전자 현대차 매출 영업이익'),
+    ('세계', '미국 중국 일본 러시아 우크라 이스라엘 트럼프 유럽 나토 관세'),
+    ('과학', '엔비디아 젠슨 GPU 인공지능 AI 반도체 우주 누리호 로켓 로봇'),
+    ('문화·연예', '배우 가수 영화 드라마 방송 콘서트 아이돌 예능'),
+    ('스포츠', '축구 야구 농구 올림픽 월드컵 선수 감독 리그'),
+    ('사회', '수능 교육부 학교 학생 경찰 검찰 법원 재판 화재 사고 병원 리트 로스쿨 만점'),
+]
+def classify_topic(text, fallback=''):
+    s = str(text or '')
+    scored = [(sum(s.count(w) for w in words.split()), name) for name, words in TOPICS]
+    best = max(scored)
+    if best[0]:
+        return best[1]
+    if fallback in ('정치', '사회', '경제', '세계', '스포츠'):
+        return fallback
+    if fallback in ('과학', 'IT'):
+        return '과학'
+    if fallback in ('문화', '연예'):
+        return '문화·연예'
+    return '기타'
 def build(rows, today=None):
     N = len(rows)
     if not N:
@@ -70,6 +92,10 @@ def build(rows, today=None):
         for k in (it.get('keywords') or [])[:8]:
             if len(str(k)) >= 2 and _stem(str(k)) not in GENERIC_LINK:
                 t.add('K:' + _stem(str(k)))
+        for w in re.findall(r'[0-9A-Za-z가-힣]{2,}', clean_title(it.get('title'))):
+            w = _stem(w)
+            if w not in GENERIC_LINK:
+                t.add('T:' + w)
         toks.append(t)
         df.update(t)
     idf = {w: math.log(N / c) for w, c in df.items()}
@@ -99,7 +125,7 @@ def build(rows, today=None):
                     sh[j] += 1
         best, bs = None, 0
         for j, s in sc.items():
-            if (sh[j] >= 3 and s >= 12) or (sh[j] >= 2 and s >= 10):
+            if (sh[j] >= 3 and s >= 10) or (sh[j] >= 2 and s >= 8):
                 if s > bs:
                     best, bs = j, s
         if best is not None:
@@ -148,7 +174,7 @@ def build(rows, today=None):
         out.append({
             'id': 't' + hashlib.sha1((rows[idx[0]][0] + str(rows[idx[0]][1].get('id') or rows[idx[0]][1].get('title'))).encode('utf-8')).hexdigest()[:9],
             'title': clean_title(it0.get('title')),
-            'cat': cats.most_common(1)[0][0] if cats else '',
+            'cat': classify_topic(clean_title(it0.get('title')) + ' ' + ' '.join(e for e, _ in ents.most_common(5)) + ' ' + ' '.join(e[1] for e in ev), cats.most_common(1)[0][0] if cats else ''),
             'start': dset[0],
             'last': dset[-1],
             'days': len(dset),
