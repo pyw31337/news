@@ -380,8 +380,7 @@ async pipeline(el){const{E,N,K}=B();
   const allCorpsList = (cidx && cidx.corps) || [];
   let filterCorpText = '', filterNodeText = '';
   const drawOntology = () => {
-    const ost = (og && og.stats) || {total_nodes: 7737, total_edges: 5046, corporations_count: 2497, persons_count: 4709, schools_count: 309, themes_incidents_count: 111};
-    const sc = (og && og.sample_crossings) || [];
+    const ost = (og && og.stats) || {};
     const allNodes = (og && og.nodes) || [];
     const allEdges = (og && og.edges) || [];
     const matched = filterCorpText ? allCorpsList.filter(c => c.name.toLowerCase().includes(filterCorpText.toLowerCase()) || (c.code && c.code.includes(filterCorpText))).slice(0, 8) : allCorpsList.slice(0, 6);
@@ -429,7 +428,7 @@ async pipeline(el){const{E,N,K}=B();
     <div style="background:#f8faff;border:1px solid #c8d9fb;border-radius:10px;padding:12px;margin-bottom:12px">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;font-size:.8rem;margin-bottom:6px">
         <span><b>지식그래프 규모:</b> 총 노드 <b>${N(ost.total_nodes)}개</b> · 연결 관계망 <b>${N(ost.total_edges)}개</b></span>
-        <span class="fine">기업 ${N(ost.corporations_count)}사 · 인물 ${N(ost.persons_count)}명 · 학교 ${ost.schools_count||309}개 · 혈연 ${ost.family_pairs_count||852}쌍 · DART 공시연계 ${N(ost.dart_filings_linked_count||1720)}건</span>
+        <span class="fine">기업 ${N(ost.corporations_count)}사 · 인물 ${N(ost.persons_count)}명 · 학교 ${N(ost.schools_count)}개 · 혈연 ${N(ost.family_pairs_count)}쌍 · DART 공시연계 ${N(ost.dart_filings_linked_count)}건</span>
       </div>
       <p style="font-size:.76rem;color:var(--mute);margin:0">
         * 단편적 데이터 나열을 넘어, 인물 ⇄ 기업 ⇄ 혈연 ⇄ 학연/지연 ⇄ 사법연수원 ⇄ DART 공시 ⇄ 판결 양형기준 ⇄ 커뮤니티 민심을 유기적으로 넘나드는 온톨로지 탐색망입니다.
@@ -440,27 +439,6 @@ async pipeline(el){const{E,N,K}=B();
       <label style="display:block;font-size:.78rem;font-weight:700;margin-bottom:4px">🔍 온톨로지 전수 엔티티 교차 검색 (인물·기업·학교·기수·법률·이슈·커뮤니티)</label>
       <input type="search" id="onto-node-q" placeholder="검색어 입력 (예: 이재명, 조희대, 삼성전자, 현대자동차, 중앙대학교, 사법연수원34기, 공직선거법, HBM, 디시인사이드)" value="${E(filterNodeText)}" style="width:100%;padding:8px 12px;font-size:.8rem;border:1px solid var(--line);border-radius:8px">
       ${searchNodeResult}
-    </div>
-
-    <h4 style="margin:0 0 8px;font-size:.82rem">다차원 온톨로지 교차 탐색 경로 (Multi-hop Crossings - ${sc.length}개 심층 테마)</h4>
-    <div class="onto-grid">
-      ${sc.map(s => `
-        <div class="onto-card">
-          <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px">
-            <b>${E(s.theme)}</b>
-            <span class="pill ok">중심: ${E(s.pivot)}</span>
-          </div>
-          <p style="font-size:.74rem;color:var(--mute);margin:0 0 6px">${E(s.relation_summary)}</p>
-          <div style="font-size:.74rem;line-height:1.6">
-            ${s.politicians ? `<div><b>정무 축:</b> ${s.politicians.map(E).join(', ')}</div>` : ''}
-            ${s.legal_elites ? `<div><b>법조 축:</b> ${s.legal_elites.map(E).join(', ')}</div>` : ''}
-            ${s.corps_executives ? `<div><b>기업 축:</b> ${s.corps_executives.map(e => `${E(e.name)} (${E(e.corp)} ${E(e.role)})`).join(' · ')}</div>` : ''}
-            ${s.corps ? `<div><b>연계 상장사:</b> ${s.corps.map(E).join(', ')}</div>` : ''}
-            ${s.legal_guideline ? `<div><b>로테크 양형:</b> <span class="pill bad" style="font-size:.65rem">${E(s.legal_guideline)}</span></div>` : ''}
-            ${s.community_pulse ? `<div><b>커뮤니티 여론:</b> <span class="fine">${E(s.community_pulse)}</span></div>` : ''}
-          </div>
-        </div>
-      `).join('')}
     </div>
 
     <div style="margin-top:14px;border-top:1px dashed var(--line);padding-top:12px">

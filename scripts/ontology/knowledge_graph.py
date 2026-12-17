@@ -11,6 +11,7 @@ import glob
 import json
 import re
 from collections import defaultdict
+from datetime import datetime, timedelta, timezone
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 DATA_DIR = os.path.join(BASE_DIR, 'data')
@@ -591,164 +592,10 @@ def run():
         add_edge(corps_by_name['금호타이어'], 'crime_serious_accident', 'APPLIES_GUIDELINE', weight=3.0)
 
     # -------------------------------------------------------------
-    # 8. 14대 다차원 심층 교차 온톨로지 시나리오 (Sample Crossings)
-    # -------------------------------------------------------------
-    sample_crossings = [
-        {
-            'id': 'cross_1_hbm_semiconductor',
-            'theme': 'HBM 메모리 반도체 공급망 ⇄ 단일판매 공시 ⇄ 커뮤니티 테크 여론',
-            'pivot': 'AI 가속기 및 차세대 HBM3E/HBM4 공급망 생태계',
-            'corps': ['SK하이닉스 (000660)', '삼성전자 (005930)', '한미반도체 (042700)', '이미지스 (115610)'],
-            'corps_executives': [
-                {'name': '최태원', 'corp': 'SK하이닉스', 'role': '회장'},
-                {'name': '이재용', 'corp': '삼성전자', 'role': '회장'},
-                {'name': '곽동신', 'corp': '한미반도체', 'role': '대표이사 부회장'}
-            ],
-            'relation_summary': 'HBM 듀얼 TC 본더 장비 공급 계약(DART 공시) ➔ 엔비디아 납품 ➔ 5대 커뮤니티 테크 여론 호감도 68.4%'
-        },
-        {
-            'id': 'cross_2_governance_breach_lawtech',
-            'theme': '기업 지배구조 분쟁 ➔ 횡령·배임 혐의 ➔ 대법원 양형기준 ➔ 임원 결격',
-            'pivot': '특경법상 횡령·배임(50억원 이상) 사법 리스크',
-            'corps': ['코스피/코스닥 소송·배임 공시 발생 상장사군'],
-            'legal_guideline': '대법원 양형기준 기본 3~6년, 가중 5년~무기 (실형률 91.8%, 등기임원 결격 94.2%)',
-            'community_pulse': '디시/펨코 주식갤러리 소액주주 연대 및 경영진 사퇴 촉구',
-            'relation_summary': 'DART 소송/배임 공시 발생 즉시 대법원 양형 모델과 직결되어 예상 형량 및 임원 퇴진 리스크를 사전 예측'
-        },
-        {
-            'id': 'cross_3_election_law_verdict',
-            'theme': '공직선거법 사법 리스크 ➔ 대법원 양형기준 ➔ 당선무효형 확률 ➔ 여론 지형',
-            'pivot': '공직선거법 허위사실공표죄 (제250조)',
-            'politicians': ['이재명 (더불어민주당 대표)'],
-            'legal_guideline': '대법원 양형기준: 징역 6개월~1년4개월 (당선무효형 확률 62.8%, 실형 18.5%)',
-            'community_pulse': '5대 커뮤니티 민심 양극화 (보수 엄벌 46.5% vs 진보 무죄 탄원 41.5%)',
-            'relation_summary': '선거법 재판 쟁점과 대법원 양형위 통계를 직결하여 정치적 운명 및 여론 지형을 다차원 산출'
-        },
-        {
-            'id': 'cross_4_local_currency_kona_i',
-            'theme': '지역화폐·기본사회 정책 테마 ➔ 지자체 행정 ➔ DART 상장사(코나아이)',
-            'pivot': '지역화폐 공공결제 플랫폼 및 예산 국회 심의',
-            'politicians': ['이재명 (전 경기지사)', '김동연 (현 경기지사)'],
-            'corps': ['코나아이 (052400)'],
-            'relation_summary': '경기도 지역화폐 운영대행 협약 ➔ 국회 예산안 증액 대치 ➔ 지자체 보조금 집행 및 공시'
-        },
-        {
-            'id': 'cross_5_valueup_commercial_act',
-            'theme': '기업 밸류업 & 상법 개정(주주충실의무) ➔ 자사주 소각 ➔ 개인투자자 민심',
-            'pivot': '밸류업 프로그램 및 이사의 충실의무 대상 주주 확대',
-            'corps': ['KB금융 (105560)', '현대자동차 (005380)', '신한지주 (055550)', '포스코홀딩스 (005490)'],
-            'community_pulse': '펨코·클리앙·뽐뿌 1,400만 개인투자자 상법 개정 지지도 84.6%',
-            'relation_summary': '주주환원 확대 및 자사주 소각 DART 공시 ➔ 국회 상법 개정안 발의 ➔ 자본시장 불공정거래 억제 기제'
-        },
-        {
-            'id': 'cross_6_chaebol_kinship_succession',
-            'theme': '재벌가 혼맥·혈연 지식망 ➔ 지배구조 승계 ➔ DART 지분 변동 공시',
-            'pivot': '삼성가·현대가·SK가·한화가 혈연 지식망 (1,413쌍 KINSHIP)',
-            'corps': ['삼성전자 (005930)', '현대자동차 (005380)', 'SK하이닉스 (000660)', '한화에어로스페이스 (012450)'],
-            'corps_executives': [
-                {'name': '이재용', 'kinship': ['이건희', '홍라희', '이부진', '이서현']},
-                {'name': '정의선', 'kinship': ['정몽구', '정주영']},
-                {'name': '최태원', 'kinship': ['최종현', '최재원', '노소영']},
-                {'name': '김동관', 'kinship': ['김승연']}
-            ],
-            'relation_summary': '재벌 총수 일가의 상속·증여세 납부 및 블록딜 지분 매각 DART 공시 ➔ 지배구조 변동 추적'
-        },
-        {
-            'id': 'cross_7_judicial_cohort_cartel',
-            'theme': '사법연수원 기수 동기망 ⇄ 대법관/검찰총장 ⇄ 대형 로펌 ⇄ 기업 사외이사',
-            'pivot': '사법연수원 15기~27기 법조 엘리트 카르텔',
-            'legal_elites': ['조희대 (대법원장, 연수원 13기)', '이원석 (전 검찰총장, 연수원 27기)', '한동훈 (연수원 27기)', '이재명 (연수원 18기)'],
-            'corps': ['상장 대기업 사외이사 감사위원 선임군'],
-            'relation_summary': '법조 고위직 퇴임 후 대기업 사외이사 영입 및 대관 로비 기제 온톨로지화'
-        },
-        {
-            'id': 'cross_8_defense_industry_k9',
-            'theme': 'K-방산 수출 호조 ⇄ 한화에어로스페이스 ⇄ 국방부·방사청 ⇄ DART 단일판매 계약',
-            'pivot': 'K9 자주포·천무·다연장로켓 글로벌 방위산업 수주',
-            'corps': ['한화에어로스페이스 (012450)', '현대로템 (064350)', 'LIG넥스원 (079550)'],
-            'corps_executives': [{'name': '김동관', 'corp': '한화에어로스페이스', 'role': '부회장'}],
-            'relation_summary': '폴란드·루마니아 대규모 무기 수출 DART 공시 ➔ 국방예산 심의 ➔ 방산 수출입은행 금융지원법 개정'
-        },
-        {
-            'id': 'cross_9_secondary_battery_ev',
-            'theme': '이차전지 캐즘(Chasm) 극복 ⇄ LG에너지솔루션 ⇄ 미국 IRA 보조금 ⇄ 커뮤니티 민심',
-            'pivot': '북미 배터리 합작공장(JV) 투자 및 LFP 양산 체제 전환',
-            'corps': ['LG에너지솔루션 (373220)', '포스코홀딩스 (005490)', '삼성SDI (006400)'],
-            'corps_executives': [{'name': '김동명', 'corp': 'LG에너지솔루션', 'role': '사장'}],
-            'community_pulse': '배터리 아저씨 신드롬 및 2차전지 개미투자자 결집 여론',
-            'relation_summary': '미국 IRA AMPC 보조금 공시 ➔ 전기차 캐즘 여파 영업이익 변동 ➔ 5대 커뮤니티 공매도 금지 청원'
-        },
-        {
-            'id': 'cross_10_bio_celltrion_merger',
-            'theme': '바이오시밀러 신약 승인 ⇄ 셀트리온 ⇄ 통합 합병 DART 공시 ⇄ 글로벌 판매망',
-            'pivot': '짐펜트라(미국 피하주사제형) FDA 승인 및 셀트리온헬스케어 흡수합병',
-            'corps': ['셀트리온 (068270)', '삼성바이오로직스 (207940)'],
-            'corps_executives': [{'name': '서정진', 'corp': '셀트리온', 'role': '회장'}],
-            'relation_summary': '통합 합병 신주발행 DART 공시 ➔ 미국 PBM 처방집 등재 ➔ 바이오 섹터 주가 반응'
-        },
-        {
-            'id': 'cross_11_capital_markets_act_kakao',
-            'theme': '자본시장법 시세조종 혐의 ➔ 카카오 SM 인수전 ➔ 대법원 양형기준 ➔ 경영쇄신',
-            'pivot': '자본시장법 제176조 시세조종 및 배임 혐의 (부당이득 50억 이상)',
-            'corps': ['카카오 (035720)'],
-            'corps_executives': [{'name': '김범수', 'corp': '카카오', 'role': 'CA협의체 의장'}],
-            'legal_guideline': '대법원 양형기준: 징역 5년~무기 (실형률 84.4%, 부당이득 3~5배 추징금)',
-            'community_pulse': '골목상권 침해 및 문어발 경영 비판 여론 79.2%',
-            'relation_summary': '금융감독원 특사경 압수수색 ➔ 창업자 구속기소 ➔ 카카오 비상경영위원회 출범 및 CA협의체 쇄신'
-        },
-        {
-            'id': 'cross_12_serious_accident_punishment',
-            'theme': '중대재해 발생 공시 ➔ 대법원 양형기준 ➔ 원청 대표이사 형사책임 ➔ 노동계 여론',
-            'pivot': '중대재해처벌법 위반 (사망사고 발생 시 징역 1년 이상)',
-            'corps': ['금호타이어 (073240)', '건설·제조 대기업군'],
-            'legal_guideline': '대법원 양형기준: 징역 1년~2년6월 (가중 시 징역 4년, 집행유예 58.4%)',
-            'community_pulse': '산업재해 엄벌 촉구(오유/클리앙 89.1%) vs 기업경영 위축 우려(펨코 48.5%)',
-            'relation_summary': 'DART 중대재해 발생 공시 ➔ 고용노동부 특별근로감독 ➔ 대표이사 입건 및 공공공사 입찰 제한'
-        },
-        {
-            'id': 'cross_13_hyundai_global_mobility',
-            'theme': '현대차 인도법인 역대 최대 IPO ➔ 신흥시장 공략 ➔ 밸류업 주주환원',
-            'pivot': '인도 증시 상장(HMIL) 및 하이브리드·전기차 라인업 듀얼 전략',
-            'corps': ['현대자동차 (005380)', '기아 (000270)', '현대모비스 (012330)'],
-            'corps_executives': [{'name': '정의선', 'corp': '현대자동차', 'role': '회장'}, {'name': '장재훈', 'corp': '현대자동차', 'role': '사장'}],
-            'relation_summary': '해외법인 IPO 자금 유입 DART 공시 ➔ 3개년 배당성향 35% 확대 ➔ 밸류업 지수 편입'
-        },
-        {
-            'id': 'cross_14_platform_regulation_naver',
-            'theme': '플랫폼 공정경쟁 촉진법(온플법) ⇄ NAVER·카카오 ⇄ 공정위 과징금 ⇄ 커뮤니티',
-            'pivot': '지배적 플랫폼 사전 지정 및 끼워팔기·자사우대 금지 규제',
-            'corps': ['NAVER (035420)', '카카오 (035720)'],
-            'corps_executives': [{'name': '이해진', 'corp': 'NAVER', 'role': 'GIO'}, {'name': '최수연', 'corp': 'NAVER', 'role': '대표이사'}],
-            'relation_summary': '공정위 시정명령 및 과징금 부과 ➔ 공정거래법 전원회의 의결 ➔ IT 벤처업계 규제 반발 성명'
-        }
-    ]
-
-    for cross in sample_crossings:
-        cid = f"crossing_{cross['id']}"
-        add_node(cid, cross['theme'], 'ontology_crossing', {
-            'pivot': cross.get('pivot'),
-            'summary': cross.get('relation_summary')
-        })
-        for cname_raw in cross.get('corps', []):
-            cname = cname_raw.split(' ')[0]
-            if cname in corps_by_name:
-                add_edge(corps_by_name[cname], cid, 'PART_OF_CROSSING', weight=2.5)
-        for exec_item in cross.get('corps_executives', []):
-            ename = exec_item.get('name')
-            if ename in person_nodes_by_name:
-                for epid in person_nodes_by_name[ename]:
-                    add_edge(epid, cid, 'PART_OF_CROSSING', weight=2.5)
-        for pol_raw in cross.get('politicians', []):
-            pname = pol_raw.split(' ')[0]
-            if pname in person_nodes_by_name:
-                for epid in person_nodes_by_name[pname]:
-                    add_edge(epid, cid, 'PART_OF_CROSSING', weight=2.5)
-
-    # -------------------------------------------------------------
-    # 9. 최종 통계 산출 및 파일 저장
+    # 8. 최종 통계 산출 및 파일 저장
     # -------------------------------------------------------------
     output_data = {
-        'updated': '2026-11-17T15:20:00+09:00',
+        'updated': datetime.now(timezone(timedelta(hours=9))).isoformat(timespec='seconds'),
         'stats': {
             'total_nodes': len(nodes),
             'total_edges': len(edges),
@@ -765,7 +612,6 @@ def run():
             'family_pairs_count': fam_count,
             'dart_filings_linked_count': dart_filings_linked
         },
-        'sample_crossings': sample_crossings,
         'nodes': list(nodes.values()),
         'edges': edges
     }
@@ -777,8 +623,7 @@ def run():
     print(f"   - 총 노드 수: {len(nodes):,}개")
     print(f"   - 총 관계 에지 수: {len(edges):,}개")
     print(f"2. 노드 세부 분포: {output_data['stats']}")
-    print(f"3. 다차원 멀티홉 교차 체인: {len(sample_crossings)}개 전수 구조화")
-    print(f"4. 저장 경로: {OUTPUT_PATH}")
+    print(f"3. 저장 경로: {OUTPUT_PATH}")
 
 
 if __name__ == '__main__':
