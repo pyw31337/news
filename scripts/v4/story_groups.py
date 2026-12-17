@@ -152,7 +152,7 @@ def strong(tok: str, ents: set) -> bool:
 # ── 1. 항목 모으기 ───────────────────────────────────────────
 def collect_items(doc: dict) -> list:
     """today.json → 평평한 항목 목록. 같은 URL·같은 제목은 한 번만."""
-    rows, seen = [], set()
+    rows, seen = [], {}
 
     def push(title, url, press, t=None, img=None, w=None, h=None, q=None, section="", issue=None, seed=False):
         title = str(title or "").strip()
@@ -160,17 +160,23 @@ def collect_items(doc: dict) -> list:
             return
         key = url or nkey(title)
         if (key, issue) in seen:
+            prev = seen[(key, issue)]  # 같은 기사가 소스(시각 없음)·타임라인(시각 있음)에 겹치면 시각을 버리지 않는다
+            if prev["t"] is None and parse_time(t):
+                prev["t"] = parse_time(t)
+            if not prev["img"] and img:
+                prev["img"] = img
             return
-        seen.add((key, issue))
-        rows.append({"title": title, "url": url or "", "press": norm_press(press), "t": parse_time(t),
-                     "img": img or "", "w": w, "h": h, "q": q, "section": section, "issue": issue, "seed": seed})
+        row = {"title": title, "url": url or "", "press": norm_press(press), "t": parse_time(t),
+               "img": img or "", "w": w, "h": h, "q": q, "section": section, "issue": issue, "seed": seed}
+        seen[(key, issue)] = row
+        rows.append(row)
 
     for i in doc.get("issues") or []:
         iid = i.get("id") or f"rank{i.get('rank')}"
         push(i.get("title"), i.get("url"), i.get("press"), None, i.get("image"),
              i.get("image_w"), i.get("image_h"), None, "", iid, True)
         for s in i.get("sources") or []:
-            push(s.get("title"), s.get("url"), s.get("press"), None, s.get("img"),
+            push(s.get("title"), s.get("url"), s.get("press"), s.get("t") or s.get("time"), s.get("img"),
                  s.get("img_w"), s.get("img_h"), s.get("q"), "", iid, True)
         for s in i.get("timeline") or []:
             push(s.get("title"), s.get("url"), s.get("press"), s.get("t"), s.get("img"),
@@ -183,7 +189,7 @@ def collect_items(doc: dict) -> list:
         for x in arr or []:
             push(x.get("title"), x.get("url"), x.get("press"), x.get("time"), x.get("img"), section=sec)
     for x in doc.get("more") or []:
-        push(x.get("title"), x.get("url"), x.get("press"), None, x.get("img"), section="")
+        push(x.get("title"), x.get("url"), x.get("press"), x.get("t") or x.get("time"), x.get("img"), section="")
     return rows
 
 
@@ -547,6 +553,8 @@ def build_story_groups(doc: dict, major_press=None, fp=None, denylist=None, now=
             "presses": [{"name": p} for p in (named or presses)[:6]],
             "first": (min(ts).isoformat() if ts else ""),
             "latest": (max(ts).isoformat() if ts else ""),
+            # 보도량 추이용: 화제도(article_count)와 같은 묶음 기사들의 시각 전부(대표 8건만으로는 어긋난다)
+            "trend_times": [t.isoformat() for t in sorted(ts)],
             "photos": photos,
             "lead": ((g.seed or {}).get("lead") or "")[:200],
             "flags": flags,
