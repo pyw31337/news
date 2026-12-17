@@ -111,20 +111,6 @@
     ['기사 1건 스크랩', function (s) { return [Math.min(s.scraps, 1), 1]; }, '+15'],
     ['사건 1건 추적하기', function (s) { return [Math.min(s.fol, 1), 1]; }, '+30']
   ];
-  function xpChip() {
-    var s = stats(), host = doc.querySelector('.gh-av'); if (!s || !host) return;
-    var a = doc.getElementById('ghXp');
-    if (!a) { a = doc.createElement('a'); a.id = 'ghXp'; a.className = 'gh-xp'; a.href = '/news/me.html#xp'; host.parentNode.insertBefore(a, host); }
-    a.title = s.title + ' · ' + s.xp + ' XP' + (s.max ? '' : ' (다음 레벨까지 ' + (s.hi - s.xp) + ' XP)');
-    a.setAttribute('aria-label', '탐험 레벨 ' + (s.lv + 1) + ', ' + s.xp + ' 경험치');
-    a.innerHTML = ring(s.pct, 30, 3, '<tspan>' + (s.lv + 1) + '</tspan>') + '<span class="xp-t"><b>Lv.' + (s.lv + 1) + '</b><small>' + s.xp + ' XP</small></span>';
-  }
-  function missionBar() {
-    var el = doc.getElementById('missionBar'); if (!el) return; var s = stats(); if (!s) return;
-    var done = 0;
-    var ms = MISSIONS.map(function (m) { var v = m[1](s), ok = v[0] >= v[1]; if (ok) done++; return '<li class="' + (ok ? 'ok' : '') + '">' + ring(Math.min(1, v[0] / v[1]), 26, 3, ok ? '✓' : v[0] + '/' + v[1]) + '<span>' + esc(m[0]) + '</span><em>' + esc(m[2]) + ' XP</em></li>'; }).join('');
-    el.innerHTML = '<div class="fx-mission"><div class="mh"><b>오늘의 미션</b><span>' + done + '/' + MISSIONS.length + ' 완료</span></div><ul>' + ms + '</ul><a class="mx" href="/news/me.html#xp">Lv.' + (s.lv + 1) + ' ' + esc(s.title) + (s.streak ? ' · 🔥 ' + s.streak + '일 연속' : '') + '</a></div>';
-  }
   function xpBox() {
     var el = doc.getElementById('xpBox'); if (!el) return; var s = stats(); if (!s) return;
     var bd = BADGES.map(function (b) { var ok = b[2](s); return '<li class="bd' + (ok ? ' on' : '') + '" title="' + esc(b[1]) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + b[3] + '"/></svg><b>' + esc(b[0]) + '</b><small>' + esc(b[1]) + '</small></li>'; }).join('');
@@ -136,30 +122,10 @@
       '<div class="xp-cols"><div><h3>오늘의 미션</h3><ul class="xp-ms">' + ms + '</ul></div><div><h3>배지 ' + BADGES.filter(function (b) { return b[2](s); }).length + '/' + BADGES.length + '</h3><ul class="xp-bd">' + bd + '</ul></div></div>' +
       '<p class="xp-n">기사 읽기 10 · 스크랩 15 · 사건 추적 30 · 관심 키워드 5 · 연속 읽기 하루당 20 XP. 이 기기에 저장된 기록으로만 계산돼요.</p></section>';
   }
-  /* 경험치가 오르면 토스트 */
-  var lastXp = null, toastT = 0;
-  function toast(html, big) {
-    var t = doc.getElementById('fxToast'); if (!t) { t = doc.createElement('div'); t.id = 'fxToast'; t.setAttribute('role', 'status'); t.setAttribute('aria-live', 'polite'); doc.body.appendChild(t); }
-    t.className = 'fx-toast' + (big ? ' big' : ''); t.innerHTML = html; void t.offsetWidth; t.classList.add('show');
-    clearTimeout(toastT); toastT = setTimeout(function () { t.classList.remove('show'); }, big ? 3200 : 2000);
-  }
-  var LABEL = { read: '기사 읽기', scrap: '스크랩', follow: '사건 추적', kw: '관심 키워드' };
-  var lastLv = null;
-  function onStore(e) {
-    var k = e && e.detail, s = stats(); if (!s) return;
-    if (lastXp != null && s.xp > lastXp && LABEL[k]) {
-      if (lastLv != null && s.lv > lastLv) { toast('<b>레벨 업! 🎉</b> Lv.' + (s.lv + 1) + ' ' + esc(s.title), true); var c = doc.querySelector('#ghXp'); if (c) { var r = c.getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height / 2, 22); } }
-      else toast('<b>+' + (s.xp - lastXp) + ' XP</b> ' + LABEL[k]);
-    }
-    lastXp = s.xp; lastLv = s.lv; refresh(true);
-  }
-  function refresh(keep) { xpChip(); missionBar(); xpBox(); var c = doc.getElementById('ghXp'); if (c && keep) { c.classList.remove('bump'); void c.offsetWidth; c.classList.add('bump'); } }
-  function init() {
-    var s = stats(); if (s) { lastXp = s.xp; lastLv = s.lv; }
-    refresh(); setup();
-  }
-  doc.addEventListener('nb:store', onStore);
-  doc.addEventListener('lds:rendered', function () { refresh(); setup(); });
+  function refresh() { xpBox(); }
+function init() { refresh(); setup(); }
+doc.addEventListener('nb:store', refresh);
+doc.addEventListener('lds:rendered', function () { refresh(); setup(); });
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', init); else init();
   window.NBFX = { burst: burst, stats: stats };
 })();
