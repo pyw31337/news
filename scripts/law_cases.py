@@ -41,6 +41,16 @@ NOT_CASE_HOST = re.compile(r'(^|\.)(brunch\.co\.kr|blog\.naver\.com|blog\.daum\.
 # 같은 성격의 매체(법률상담 광고·개인 블로그) — 사례 기사가 아니다
 NOT_CASE_PRESS = re.compile(r'로톡|브런치|네이버 프리미엄|티스토리|블로그|카페|lawtalk')
 
+try:                      # 도메인 → 언론사 이름(예: imnews.imbc.com → MBC). 없으면 도메인을 그대로 쓴다.
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'v4'))
+    from stance import press_name as _press_name
+    sys.path.pop(0)
+    def press_label(raw):
+        return _press_name(raw) or (raw or '')
+except Exception:        # noqa: BLE001 — 이름 표는 보탬일 뿐, 없어도 수집은 돈다.
+    def press_label(raw):
+        return raw or ''
+
 # 처벌·판결이 확인된 표현 — 이게 있어야 '사례'로 센다('처벌 강화' 같은 정책 기사는 제외)
 COURT = re.compile(r'징역|벌금|유죄|무죄|선고|집행유예|판결|법원|재판')
 PROSEC = re.compile(r'기소|송치|구속|입건|고발|압수수색|체포|영장|수사')
@@ -310,7 +320,7 @@ def make_case(title, press, url, date, snippet, law, source):
         'id': hashlib.sha1((url or title).encode('utf-8')).hexdigest()[:16],
         'law': law,
         'title': title[:200],
-        'press': press or host_of(url),
+        'press': press_label(press or host_of(url)),
         'date': day_of(date),
         'url': url,
         'kind': kind,
@@ -603,6 +613,7 @@ def merge_cases(ledger, new_cases, laws_meta, alerts_by_law, today):
             if not ok or NOT_CASE_PRESS.search(c.get('press') or ''):
                 continue
             c['kind'] = kind
+            c['press'] = press_label(c.get('press') or '')
             clean_cases.append(c)
         clean_cases.sort(key=lambda c: (c.get('date') or '', c.get('first_seen') or ''), reverse=True)
         rec['cases'] = consolidate(clean_cases)[:MAX_CASES_PER_LAW]
