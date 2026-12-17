@@ -217,8 +217,30 @@ try:
     _san.clean_file(os.path.join(SITE, 'data', 'today.json'), log=True)
 except Exception as _ex:
     print('  [sanitize] clean_file skip:', _ex)
+def _build_lawcases(site):
+    """법 위반 처벌 사례·사건(/news/lawcases/).
+    원장(data/law_cases.json)과 화면 파일을 배포본에 싣는다. 수집(collect)·배포(pages)가
+    같은 스크립트를 부르므로 워크플로 목록을 고치지 않아도 된다(v4_archive와 같은 방식).
+    원장이 아직 없으면 페이지가 '원장을 불러오지 못했습니다'를 보이지 않도록 통째로 건너된다."""
+    import shutil
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    src_page = os.path.join(root, 'lawcases')
+    src_data = os.path.join(os.getcwd(), 'data', 'law_cases.json')
+    if not (os.path.isdir(src_page) and os.path.exists(src_data)):
+        return
+    dst = os.path.join(site, 'lawcases')
+    os.makedirs(dst, exist_ok=True)
+    for fn in os.listdir(src_page):
+        p = os.path.join(src_page, fn)
+        if os.path.isfile(p):
+            shutil.copy2(p, os.path.join(dst, fn))
+    shutil.copy2(src_data, os.path.join(site, 'data', 'law_cases.json'))
+    print('  [lawcases] /lawcases/ + data/law_cases.json')
+
+
 _build_v4_home(SITE)
 _build_v4_archive(SITE)
+_build_lawcases(SITE)
 _build_entity_lite(SITE)
 _build_track_threads(SITE)
 _build_news_ledger(SITE)

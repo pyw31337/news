@@ -69,6 +69,7 @@
     news: '<path d="M4 5h12v15H6a2 2 0 0 1-2-2z"/><path d="M16 9h2a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2"/><path d="M7 9h6M7 12.5h6M7 16h4"/>',
     live: '<circle cx="12" cy="12" r="2.4"/><path d="M7.8 7.8a6 6 0 0 0 0 8.4M16.2 7.8a6 6 0 0 1 0 8.4M4.9 4.9a10 10 0 0 0 0 14.2M19.1 4.9a10 10 0 0 1 0 14.2"/>',
     track: '<path d="M7 3.5h10M7 20.5h10"/><path d="M8 3.5v2.2c0 2.6 4 3.8 4 6.3 0-2.5 4-3.7 4-6.3V3.5"/><path d="M8 20.5v-2.2c0-2.6 4-3.8 4-6.3 0 2.5 4 3.7 4 6.3v2.2"/>',
+    scale: '<path d="M12 3.5v17M7.5 20.5h9"/><path d="M5 8.5h14"/><path d="M5 8.5 2.6 15h4.8z"/><path d="M19 8.5 16.6 15h4.8z"/>',
     user: '<circle cx="12" cy="8" r="3.6"/><path d="M5 20c1.2-3.4 3.8-5 7-5s5.8 1.6 7 5"/>',
     search: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.4 15.4 21 21"/>',
     bell: '<path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.6 2H4.4z"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/>'
@@ -77,7 +78,8 @@
   var MENU = [
     ['today', '오늘', ROOT, 'news'],
     ['sections', '분야별', ROOT + '#/sections', 'live'],
-    ['track', '추적', ROOT + '#/track', 'track']
+    ['track', '추적', ROOT + '#/track', 'track'],
+    ['lawcases', '처벌 사례', ROOT + 'lawcases/', 'scale']
   ];
   function header(active) {
     return '<div class="gh-row wrap">' +

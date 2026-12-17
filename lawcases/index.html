@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ko" data-lets-app="news" data-lets-nobell>
+<head>
+<script>window.LETS_SEARCH={};</script>
+<script defer src="https://pyw31337.github.io/lets/sdk/lets-auth.js?v=20261215a"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="referrer" content="no-referrer">
+<title>법 위반 처벌 사례·사건 · 렛츠뉴스</title>
+<meta name="description" content="법 이름으로 실제 판결·수사·단속 기사를 모아 법별로 보여줍니다. 같은 사건의 다른 언론사 보도와 렛츠로의 법안 원장·판례로 이어집니다.">
+<link rel="canonical" href="https://pyw31337.github.io/news/lawcases/">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-tokens.css?v=1.0.0">
+<link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-base.css?v=1.0.0">
+<link rel="stylesheet" href="https://pyw31337.github.io/lets/css/spacing.css">
+<link rel="stylesheet" href="/news/assets/nbp/tokens.css?v=20261212b">
+<link rel="stylesheet" href="/news/assets/v6/news6.css?v=20261217h">
+<link rel="stylesheet" href="/news/assets/v6/lawcases.css?v=20261217a">
+<link rel="icon" href="/news/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/news/icons/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/news/icons/apple-touch-icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="렛츠뉴스">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="법 위반 처벌 사례·사건 · 렛츠뉴스">
+<meta property="og:description" content="법 이름으로 실제 판결·수사·단속 기사를 모아 법별로 보여줍니다. 같은 사건의 다른 언론사 보도와 렛츠로 법안 원장으로 이어집니다.">
+<meta property="og:url" content="https://pyw31337.github.io/news/lawcases/">
+<meta property="og:image" content="https://pyw31337.github.io/news/og-image.png?v=12">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="/news/manifest.webmanifest">
+</head>
+<body>
+
+<svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;overflow:hidden">
+  <symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 3.5v17M7.5 20.5h9"/><path d="M5 8.5h14"/><path d="M5 8.5 2.6 15h4.8z"/><path d="M19 8.5 16.6 15h4.8z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.4 15.4 21 21"/></symbol>
+  <symbol id="i-external" viewBox="0 0 24 24"><path d="M13 5h6v6"/><path d="M19 5l-9 9"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+</svg>
+
+<a class="skip" href="#main">본문으로</a>
+
+<header id="gh" data-active="lawcases"></header>
+
+<main id="main">
+  <div class="wrap lc-head">
+    <p class="lc-ey"><svg class="ic" aria-hidden="true"><use href="#i-scale"/></svg>법 위반 · 처벌</p>
+    <h1 class="lc-h1">법 위반, 실제로 어떻게 처벌됐나</h1>
+    <p class="lc-lead">법 이름으로 판결·수사·단속 기사를 모았습니다. 법을 누르면 렛츠로의 법안 원장과 판례, 기사를 누르면 원문으로 이어집니다.</p>
+  </div>
+
+  <div class="wrap lc-tools">
+    <div class="lc-q">
+      <svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>
+      <input id="lcQ" type="search" placeholder="법 이름·사건 검색" autocomplete="off" enterkeyhint="search" maxlength="40" aria-label="법 이름이나 사건 검색">
+    </div>
+    <div class="lc-cats" id="lcCats" role="group" aria-label="분야"></div>
+  </div>
+
+  <div class="wrap lc-body">
+    <div id="lcList" class="lc-list" aria-live="polite">
+      <div class="lc-skel" aria-busy="true"><i></i><i></i><i></i></div>
+    </div>
+    <div id="lcEmpty" class="lc-empty" hidden></div>
+    <div class="lc-foot">
+      <button id="lcMore" class="lc-more" type="button" hidden>더 보기</button>
+      <p class="lc-src">수집 원장 <a href="https://pyw31337.github.io/news/data/law_cases.json" target="_blank" rel="noopener">law_cases.json</a> · 법안·판례 <a href="https://pyw31337.github.io/law/cases.html" target="_blank" rel="noopener">렛츠로</a></p>
+    </div>
+  </div>
+</main>
+
+<footer id="gf"></footer>
+
+<noscript>
+  <div class="wrap" style="padding:0 0 64px"><p style="font-size:14px">이 화면은 자바스크립트로 원장을 그립니다. <a href="/news/">오늘의 이슈</a></p></div>
+</noscript>
+
+<script src="/news/assets/v6/shell.js?v=20261217h"></script>
+<script src="/news/assets/v6/lawcases.js?v=20261217a" defer></script>
+</body>
+</html>
