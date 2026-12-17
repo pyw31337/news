@@ -315,7 +315,8 @@ def split_snippet(text, law):
 
 def make_case(title, press, url, date, snippet, law, source):
     title = re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', '', title or ''))).strip()
-    ok, kind = classify(title + ' ' + (snippet or ''))
+    snippet = re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', '', snippet or ''))).strip()
+    ok, kind = classify(title + ' ' + snippet)
     if not ok or not title:
         return None
     if NOT_CASE_HOST.search(host_of(url)) or NOT_CASE_PRESS.search(press or ''):
@@ -328,8 +329,8 @@ def make_case(title, press, url, date, snippet, law, source):
         'date': day_of(date),
         'url': url,
         'kind': kind,
-        'penalty': penalty_of(title + ' ' + (snippet or '')),
-        'snippet': (snippet or '')[:240],
+        'penalty': penalty_of(title + ' ' + snippet),
+        'snippet': snippet[:240],
         'src': source,
         'first_seen': NOW.date().isoformat(),
     }
@@ -742,7 +743,8 @@ def main():
         state = {'queried': {}, 'round': {}, 'cursor': 0}
 
     keys = (os.environ.get('NAVER_CLIENT_ID', ''), os.environ.get('NAVER_CLIENT_SECRET', ''))
-    budget = {'left': args.budget, 'calls': 0, 'fail': 0, 'stop': ''}
+    # --budget 은 '이번 회차에 볼 법의 수'. 법마다 검색어 2~3개를 부를 수 있어 호출 상한을 따로 둔다.
+    budget = {'left': min(args.budget * 3, 120), 'calls': 0, 'fail': 0, 'stop': ''}
     today = NOW.date().isoformat()
     fresh = (NOW - dt.timedelta(days=REQUERY_DAYS)).date().isoformat()
 
@@ -779,7 +781,9 @@ def main():
             if budget['left'] <= 0:
                 break
             q = f'"{base}" {TEMPLATES[(r + k) % len(TEMPLATES)]}'
-            items = naver_news(q, 20, keys, budget) or google_news(q, 40, budget)
+            items = naver_news(q, 20, keys, budget)
+            if not items:           # 네이버 키가 없거나 결과가 비면 구글 뉴스 RSS로
+                items = google_news(q, 40, budget)
             for it in items:
                 text = (it['title'] or '') + ' ' + (it.get('snippet') or '')
                 ok, _ = classify(text)
@@ -793,6 +797,18 @@ def main():
             if got:
                 break          # 첫 검색어로 사례가 나왔으면 두 번째는 부르지 않는다
             time.sleep(0.4)
+        if not got and keys[0] and budget['left'] > 0:
+            # 네이버(최신순 20건)에 없던 사건은 구글 뉴스 RSS(최대 100건)에서 한 번 더 찾는다.
+            for it in google_news(f'"{base}" ' + TEMPLATES[r % len(TEMPLATES)], 40, budget):
+                text = (it['title'] or '') + ' ' + (it.get('snippet') or '')
+                ok, _ = classify(text)
+                if not ok:
+                    continue
+                for m in match_laws(text, alias, maxlen):
+                    case = make_case(it['title'], it['press'], it['url'], it['date'], '', m, 'search')
+                    if case:
+                        net_found.append(case)
+                        got += 1
         state['round'][law] = r + 1 if got else r + 2
         state['queried'][law] = today
     log(f'검색 {budget["calls"]}회 · 법 {len(picked)}개 → {len(net_found)}건' + (f' · 중단 {budget["stop"]}' if budget['stop'] else ''))
