@@ -913,7 +913,7 @@ function fillCases() {
   var box = document.getElementById('cases'); if (!box) return;
   var all = allCases(), rows = TRK_LANE ? all.filter(function (c) { return c.lane === TRK_LANE; }) : all;
   document.querySelectorAll('[data-lane-count]').forEach(function (el) { var id = el.getAttribute('data-lane-count'); el.textContent = n(id ? all.filter(function (c) { return c.lane === id; }).length : all.length); });
-  var head = document.getElementById('tCasesCount'); if (head) head.textContent = n(all.length) + '건';
+  var head = document.getElementById('tCasesCount'); if (head) head.textContent = n(all.length) + '건'; var sub = document.getElementById('tSubCount'); if (sub) sub.textContent = n(all.length);
   box.innerHTML = rows.slice(0, TA.casesShown).map(caseCard).join('') || '<p class="q-note">조건에 맞는 사건이 없어요.</p>';
   var more = document.getElementById('casesMore');
   if (more) more.innerHTML = rows.length > TA.casesShown ? '<button type="button" class="btn ta-more" data-cmore="1">추적 사건 더 보기 · ' + n(Math.min(24, rows.length - TA.casesShown)) + '건 ↓</button>' : '';
@@ -1412,7 +1412,7 @@ function taFilter() {
         (lt ? '<div><b class="num">' + n(lk) + '</b><span>공감 합계</span></div><div><b class="num">' + n(dk) + '</b><span>비공감 합계</span></div>' : '') + '</div>';
       if (g && (g.male != null || g.female != null)) {
         var m = +g.male || 0, f = +g.female || 0;
-        s2 += '<h4 class="sub2">성별 참여율</h4><div class="gbar" role="img" aria-label="남성 ' + m + '%, 여성 ' + f + '%"><span class="g-m" style="width:' + m + '%"><b class="num">남성 ' + m + '%</b></span><span class="g-f" style="width:' + f + '%"><b class="num">여성 ' + f + '%</b></span></div>';
+        s2 += '<h4 class="sub2">성별 참여율</h4><div class="gbar" role="img" aria-label="남성 ' + m + '%, 여성 ' + f + '%"><span class="g-m" data-ctip="남성 ' + m + '%" style="width:' + m + '%"><b class="num">남성 ' + m + '%</b></span><span class="g-f" data-ctip="여성 ' + f + '%" style="width:' + f + '%"><b class="num">여성 ' + f + '%</b></span></div>';
       }
       if (ak.length) s2 += '<h4 class="sub2">연령대별 참여율</h4><div class="bars">' + ak.map(function (k) { return bar(k + '대', ages[k] + '%', ages[k], ''); }).join('') + '</div>';
       var top = arr(o.top).slice(0, 10);
@@ -1444,7 +1444,7 @@ function taFilter() {
     var PN = { blog: '네이버 블로그', cafe: '네이버 카페', tistory: '티스토리', daumblog: '다음 블로그', daumcafe: '다음 카페' };
     var by = v.by || {};
     var h = '<h3 class="sub" style="margin-top:28px">블로그·카페 민심 ' + info('공개된 블로그·카페 글 ' + n(v.n) + '건에서 말투를 기준으로 긍정·중립·부정을 나눈 결과입니다. 글을 쓴 사람의 입장이 아니라 글의 분위기입니다.') + '</h3>' +
-      '<div class="gbar mood" role="img" aria-label="긍정 ' + pos + '%, 중립 ' + neu + '%, 부정 ' + neg + '%"><span class="gp" style="width:' + (pos / tot * 100) + '%"><b class="num">긍정 ' + pos + '%</b></span><span class="gn" style="width:' + (neu / tot * 100) + '%"><b class="num">중립 ' + neu + '%</b></span><span class="gx" style="width:' + (neg / tot * 100) + '%"><b class="num">부정 ' + neg + '%</b></span></div>' +
+      '<div class="gbar mood" role="img" aria-label="긍정 ' + pos + '%, 중립 ' + neu + '%, 부정 ' + neg + '%"><span class="gp" data-ctip="긍정 ' + pos + '%" style="width:' + (pos / tot * 100) + '%"><b class="num">긍정 ' + pos + '%</b></span><span class="gn" data-ctip="중립 ' + neu + '%" style="width:' + (neu / tot * 100) + '%"><b class="num">중립 ' + neu + '%</b></span><span class="gx" data-ctip="부정 ' + neg + '%" style="width:' + (neg / tot * 100) + '%"><b class="num">부정 ' + neg + '%</b></span></div>' +
       '<div class="chips" style="margin-top:10px">' + Object.keys(by).filter(function (k) { return by[k] > 0; }).map(function (k) { return '<span class="chip">' + esc(PN[k] || k) + ' <small class="num">' + n(by[k]) + '건</small></span>'; }).join('') + '</div>';
     var posts = arr(v.posts).filter(function (p) { return p && p.q && /^https?:/.test(p.url || ''); }).slice(0, 4);
     if (posts.length) h += '<h4 class="sub2">대표 의견 글</h4><ul class="vposts">' + posts.map(function (p) {
@@ -1598,7 +1598,7 @@ function taFilter() {
     else if (r.name === 'sections') rt = dayLine(date, total ? '<span>기사 <b class="num">' + n(total) + '</b>건 · 언론사 <b class="num">' + n(st.presses) + '</b>곳</span>' : live);
     else if (r.name === 'track') {
       var cs = arr(V && V.tracked && V.tracked.cases), tn = cs.filter(function (c) { return c.last_today; }).length;
-      l = dayLine(date, '<span>추적 중인 사건 <b class="num">' + cs.length + '</b>건' + (tn ? ' · 오늘 보도 <b class="num">' + tn + '</b>건' : '') + '</span>');
+      l = dayLine(date, '<span>추적 중인 사건 <b class="num" id="tSubCount">' + cs.length + '</b>건' + (tn ? ' · 오늘 보도 <b class="num">' + tn + '</b>건' : '') + '</span>');
     } else if (r.name === 'me') l = dayLine(date, '<span>나의 뉴스 대시보드</span>');
     else l = dayLine(date, '');
     return [l, rt];
