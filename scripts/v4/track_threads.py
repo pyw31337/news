@@ -16,6 +16,8 @@ DAY = re.compile(r'^(\d{4}-\d{2}-\d{2})\.json$')
 JOSA = re.compile(r'(은|는|이|가|을|를|의|에|에서|로|으로|과|와|도|만)$')
 TAG = re.compile(r'^\s*(\[[^\]]*\]|【[^】]*】|\([^)]*\))\s*')
 MAX_EV = 6
+# 매일 반복되는 지수·기관·일반어는 같은 사건을 잇는 근거로 쓰지 않는다(뉴욕증시·AI 같은 말이 수백 건을 한 사건으로 뭉치던 문제)
+GENERIC_LINK = set("AI 뉴욕증시 코스피 코스닥 환율 유가 금리 물가 수출 수입 정부 대통령 국회 검찰 경찰 법원 장관 의원 시장 기업 투자 주가 실적 매출 영업이익 삼성전자 삼성 현대차".split())
 
 
 def _stem(w):
@@ -63,14 +65,15 @@ def build(rows, today=None):
     for _, it, _m in rows:
         t = set()
         for e in it.get('entities') or []:
-            t.add('E:' + _stem(str(e)))
+            if _stem(str(e)) not in GENERIC_LINK:
+                t.add('E:' + _stem(str(e)))
         for k in (it.get('keywords') or [])[:8]:
-            if len(str(k)) >= 2:
+            if len(str(k)) >= 2 and _stem(str(k)) not in GENERIC_LINK:
                 t.add('K:' + _stem(str(k)))
         toks.append(t)
         df.update(t)
     idf = {w: math.log(N / c) for w, c in df.items()}
-    common = {w for w, c in df.items() if c > N * 0.02}
+    common = {w for w, c in df.items() if c > N * 0.01}
     inv = collections.defaultdict(list)
     for i, t in enumerate(toks):
         for w in t:
@@ -135,6 +138,13 @@ def build(rows, today=None):
             keep = [ev_idx[0]] + ev_idx[-(MAX_EV - 1):]
             ev_idx = keep
         ev = [[rows[i][0], clean_title(rows[i][1].get('title')), rows[i][1].get('url') or '', rows[i][1].get('press') or ''] for i in ev_idx]
+        seen_titles, dedup_ev = set(), []  # 같은 제목이 날짜만 바꿔 반복되는 연표는 마지막 한 건만 남긴다
+        for e in reversed(ev):
+            k = re.sub(r'[^0-9A-Za-z가-힣]', '', e[1].lower())
+            if k and k not in seen_titles:
+                seen_titles.add(k)
+                dedup_ev.append(e)
+        ev = list(reversed(dedup_ev))
         out.append({
             'id': 't' + hashlib.sha1((rows[idx[0]][0] + str(rows[idx[0]][1].get('id') or rows[idx[0]][1].get('title'))).encode('utf-8')).hexdigest()[:9],
             'title': clean_title(it0.get('title')),
