@@ -112,9 +112,8 @@ async sched(el){const{E,N,bars,tog,md}=B();const S=await get(),C=S.schedule,R=C.
    <div class="dots">${w.live.recent.map(([s,c,m])=>`<i class="${c==='success'?'ok':c==='failure'||c==='timed_out'?'bad':c==='cancelled'||c==='skipped'?'':'run'}" data-t="${E(t(s))} · ${E(c||'')}${m?' · '+m+'분':''}"></i>`).join('')}</div>`:'<p class="fine">최근 7일 실행 기록 없음</p>'}
    <p class="fine">${E((w.desc||'').slice(0,140))}</p></div>`).join('')}</div>`},
 async pipeline(el){const{E,N,K}=B();
-  let cd=null,cs=null,st={},og=null,cidx=null,seren=null,lawdb=null,insudb=null,cbuzz=null,cmat=null,cdaemon=null,cprog=null,assetdb=null,secidx=null,gpplroster=null,expRadar=null,lifeMatrix=null,qaReport=null;
+  let cd=null,st={},og=null,cidx=null,seren=null,lawdb=null,insudb=null,cbuzz=null,cmat=null,cdaemon=null,cprog=null,assetdb=null,secidx=null,gpplroster=null,expRadar=null,lifeMatrix=null,qaReport=null;
   try{cd=await(await fetch('https://pyw31337.github.io/news/data/corporate_dossier.json',{cache:'no-store'})).json()}catch(e){}
-  try{cs=await(await fetch('https://pyw31337.github.io/news/data/community_sentiment.json',{cache:'no-store'})).json()}catch(e){}
   try{st=await(await fetch('https://pyw31337.github.io/news/data/status.json',{cache:'no-store'})).json()}catch(e){}
   try{og=await(await fetch('https://pyw31337.github.io/news/data/ontology_graph.json',{cache:'no-store'})).json()}catch(e){}
   try{cidx=await(await fetch('https://pyw31337.github.io/news/data/db/corps/index.json',{cache:'no-store'})).json()}catch(e){}
@@ -375,51 +374,7 @@ async pipeline(el){const{E,N,K}=B();
       </div>
     ` : ''}
 
-    ${cs && cs.issues ? `
-      <h4 style="margin:0 0 8px;font-size:.82rem">주요 정무·사회 이슈별 대중 여론 분기</h4>
-      <div class="grid2">
-        ${cs.issues.map(iss=>{
-          const bd = iss.breakdown || iss.sentiment_ratio || { positive: 0, neutral: 0, negative: 0 };
-          const score = iss.sentiment_score !== undefined ? iss.sentiment_score : Math.round(bd.positive - bd.negative);
-          const title = iss.issue_title || iss.title || '주요 이슈';
-          const channels = iss.channels || [];
-          const posts = iss.community_posts || [];
-          return `
-          <div class="card" style="background:#fafbfd;border:1px solid var(--line);padding:12px;border-radius:10px">
-            <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px">
-              <b>${E(title)}</b>
-              <span class="pill run">${E(iss.category || '시사·여론')}</span>
-            </div>
-            <div style="margin:8px 0">
-              <div style="display:flex;justify-content:space-between;font-size:.74rem">
-                <span>여론 온도: <b>${score>0?'+'+score:score}점</b></span>
-                <span class="mute">긍정 ${bd.positive}% · 중립 ${bd.neutral}% · 부정 ${bd.negative}%</span>
-              </div>
-              <div class="gauge-bar">
-                <i class="pos" style="width:${bd.positive}%"></i>
-                <i class="neu" style="width:${bd.neutral}%"></i>
-                <i class="neg" style="width:${bd.negative}%"></i>
-              </div>
-            </div>
-            <div style="font-size:.76rem;margin-top:8px">
-              <div style="color:var(--mute);margin-bottom:4px;font-weight:600">채널별 반응 (${(channels.length || posts.length)}개 커뮤니티):</div>
-              ${channels.map(ch=>`
-                <div style="display:flex;justify-content:space-between;padding:3px 0;border-bottom:1px solid #edf0f5">
-                  <span><b>${E(ch.name)}</b> <span class="fine">(${ch.posts_sampled}건 분석)</span></span>
-                  <span class="fine">조회 ${N(ch.total_views)} · 추천 ${N(ch.total_recommends)} · 댓글 ${N(ch.total_comments)}</span>
-                </div>
-              `).join('')}
-              ${posts.map(p=>`
-                <div style="display:flex;justify-content:space-between;padding:3px 0;border-bottom:1px solid #edf0f5">
-                  <span><b>${E(p.source)}</b> <span class="fine">${E(p.title)}</span></span>
-                  <span class="fine">추천 ${N(p.recommends)} · 댓글 ${N(p.comments)}</span>
-                </div>
-              `).join('')}
-            </div>
-          </div>
-        `;}).join('')}
-      </div>
-    ` : ''}`;
+`;
   };
 
   const allCorpsList = (cidx && cidx.corps) || [];
