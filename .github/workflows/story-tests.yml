@@ -3,9 +3,9 @@ name: story-tests
 on:
   push:
     branches: [main]
-    paths: ['scripts/v4/**', 'tests/**', 'assets/v5/**', 'scripts/ci/**', 'scripts/entity_pool_store.py', 'scripts/image_hires.py', 'scripts/og_backfill.py', 'scripts/collect.py', 'scripts/db.py']
+    paths: ['scripts/v4/**', 'tests/**', 'assets/v5/**', 'assets/v6/**', 'scripts/news_ledger/**', 'scripts/ci/**', 'scripts/entity_pool_store.py', 'scripts/image_hires.py', 'scripts/og_backfill.py', 'scripts/collect.py', 'scripts/db.py']
   pull_request:
-    paths: ['scripts/v4/**', 'tests/**', 'assets/v5/**', 'scripts/ci/**', 'scripts/entity_pool_store.py', 'scripts/image_hires.py', 'scripts/og_backfill.py', 'scripts/collect.py', 'scripts/db.py']
+    paths: ['scripts/v4/**', 'tests/**', 'assets/v5/**', 'assets/v6/**', 'scripts/news_ledger/**', 'scripts/ci/**', 'scripts/entity_pool_store.py', 'scripts/image_hires.py', 'scripts/og_backfill.py', 'scripts/collect.py', 'scripts/db.py']
 permissions:
   contents: read
 jobs:
@@ -19,8 +19,10 @@ jobs:
       - run: pip install Pillow kiwipiepy pytest
       - run: python3 tests/test_stance.py
       - run: python3 tests/test_story_groups.py
+      - run: python3 -m pytest tests/test_track_threads.py tests/test_ledger_analyze.py -q
       - run: python3 -m pytest tests/test_news_photos.py -q
       - run: bash tests/ci_commit_data_branch.sh
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: node --check assets/v5/news.js
+      - run: node --check assets/v6/fx.js
