@@ -25,3 +25,11 @@ def test_대표기사와_무관한_기사_사진은_쓰지_않는다():
             {'img': 'https://i/other.jpg', 'press': 'B', 'title': '글로벌 101개 기업 저탄소 제품 구매', 'q': 90}]
     out = sg.pick_photos(arts, deny, {}, {}, 'g1', '2040년 온실가스 80% 감축한다는 정부')
     assert [p['url'] for p in out] == ['https://i/lead.jpg']
+
+
+def test_일반어만으로는_사건이_합쳐지지_않는다():
+    rows = [_row('2026-12-01', 'a', '뉴욕증시 AI 랠리', ['뉴욕증시'], ['AI', '뉴욕증시']),
+            _row('2026-12-03', 'b', '뉴욕증시 AI 조정', ['뉴욕증시'], ['AI', '뉴욕증시'])]
+    rows += [_row('2025-%02d-%02d' % (1 + d % 12, 1 + d % 28), 'z%d' % d, '잡다한 기사 %d' % d, ['E%d' % d], ['K%da' % d, 'K%db' % d, 'K%dc' % d]) for d in range(1, 400)]
+    th = tt.build(rows)['threads']
+    assert not [t for t in th if '뉴욕증시' in t['title'] and t['days'] >= 2]
