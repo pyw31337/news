@@ -591,46 +591,6 @@ def run():
         add_edge(corps_by_name['금호타이어'], 'crime_serious_accident', 'APPLIES_GUIDELINE', weight=3.0)
 
     # -------------------------------------------------------------
-    # 7. 5대 커뮤니티 민심 채널 노드 및 여론 지수 연결
-    # -------------------------------------------------------------
-    comm_path = os.path.join(DATA_DIR, 'community_sentiment.json')
-    if os.path.exists(comm_path):
-        with open(comm_path, encoding='utf-8') as f:
-            comm_data = json.load(f)
-            communities_list = comm_data.get('communities', [])
-            for c in communities_list:
-                ch_code = c.get('code')
-                ch_name = c.get('name')
-                ch_id = f"community_{ch_code}"
-                add_node(ch_id, ch_name, 'community_channel', {
-                    'code': ch_code,
-                    'type': c.get('type'),
-                    'bias': c.get('bias_tendency')
-                })
-
-            issues_list = comm_data.get('issues', [])
-            for iss in issues_list:
-                iss_id = f"issue_{iss.get('issue_id')}"
-                iss_title = iss.get('title')
-                add_node(iss_id, iss_title, 'current_issue', {
-                    'keywords': iss.get('keywords', []),
-                    'sentiment_ratio': iss.get('sentiment_ratio', {})
-                })
-
-                # 커뮤니티 채널들과 반응 에지 연결
-                for c in communities_list:
-                    ch_id = f"community_{c.get('code')}"
-                    add_edge(ch_id, iss_id, 'REACTS_TO_ISSUE', weight=2.0)
-
-                # 키워드 매칭 인물/기업과 이슈 연결
-                for kw in iss.get('keywords', []):
-                    if kw in corps_by_name:
-                        add_edge(corps_by_name[kw], iss_id, 'MENTIONED_IN_ISSUE', weight=2.5)
-                    if kw in person_nodes_by_name:
-                        for pid in person_nodes_by_name[kw]:
-                            add_edge(pid, iss_id, 'MENTIONED_IN_ISSUE', weight=2.5)
-
-    # -------------------------------------------------------------
     # 8. 14대 다차원 심층 교차 온톨로지 시나리오 (Sample Crossings)
     # -------------------------------------------------------------
     sample_crossings = [

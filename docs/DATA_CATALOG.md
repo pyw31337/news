@@ -35,7 +35,7 @@ flowchart TD
    - 순수 프론트엔드 소스(`index.html`, `assets/`, `admin/`, `v2/`), 백엔드 자동화 스크립트(`scripts/`), 워크플로(`.github/workflows/`), 문서(`docs/`)만 관리합니다.
    - **대용량 JSON, 캐시 파일, 미디어 파일 커밋 절대 금지**.
 2. **`data` 브랜치 (실시간 배포 원장, 작업 크기 2GB 상한)**:
-   - 웹 화면 서빙에 필요한 최신 가공 데이터 적재 (`today.json`, `archive/`, `corporate_dossier.json`, `community_sentiment.json` 등).
+   - 웹 화면 서빙에 필요한 최신 가공 데이터 적재 (`today.json`, `archive/`, `corporate_dossier.json` 등).
    - 주기적으로 GitHub Actions가 히스토리를 squash하여 브랜치 크기를 슬림하게 유지합니다.
 3. **`media` 브랜치 + Cloudflare R2 분기 (이미지 바이너리 분리)**:
    - 이미지 바이너리(웹피, PNG, JPG)는 GitHub에 영구 보관하지 않고 **Cloudflare R2 (`pub/img/`, `pub/ent/`, `pub/pol/`)**로 자동 오프로드합니다.
@@ -168,22 +168,11 @@ flowchart TD
   3. 특정경제범죄가중처벌법상 횡령·배임죄 (5억~50억 원)
 - **화면 활용**: `/admin/#pipeline` 및 법조 분석 페이지의 실시간 양형/집행유예 시뮬레이터.
 
-### [분류 7] 5대 커뮤니티 실시간 민심 여론
-- **저장 위치**: `data/community_sentiment.json`
-- **수집 채널**: 디시인사이드, 에펨코리아, 뽐뿌, 오늘의유머, 클리앙
-- **주요 필드**:
-  ```json
-  {
-    "issue_title": "이슈명",
-    "sentiment_score": 18,
-    "breakdown": {"positive": 59, "neutral": 18, "negative": 23},
-    "channels": [
-      {"name": "에펨코리아", "total_views": 85400, "total_recommends": 2420, "total_comments": 680}
-    ],
-    "representative_reactions": ["대중의 대표적인 여론 반응 요약"]
-  }
-  ```
-- **화면 활용**: 기사별 대중 반응 위젯, `/admin/#pipeline` 커뮤니티 민심 모니터.
+### [분류 7] 독자 반응(댓글·블로그/카페 민심)
+- 가짜 샘플을 만들던 `data/community_sentiment.json` 수집기는 삭제했다(RULE #75). 화면은 실제 수집분만 쓴다.
+- **네이버 댓글**: 이슈의 `opinion`(today.json — 공감순 댓글·성별·연령·공감 수, `scripts/enrich.py`)
+- **블로그·카페 민심**: `data/voice.json`(글 분위기 비율·대표 의견·많이 쓰인 말)
+- **화면 활용**: 이슈 상세 '독자 반응'(`assets/v5/news.js::voiceHTML`).
 
 ---
 
@@ -208,7 +197,7 @@ flowchart TD
 ## 4. 향후 에이전트(Codex, Claude, Gemini) 기능 개발 시 주의사항
 
 1. **데이터 중복 생성 금지**:
-   - 이미 `data/corporate_dossier.json`, `data/elite_network.json`, `data/community_sentiment.json`에 정제된 데이터가 있으므로, UI 화면 개발 시 별도의 더미 JSON을 만들지 말고 이 정본 데이터를 직접 참조하십시오.
+   - 이미 `data/corporate_dossier.json`, `data/elite_network.json`에 정제된 데이터가 있으므로, UI 화면 개발 시 별도의 더미 JSON을 만들지 말고 이 정본 데이터를 직접 참조하십시오.
 2. **단일 파일 크기 상시 모니터링**:
    - `people_bio.json`이 74MB이므로 추가 인물 축적 시 반드시 `people_bio.json.gz`로 압축 저장하거나 `data/p/g/` 샤딩 인덱스를 사용하십시오.
 3. **무료 티어 초과 방지 안전장치 준수**:
