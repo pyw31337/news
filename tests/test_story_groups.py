@@ -250,7 +250,7 @@ CASES = [
     ("홈: 화제도 낮고 썸네일 없는 묶음은 제외, 썸네일 있거나 화제도 높으면 유지", t_home_low_hot_no_thumb),
     ("속보 슬레이트 사진은 금지 목록과 일치", t_slate_denied),
     ("이미지 지문: 같은 컷은 가깝고 다른 컷은 멂", t_dhash),
-    ("금지 목록 사진이 묶음 사진에 없음", t_no_slate_photo),
+    ("금지 목록 사진이 묶음 사진에 없음", t_no_slate_photo), ("추이 시각 보존", t_trend_times),
 ]
 
 
