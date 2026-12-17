@@ -49,6 +49,31 @@ flowchart TD
 
 에이전트가 화면 디자인 및 기능 고도화 시 즉시 바인딩하여 사용할 수 있는 7대 핵심 데이터셋의 위치, 규격, 주요 필드입니다.
 
+### [분류 0] 법 위반 처벌 사례·사건 원장 (렛츠로·렛츠에셋 공용)
+- **저장 위치**: `data/law_cases.json` (data 브랜치) → 라이브 `https://pyw31337.github.io/news/data/law_cases.json`
+- **만드는 곳**: `scripts/law_cases.py` (collect-news 매 회차, 심층 회차는 검색 예산 확대). 색인은 렛츠로 `law/data/law_case_keywords.json`·`new_laws_alerts.json`.
+- **읽는 곳**: 렛츠뉴스 `/news/lawcases/`, 렛츠로·렛츠에셋(같은 URL)
+- **스키마**: `letsnews.law_cases.v1`
+  ```json
+  {
+    "schema": "letsnews.law_cases.v1",
+    "generated_at": "2026-12-17T11:40:00+09:00",
+    "laws": [{
+      "law": "농지법", "re_category": "토지·허가", "bills": 231, "source": "index|supplement",
+      "links": {"bills": ".../law/bills.html?q=농지법", "cases": ".../law/cases.html?t=prec&q=농지법", "statutes": ".../law/statutes.html?q=농지법"},
+      "recent_bills": [{"no": "...", "name": "농지법 일부개정법률안", "propose_dt": "...", "proc_result": "..."}],
+      "latest": "2026-12-11",
+      "cases": [{
+        "id": "해시", "title": "기사 제목", "press": "MBC", "date": "2026-12-10",
+        "url": "원문 링크", "kind": "판결·처벌|수사·단속|행정처분|위반 사건",
+        "penalty": "벌금 700만 원", "snippet": "기사 요약(있을 때만)",
+        "more": [{"press": "뉴시스", "url": "...", "date": "..."}]
+      }]
+    }]
+  }
+  ```
+- **규칙**: 수집된 실제 기사만 넣는다. 법안·정책·상담·해설 기사는 제외. 한 기사는 가장 긴 법 이름 하나에 붙는다. 같은 사건의 다른 언론사 보도는 `more`로 묶는다.
+
 ### [분류 1] 종합 뉴스 기사 & 사건 아카이브
 - **저장 위치**: `data/today.json` (오늘의 실시간 요약), `data/archive/YYYY-MM-DD.json` (일별 아카이브), `data/db/articles/` (원문 압축본)
 - **데이터 규모**: 일평균 2,400+ 건 / 누적 기사 183,000+ 건 (18.3만 건)
