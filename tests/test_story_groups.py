@@ -71,7 +71,21 @@ def t_focus_quality():
 
 def t_focus_cases():
     arts = lambda *ts: [{"title": t} for t in ts]  # noqa: E731
-    cases = [
+    def t_trend_times():
+    doc = {"issues": [{"id": "i1", "title": "사건 제목", "url": "https://example.com/a", "press": "연합뉴스",
+                       "sources": [{"title": "사건 제목", "url": "https://example.com/a", "press": "연합뉴스"},
+                                   {"title": "사건 후속", "url": "https://example.com/b", "press": "KBS", "t": "2026-12-17T08:10:00+09:00"}],
+                       "timeline": [{"title": "사건 제목", "url": "https://example.com/a", "press": "연합뉴스", "t": "2026-12-17T07:30:00+09:00"}]}],
+           "more": [{"title": "사건 반응", "url": "https://example.com/c", "press": "MBC", "time": "2026-12-17T08:31:00+09:00"}]}
+    rows = S.collect_items(doc)
+    by_url = {r["url"]: r for r in rows if r["url"]}
+    ok = all(by_url[u]["t"] is not None for u in ("https://example.com/a", "https://example.com/b", "https://example.com/c"))
+    ok = ok and all(isinstance(g.get("trend_times"), list) for g in G)
+    ok = ok and any(g["trend_times"] for g in G)
+    return ok, [str(by_url[u]["t"]) for u in sorted(by_url)]
+
+
+CASES = [
         (arts("한준호 임명 재가", "한준호 첫 일성"), [], "한준호"),
         (arts("코스피 약세 마감", "코스피 5100선 하회"), [], "코스피"),
         (arts("과감히 도전하는 청년들", "내일이라도 만나자"), [], ""),
@@ -216,6 +230,20 @@ def t_home_low_hot_no_thumb():
     home = S.select_home(groups)
     ids = [i for ln in home["lanes"] for i in ln["groups"]]
     return home["hero"] == "hero" and ids == ["low-thumb", "low-item-img", "hot-no-thumb"], (home, ids)
+
+
+def t_trend_times():
+    doc = {"issues": [{"id": "i1", "title": "사건 제목", "url": "https://example.com/a", "press": "연합뉴스",
+                       "sources": [{"title": "사건 제목", "url": "https://example.com/a", "press": "연합뉴스"},
+                                   {"title": "사건 후속", "url": "https://example.com/b", "press": "KBS", "t": "2026-12-17T08:10:00+09:00"}],
+                       "timeline": [{"title": "사건 제목", "url": "https://example.com/a", "press": "연합뉴스", "t": "2026-12-17T07:30:00+09:00"}]}],
+           "more": [{"title": "사건 반응", "url": "https://example.com/c", "press": "MBC", "time": "2026-12-17T08:31:00+09:00"}]}
+    rows = S.collect_items(doc)
+    by_url = {r["url"]: r for r in rows if r["url"]}
+    ok = all(by_url[u]["t"] is not None for u in ("https://example.com/a", "https://example.com/b", "https://example.com/c"))
+    ok = ok and all(isinstance(g.get("trend_times"), list) for g in G)
+    ok = ok and any(g["trend_times"] for g in G)
+    return ok, [str(by_url[u]["t"]) for u in sorted(by_url)]
 
 
 CASES = [
