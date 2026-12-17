@@ -37,7 +37,7 @@ REQUERY_DAYS = 7                # 같은 법을 다시 검색하기까지
 DROP_AFTER_DAYS = 400           # 오래된 사례는 원장에서 덜어 낸다(화면은 최근 것 위주)
 
 # 기사인데 사례가 아닌 글(사설·광고성 칼럼·법률상담 홍보)과, 사례로 보기 어려운 매체
-NOT_CASE_TITLE = re.compile(r'사설|논설|칼럼|기고|오피니언|팩트체크|인터뷰|\[Q&A\]|Q&A|상담사례|성공사례|로톡|브런치|법령해석|유권해석|질의응답|해설|가이드|매뉴얼|체크리스트|판례평석|일까요|될까요|인가요|일까|될까')
+NOT_CASE_TITLE = re.compile(r'사설|논설|칼럼|기고|오피니언|팩트체크|인터뷰|\[Q&A\]|Q&A|상담사례|성공사례|로톡|브런치|법령해석|유권해석|질의응답|해설|가이드|매뉴얼|체크리스트|판례평석|일까요|될까요|인가요|일까|될까|여백|시론|만평|카툰')
 NOT_CASE_HOST = re.compile(r'(^|\.)(brunch\.co\.kr|blog\.naver\.com|blog\.daum\.net|tistory\.com|lawtalk\.co\.kr|modu\.com)$')
 # 같은 성격의 매체(법률상담 광고·개인 블로그) — 사례 기사가 아니다
 NOT_CASE_PRESS = re.compile(r'로톡|브런치|네이버 프리미엄|티스토리|블로그|카페|lawtalk')
@@ -255,6 +255,9 @@ def match_laws(text, alias, maxlen):
                 continue
             sub = t[i:i + ln]
             if sub in alias:
+                # '관세법인'(법인)처럼 다른 낱말의 앞부분이면 법 이름이 아니다.
+                if t[i + ln:i + ln + 1] == '인':
+                    continue
                 if best is None or ln > len(best):
                     best = sub
                 break
@@ -578,7 +581,7 @@ def reassign_ledger(ledger, alias, maxlen, laws_meta, alerts_by_law):
     return moved
 
 
-def merge_cases(ledger, new_cases, laws_meta, alerts_by_law, today):
+def merge_cases(ledger, new_cases, laws_meta, alerts_by_law, today, alias=None, maxlen=0):
     by_law = {l['law']: l for l in ledger.get('laws', [])}
     added = 0
     for case in new_cases:
@@ -623,6 +626,9 @@ def merge_cases(ledger, new_cases, laws_meta, alerts_by_law, today):
         for c in cases:
             ok, kind = classify((c.get('title') or '') + ' ' + (c.get('snippet') or ''))
             if not ok or NOT_CASE_PRESS.search(c.get('press') or ''):
+                continue
+            # 제목·요약에 그 법 이름이 실제로 있는지 다시 본다(‘관세법인’ 같은 오탐·색인 변경 반영).
+            if alias and match_laws((c.get('title') or '') + ' ' + (c.get('snippet') or ''), alias, maxlen) != [rec['law']]:
                 continue
             c['kind'] = kind
             c['press'] = press_label(c.get('press') or '')
@@ -819,7 +825,7 @@ def main():
         if d:
             c['snippet'] = split_snippet(d, c['law'])
 
-    added = merge_cases(ledger, list(new.values()), laws_meta, alerts_by_law, today)
+    added = merge_cases(ledger, list(new.values()), laws_meta, alerts_by_law, today, alias, maxlen)
     for r in ledger['laws']:
         for c in r['cases']:
             if c.get('snippet') and len(c['snippet']) > 240:
