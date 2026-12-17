@@ -29,6 +29,7 @@ UA = 'NewsBoardLawCases/1.0 (+https://github.com/pyw31337/news)'
 LAW_KEYWORDS_URL = 'https://pyw31337.github.io/law/data/law_case_keywords.json'
 LAW_ALERTS_URL = 'https://pyw31337.github.io/law/data/new_laws_alerts.json'
 LAW_SITE = 'https://pyw31337.github.io/law/'
+PUBLISHED_LEDGER = 'https://pyw31337.github.io/news/data/law_cases.json'   # data 브랜치 사본이 지워져도 이어 쓰는 공개 원장
 
 SCHEMA = 'letsnews.law_cases.v1'
 MAX_CASES_PER_LAW = 20          # 한 법에 보관하는 최근 사례 상한(화면은 접어서 보여준다)
@@ -474,10 +475,21 @@ def og_description(url, budget):
 def load_ledger(path):
     try:
         d = json.load(open(path, encoding='utf-8'))
-        if isinstance(d, dict) and isinstance(d.get('laws'), list):
+        if isinstance(d, dict) and d.get('laws'):
             return d
     except Exception:
         pass
+    # data 브랜치 사본이 다른 기기의 '로컬 데이터' 커밋으로 빠졌을 수 있다.
+    # 그때는 지금 공개된 원장에서 이어 간다(쌓아 둔 사례를 처음부터 다시 모으지 않는다).
+    t = http_get(PUBLISHED_LEDGER, timeout=25)
+    if t:
+        try:
+            d = json.loads(t)
+            if isinstance(d, dict) and d.get('laws'):
+                log(f'  공개 원장에서 이어서 시작(법 {len(d["laws"])}건)')
+                return d
+        except Exception as e:
+            log('  공개 원장 읽기 실패', e)
     return dict(schema=SCHEMA, generated_at='', laws=[])
 
 
