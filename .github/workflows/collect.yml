@@ -164,6 +164,16 @@ jobs:
         continue-on-error: true
         timeout-minutes: 2
         run: python scripts/dedupe.py
+      - name: 법 위반 처벌 사례·사건(렛츠로 법안 색인 → data/law_cases.json)
+        # 렛츠로 law_case_keywords.json의 법 이름으로 실제 판결·수사·단속 기사를 묶는다.
+        # 이미 모은 기사 풀(today·archive·db/articles)을 먼저 훑고, 남는 예산만큼 법을 돌아가며 검색한다.
+        continue-on-error: true
+        timeout-minutes: 7
+        env:
+          LAW_CASES_BUDGET: ${{ (github.event.schedule == '40 21 * * *' || inputs.deep) && '90' || '10' }}
+          NAVER_CLIENT_ID: ${{ secrets.NAVER_CLIENT_ID }}
+          NAVER_CLIENT_SECRET: ${{ secrets.NAVER_CLIENT_SECRET }}
+        run: python scripts/law_cases.py data
       - name: 인물 타임라인(새 기사 → 등장 인물별로 쌓기)
         continue-on-error: true
         timeout-minutes: 5
