@@ -95,13 +95,17 @@ def onthisday(shards):
     return out
 
 
+# 지역·정당·지수·대기업 단독 이름은 사건 이력이 아니라 흔한 말의 이력이라 뺀다(2005년부터 수백 건으로 부풀던 문제)
+GENERIC_ENT = set('삼성 삼성전자 현대차 코스피 코스닥 유럽 이란 민주당 국민의힘 강원 진주 보령 영등포 우크라 AI 정부 국회 검찰 경찰 법원 서울 한국 미국 중국 일본'.split())
+
+
 def track_history(shards, tracks):
     """사건의 대표 인물·주제(ent 첫 항목)가 사건 시작 전에 장부에 얼마나 나왔는지. 흔한 말은 근거에서 뺀다."""
     out = {}
     if not tracks:
         return out
     by_ent = collections.defaultdict(list)
-    ents = {(th.get('ent') or [''])[0] for th in tracks.get('threads', [])} - {''}
+    ents = {(th.get('ent') or [''])[0] for th in tracks.get('threads', [])} - {''} - GENERIC_ENT
     N = 0
     for m, items in shards:
         for x in items:
@@ -111,18 +115,30 @@ def track_history(shards, tracks):
                     by_ent[w].append((x.get('d') or m, x['t'], x.get('p', ''), x.get('u', ''), _score(x)))
     for th in tracks.get('threads', []):
         e = (th.get('ent') or [''])[0]
+        if e in GENERIC_ENT:
+            continue
         rows = by_ent.get(e)
+        if rows:  # 같은 날짜·같은 제목 중복 수집은 한 건으로 센다
+            seen_rows, uniq = set(), []
+            for r in rows:
+                k = (r[0], re.sub(r'[^0-9A-Za-z가-힣]', '', r[1].lower()))
+                if k not in seen_rows:
+                    seen_rows.add(k)
+                    uniq.append(r)
+            rows = uniq
         if not rows or len(rows) / max(N, 1) > 0.004:       # 전체 제목의 0.4% 넘게 나오는 말(지역·정당 등)은 이력으로 보지 않는다
             continue
         start = (th.get('start') or '9999')[:7]
         old = [r for r in rows if r[0][:7] < start]
         if len(old) < 5 or len({r[0][:4] for r in old}) < 2:
             continue
-        years = collections.Counter(r[0][:4] for r in rows)
+        years = collections.Counter(r[0][:4] for r in old)  # 사건 시작 전 이력만: 수집 밀도가 다른 올해 건수와 섞지 않는다
         pick = sorted([r for r in old if r[4] >= 6] or old, key=lambda r: (r[0], -r[4]))[:3]
-        out[th['id']] = {'ent': e, 'first': min(r[0] for r in old)[:7], 'n': len(old),
+        first = min(r[0] for r in old)[:7]
+        out[th['id']] = {'ent': e, 'first': first, 'n': len(old), 'ledger_from': shards[0][0] if shards else '', 'first_censored': bool(shards and first <= shards[0][0]),
                          'years': {y: years[y] for y in sorted(years)},
                          'ev': [[r[0], r[1], r[2], '' if 'news.google.com' in r[3] else r[3]] for r in pick]}
+    out['_quality'] = {'months': len(shards), 'from': shards[0][0] if shards else '', 'to': shards[-1][0] if shards else '', 'items': N, 'histories': len(out)}
     return out
 
 
