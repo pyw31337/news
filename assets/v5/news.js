@@ -442,26 +442,45 @@
   }
   function byHotDesc(a, b) { return hotScore(b) - hotScore(a); }
 
-  /* 선택한 사건의 시간대별 보도량: 이슈 타임라인 기사 시각을 센다(실측). 36시간 안이면 1시간, 아니면 하루 단위. */
-  function trendSeries(g) {
+  /* 보도량 추이: 화제도(article_count)와 같은 묶음 기사들의 시각(trend_times)을 센다.
+   구 데이터는 이슈 타임라인·출처·대표 기사를 URL로 중복 제거해 쓴다.
+   짧은 시간에 몰린 속보는 1시간 구간이 2개뿐이라 '기록 적음'이 되던 것을,
+   구간을 줄여(15분부터) 최소 3구간이 보이게 한다. */
+function trendSeries(g) {
+  var seen = {}, ts = [];
+  function add(t, url) { var m = Date.parse(t || ''); if (isNaN(m)) return; var k = url || ('t' + m); if (seen[k]) return; seen[k] = 1; ts.push(m); }
+  arr(g.trend_times).forEach(function (t) { add(t); });
+  if (ts.length < 3) {
     var it = g.seed && findIssue(g.id);
-    var ts = arr(it && it.timeline).map(function (t) { return Date.parse(t.t); }).filter(function (x) { return !isNaN(x); }).sort(function (a, b) { return a - b; });
-    if (ts.length < 3) return null;
-    var hourly = ts[ts.length - 1] - ts[0] <= 36 * 3600000, bucket = hourly ? 3600000 : 86400000, OFF = 32400000, cnt = {};
-    ts.forEach(function (m) { var k = Math.floor((m + OFF) / bucket); cnt[k] = (cnt[k] || 0) + 1; });
-    var keys = Object.keys(cnt).map(Number).sort(function (a, b) { return a - b; });
-    var last = keys[keys.length - 1], first = Math.max(keys[0], last - 7), pts = [];
-    for (var k = first; k <= last; k++) {
-      var iso = new Date(k * bucket).toISOString();
-      var dd = String(100 + (+iso.slice(5, 7))).slice(1) + '.' + String(100 + (+iso.slice(8, 10))).slice(1), h0 = +iso.slice(11, 13);
-      pts.push({ v: cnt[k] || 0, l: hourly ? iso.slice(11, 13) + ':00' : dd,
-        f: hourly ? fd(k * bucket, { time: false }) + ' ' + iso.slice(11, 13) + ':00~' + String((h0 + 1) % 24).replace(/^(\d)$/, '0$1') + ':00' : fd(k * bucket, { time: false }) });
-    }
-    return pts.length >= 3 ? { pts: pts, hourly: hourly } : null;
+    arr(it && it.timeline).concat(arr(it && it.sources), arr(g.items)).forEach(function (x) { add(x.t, x.url); });
   }
-  function trendHTML(g) {
+  ts.sort(function (a, b) { return a - b; });
+  if (ts.length < 3) return null;
+  var span = ts[ts.length - 1] - ts[0], OFF = 32400000, bucket, unit;
+  if (span > 36 * 3600000) { bucket = 86400000; unit = '하루'; }
+  else {
+    var opts = [[900000, '15분'], [1800000, '30분'], [3600000, '1시간'], [10800000, '3시간'], [21600000, '6시간']], pick = opts[opts.length - 1];
+    for (var i = 0; i < opts.length; i++) {
+      if (Math.floor((ts[ts.length - 1] + OFF) / opts[i][0]) - Math.floor((ts[0] + OFF) / opts[i][0]) + 1 <= 8) { pick = opts[i]; break; }
+    }
+    bucket = pick[0]; unit = pick[1];
+  }
+  var cnt = {};
+  ts.forEach(function (m) { var k = Math.floor((m + OFF) / bucket); cnt[k] = (cnt[k] || 0) + 1; });
+  var keys = Object.keys(cnt).map(Number).sort(function (a, b) { return a - b; });
+  var last = keys[keys.length - 1], first = Math.max(keys[0], last - 7);
+  while (last - first < 2) first--;
+  var pts = [];
+  for (var k = first; k <= last; k++) {
+    var iso = new Date(k * bucket).toISOString(), end = new Date((k + 1) * bucket).toISOString();
+    pts.push({ v: cnt[k] || 0, l: bucket >= 86400000 ? iso.slice(5, 7) + '.' + iso.slice(8, 10) : iso.slice(11, 16),
+      f: fd(k * bucket - OFF, { time: false }) + (bucket >= 86400000 ? '' : ' ' + iso.slice(11, 16) + '~' + end.slice(11, 16)) });
+  }
+  return { pts: pts, hourly: bucket < 86400000, unit: unit };
+}
+function trendHTML(g) {
     var ser = trendSeries(g);
-    var head = '<div class="h-trend-h"><h3>보도량 추이 ' + info('선택한 이슈를 다룬 기사를 ' + (ser && !ser.hourly ? '하루' : '1시간') + ' 단위로 센 값입니다. 수집된 기사 기준이에요.') + '</h3><span class="pill hot"><i class="d"></i>LIVE</span></div><p class="h-trend-t clamp1">' + esc(g.title) + '</p>';
+    var head = '<div class="h-trend-h"><h3>보도량 추이 ' + info('선택한 이슈를 다룬 기사를 ' + (ser ? ser.unit : '1시간') + ' 단위로 센 값입니다. 수집된 기사 기준이에요.') + '</h3><span class="pill hot"><i class="d"></i>LIVE</span></div><p class="h-trend-t clamp1">' + esc(g.title) + '</p>';
     if (!ser) return head + '<p class="h-trend-n">이 사건은 아직 시간대별 보도 기록이 적어요.</p>';
     var pts = ser.pts, W = 300, H = 112, L = 8, R = 8, T = 10, B = 24, mx = Math.max.apply(null, pts.map(function (p) { return p.v; })) || 1;
     var xy = pts.map(function (p, i) { return [L + i * (W - L - R) / (pts.length - 1), T + (H - T - B) * (1 - p.v / mx)]; });
@@ -478,7 +497,7 @@
       var d = i ? p.v - pts[i - 1].v : null;
       return { f: p.f, v: p.v, d: d, pk: i === peak && p.v > 0, x: xy[i][0] / W, y: xy[i][1] / H };
     });
-    return head + '<div class="h-tr-w" data-tip="' + esc(JSON.stringify(tip)) + '"><svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + (ser.hourly ? '1시간' : '하루') + ' 단위 보도량 꺾은선 그래프. 마우스를 올리거나 눌러 시간대별 건수를 볼 수 있어요.">' +
+    return head + '<div class="h-tr-w" data-tip="' + esc(JSON.stringify(tip)) + '"><svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + ser.unit + ' 단위 보도량 꺾은선 그래프. 마우스를 올리거나 눌러 시간대별 건수를 볼 수 있어요.">' +
       '<defs><linearGradient id="trg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--c-accent)" stop-opacity=".22"/><stop offset="1" stop-color="var(--c-accent)" stop-opacity="0"/></linearGradient></defs>' +
       grid + '<path class="ar" d="' + area + '"/><path class="ln" pathLength="1" d="' + path + '"/><line class="cx" x1="0" x2="0" y1="' + T + '" y2="' + base + '"/>' + dots + ax + hit + '</svg><div class="h-tip" role="status" aria-live="polite" hidden></div></div>';
   }
@@ -619,7 +638,7 @@
     HERO.list.forEach(function (g) { used[g.id] = 1; });
     var ph = hPhotos(used), dr = hDeepRank(used);
     setTimeout(loadOtd, 0);
-    return '<div class="v6"><div id="missionBar"></div><div class="h-top"><div id="heroBox">' + hHero(hero) + '</div><div class="h-side">' + hBrief(HERO.list) +
+    return '<div class="v6"><div class="h-top"><div id="heroBox">' + hHero(hero) + '</div><div class="h-side">' + hBrief(HERO.list) +
       '<section class="h-box h-trend" id="trendBox" aria-label="보도량 추이">' + trendHTML(hero) + '</section></div></div>' + kw + ph + dr + '<div id="otdBox"></div></div>';
   }
 
