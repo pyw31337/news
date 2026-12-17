@@ -226,7 +226,20 @@ def _build_lawcases(site):
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     src_page = os.path.join(root, 'lawcases')
     src_data = os.path.join(os.getcwd(), 'data', 'law_cases.json')
-    if not (os.path.isdir(src_page) and os.path.exists(src_data)):
+    if not os.path.isdir(src_page):
+        return
+    if not os.path.exists(src_data):
+        alt = os.path.join(site, 'data', 'law_cases.json')
+        if os.path.exists(alt):
+            src_data = alt
+        else:
+            try:
+                import subprocess, sys
+                subprocess.run([sys.executable, os.path.join(root, 'scripts', 'law_cases.py'), os.path.join(os.getcwd(), 'data')], check=False, timeout=180)
+            except Exception as ex:
+                print('  [lawcases] 원장 생성 실패:', ex)
+    if not os.path.exists(src_data):
+        print('  [lawcases] 원장 없음 — 페이지 건너뜀')
         return
     dst = os.path.join(site, 'lawcases')
     os.makedirs(dst, exist_ok=True)
