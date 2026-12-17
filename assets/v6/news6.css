@@ -585,7 +585,7 @@ html[data-lets-theme=dark] .sw[aria-checked=true]{background:var(--c-accent)}
 .ph img{transition:transform .5s cubic-bezier(.2,.7,.2,1)}
 .h-c:hover .ph img,.s-c:hover .ph img,.q-it:hover .ph img,.h-rk li:hover .ph img,.h-di:hover .ph img{transform:scale(1.06)}
 .scrap:active,.t-follow:active{transform:scale(.86)}
-/* 탐험 링(마이페이지) */.gh-xp{display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 10px 0 4px;border-radius:999px;border:1px solid var(--c-line);background:var(--c-surface);color:var(--c-head);transition:transform .2s cubic-bezier(.3,1.5,.5,1),box-shadow .2s}
+/* 탐험 링(마이페이지) */
 .fx-ring .bg{fill:none;stroke:var(--c-line)}
 .fx-ring .fg{fill:none;stroke:var(--c-accent);stroke-linecap:round;transition:stroke-dashoffset 1s cubic-bezier(.3,.7,.2,1)}
 .fx-ring text{font-size:12px;font-weight:800;fill:var(--c-head);font-variant-numeric:tabular-nums}
