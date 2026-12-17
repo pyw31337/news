@@ -33,3 +33,14 @@ def test_일반어만으로는_사건이_합쳐지지_않는다():
     rows += [_row('2025-%02d-%02d' % (1 + d % 12, 1 + d % 28), 'z%d' % d, '잡다한 기사 %d' % d, ['E%d' % d], ['K%da' % d, 'K%db' % d, 'K%dc' % d]) for d in range(1, 400)]
     th = tt.build(rows)['threads']
     assert not [t for t in th if '뉴욕증시' in t['title'] and t['days'] >= 2]
+
+def test_same_event_grouped_by_title_tokens():
+    rows = [('2026-12-15', {'id': 'a', 'title': '정청래 조희대 탄핵 촉구', 'entities': ['정청래'], 'keywords': ['정청래'], 'category': '정치', 'mentions': 5}, None), ('2026-12-16', {'id': 'b', 'title': '최민희 조희대 탄핵 추진', 'entities': ['최민희'], 'keywords': ['최민희'], 'category': '정치', 'mentions': 4}, None)]
+    rows += [('2026-12-16', {'id': str(i), 'title': '개별소식%d' % i, 'entities': ['인물%d' % i], 'keywords': ['주제%d' % i], 'category': '사회', 'mentions': 1}, None) for i in range(220)]
+    th = tt.build(rows)['threads']
+    hit = [t for t in th if '조희대' in t['title']]
+    assert len(hit) == 1 and hit[0]['days'] == 2 and hit[0]['cat'] == '정치'
+def test_classify_topic():
+    assert tt.classify_topic('교육부 수능 출제 오류 사과', '경제') == '사회'
+    assert tt.classify_topic('젠슨황 엔비디아 GPU 발표', '') == '과학'
+    assert tt.classify_topic('김혜경 영부인 일정', '') == '정치'
