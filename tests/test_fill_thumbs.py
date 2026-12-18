@@ -37,3 +37,15 @@ def test_캐시와_아카이브_이미지를_쓴다():
     d = {'issues': [{'title': 't', 'flow': [{'items': [{'title': '대법원장 탄핵 소추안 가결', 'press': 'A'}]}], 'timeline': []}]}
     F.fill(d, extra={F.key('대법원장 탄핵 소추안 가결'): 'https://arch/z.webp'})
     assert d['issues'][0]['flow'][0]['items'][0]['img'] == 'https://arch/z.webp'
+
+
+def test_언론사만_같은_무관한_기사의_사진은_붙이지_않는다():
+    d = {'issues': [{
+        'sources': [{'title': '삼성전자 임원 연봉 동결', 'press': '한빛신문', 'img': 'https://r2/unrelated.webp'}],
+        'flow': [{'items': [{'title': '한빛신문, 지방선거 후보 공천 발표', 'press': '한빛신문'}]}],
+        'timeline': [],
+    }]}
+    F.fill(d)
+    article = d['issues'][0]['flow'][0]['items'][0]
+    assert 'img' not in article
+    assert article in d['_thumb_todo']

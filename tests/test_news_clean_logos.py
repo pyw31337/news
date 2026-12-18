@@ -16,6 +16,9 @@ def test_every_article_has_thumbnail_with_fallback():
     assert "function thumbFallback(" in JS
     assert "function artRow(" in JS
     assert "data-thumb" in JS
+    assert "window.addEventListener('error'" in JS
+    assert "el.hasAttribute('data-thumb-fb')" in JS
+    assert "thumbFallback(el.getAttribute('data-press') || '뉴스')" in JS
     assert ".art-thumb" in CSS
 
 
