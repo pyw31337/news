@@ -113,4 +113,26 @@
   .lc-cats::-webkit-scrollbar{display:none}
   .lc-cat-btn{flex:none}
 }
+/* 320px 기준(LDS §31): 터치 40px 이상·글자 12px 이상·한 줄 가로 넘침 0 */
+@media (max-width:719px){
+  .lc-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px}
+  .lc-seg button{height:44px}
+  .lc-q input{height:44px}
+  .lc-cat-btn,#lcKinds .lc-cat-btn{height:40px;font-size:13px}
+  .lc-toggle{height:40px;font-size:13px}
+  .lc-law-l a{display:inline-flex;align-items:center;min-height:40px}
+  .lc-kind,.lc-pill,.lc-law-chip{font-size:12px;height:24px}
+  .lc-law-chip{position:relative}
+  .lc-law-chip::after{content:"";position:absolute;inset:-9px -4px}
+  .lc-law{padding:16px 14px 12px}
+  .lc-law-h h2{font-size:17px}
+  .lc-law-n b{font-size:22px}
+  .lc-by{font-size:12px}
+  .lc-law-n{font-size:12px}
+}
+@media (max-width:359px){
+  .lc-h1{font-size:22px}
+  .lc-law-f{flex-wrap:wrap}
+  .lc-law-l{margin-left:auto}
+}
 @media (prefers-reduced-motion:reduce){.lc-toggle .ic{transition:none}}
