@@ -8,11 +8,10 @@ og 보강 맵(merge_article_meta.py)도 sources·대표 URL 에만 적용돼 flo
 해결(외부 호출 없음, 결정적): 같은 화면 데이터 안에 이미 확보된 이미지를 기사에 이어 준다. 순서와 근거:
   1) 같은 제목: 태그·구두점·공백을 지운 제목이 같은 다른 기사(네이버 출처·갤러리·다른 이슈)의 이미지 — 같은 기사다.
   2) 같은 이슈에서 비슷한 제목(공통 낱말 비율 0.6 이상): 같은 사건을 다룬 같은 이슈의 기사 이미지.
-  3) 같은 이슈의 같은 언론사 기사 이미지: 그 언론사가 이 사건에서 쓴 대표 사진.
-  4) 위가 모두 없으면 비워 둔다(화면이 언론사 이니셜 카드로 그린다). 이슈 대표 사진을 아무 기사에나 붙이지 않는다.
+  3) 위가 모두 없으면 비워 둔다(화면이 언론사 이니셜 카드로 그린다). 언론사만 같다는 이유로 다른 기사 사진을 붙이지 않는다.
 기존 값은 덮어쓰지 않고, 어느 근거로 채웠는지 img_via 에 남긴다.
-  5) 지난 40일 아카이브(data/archive)에서 같은 제목 기사의 이미지.
-  6) (--net, CI 한정) 그래도 없으면 네이버 뉴스 검색 → 같은 기사로 보이는 결과(제목 유사도 0.5 이상)의 언론사 원문 og:image
+  4) 지난 40일 아카이브(data/archive)에서 같은 제목 기사의 이미지.
+  5) (--net, CI 한정) 그래도 없으면 네이버 뉴스 검색 → 같은 기사로 보이는 결과(제목 유사도 0.5 이상)의 언론사 원문 og:image
      (robots.txt 준수)를 표준 WebP 로 R2 에 올리고 data/thumb_cache.json 에 먼저 쌓는다(story_photos.py 와 같은 규칙·같은 한도 파일).
      회차당 --budget 건, 못 찾은 기사는 3일 뒤 다시 시도. 키·한도가 없으면 조용히 건너뛴다(RULE #79).
 사용: python scripts/v4/fill_thumbs.py data/today.json [--archive data/archive] [--net data --budget 60]
@@ -74,7 +73,7 @@ def fill(d, extra=None, cache=None):
             bucket.setdefault(key(x['title']), u)
     per_issue = []
     for it in issues:
-        loc = {'t': {}, 'p': {}, 'rows': []}     # 이 이슈 안: 제목 키·언론사 → 이미지, (낱말, 이미지) 목록
+        loc = {'rows': []}                       # 이 이슈 안: (낱말, 이미지) 목록
         rows = list(it.get('sources') or []) + list(it.get('gallery') or []) + [it]
         for day in it.get('flow') or []:
             rows += list(day.get('items') or [])
@@ -86,16 +85,12 @@ def fill(d, extra=None, cache=None):
             t = x.get('title') or ''
             if t:
                 by_title.setdefault(key(t), u)
-                loc['t'].setdefault(key(t), u)
                 loc['rows'].append((words(t), u))
-            p = x.get('press') or ''
-            if p and x is not it:
-                loc['p'].setdefault(p, u)
         per_issue.append(loc)
     for x in d.get('more') or []:
         learn(x, by_title)
 
-    stat = {'title': 0, 'near': 0, 'press': 0}
+    stat = {'title': 0, 'near': 0}
     d['_thumb_todo'] = []
     for it, loc in zip(issues, per_issue):
         targets = list(it.get('timeline') or [])
@@ -117,8 +112,6 @@ def fill(d, extra=None, cache=None):
                         best, bs = ru, s
                 if bs >= 0.6:
                     u, via = best, 'near'
-            if not u and x.get('press') and loc['p'].get(x['press']):
-                u, via = loc['p'][x['press']], 'press'
             if u:
                 x['img'] = u
                 x['img_via'] = via
@@ -187,7 +180,7 @@ def main():
         except Exception:
             cache = {}
     s = fill(d, archive_index(a.archive) if a.archive else None, cache)
-    print('thumbs: 같은 제목 %(title)d · 비슷한 제목 %(near)d · 같은 언론사 %(press)d' % s, end='')
+    print('thumbs: 같은 제목 %(title)d · 비슷한 제목 %(near)d' % s, end='')
     if a.net:
         n = net_fill(d, a.net, a.budget)
         print(' · 네이버 검색 시도 %(tried)d 성공 %(ok)d 건너뜀 %(skipped)d %(stopped)s' % n, end='')
