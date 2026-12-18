@@ -4,7 +4,8 @@
 /* 머리글·바닥글·.wrap·.ic 등 공통 규칙은 news.css·news6.css(다른 화면과 같은 파일)가 맡는다. 여기에는 이 화면만의 규칙을 둔다. */
 .lc-ey .ic{width:16px;height:16px}
 
-.lc-head{padding-top:var(--s-8);padding-bottom:var(--s-5);border-bottom:1px solid var(--c-line)}
+.lc-head{padding-top:var(--s-8);padding-bottom:var(--s-5);
+  background:linear-gradient(var(--c-line),var(--c-line)) no-repeat center bottom/calc(100% - 2*var(--gutter)) 1px}
 .lc-ey{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;letter-spacing:.02em;color:var(--c-accent);margin:0 0 10px}
 .lc-ey .ic{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .lc-h1{margin:0;font-size:clamp(23px,4.4vw,34px);line-height:1.24;letter-spacing:-.03em;font-weight:800;color:var(--c-head);word-break:keep-all}
@@ -111,7 +112,7 @@
 @media (prefers-reduced-motion:reduce){.lc-toggle .ic{transition:none}}
 
 /* 다른 페이지와 같은 카드 디자인 */
-.lc-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0 0 18px}
+.lc-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:20px 0 18px}
 .lc-stat{display:flex;align-items:center;gap:10px;padding:16px;border:1px solid var(--c-line);border-radius:var(--r-card);background:var(--c-surface);box-shadow:var(--sh-card);color:var(--c-ink-2);font-size:13px;font-weight:700}
 .lc-stat b{font-size:24px;color:var(--c-head);letter-spacing:-.03em}
 .lc-stat-ic{display:grid;place-items:center;width:40px;height:40px;flex:none;border-radius:12px;background:var(--c-accent-soft);color:var(--c-accent)}
