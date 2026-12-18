@@ -8,7 +8,7 @@
 <meta name="nb-base" content="/news/">
 <meta name="theme-color" content="#ffffff">
 <meta name="referrer" content="no-referrer">
-<title>법 위반 처벌 사례·사건 · 렛츠뉴스</title>
+<title>법률 · 법 위반 처벌 사례 · 렛츠뉴스</title>
 <meta name="description" content="법 이름으로 실제 판결·수사·단속 기사를 모아 법별로 보여줍니다. 같은 사건의 다른 언론사 보도와 렛츠로의 법안 원장·판례로 이어집니다.">
 <link rel="canonical" href="https://pyw31337.github.io/news/lawcases/">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
@@ -18,7 +18,7 @@
 <link rel="stylesheet" href="/news/assets/nbp/tokens.css?v=20261212b">
 <link rel="stylesheet" href="/news/assets/v5/news.css?v=20261217g">
 <link rel="stylesheet" href="/news/assets/v6/news6.css?v=20261217i">
-<link rel="stylesheet" href="/news/assets/v6/lawcases.css?v=20261217e">
+<link rel="stylesheet" href="/news/assets/v6/lawcases.css?v=20261218a">
 <link rel="stylesheet" href="https://pyw31337.github.io/lets/css/lds-info.css">
 <script src="https://pyw31337.github.io/lets/js/lds-info.js" defer></script>
 <link rel="stylesheet" href="https://pyw31337.github.io/lets/css/lds-hscroll.css">
@@ -29,7 +29,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="렛츠뉴스">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="법 위반 처벌 사례·사건 · 렛츠뉴스">
+<meta property="og:title" content="법률 · 법 위반 처벌 사례 · 렛츠뉴스">
 <meta property="og:description" content="법 이름으로 실제 판결·수사·단속 기사를 모아 법별로 보여줍니다. 같은 사건의 다른 언론사 보도와 렛츠로 법안 원장으로 이어집니다.">
 <meta property="og:url" content="https://pyw31337.github.io/news/lawcases/">
 <meta property="og:image" content="https://pyw31337.github.io/news/og-image.png?v=12">
@@ -63,17 +63,25 @@
 
 <main id="main">
   <div class="wrap lc-head">
-    <p class="lc-ey"><svg class="ic" aria-hidden="true"><use href="#i-scale"/></svg>법 위반 · 처벌</p>
-    <h1 class="lc-h1">법 위반, 실제로 어떻게 처벌됐나</h1>
-    <p class="lc-lead">법 이름으로 판결·수사·단속 기사를 모았습니다. 법을 누르면 렛츠로의 법안 원장과 판례, 기사를 누르면 원문으로 이어집니다.</p>
+    <p class="lc-ey"><svg class="ic" aria-hidden="true"><use href="#i-scale"/></svg>법률</p>
+    <h1 class="lc-h1">법을 어기면 실제로 어떻게 될까</h1>
+    <p class="lc-lead">판결·수사·단속 기사를 법 이름으로 모았습니다. 기사를 누르면 원문으로, 법을 누르면 렛츠로의 법안 원장과 판례로 이어집니다.</p>
+    <p id="lcStats" class="lc-stats" aria-label="법률 현황"></p>
   </div>
 
-  <div class="wrap"><div id="lcStats" class="lc-stats" aria-label="처벌 사례 현황"></div></div><div class="wrap lc-tools">
+  <div class="wrap lc-tools">
+    <div class="lc-seg" role="tablist" aria-label="보기 방식">
+      <button type="button" role="tab" data-view="feed" aria-selected="true">최신 사건</button>
+      <button type="button" role="tab" data-view="laws" aria-selected="false">법별로 보기</button>
+    </div>
     <div class="lc-q">
       <svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>
       <input id="lcQ" type="search" placeholder="법 이름·사건 검색" autocomplete="off" enterkeyhint="search" maxlength="40" aria-label="법 이름이나 사건 검색">
     </div>
+  </div>
+  <div class="wrap lc-filters">
     <div class="lc-cats" id="lcCats" role="group" aria-label="분야"></div>
+    <div class="lc-cats" id="lcKinds" role="group" aria-label="사건 종류"></div>
   </div>
 
   <div class="wrap lc-body">
@@ -94,7 +102,7 @@
   <div class="wrap" style="padding:0 0 64px"><p style="font-size:14px">이 화면은 자바스크립트로 원장을 그립니다. <a href="/news/">오늘의 이슈</a></p></div>
 </noscript>
 
-<script src="/news/assets/v6/shell.js?v=20261217h"></script>
-<script src="/news/assets/v6/lawcases.js?v=20261217b" defer></script>
+<script src="/news/assets/v6/shell.js?v=20261218a"></script>
+<script src="/news/assets/v6/lawcases.js?v=20261218a" defer></script>
 </body>
 </html>

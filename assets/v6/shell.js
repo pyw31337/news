@@ -79,7 +79,7 @@
     ['today', '오늘', ROOT, 'news'],
     ['sections', '분야별', ROOT + '#/sections', 'live'],
     ['track', '추적', ROOT + '#/track', 'track'],
-    ['lawcases', '처벌 사례', ROOT + 'lawcases/', 'scale']
+    ['lawcases', '법률', ROOT + 'lawcases/', 'scale']
   ];
   function header(active) {
     return '<div class="gh-row wrap">' +
