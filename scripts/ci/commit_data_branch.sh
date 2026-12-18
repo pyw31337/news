@@ -8,15 +8,18 @@
 # 지키는 것
 #   · entity_pool.json은 GitHub 파일 한계(100MiB)에 닿아 data 브랜치에 .gz로만 둔다.
 #     커밋 전에 scripts/entity_pool_store.py로 압축하고, 수집·배포 시작 때 풀어 쓴다.
-#   · data 브랜치에는 맥미니(local/run.sh)와 Actions(collect·people·ontology …)가 동시에 쓴다.
+#   · data 브랜치에는 맥미니(local/run.sh)·아이맥과 Actions(collect·people·ontology …)가 동시에 쓴다.
 #     강제 푸시·reset 으로 남의 결과를 지우지 않고, 밀린 만큼 병합 커밋을 만들어 다시 올린다.
 #   · 일반 파일 충돌은 이번 수집 결과(ours)를 남긴다. 중간 파일 _arts.json 만 원격본(theirs)을 남긴다.
 #   · 원격에서 지운 파일을 이번 수집이 수정했으면(modify/delete) 그 수정본을 되살린다 —
-#     맥미니가 체크아웃하지 않은 파일을 '삭제'로 올린 경우가 있어, 지우는 쪽보다 남기는 쪽이 안전하다.
+#     다른 기기가 체크아웃하지 않은 파일을 '삭제'로 올린 경우가 있어, 지우는 쪽보다 남기는 쪽이 안전하다.
 #   · 경로에 한글·공백이 있어도 확실히 해소한다. git 은 기본값(core.quotePath)에서 이런 경로를
 #     "db/people/t/05/nw_\354\243\274..." 처럼 따옴표로 감싸 출력하고, 그 문자열을 pathspec 으로
 #     쓰면 'did not match any file(s)' 로 실패한다(2026-12-05 run 47561105281 이 이 이유로 6회 모두 실패).
 #     그래서 이름 목록은 항상 -z(NUL 구분) + core.quotePath=false 로 읽는다.
+#   · 충돌 목록은 반드시 먼저 배열로 받아 둔다(2026-12-18 run 50170164631: 충돌 300여 건에서
+#     process substitution 으로 그때그때 읽으며 index 를 고치면 목록 읽기가 중간에 끊겨
+#     '미해결 5~11건' 이 남고 12회 모두 실패했다). 남은 건은 index 단계(--stage=2)로 한 번 더 확정한다.
 #
 # 실행: data 브랜치 워크트리에서 (collect.yml 은 working-directory: data 로 부른다)
 #   커밋 전에 v4_archive(말 바꾸기·추적·프레임 누적)를 갱신한다.
@@ -79,9 +82,36 @@ resolve_one() {
   fi
 }
 
+# 워크트리·pathspec 해석을 거치지 않고 index 단계에서 확정한다.
+# 위 resolve_one 이 어떤 이유로든 남긴 건(경로 이스케이프·바이너리·대량 충돌)을 여기서 마무리한다.
+resolve_one_stage() {
+  local f="$1"
+  if git rev-parse -q --verify ":2:$f" >/dev/null 2>&1; then
+    if git checkout-index -f --stage=2 -- "$f" 2>/dev/null; then
+      git add -f -- "$f" 2>/dev/null && return 0
+    fi
+  fi
+  git rm -q -f --ignore-unmatch -- "$f" 2>/dev/null || true
+  return 0
+}
+
+# 미해결 충돌 경로 목록을 NUL 구분으로 한 번에 받아 두고 출력한다.
+# (읽으면서 index 를 고치면 목록이 끊긴다 — 위 머리말 2026-12-18 항목)
+conflicted_list() {
+  local -a files=()
+  mapfile -d '' files < <(git -c core.quotePath=false diff --name-only -z --diff-filter=U 2>/dev/null)
+  local f
+  for f in "${files[@]+"${files[@]}"}"; do
+    [ -n "$f" ] && printf '%s\0' "$f"
+  done
+}
+
 unmerged_count() {
-  git -c core.quotePath=false diff --name-only -z --diff-filter=U 2>/dev/null \
-    | tr -cd '\0' | wc -c | tr -d ' '
+  local -a files=()
+  mapfile -d '' files < <(git -c core.quotePath=false diff --name-only -z --diff-filter=U 2>/dev/null)
+  local n=0 f
+  for f in "${files[@]+"${files[@]}"}"; do [ -n "$f" ] && n=$((n + 1)); done
+  echo "$n"
 }
 
 merge_remote_data() {
@@ -93,16 +123,21 @@ merge_remote_data() {
   if GIT_EDITOR=true git merge -q $opts origin/data; then
     return 0
   fi
-  local f count=0
-  while IFS= read -r -d '' f; do
-    [ -n "$f" ] || continue
-    count=$((count + 1))
-    resolve_one "$f"
-  done < <(git -c core.quotePath=false diff --name-only -z --diff-filter=U 2>/dev/null)
-  local left
+  local pass count=0 f left
+  for pass in 1 2; do
+    while IFS= read -r -d '' f; do
+      [ -n "$f" ] || continue
+      count=$((count + 1))
+      if [ "$pass" = 1 ]; then resolve_one "$f"; else resolve_one_stage "$f"; fi
+    done < <(conflicted_list)
+    left="$(unmerged_count)"
+    [ "${left:-0}" = "0" ] && break
+    log "충돌 해소 ${pass}차 뒤 미해결 ${left}건 — index 단계로 다시 확정한다"
+  done
   left="$(unmerged_count)"
   if [ "${left:-0}" != "0" ]; then
     log "충돌 해소 뒤에도 미해결 ${left}건 — 이번 시도는 접는다"
+    while IFS= read -r -d '' f; do [ -n "$f" ] && log "  남은 충돌: $f"; done < <(conflicted_list)
     abort_stale_merge
     return 1
   fi
@@ -141,8 +176,7 @@ for n in $(seq 1 "$ATTEMPTS"); do
     log "data 브랜치 푸시 완료(시도 $n/$ATTEMPTS)"
     exit 0
   fi
-  log "푸시 거부(시도 $n/$ATTEMPTS) — 원격을 병합해 다시 올린다"; printf '%s
-' "$push_err" | sed -E 's/(gh[pousr]_[A-Za-z0-9_]+|x-access-token:[^@ ]+)/[가림]/g' | head -20 >&2
+  log "푸시 거부(시도 $n/$ATTEMPTS) — 원격을 병합해 다시 올린다"; printf '%s\n' "$push_err" | sed -E 's/(gh[pousr]_[A-Za-z0-9_]+|x-access-token:[^@ ]+)/[가림]/g' | head -20 >&2
   sleep $((RANDOM % 3 + 1))  # 길게 쉬면 그 사이 다른 작성자가 또 올려 경합만 커진다
   merge_remote_data || { log "data 병합 실패(시도 $n/$ATTEMPTS)"; sleep $((n * 5)); }
 done
