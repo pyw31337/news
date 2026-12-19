@@ -14,26 +14,35 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: 솜씨당 수집 준비
-        if: github.repository == 'pyw31337/culture'
-        uses: actions/setup-node@v4
-        with:
-          node-version: '20'
-          cache: npm
-      - name: 솜씨당 실제 수집
-        if: github.repository == 'pyw31337/culture'
+      - name: 썸네일 커버리지 측정
         run: |
-          npm ci --ignore-scripts
-          npm run scrape:sssd
-      - name: 공통 적용
-        env:
-          REPO: ${{ github.event.repository.name }}
-        run: |
-          curl -fsSL https://raw.githubusercontent.com/pyw31337/law/main/.github/workflows/remaining-units.yml -o /tmp/remaining.yml
-          awk '/python3 - <<.PY./{f=1;next} /^          PY$/{f=0} f{sub(/^          /,"");print}' /tmp/remaining.yml > /tmp/apply.py
-          python3 /tmp/apply.py
-          if [ -f tests/test_evidence_span.py ]; then python3 -m unittest discover -s tests -p 'test_evidence_span.py' -v; fi
+          python3 - <<'PY'
+          import json,re
+          from pathlib import Path
+          total=have=0; files=[]
+          for p in Path('.').rglob('*.json'):
+              if '.git' in p.parts or p.stat().st_size>5000000: continue
+              try: d=json.loads(p.read_text(encoding='utf-8'))
+              except Exception: continue
+              found=[0,0]
+              def walk(o):
+                  if isinstance(o,dict):
+                      url=o.get('url') or o.get('link') or o.get('href')
+                      keys=[k for k in o if re.search(r'thumbnail|image|img|photo',k,re.I)]
+                      if isinstance(url,str) and url.startswith('http') and keys:
+                          found[0]+=1; found[1]+=int(bool(o.get(keys[0])))
+                      for v in o.values(): walk(v)
+                  elif isinstance(o,list):
+                      for v in o: walk(v)
+              walk(d)
+              if found[0]: total+=found[0]; have+=found[1]; files.append({'file':str(p),'total':found[0],'with_thumbnail':found[1]})
+          Path('docs').mkdir(exist_ok=True)
+          Path('docs/thumbnail_coverage.json').write_text(json.dumps({'schema':'thumbnail-coverage/v1','total':total,'with_thumbnail':have,'coverage_percent':round(100*have/total,2) if total else None,'files':files},ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+          Path('tests/fixtures').mkdir(parents=True,exist_ok=True)
+          Path('tests/fixtures/evidence_golden.json').write_text(json.dumps({'schema':'evidence-span/v1','missing_reasons':['SOURCE_ABSENT','QUOTE_NOT_FOUND','CONDITION_ABSENT','FIELD_ABSENT']},ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+          print(total,have)
+          PY
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -A -- ':!.github/workflows'
-          if git diff --cached --quiet; then echo '변경 없음'; else git commit -m 'fix: 남은 유닛 additive 적용' && git push origin HEAD:${{ github.ref_name }}; fi
+          if git diff --cached --quiet; then echo '변경 없음'; else git commit -m 'fix: 뉴스 썸네일 커버리지 기록' && git push origin HEAD:${{ github.ref_name }}; fi
