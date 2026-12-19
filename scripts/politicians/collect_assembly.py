@@ -60,6 +60,10 @@ def main():
         cur = {r['MONA_CD']: r for rs in res for r in rs}
         print('keyless: seeds', len(seeds), 'members', len(allm), 'current', len(cur), flush=True)
     allm = list({r['NAAS_CD']: r for r in allm}.values())
+    if not allm:
+        # API가 모두 실패하면(해외 IP 차단 등) 빈 목록으로 기존 index.json·사람 파일을 덮어쓰지 않는다.
+        print('국회 API 응답이 없어 기존 정치인 DB를 그대로 둡니다.', flush=True)
+        return
     idx = []
     for r in allm:
         cd = r['NAAS_CD']; a = ages(r.get('GTELT_ERACO'))
@@ -105,6 +109,9 @@ def main():
     allb = []
     for age in (AGES if KEY else []):  # 법안은 키가 있어야 전체 수집 가능(키 없으면 5건 샘플만 나옴)
         rows = all_rows('nzmimeepazxkubdpn', AGE=age)
+        if not rows:
+            print(f'법안 API 응답이 없어 bills_{age}.json은 그대로 둡니다.', flush=True)
+            continue
         for b in rows:
             res = b.get('PROC_RESULT') or '계류'
             o = {'id': b['BILL_ID'], 'no': b['BILL_NO'], 'name': b['BILL_NAME'], 'date': b.get('PROPOSE_DT'), 'age': int(age),

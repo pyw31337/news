@@ -28,11 +28,17 @@ def load(p, d=None):
 by_name = {}
 for e in IDX['people']: by_name.setdefault(e['name'], []).append(e)
 names = sorted([n for n in by_name if len(n) >= 2], key=len, reverse=True)
+# 이름이 하나도 없으면 빈 정규식이 모든 제목의 빈 문자열에 맞아 resolve('')로 KeyError가 난다(2026-12-19 politicians-link).
+# 수집 실패로 빈 인덱스가 들어온 경우이므로 연결을 건너뛰고 기존 파일을 그대로 둔다.
+if not names:
+    print('정치인 인덱스에 이름이 없어 뉴스 연결을 건너뜁니다(빈 인덱스).')
+    sys.exit(0)
 NAME_RE = re.compile('|'.join(map(re.escape, names)))
 
 def resolve(name, text):
     """동명이인 처리: 현역 우선, 여러 명이면 제목에 정당명이 맞는 사람, 그래도 모호하면 포기"""
-    c = by_name[name]
+    c = by_name.get(name)
+    if not name or not c: return None
     cur = [e for e in c if e['current']]
     if len(cur) == 1: return cur[0]
     pool = cur or c
@@ -62,6 +68,7 @@ for f in sorted(glob.glob(f'{N}/archive/20*.json'))[-120:]:
             t = a.get('title') or ''
             if not CTX.search(t): continue
             for m in set(NAME_RE.findall(t)):
+                if not m: continue
                 e = resolve(m, t)
                 if e: add(e['id'], {'date': day, 'title': t, 'url': a['url'], 'press': a.get('press'), 'img': a.get('img') or '', 'via': '렛츠뉴스 수집', 'issue': i.get('id')})
 
