@@ -182,7 +182,7 @@ button{font:inherit;color:inherit;letter-spacing:inherit;background:none;border:
 .hbars-v{font-weight:var(--fw-semibold);font-variant-numeric:tabular-nums;color:var(--c-ink-2);min-width:2.5em;text-align:right}
 
 /* 세로 막대(연도) */
-.vbars{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:var(--vb-gap,6px);align-items:end;height:var(--vb-h,140px);padding-bottom:22px;position:relative}
+.vbars{display:grid;grid-template-columns:repeat(var(--n, 0),minmax(0,1fr));gap:var(--vb-gap,6px);align-items:end;height:var(--vb-h,140px);padding-bottom:22px;position:relative}
 .vbars::after{content:"";position:absolute;left:0;right:0;bottom:22px;border-top:1px solid var(--c-line)}
 .vbars-i{height:100%;display:flex;flex-direction:column;justify-content:flex-end;position:relative;border-radius:var(--r-sm);outline:none;cursor:help;transition:background .15s}
 .vbars-i:hover,.vbars-i:focus-visible{background:var(--c-accent-soft)}
@@ -614,7 +614,7 @@ a.pchip:hover b{color:var(--c-accent)}
 .lg{display:inline-block;width:18px;height:18px;object-fit:contain;vertical-align:-3px;margin-right:6px;border-radius:4px}
 .rnode .lk{display:inline-flex;align-items:center}
 /* 연도별 사진 */
-.ptl{display:grid;grid-template-columns:repeat(var(--ptl-n),minmax(0,200px));gap:var(--s-6);list-style:none;margin:0;padding:0}
+.ptl{display:grid;grid-template-columns:repeat(var(--ptl-n, 0),minmax(0,200px));gap:var(--s-6);list-style:none;margin:0;padding:0}
 .ptl-i{display:flex;flex-direction:column;gap:2px;min-width:0}
 .ptl-ph img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:50% 25%;border-radius:var(--r-md);display:block;margin-bottom:var(--s-3)}
 .ptl-y{font-size:var(--fs-lg);font-weight:var(--fw-bold);font-variant-numeric:tabular-nums}
@@ -623,15 +623,15 @@ a.pchip:hover b{color:var(--c-accent)}
 @media (max-width:767px){ .ptl{grid-template-columns:repeat(2,minmax(0,1fr))} }
 
 /* ── 기사 군집화 및 아코디언 폴딩 ── */
-.art-cluster{margin-bottom:2px;border-radius:var(--r-md);transition:background var(--t-fast)}
+.art-cluster{margin-bottom:2px;border-radius:var(--r-md);transition:background var(--t-fast, 0.15s)}
 .art-cluster.is-open{background:var(--c-sunken);padding-bottom:var(--s-2);border-radius:var(--r-md)}
 .cluster-fold{margin:2px 0 6px calc(3.2em + var(--s-3))}
-.cluster-fold-btn{display:inline-flex;align-items:center;gap:var(--s-2);padding:3px 10px;font-size:var(--fs-xs);font-weight:var(--fw-medium);color:var(--c-ink-2);background:var(--c-sunken);border:1px solid var(--c-line-soft);border-radius:var(--r-pill);cursor:pointer;transition:all var(--t-fast)}
+.cluster-fold-btn{display:inline-flex;align-items:center;gap:var(--s-2);padding:3px 10px;font-size:var(--fs-xs);font-weight:var(--fw-medium);color:var(--c-ink-2);background:var(--c-sunken);border:1px solid var(--c-line-soft, #e5e7eb);border-radius:var(--r-pill);cursor:pointer;transition:all var(--t-fast, 0.15s)}
 .cluster-fold-btn:hover{background:var(--c-surface);color:var(--c-ink-1);border-color:var(--c-accent)}
-.cluster-fold-btn .ic{width:12px;height:12px;transition:transform var(--t-fast)}
-.cluster-fold-btn .fold-arr{display:inline-block;transition:transform var(--t-fast)}
+.cluster-fold-btn .ic{width:12px;height:12px;transition:transform var(--t-fast, 0.15s)}
+.cluster-fold-btn .fold-arr{display:inline-block;transition:transform var(--t-fast, 0.15s)}
 .cluster-fold-btn .fold-arr.is-up,.art-cluster.is-open .cluster-fold-btn .fold-arr{transform:rotate(180deg)}
-.cluster-fold-list{display:grid;gap:2px;margin-top:4px;padding-left:var(--s-3);border-left:2px solid var(--c-line-soft)}
+.cluster-fold-list{display:grid;gap:2px;margin-top:4px;padding-left:var(--s-3);border-left:2px solid var(--c-line-soft, #e5e7eb)}
 .arow.arow--sub{opacity:.92;font-size:.95em;padding:var(--s-2) var(--s-3)}
 @media (max-width:640px){.cluster-fold{margin-left:var(--s-2)}}
 
@@ -639,13 +639,13 @@ a.pchip:hover b{color:var(--c-accent)}
 .tag--danger{background:rgba(220,38,38,.12);color:#dc2626!important;border:1px solid rgba(220,38,38,.25);font-weight:var(--fw-medium)}
 .tag--warn{background:rgba(217,119,6,.12);color:#d97706!important;border:1px solid rgba(217,119,6,.25);font-weight:var(--fw-medium)}
 .tag--info{background:rgba(37,99,235,.12);color:#2563eb!important;border:1px solid rgba(37,99,235,.25);font-weight:var(--fw-medium)}
-.tag--neutral{background:var(--c-sunken);color:var(--c-ink-3)!important;border:1px solid var(--c-line-soft)}
+.tag--neutral{background:var(--c-sunken);color:var(--c-ink-3)!important;border:1px solid var(--c-line-soft, #e5e7eb)}
 .arow-c{display:flex;align-items:baseline;gap:var(--s-2);min-width:0;flex-wrap:wrap}
 .arow-c .tag{flex-shrink:0;font-size:12px;padding:1px 6px;line-height:1.4}
 
 /* ── 발언 타임라인 아젠다 카드 ── */
-.agenda-card{background:var(--c-surface);border:1px solid var(--c-line-soft);border-radius:var(--r-lg);padding:var(--s-5);margin-bottom:var(--s-5);box-shadow:var(--shadow-sm)}
-.agenda-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:var(--s-2);margin-bottom:var(--s-4);padding-bottom:var(--s-3);border-bottom:1px solid var(--c-line-soft)}
+.agenda-card{background:var(--c-surface);border:1px solid var(--c-line-soft, #e5e7eb);border-radius:var(--r-lg);padding:var(--s-5);margin-bottom:var(--s-5);box-shadow:var(--shadow-sm, none)}
+.agenda-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:var(--s-2);margin-bottom:var(--s-4);padding-bottom:var(--s-3);border-bottom:1px solid var(--c-line-soft, #e5e7eb)}
 .agenda-title{font-size:var(--fs-md);font-weight:var(--fw-bold);color:var(--c-ink-1);display:flex;align-items:center;gap:var(--s-2)}
 .agenda-title .ic{width:18px;height:18px;color:var(--c-accent)}
 .agenda-meta{font-size:var(--fs-xs);display:flex;align-items:center;gap:var(--s-2);flex-wrap:wrap}
@@ -654,9 +654,9 @@ a.pchip:hover b{color:var(--c-accent)}
 .speech-phase time{font-size:var(--fs-xs);color:var(--c-ink-2);font-variant-numeric:tabular-nums}
 .phase-src{font-size:12px;color:var(--c-ink-4)}
 .speech-body{display:flex;flex-direction:column;gap:var(--s-1);min-width:0}
-.speech-quote{font-size:var(--fs-base);font-weight:var(--fw-medium);line-height:var(--lh-relaxed);color:var(--c-ink-1);margin:0}
+.speech-quote{font-size:var(--fs-base, 16px);font-weight:var(--fw-medium);line-height:var(--lh-relaxed, 1.6);color:var(--c-ink-1);margin:0}
 .speech-ctx{font-size:var(--fs-xs);color:var(--c-ink-3)}
-.agenda-fold{margin-top:var(--s-4);padding-top:var(--s-3);border-top:1px dashed var(--c-line-soft)}
+.agenda-fold{margin-top:var(--s-4);padding-top:var(--s-3);border-top:1px dashed var(--c-line-soft, #e5e7eb)}
 .speech-timeline--all{margin-top:var(--s-3);display:grid;gap:var(--s-3)}
 
 
@@ -682,7 +682,7 @@ body[data-ready="1"] .gantt-b{animation:chart-reveal .7s cubic-bezier(.2,.8,.2,1
 .cluster-sub-list .arow{background:#f8fafc;border-radius:8px;padding:6px 12px;font-size:.88rem;border:1px solid #f1f5f9}
 
 /* ── 발언 비교 세그먼트 탭별 완벽 그리드/타임라인 ── */
-.agenda-card{background:var(--c-surface);border:1px solid var(--c-line-soft);border-radius:14px;padding:20px 22px;margin-bottom:22px;box-shadow:0 2px 8px rgba(0,0,0,0.03)}
+.agenda-card{background:var(--c-surface);border:1px solid var(--c-line-soft, #e5e7eb);border-radius:14px;padding:20px 22px;margin-bottom:22px;box-shadow:0 2px 8px rgba(0,0,0,0.03)}
 .agenda-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid #e2e8f0}
 .agenda-title{font-size:1.12rem;font-weight:800;color:#0f172a;display:flex;align-items:center;gap:8px}
 .agenda-shift-box{background:#f1f5f9;border-left:3px solid #3b82f6;border-radius:6px;padding:8px 12px;margin-bottom:14px;display:flex;align-items:center;gap:8px}

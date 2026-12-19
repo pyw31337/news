@@ -79,8 +79,8 @@
 .gm-cc p{margin:0 0 8px;color:var(--ds-ink-2);font-size:var(--ds-t-small)}
 .gm-ccb{display:flex;gap:8px}
 .gm-burst{position:absolute;left:50%;top:90px;width:0;height:0}
-.gm-burst i{position:absolute;width:8px;height:12px;border-radius:2px;background:var(--c);animation:gmconf 1.2s var(--d) cubic-bezier(.1,.7,.3,1) forwards;opacity:0}
-@keyframes gmconf{0%{opacity:1;transform:translate(0,0) rotate(0)}100%{opacity:0;transform:translate(var(--x),calc(var(--y) + 220px)) rotate(var(--r))}}
+.gm-burst i{position:absolute;width:8px;height:12px;border-radius:2px;background:var(--c);animation:gmconf 1.2s var(--d, 0s) cubic-bezier(.1,.7,.3,1) forwards;opacity:0}
+@keyframes gmconf{0%{opacity:1;transform:translate(0,0) rotate(0)}100%{opacity:0;transform:translate(var(--x, 0px),calc(var(--y, 0px) + 220px)) rotate(var(--r))}}
 .gm-lvbig{font:var(--ds-w-black) 64px/1 var(--ds-sans);letter-spacing:-.05em;background:linear-gradient(135deg,var(--ds-brand-2),var(--ds-brand),var(--ds-violet));-webkit-background-clip:text;background-clip:text;color:transparent}
 .gm-lvbig span{font-size:22px}
 @media(prefers-reduced-motion:reduce){.gm-glint,.gm-cc .gm-medal,.gm-burst i,.gm-pop{animation:none}}
