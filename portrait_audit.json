@@ -2,9 +2,9 @@
   "schema": 1,
   "policy": "Only provenance-verified political, Wikimedia, and archived entity portraits may render. Legacy filename-only images are retired.",
   "summary": {
-    "current_person_entities": 7,
+    "current_person_entities": 9,
     "approved": 7,
-    "withheld": 0,
+    "withheld": 2,
     "legacy_local_retired": 58,
     "entity_media_cache_issues": 0,
     "sanitized": 0
@@ -18,11 +18,18 @@
       "wiki_title": "도널드 트럼프"
     },
     {
-      "name": "한미정상회담",
+      "name": "조국",
       "status": "approved",
-      "url": "media/ent/c2/c2eae5cc3bd1222c.webp",
-      "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/President_Donald_Trump_hosts_a_bilateral_meeting_with_President_Lee_Jae-myung_of_the_Republic_of_Korea_%2854747516672%29_%28cropped%29_%28cropped%29.jpg/330px-President_Donald_Trump_hosts_a_bilateral_meeting_with_President_Lee_Jae-myung_of_the_Republic_of_Korea_%2854747516672%29_%28cropped%29_%28cropped%29.jpg?utm_source=ko.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-      "wiki_title": "한미정상회담"
+      "url": "data/pol/photos/T3E4932G.webp",
+      "source": "",
+      "wiki_title": "조국"
+    },
+    {
+      "name": "조희대",
+      "status": "approved",
+      "url": "media/ent/de/deac27e956f0f484.webp",
+      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Jo%20Heede%20in%20his%2017th%20Chief%20Justice%20inauguration%20ceremony.png?width=360",
+      "wiki_title": "조희대"
     },
     {
       "name": "이재명",
@@ -39,25 +46,32 @@
       "wiki_title": "강금실"
     },
     {
-      "name": "조희대",
-      "status": "approved",
-      "url": "media/ent/de/deac27e956f0f484.webp",
-      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Jo%20Heede%20in%20his%2017th%20Chief%20Justice%20inauguration%20ceremony.png?width=360",
-      "wiki_title": "조희대"
-    },
-    {
-      "name": "조국",
-      "status": "approved",
-      "url": "data/pol/photos/T3E4932G.webp",
-      "source": "",
-      "wiki_title": "조국"
-    },
-    {
       "name": "한동훈",
       "status": "approved",
       "url": "data/pol/photos/5DC8083A.webp",
       "source": "",
       "wiki_title": "한동훈"
+    },
+    {
+      "name": "김민석",
+      "status": "no_portrait",
+      "url": "",
+      "source": "",
+      "wiki_title": ""
+    },
+    {
+      "name": "한준호",
+      "status": "no_portrait",
+      "url": "",
+      "source": "",
+      "wiki_title": ""
+    },
+    {
+      "name": "한미정상회담",
+      "status": "approved",
+      "url": "media/ent/c2/c2eae5cc3bd1222c.webp",
+      "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/President_Donald_Trump_hosts_a_bilateral_meeting_with_President_Lee_Jae-myung_of_the_Republic_of_Korea_%2854747516672%29_%28cropped%29_%28cropped%29.jpg/330px-President_Donald_Trump_hosts_a_bilateral_meeting_with_President_Lee_Jae-myung_of_the_Republic_of_Korea_%2854747516672%29_%28cropped%29_%28cropped%29.jpg?utm_source=ko.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "wiki_title": "한미정상회담"
     }
   ],
   "legacy_local_assets": [

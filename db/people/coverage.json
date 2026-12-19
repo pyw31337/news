@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-19T20:53:45+09:00",
+ "updated": "2026-12-19T21:18:48+09:00",
  "policy": "Counts distinguish roster entries, structured profiles, source-URL-backed timelines, and verified portraits. Portraits require a stable Wikidata or official ID plus a recorded source and license.",
  "goals": {
   "tier_1_complete_profiles": 30000,
@@ -130,11 +130,11 @@
   "pending_or_not_available": 381
  },
  "wikidata_facts": {
-  "source_linked_profiles": 1868,
+  "source_linked_profiles": 1872,
   "pending_or_not_available": 0
  },
  "next_queue": {
-  "count": 275,
+  "count": 263,
   "policy": "Tier-1, non-minor, stable Wikidata ID only"
  }
 }

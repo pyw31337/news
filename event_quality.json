@@ -1,69 +1,87 @@
 {
   "schema": "newsboard.event-quality.v2",
-  "updated_at": "2026-12-19 11:56:53",
+  "updated_at": "2026-12-19 12:25:13",
   "date": "2026-12-19",
   "total_issues": 10,
-  "average_quality": 0.78,
+  "average_quality": 0.72,
   "issues": [
     {
-      "id": "ie1374312",
-      "title": "'조희대 탄핵' 규탄 도보행진한 장동혁, \"이재명 내려올 때까지 싸울 것\"",
-      "episode": "episode:72088d3d0e27cf",
-      "quality": 1.0,
+      "id": "i9d60a119",
+      "title": "조국 \"국민에 배당 100만원 준다고 민주당 안 찍는다\"",
+      "episode": "episode:97c2bee9465ebb",
+      "quality": 0.84,
       "stages": [
+        "발단·의혹",
         "일반 보도",
-        "입장·공방",
+        "입장·공방"
+      ],
+      "gaps": [
         "수사·대응",
         "사법·처분",
-        "발단·의혹"
-      ],
-      "gaps": [
         "파장·후속"
       ],
-      "duplicate_candidates": 42,
-      "event_count": 18,
+      "duplicate_candidates": 29,
+      "event_count": 8,
       "evidence_rate": 1.0
     },
     {
-      "id": "ie49999b9",
-      "title": "트럼프 “무역적자 해결 못하면 주한미군 철수”…이 대통령 “핵잠·원자력 논의 가속”",
-      "episode": "episode:d2efed770b80b0",
+      "id": "i5162acae",
+      "title": "이병태 “이재명 정권 사실상 끝났다”",
+      "episode": "episode:3cd8588afccf18",
       "quality": 0.76,
       "stages": [
         "일반 보도",
-        "파장·후속"
+        "사법·처분"
       ],
       "gaps": [
         "발단·의혹",
         "입장·공방",
         "수사·대응"
       ],
-      "duplicate_candidates": 27,
-      "event_count": 6,
+      "duplicate_candidates": 36,
+      "event_count": 9,
       "evidence_rate": 1.0
     },
     {
-      "id": "ie14aee1a",
-      "title": "현대차, 피지컬AI 역대급 투자…GPU 5만장으로 로봇·자율차 학습",
-      "episode": "episode:f98c1f9296ee2c",
-      "quality": 0.76,
+      "id": "i52c4f04f",
+      "title": "日 정부가 지원한 AI 기업도 美 수출통제 명단 올랐다",
+      "episode": "episode:2338df24542656",
+      "quality": 0.68,
       "stages": [
-        "일반 보도",
-        "파장·후속"
+        "일반 보도"
       ],
       "gaps": [
         "발단·의혹",
         "입장·공방",
         "수사·대응"
       ],
-      "duplicate_candidates": 24,
-      "event_count": 6,
+      "duplicate_candidates": 20,
+      "event_count": 8,
       "evidence_rate": 1.0
     },
     {
-      "id": "i44384924",
-      "title": "\"버티면 오를 줄 알았는데 제일 많이 잃었다\"…비트코인에 물린 돈만 538조원 넘어",
-      "episode": "episode:17a4bd6b196b41",
+      "id": "i50a66509",
+      "title": "한국은행 노조 \"대통령이 SNS로 지방 이전 발표한 것인가\"",
+      "episode": "episode:369d38471853e1",
+      "quality": 0.84,
+      "stages": [
+        "일반 보도",
+        "파장·후속",
+        "수사·대응"
+      ],
+      "gaps": [
+        "발단·의혹",
+        "입장·공방",
+        "사법·처분"
+      ],
+      "duplicate_candidates": 34,
+      "event_count": 8,
+      "evidence_rate": 1.0
+    },
+    {
+      "id": "i82ab61bd",
+      "title": "버티면 어떻게든 되겠지?…비트코인, 버티다 물린돈 '538조' 최악 “악재 더 남았다”",
+      "episode": "episode:4cfea98a054bce",
       "quality": 0.84,
       "stages": [
         "일반 보도",
@@ -75,14 +93,14 @@
         "수사·대응",
         "사법·처분"
       ],
-      "duplicate_candidates": 24,
+      "duplicate_candidates": 25,
       "event_count": 10,
       "evidence_rate": 1.0
     },
     {
-      "id": "i14106698",
-      "title": "[포착] “윤봉길 의사 묻힌 곳에 ‘살인범’ 적어놨다” 일본서 낙서 테러",
-      "episode": "episode:7d7499fab2c8fd",
+      "id": "i56b9611b",
+      "title": "윤봉길 日암장지 안내판에 ‘살인범’ 낙서…보훈부 “경위 파악·재정비”",
+      "episode": "episode:6446787cd2d662",
       "quality": 0.38,
       "stages": [
         "일반 보도"
@@ -92,86 +110,32 @@
         "입장·공방",
         "수사·대응"
       ],
-      "duplicate_candidates": 20,
+      "duplicate_candidates": 21,
       "event_count": 1,
       "evidence_rate": 1.0
     },
     {
-      "id": "iaf9c5066",
-      "title": "중국서 원인불명 폐렴 환자 3명, 알고 보니 메르스…1명 사망",
-      "episode": "episode:d61ebd28a47ff0",
-      "quality": 0.92,
+      "id": "i9028973f",
+      "title": "\"언니 좋아해요\"…선배 여경 성추행·폭행한 30대 여경",
+      "episode": "episode:d0e25184fd2a76",
+      "quality": 0.66,
       "stages": [
-        "일반 보도",
         "발단·의혹",
-        "수사·대응",
-        "파장·후속"
-      ],
-      "gaps": [
-        "입장·공방",
-        "사법·처분"
-      ],
-      "duplicate_candidates": 20,
-      "event_count": 12,
-      "evidence_rate": 1.0
-    },
-    {
-      "id": "i83d7b1e0",
-      "title": "'아역 출신' 유명배우, 성폭행 혐의 체포…\"집단 음란행위\"",
-      "episode": "episode:8967c6cf46427f",
-      "quality": 0.92,
-      "stages": [
-        "일반 보도",
-        "수사·대응",
-        "발단·의혹",
-        "사법·처분"
-      ],
-      "gaps": [
-        "입장·공방",
-        "파장·후속"
-      ],
-      "duplicate_candidates": 25,
-      "event_count": 8,
-      "evidence_rate": 1.0
-    },
-    {
-      "id": "id39b0447",
-      "title": "후쿠시마 원전 폭발 40분 전 극적 이륙···“정말 감사했습니다” HL 안양, 아시아나에 특별한 작별 인사",
-      "episode": "episode:c72b9bf5263e8b",
-      "quality": 0.68,
-      "stages": [
-        "일반 보도"
-      ],
-      "gaps": [
-        "발단·의혹",
-        "입장·공방",
         "수사·대응"
       ],
-      "duplicate_candidates": 19,
-      "event_count": 5,
-      "evidence_rate": 1.0
-    },
-    {
-      "id": "i9b48d9e7",
-      "title": "프랑스, 부부간 성관계 의무 없앴다…민법 개정안 통과",
-      "episode": "episode:4a7c4458eb9c19",
-      "quality": 0.68,
-      "stages": [
-        "일반 보도"
-      ],
       "gaps": [
-        "발단·의혹",
         "입장·공방",
-        "수사·대응"
+        "사법·처분",
+        "파장·후속"
       ],
       "duplicate_candidates": 22,
-      "event_count": 7,
+      "event_count": 3,
       "evidence_rate": 1.0
     },
     {
       "id": "i72a6b0e3",
       "title": "10대 알바생 약물 먹여 성폭행한 카페 사장…알고 보니 6년 전에도",
-      "episode": "episode:2d096f4df939e3",
+      "episode": "episode:e7cd1f7fc4bfe9",
       "quality": 0.84,
       "stages": [
         "일반 보도",
@@ -183,8 +147,45 @@
         "수사·대응",
         "파장·후속"
       ],
-      "duplicate_candidates": 21,
+      "duplicate_candidates": 23,
       "event_count": 5,
+      "evidence_rate": 1.0
+    },
+    {
+      "id": "i09a21c1e",
+      "title": "11년 전 공포에 떨었었는데 “한국인은 잊지 못해”…中서 다시 발생한 ‘메르스’",
+      "episode": "episode:addf5c3f8648ea",
+      "quality": 0.56,
+      "stages": [
+        "일반 보도",
+        "파장·후속"
+      ],
+      "gaps": [
+        "발단·의혹",
+        "입장·공방",
+        "수사·대응"
+      ],
+      "duplicate_candidates": 22,
+      "event_count": 2,
+      "evidence_rate": 1.0
+    },
+    {
+      "id": "idc308278",
+      "title": "\"한국, 돈 많이 벌어\"…더 큰 청구서 내민 트럼프",
+      "episode": "episode:d4e2f442953a1f",
+      "quality": 0.84,
+      "stages": [
+        "일반 보도",
+        "파장·후속",
+        "사법·처분"
+      ],
+      "gaps": [
+        "발단·의혹",
+        "입장·공방",
+        "수사·대응"
+      ],
+      "duplicate_candidates": 21,
+      "event_count": 9,
       "evidence_rate": 1.0
     }
   ]

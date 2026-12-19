@@ -1,7 +1,7 @@
 {
   "schema": "newsboard.editorial-queue.v2",
   "date": "2026-12-19",
-  "generated_at": "2026-12-19T20:56:54+09:00",
+  "generated_at": "2026-12-19T21:25:14+09:00",
   "handoff": {
     "state": "brief_ready",
     "owner": "unassigned",
@@ -27,8 +27,8 @@
   },
   "candidates": [
     {
-      "issue_id": "i44384924",
-      "title": "\"버티면 오를 줄 알았는데 제일 많이 잃었다\"…비트코인에 물린 돈만 538조원 넘어",
+      "issue_id": "i50a66509",
+      "title": "한국은행 노조 \"대통령이 SNS로 지방 이전 발표한 것인가\"",
       "category": "경제",
       "rank": 4,
       "priority_score": 37,
@@ -38,11 +38,116 @@
       ],
       "status": "needs_fact_review",
       "facts": [
-        "비트코인 가격이 급락하면서 투자자들의 평가손실 규모가 4000억달러(약 538조원)를 넘어섰다.",
+        "한국은행 노동조합이 정부와 여당을 향해 지방 이전과 관련한 공개 토론을 요구했습니다.",
+        "[한국은행 자주성 보장하라!] 노조는 정부 여당을 향해 한은 지방 이전 계획 발표 전 공개 토론부터 하자고 요구했습니다.",
+        "[강영대/한국은행 노조위원장 : 공개 토론하시기를 강력히 촉구합니다.",
+        "못 하겠거든 실책 인정 하고....",
+        "한은 노조, 정부·여당에 “지방 이전 발표 전 공개 토론 촉구”"
+      ],
+      "sources": [
+        {
+          "press": "sbs.co.kr",
+          "title": "\"국가정책 협조\" 압박에…한은 \"공개 토론\" 반발",
+          "url": "https://n.news.naver.com/mnews/article/055/0001411737?sid=102"
+        },
+        {
+          "press": "조선비즈",
+          "title": "한은 노조, 정부·여당에 “지방 이전 발표 전 공개 토론 촉구”",
+          "url": "https://n.news.naver.com/article/366/0001212730"
+        },
+        {
+          "press": "m-economynews.com",
+          "title": "한은 지방 이전 갈등 확산...“국가정책 협조해야” vs “공개토론 촉구...",
+          "url": "https://www.m-economynews.com/news/article.html?no=74614"
+        },
+        {
+          "press": "MBC",
+          "title": "한국은행 노조 \"대통령이 SNS로 지방 이전 발표한 것인가\"",
+          "url": "https://n.news.naver.com/article/214/0001543224"
+        }
+      ],
+      "story_beats": [
+        {
+          "panel": 1,
+          "purpose": "무슨 일이 있었나",
+          "evidence": "한국은행 노동조합이 정부와 여당을 향해 지방 이전과 관련한 공개 토론을 요구했습니다."
+        },
+        {
+          "panel": 2,
+          "purpose": "왜 이 일이 생겼나",
+          "evidence": "보장하겠지만, 그것이 공공기관 지방 이전이라는 국가적 정책의 예외 근거가 될 수는 없다\"며 한은의 협조를 요청했다."
+        },
+        {
+          "panel": 3,
+          "purpose": "핵심 수치·근거",
+          "evidence": "◇ 한은 노조 “일방적 이전 반대...정부·여당과 공개토론 요구” 한국은행 노동조합은 19일 오후 서울 중구 한은 화폐박물관 앞에서 집회를 열고 정부와 여당을 향해 중앙은행 지방 이전 계획을 발표하기에 앞서…"
+        },
+        {
+          "panel": 4,
+          "purpose": "다음에 검증할 지표·조건",
+          "evidence": "다음 발표에서 원인이 된 조건과 핵심 수치의 변화를 확인"
+        }
+      ],
+      "visual_brief": {
+        "scene": "reportage",
+        "direction": "사건을 설명하는 실제 사물·공간을 쓰고 도시 배경·노을 반복을 피할 것",
+        "comic": "세로 4컷: 상단 가로 와이드 1컷 → 가운데 좌·우 분할 2컷 → 하단 가로 와이드 1컷. 같은 보리·누리 캐릭터의 의상·비율을 유지하되, 네 컷의 카메라·행동·실제 사물은 모두 달리한다. 이미지 안에는 읽을 한글, 말풍선, 회사 로고, 실존 인물 얼굴을 넣지 않는다. 말풍선과 대사는 웹 오버레이로 제공한다.",
+        "card_news": "표지 1장 + 사건·원인·근거·다음 신호를 독립 카드로. 각 카드에는 해당 사실을 설명하는 고유한 도표·물체·공간을 쓰며, 근거 없는 장식 문구와 같은 배경 재사용을 금지한다."
+      },
+      "visual_contract": {
+        "layout": "comic: 1-wide / 2-split / 1-wide, card: one visual idea per card",
+        "continuity": "Bori is warm orange; Nuri is navy. Keep silhouette and costume consistent across the four panels.",
+        "composition": "Leave clean upper-side negative space for two HTML speech bubbles. Do not place essential evidence behind bubble zones.",
+        "evidence": "Every panel must visibly support its assigned story beat; panel 2 is the cause, panel 3 is the named number or evidence, panel 4 is a concrete next signal.",
+        "forbid": [
+          "read-the-original CTA",
+          "generic city sunset",
+          "generic classroom chalkboard",
+          "copied panel composition",
+          "invented chart number",
+          "real-person likeness"
+        ],
+        "acceptance": [
+          "four distinct panel scenes",
+          "no rasterized text or speech bubbles",
+          "source beats checked",
+          "asset registered in assets/editorial-art.json"
+        ]
+      },
+      "asset": {
+        "existing": "",
+        "action": "generate_after_human_fact_check"
+      },
+      "quality_gate": {
+        "cause_grounded": true,
+        "numeric_or_specific_evidence": true,
+        "sources": 4,
+        "continuity_quality": 0.84,
+        "continuity_gaps": [
+          "발단·의혹",
+          "입장·공방",
+          "사법·처분"
+        ],
+        "no_generic_closing": true
+      }
+    },
+    {
+      "issue_id": "i82ab61bd",
+      "title": "버티면 어떻게든 되겠지?…비트코인, 버티다 물린돈 '538조' 최악 “악재 더 남았다”",
+      "category": "경제",
+      "rank": 5,
+      "priority_score": 37,
+      "production_types": [
+        "comic",
+        "card_news"
+      ],
+      "status": "needs_fact_review",
+      "facts": [
+        "장기 보유자들에 대부분 손실 집중 기관 자금 이탈 등 추가 하락 우려 비트코인 가격이 급락하면서 투자자들의 미실현 손실 규모가 4000억달러(약 538조원)를 넘어섰다.",
         "\"버티면 오를 줄 알았는데 제일 많이 잃었다\"…비트코인에 물린 돈만 538조원 넘어",
-        "버틴 사람이 제일 많이 잃었다…비트코인 ‘물린 돈’ 535조 어쩌나",
         "버티면 어떻게든 되겠지?…비트코인, 버티다",
-        "물린돈 '538조' 최악 “악재 더 남았다”"
+        "물린돈 '538조' 최악 “악재 더 남았다”",
+        "버틴 사람이 제일 많이 잃었다…비트코인 ‘물린 돈’ 535조 어쩌나"
       ],
       "sources": [
         {
@@ -51,14 +156,14 @@
           "url": "https://n.news.naver.com/article/277/0005858613"
         },
         {
-          "press": "이데일리",
-          "title": "버틴 사람이 제일 많이 잃었다…비트코인 ‘물린 돈’ 535조 어쩌나",
-          "url": "https://n.news.naver.com/article/018/0006427978"
-        },
-        {
           "press": "전자신문",
           "title": "버티면 어떻게든 되겠지?…비트코인, 버티다 물린돈 '538조' 최악 “악재 더 남았다”",
           "url": "https://n.news.naver.com/article/030/0003498727"
+        },
+        {
+          "press": "이데일리",
+          "title": "버틴 사람이 제일 많이 잃었다…비트코인 ‘물린 돈’ 535조 어쩌나",
+          "url": "https://v.daum.net/v/20261219115932856"
         },
         {
           "press": "paxetv.com",
@@ -70,7 +175,7 @@
         {
           "panel": 1,
           "purpose": "무슨 일이 있었나",
-          "evidence": "비트코인 가격이 급락하면서 투자자들의 평가손실 규모가 4000억달러(약 538조원)를 넘어섰다."
+          "evidence": "장기 보유자들에 대부분 손실 집중 기관 자금 이탈 등 추가 하락 우려 비트코인 가격이 급락하면서 투자자들의 미실현 손실 규모가 4000억달러(약 538조원)를 넘어섰다."
         },
         {
           "panel": 2,
@@ -132,148 +237,43 @@
       }
     },
     {
-      "issue_id": "id39b0447",
-      "title": "후쿠시마 원전 폭발 40분 전 극적 이륙···“정말 감사했습니다” HL 안양, 아시아나에 특별한 작별 인사",
-      "category": "경제",
-      "rank": 8,
-      "priority_score": 37,
+      "issue_id": "i09a21c1e",
+      "title": "11년 전 공포에 떨었었는데 “한국인은 잊지 못해”…中서 다시 발생한 ‘메르스’",
+      "category": "세계",
+      "rank": 9,
+      "priority_score": 45,
       "production_types": [
         "comic",
         "card_news"
       ],
       "status": "needs_fact_review",
       "facts": [
-        "아이스하키 실업팀 HL 안양이 대한항공과 합병해 38년 역사를 마감한 아시아나항공에 마지막 감사 인사를 건넸다.",
-        "후쿠시마 원전 폭발 40분 전 극적 이륙···“정말 감사했습니다” HL 안양, 아시아나에 특별한 작별 인사",
-        "HL 안양은 19일 구단 인스타그램에 아시아나항공 여객기 이미지와 함께 “2011년 일본 동북부 대지진...",
-        "통합 대한항공이 지난 17일 공식 출범하면서 아시아나항공의 고유 편명인 OZ도 대한항공의 KE로 변경됐다.HL안양이 감사 인사를 전한 배경에는 동일본 대지진 당시의 일이 있다.2011년 3월 11일 오전 10시 20분 안양한라...",
-        "15년이 흐른 뒤 대한항공과의 합병으로 아시아나항공이 독자 운항을 마치자 당시 도움을 받았던 선수단이 마지막 감사 인사를 전했다."
-      ],
-      "sources": [
-        {
-          "press": "경향신문",
-          "title": "후쿠시마 원전 폭발 40분 전 극적 이륙···“정말 감사했습니다” HL 안양, 아시아나에 특별한 작별 인사",
-          "url": "https://n.news.naver.com/article/032/0003489987"
-        },
-        {
-          "press": "khan.co.kr",
-          "title": "후쿠시마 원전 폭발 40분 전 극적 이륙···“정말 감사했습니다” HL ...",
-          "url": "https://n.news.naver.com/mnews/article/032/0003489987?sid=105"
-        },
-        {
-          "press": "wikitree.co.kr",
-          "title": "15년 전 선수단을 구해준 '은인' 아시아나항공… 국내 한 스포츠 구단의...",
-          "url": "https://www.wikitree.co.kr/articles/1184660"
-        },
-        {
-          "press": "dailian.co.kr",
-          "title": "대지진에 고립된 선수단 구한 아시아나…15년 만에 전한 '굿바이 OZ'",
-          "url": "https://n.news.naver.com/mnews/article/119/0003168332?sid=101"
-        }
-      ],
-      "story_beats": [
-        {
-          "panel": 1,
-          "purpose": "무슨 일이 있었나",
-          "evidence": "아이스하키 실업팀 HL 안양이 대한항공과 합병해 38년 역사를 마감한 아시아나항공에 마지막 감사 인사를 건넸다."
-        },
-        {
-          "panel": 2,
-          "purpose": "왜 이 일이 생겼나",
-          "evidence": "통합 대한항공이 지난 17일 공식 출범하면서 아시아나항공의 고유 편명인 OZ도 대한항공의 KE로 변경됐다.HL안양이 감사 인사를 전한 배경에는 동일본 대지진 당시의 일이 있다.2011년 3월 11일 오전 10시…"
-        },
-        {
-          "panel": 3,
-          "purpose": "핵심 수치·근거",
-          "evidence": "후쿠시마 원전 폭발 40분 전 극적 이륙···“정말 감사했습니다” HL 안양, 아시아나에 특별한 작별 인사"
-        },
-        {
-          "panel": 4,
-          "purpose": "다음에 검증할 지표·조건",
-          "evidence": "다음 발표에서 원인이 된 조건과 핵심 수치의 변화를 확인"
-        }
-      ],
-      "visual_brief": {
-        "scene": "reportage",
-        "direction": "사건을 설명하는 실제 사물·공간을 쓰고 도시 배경·노을 반복을 피할 것",
-        "comic": "세로 4컷: 상단 가로 와이드 1컷 → 가운데 좌·우 분할 2컷 → 하단 가로 와이드 1컷. 같은 보리·누리 캐릭터의 의상·비율을 유지하되, 네 컷의 카메라·행동·실제 사물은 모두 달리한다. 이미지 안에는 읽을 한글, 말풍선, 회사 로고, 실존 인물 얼굴을 넣지 않는다. 말풍선과 대사는 웹 오버레이로 제공한다.",
-        "card_news": "표지 1장 + 사건·원인·근거·다음 신호를 독립 카드로. 각 카드에는 해당 사실을 설명하는 고유한 도표·물체·공간을 쓰며, 근거 없는 장식 문구와 같은 배경 재사용을 금지한다."
-      },
-      "visual_contract": {
-        "layout": "comic: 1-wide / 2-split / 1-wide, card: one visual idea per card",
-        "continuity": "Bori is warm orange; Nuri is navy. Keep silhouette and costume consistent across the four panels.",
-        "composition": "Leave clean upper-side negative space for two HTML speech bubbles. Do not place essential evidence behind bubble zones.",
-        "evidence": "Every panel must visibly support its assigned story beat; panel 2 is the cause, panel 3 is the named number or evidence, panel 4 is a concrete next signal.",
-        "forbid": [
-          "read-the-original CTA",
-          "generic city sunset",
-          "generic classroom chalkboard",
-          "copied panel composition",
-          "invented chart number",
-          "real-person likeness"
-        ],
-        "acceptance": [
-          "four distinct panel scenes",
-          "no rasterized text or speech bubbles",
-          "source beats checked",
-          "asset registered in assets/editorial-art.json"
-        ]
-      },
-      "asset": {
-        "existing": "",
-        "action": "generate_after_human_fact_check"
-      },
-      "quality_gate": {
-        "cause_grounded": true,
-        "numeric_or_specific_evidence": true,
-        "sources": 4,
-        "continuity_quality": 0.68,
-        "continuity_gaps": [
-          "발단·의혹",
-          "입장·공방",
-          "수사·대응"
-        ],
-        "no_generic_closing": true
-      }
-    },
-    {
-      "issue_id": "iaf9c5066",
-      "title": "중국서 원인불명 폐렴 환자 3명, 알고 보니 메르스…1명 사망",
-      "category": "세계",
-      "rank": 6,
-      "priority_score": 45,
-      "production_types": [
-        "comic",
-        "card_news"
-      ],
-      "status": "ready_for_editorial_review",
-      "facts": [
         "중국에서 11년 만에 중동호흡기증후군(MERS·메르스) 확진자가 발생해 1명이 사망했다.",
+        "지난 18일(현지시간) 중국 관영 신화통신에 따르면 중국 보건 당국은 신장위구르자치구 우루무치에서 메르스 확진자 3명이 발생했으며 이 중 1명이 숨졌다고 발표했다.",
+        "우루무치에서는 지난달 30일 이후 원인 불명의...",
         "11년 전 공포에 떨었었는데 “한국인은 잊지 못해”…中서 다시 발생한 ‘메르스’",
-        "정체불명 중국 폐렴 \"메르스였다\" 1명 사망...감염경로 비공개",
-        "중국에서 중동호흡기증후군(MERS·메르스) 확진자가 11년 만에 발생했다.",
-        "신장웨이우얼자치구에서 3명이..."
+        "ABC뉴스=남인복 기자 / 중국에서 중동호흡기증후군(MERS·메르스) 감염자가 약 11년 만에 다시 발생했다...."
       ],
       "sources": [
+        {
+          "press": "mt.co.kr",
+          "title": "정체불명 중국 폐렴 \"메르스였다\" 1명 사망...감염경로 비공개",
+          "url": "https://n.news.naver.com/mnews/article/008/0005457663?sid=104"
+        },
         {
           "press": "서울경제",
           "title": "11년 전 공포에 떨었었는데 “한국인은 잊지 못해”…中서 다시 발생한 ‘메르스’",
           "url": "https://n.news.naver.com/article/011/0004694584"
         },
         {
-          "press": "머니투데이",
-          "title": "정체불명 중국 폐렴 \"메르스였다\" 1명 사망...감염경로 비공개",
-          "url": "https://n.news.naver.com/article/008/0005457663"
+          "press": "abcn.kr",
+          "title": "11년 만에 재발한 메르스…중국서 3명 확진·1명 사망",
+          "url": "https://www.abcn.kr/news/articleView.html?idxno=95806"
         },
         {
-          "press": "view.asiae.co.kr",
-          "title": "\"감염 경로 몰라\" 11년 전 한국인들 공포에 떨게 한 '이 병'…중국서 다...",
-          "url": "https://n.news.naver.com/mnews/article/277/0005858606?sid=104"
-        },
-        {
-          "press": "동아일보",
-          "title": "中서 11년만에 다시 ‘메르스’ 확진자 발생, 3명 중 1명 숨져",
-          "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9MMlBaSWw3eWpUb1ZiUlMtbldUMDlwNXBsR2RtNU15blRjaTBRSUExSHdhT1Q3WS1CREdFVFlkZEZnRGR5LUFUcVQyMU5FeHVTMS1VVURDTWRBUnlRYjVCRU4xRzlWakhGbnNNVk5GUTJRZ3fSAWZBVV95cUxNN3pBWUJ4SzU4RHVUemg2T244ODc3WHJVSFBGZk14UXRRZFNDeU1JdlZtcUZuQXlibVgxTVRpRDIybzZIV2V4TnVzWDhQRE9ENmhmZXhfUnd4T0ZfTm9LSUFObnQyRWc?oc=5"
+          "press": "segyebiz.com",
+          "title": "중국서 11년 만에 메르스 발생…확진자 3명 중 1명 숨져",
+          "url": "http://www.segyebiz.com/newsView/20261219505591?OutUrl=naver"
         }
       ],
       "story_beats": [
@@ -285,12 +285,12 @@
         {
           "panel": 2,
           "purpose": "왜 이 일이 생겼나",
-          "evidence": "중국서 원인불명 폐렴 환자 3명, 알고 보니 메르스…1명 사망"
+          "evidence": "우루무치에서는 지난달 30일 이후 원인 불명의..."
         },
         {
           "panel": 3,
           "purpose": "핵심 수치·근거",
-          "evidence": "11년 전 공포에 떨었었는데 “한국인은 잊지 못해”…中서 다시 발생한 ‘메르스’"
+          "evidence": "지난 18일(현지시간) 중국 관영 신화통신에 따르면 중국 보건 당국은 신장위구르자치구 우루무치에서 메르스 확진자 3명이 발생했으며 이 중 1명이 숨졌다고 발표했다."
         },
         {
           "panel": 4,
@@ -332,10 +332,11 @@
         "cause_grounded": true,
         "numeric_or_specific_evidence": true,
         "sources": 4,
-        "continuity_quality": 0.92,
+        "continuity_quality": 0.56,
         "continuity_gaps": [
+          "발단·의혹",
           "입장·공방",
-          "사법·처분"
+          "수사·대응"
         ],
         "no_generic_closing": true
       }

@@ -1,7 +1,7 @@
 {
-  "run_id": "50483060916",
-  "observed_at": "2026-12-19T11:57:36+00:00",
-  "observed_at_kst": "2026-12-19T20:57:36+09:00",
+  "run_id": "50485825830",
+  "observed_at": "2026-12-19T12:25:50+00:00",
+  "observed_at_kst": "2026-12-19T21:25:50+09:00",
   "source": "github_actions",
   "workflow": "collect-news",
   "commit": "1453d30e8c4f0bf104498c1e5d70bc2539951ad4",
@@ -9,16 +9,16 @@
   "stages": {
     "collect": {
       "status": "degraded",
-      "ok": 257,
-      "fail": 18,
-      "errors": 18,
+      "ok": 280,
+      "fail": 2,
+      "errors": 2,
       "artifact": true
     },
     "analyze": {
-      "status": "success",
-      "ok": 430,
-      "fail": 0,
-      "errors": 0,
+      "status": "degraded",
+      "ok": 442,
+      "fail": 1,
+      "errors": 1,
       "artifact": true
     },
     "quality": {
@@ -27,120 +27,92 @@
       "event_quality_present": true,
       "detail": {
         "low_score": 8,
-        "low_photo": 3,
+        "low_photo": 1,
         "low_source": 3,
         "missing_event_stages": 10
       }
     },
     "publish": {
-      "status": "success",
-      "published_at": "2026-12-19T11:57:57+00:00",
-      "data_commit": "79113147bdd8fed7c7d98df7993944ad72dec18b",
-      "note": "data 브랜치 커밋 이후 게시 확인"
+      "status": "pending",
+      "note": "기록 시점에는 data 브랜치 커밋 전"
     }
   },
   "counts": {
     "issues": 10,
-    "sources": 174,
+    "sources": 190,
     "entities": 36,
     "global_issues": 12,
     "quality_issues": 10
   },
   "artifacts": {
-    "today": "94087923dadaa8c09b6b2cb95e6cdae75fbb101165f90aa72ced795f6a5cc48e",
-    "global": "3027a99818c5780e00f6869ff642bb0960925bbf6a6f574f1910bd26afa98513",
-    "quality": "7b39db00ed3efb663d6264fdf803c661ce5300789d530c8a095f64fbf21f7e2a",
-    "status": "c1aca5b27cafd73871e0bb5ece5a83f39f50bf4ad011c7eb27fcac9cac044e83",
-    "event_quality": "b0ded5f21788ce0309cd07d0443c61f7ed7a7b972e216215b333eab6068c3dfc"
+    "today": "856fe3a87e912eda750ab6fa54b363e6e295391d4ad0c974cb177e42d969e64e",
+    "global": "78fb5d8c4b394e7d979f1ac65f800e17ebd79478228d529ab09cc68dbf07c427",
+    "quality": "862405650c6b361455dc704d0dc3ee51ec02f0eabca9d6c99de50ebf0f32b7dd",
+    "status": "6246eea15f771f40884a16f7d62aef9bad737512e775e984da4c6ff6387944e0",
+    "event_quality": "f91b1c19a30f4ba51b2352216d5e746f609f47d237dfce11a526992d314cf782"
   },
   "diagnostics": {
     "collect": {
       "by_kind": {
-        "timeout": 18
+        "timeout": 2
       },
       "by_host": {
-        "news.daum.net": 8,
-        "rss.donga.com": 1,
-        "n.news.naver.com": 9
+        "n.news.naver.com": 2
       },
       "surface": {
-        "core": 9,
-        "auxiliary": 9
+        "core": 0,
+        "auxiliary": 2
       },
       "expected_missing": {
-        "ko.wikipedia.org": 10
+        "ko.wikipedia.org": 7
       },
       "examples": [
         {
-          "t": "20:44:31",
+          "t": "21:13:49",
           "host": "n.news.naver.com",
-          "path": "/article/006/0000139335",
+          "path": "/article/469/0000972450",
           "err": "reporter: The read operation timed out"
         },
         {
-          "t": "20:44:31",
+          "t": "21:14:04",
           "host": "n.news.naver.com",
-          "path": "/article/654/0000217998",
-          "err": "reporter: The read operation timed out"
-        },
-        {
-          "t": "20:44:39",
-          "host": "n.news.naver.com",
-          "path": "/article/448/0000658432",
-          "err": "reporter: The read operation timed out"
-        },
-        {
-          "t": "20:44:46",
-          "host": "n.news.naver.com",
-          "path": "/article/037/0000039362",
-          "err": "reporter: The read operation timed out"
-        },
-        {
-          "t": "20:44:46",
-          "host": "n.news.naver.com",
-          "path": "/article/030/0003498727",
-          "err": "reporter: The read operation timed out"
-        },
-        {
-          "t": "20:44:53",
-          "host": "n.news.naver.com",
-          "path": "/article/214/0001543229",
-          "err": "reporter: The read operation timed out"
-        },
-        {
-          "t": "20:44:59",
-          "host": "n.news.naver.com",
-          "path": "/article/654/0000217996",
-          "err": "reporter: The read operation timed out"
-        },
-        {
-          "t": "20:45:00",
-          "host": "n.news.naver.com",
-          "path": "/article/119/0003168263",
+          "path": "/article/031/0001085497",
           "err": "reporter: The read operation timed out"
         }
       ]
     },
     "analyze": {
-      "by_kind": {},
-      "by_host": {},
+      "by_kind": {
+        "timeout": 1
+      },
+      "by_host": {
+        "n.news.naver.com": 1
+      },
       "surface": {
-        "core": 0,
+        "core": 1,
         "auxiliary": 0
       },
       "expected_missing": {
-        "ko.wikipedia.org": 8
+        "ko.wikipedia.org": 11
       },
-      "examples": []
+      "examples": [
+        {
+          "t": "21:15:01",
+          "host": "n.news.naver.com",
+          "path": "/article/654/0000217998",
+          "err": "The read operation timed out"
+        }
+      ]
     },
     "global": {
       "by_kind": {
-        "other": 3
+        "other": 2,
+        "tls": 1
       },
       "by_host": {
-        "www.bloomberg.com": 1,
-        "www.telegraph.co.uk": 1,
-        "peradaban.id": 1
+        "www.cricinfo.com": 1,
+        "www.nytimes.com": 1,
+        "www.sabcnews.com": 1
       },
       "surface": {
         "core": 3,
@@ -149,22 +121,22 @@
       "expected_missing": {},
       "examples": [
         {
-          "t": "20:46:52",
-          "host": "www.bloomberg.com",
-          "path": "/news/articles/2026-12-18/china-bound-tankers-with-venezuela",
+          "t": "21:16:09",
+          "host": "www.cricinfo.com",
+          "path": "/story/sa-vs-ind-1st-odi-india-bring-back-jemimah-rodrigues-",
           "err": "HTTP Error 403: Forbidden"
         },
         {
-          "t": "20:46:53",
-          "host": "www.telegraph.co.uk",
-          "path": "/news/2026/12/18/dentist-extracted-wrong-tooth-patient-buy-o",
-          "err": "HTTP Error 402: Payment Required"
+          "t": "21:16:09",
+          "host": "www.nytimes.com",
+          "path": "/2026/12/19/magazine/andrew-garfield-interview.html",
+          "err": "HTTP Error 403: Forbidden"
         },
         {
-          "t": "20:46:53",
-          "host": "peradaban.id",
-          "path": "/en/venezuela-oil-china-tanker-rerouting",
-          "err": "HTTP Error 520: <none>"
+          "t": "21:16:26",
+          "host": "www.sabcnews.com",
+          "path": "/sabcnews/police-seize-over-r120-million-in-counterfeit-good",
+          "err": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl."
         }
       ]
     },
@@ -204,8 +176,7 @@
     }
   },
   "status_snapshot": {
-    "updated": "2026-12-19T20:56:54.139721+09:00",
-    "error_count": 21
-  },
-  "publish_verified_at": "2026-12-19T11:57:57+00:00"
+    "updated": "2026-12-19T21:25:14.948838+09:00",
+    "error_count": 6
+  }
 }
