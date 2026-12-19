@@ -257,10 +257,31 @@ for a in sorted(arts, key=lambda a: -a['w']):
     if best and bs >= 0.34: best['arts'].append(a)
     else: clusters.append({'arts': [a]})
 
+# 원출처·정정·전재: 통신사 기사를 받아쓴 전재는 독립 보도가 아니다. 제목에 통신사명이
+# 있거나 언론사가 통신사면 원출처를 통신사로 보고, 같은 원출처·같은 제목은 한 건으로 센다.
+WIRE = ('연합뉴스', '뉴시스', '뉴스1')
+def origin_press(a):
+    return next((w for w in WIRE if w in (a.get('title') or '') or a.get('press') == w), a.get('press') or '')
+def is_correction(a):
+    return bool(re.search(r'\[(정정|바로잡습니다|수정)\]|정정합니다|바로잡습니다', a.get('title') or ''))
+def norm_title(t):
+    t = re.sub(r'연합뉴스|뉴시스|뉴스1', '', t or '')
+    return re.sub(r'[^0-9a-z가-힣]', '', t.lower())
+for a in arts:
+    a['origin'] = origin_press(a); a['correction'] = is_correction(a)
 trend_kw = {t['keyword']: t for t in tr}
 for c in clusters:
-    A = c['arts']; presses = set(a['press'] for a in A)
-    c['score'] = sum(a['w'] for a in A) * (1 + 0.15 * (len(presses) - 1))
+    A = c['arts']
+    best = {}
+    for a in A:
+        k = (a.get('origin') or a.get('press') or '', norm_title(a.get('title')))
+        if k not in best or a['w'] > best[k]['w']: best[k] = a
+    c['deduped'] = list(best.values())
+    presses = set(a.get('origin') or a.get('press') for a in c['deduped'])
+    c['origins'] = sorted(p for p in presses if p)
+    c['syndicated'] = len(A) - len(c['deduped'])
+    c['corrections'] = sum(1 for a in A if a.get('correction'))
+    c['score'] = sum(a['w'] for a in c['deduped']) * (1 + 0.15 * max(0, len(presses) - 1))
     kc = collections.Counter(n for a in A for n in a['nouns'])
     c['keywords'] = [k for k, _ in kc.most_common(8) if df[k] < N * 0.2][:6]
     raw_proper = [k for k, _ in collections.Counter(n for a in A for n in a['proper']).most_common(10)]
@@ -273,7 +294,7 @@ for c in clusters:
     c['proper'] = list(seen_prop.values())[:5]
     c['trend'] = [k for k in trend_kw if any(k.replace(' ', '') in a['title'].replace(' ', '') for a in A)]
     if c['trend']: c['score'] *= 1.25
-    srcs = set(portal_name(a['src']) for a in A)
+    srcs = set(portal_name(a['src']) for a in c.get('deduped') or A)
     c['portals'] = sorted(srcs)
     if len(srcs) >= 2: c['score'] *= (1.0 + 0.12 * (len(srcs) - 1))
 clusters.sort(key=lambda c: -c['score'])
@@ -305,15 +326,16 @@ choices = []
 for c in clusters[:60]:
     A = c['arts']
     # 대표 기사: 썸네일 이미지가 있는 기사를 최우선으로 선정
-    with_img = [a for a in A if a.get('img')]
+    pool = [a for a in A if not a.get('correction')] or A  # 정정 공지는 대표 기사로 세우지 않는다
+    with_img = [a for a in pool if a.get('img')]
     nv_img = [a for a in with_img if a['src'].startswith('naver')]
     if nv_img:
         rep = min(nv_img, key=lambda a: a.get('rank', 99))
     elif with_img:
         rep = with_img[0]
     else:
-        nv_all = [a for a in A if a['src'].startswith('naver')]
-        rep = min(nv_all, key=lambda a: a.get('rank', 99)) if nv_all else A[0]
+        nv_all = [a for a in pool if a['src'].startswith('naver')]
+        rep = min(nv_all, key=lambda a: a.get('rank', 99)) if nv_all else pool[0]
     sect = collections.Counter(a.get('section') for a in A if a.get('section') not in (None, '주요'))
     c.update(rep=rep, category=categorize(A, sect), cat_conf=categorize.last[0], cat_why=categorize.last[1])
     choices.append(c)
@@ -360,7 +382,7 @@ for i, (c, (d, im, src)) in enumerate(zip(top, ogs)):
     rep = c['rep']; seen = set(); sources = []
     for a in sorted(c['arts'], key=lambda a: -a['w']):
         if a['url'] in seen: continue
-        seen.add(a['url']); sources.append(dict(title=a['title'], url=a['url'], press=a['press'],
+        seen.add(a['url']); sources.append(dict(title=a['title'], url=a['url'], press=a['press'], origin=a.get('origin') or a['press'], correction=bool(a.get('correction')),
                                                 portal=portal_name(a['src']), img=a.get('img') or '',
                                                 kind={'naver_popularDay': '많이 본', 'naver_popularMemo': '댓글 많은', 'daum': '포털 주요', 'rss': '언론사 헤드라인'}.get(a['src'], a.get('section', ''))))
     alt_img = next((a.get('img') for a in c['arts'] if a.get('img')), '')
@@ -371,7 +393,7 @@ for i, (c, (d, im, src)) in enumerate(zip(top, ogs)):
     issues.append(dict(rank=i + 1, id='i' + __import__('hashlib').md5(rep['url'].encode()).hexdigest()[:8], title=rep['title'], url=rep['url'], press=rep['press'],
                        image=final_img, summary=summarize(d) if d else [], lead=d, summary_src=src,
                        keywords=c['keywords'], entities=c['proper'], category=c['category'], cat_conf=c['cat_conf'], cat_why=c['cat_why'], trend=c['trend'],
-                       score=round(c['score'], 1), mentions=len(c['arts']), presses=len(set(a['press'] for a in c['arts'])),
+                       score=round(c['score'], 1), mentions=len(c['arts']), presses=len(c.get('origins') or []), origins=c.get('origins') or [], origin=rep.get('origin') or rep['press'], syndicated=c.get('syndicated', 0), corrections=c.get('corrections', 0), correction=bool(c.get('corrections')),
                        sources=sources[:12]))
 
 # 기자는 기사 본문에 공개된 네이버 기자 카드와 기자 프로필을 기준으로만 수집한다.
