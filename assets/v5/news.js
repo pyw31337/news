@@ -103,13 +103,13 @@
      불꽃은 4겹 패스(fl-o/fl-m/fl-c/fl-w)가 서로 다른 주기로 일렁이고 불씨가 피어오른다(news.css 리얼 불꽃). */
   function hotScore(x) {
     x = x || {};
-    var arts = Number(x.article_count || x.mentions || 0);
-    var presses = Number(x.press_count || x.presses || 0);
+    var arts = Math.max(0, Number(x.article_count || x.mentions || 0) - (Number(x.syndicated) || 0));
+    var presses = arr(x.origins).length || Number(x.press_count || x.presses || 0);
     var rows = arr(x.items).length ? arr(x.items) : arr(x.sources);
-    if (!arts && rows.length) arts = rows.length + (Number(x.folded_wire) || 0);
+    if (!arts && rows.length) arts = rows.length; /* 접힌 전재(folded_wire)는 화제도에 다시 더하지 않는다 */
     if (!presses && rows.length) {
       var seen = {};
-      rows.forEach(function (r) { if (r && r.press) seen[r.press] = 1; });
+      rows.forEach(function (r) { if (r && (r.origin || r.press)) seen[r.origin || r.press] = 1; });
       presses = Object.keys(seen).length;
     }
     if (!arts && arr(x.timeline).length) arts = arr(x.timeline).length;
@@ -1384,7 +1384,7 @@ function taFilter() {
       var by = {}, order = [];
       arr(it.sources).forEach(function (x) { if (!x.press) return; if (!by[x.press]) { by[x.press] = []; order.push(x.press); } by[x.press].push(x); });
       if (!order.length) return empty('언론사별 기사가 아직 없어요', '수집이 더 쌓이면 나타납니다.');
-      return '<p style="margin-bottom:8px">' + info('각 언론사의 원문 기사로 연결됩니다. 같은 사건을 신문마다 어떻게 썼는지 제목으로 비교해 보세요.') + '</p><div class="prs" style="margin-top:0">' + order.map(function (p) {
+      return '<p style="margin-bottom:8px">' + '<details><summary>출처 기준</summary><p>원출처 ' + esc(it.origin || it.press || '') + ' · 전재 ' + n(it.syndicated) + '건은 화제도에서 제외' + (it.corrections ? ' · 정정 ' + n(it.corrections) + '건 있음' : '') + '. 각 언론사의 원문 기사로 연결됩니다.</p></details>' + '</p><div class="prs" style="margin-top:0">' + order.map(function (p) {
         return '<div class="pr"><span class="p">' + pressMark(p) + '</span><div>' + by[p].slice(0, 3).map(function (x) { return artRow(x, '', hotMark(it, 'hot-sm'), true); }).join('') + '</div></div>';
       }).join('') + '</div>';
     }
