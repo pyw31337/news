@@ -75,45 +75,19 @@
  ],
  "bills": {
   "ages": [
-   "17",
-   "18",
-   "19",
-   "20",
-   "21",
    "22"
   ],
-  "lead_count": 107,
-  "co_count": 701,
-  "passed": 34,
+  "lead_count": 65,
+  "co_count": 362,
+  "passed": 17,
   "by_result": {
-   "임기만료폐기": 26,
-   "대안반영폐기": 28,
-   "수정가결": 4,
-   "원안가결": 2,
-   "철회": 2,
-   "계류": 45
+   "계류": 47,
+   "대안반영폐기": 15,
+   "수정가결": 1,
+   "원안가결": 1,
+   "철회": 1
   },
   "by_month": {
-   "2020-06": 1,
-   "2020-08": 5,
-   "2020-09": 2,
-   "2020-10": 4,
-   "2021-01": 1,
-   "2021-05": 1,
-   "2021-06": 3,
-   "2021-07": 3,
-   "2021-09": 4,
-   "2021-10": 1,
-   "2021-11": 2,
-   "2021-12": 3,
-   "2022-02": 1,
-   "2022-07": 2,
-   "2022-08": 2,
-   "2022-11": 3,
-   "2022-12": 2,
-   "2023-02": 1,
-   "2023-03": 2,
-   "2023-05": 1,
    "2024-06": 5,
    "2024-07": 2,
    "2024-09": 1,
@@ -135,16 +109,40 @@
    "2026-09": 1,
    "2026-10": 4,
    "2026-11": 3,
-   "2026-12": 1
+   "2026-12": 3
   },
   "recent": [
+   {
+    "id": "PRC_6633FDC752C7473DB3D057883F353D",
+    "no": "2224083",
+    "name": "사립학교법 일부개정법률안",
+    "date": "2026-12-18",
+    "age": 22,
+    "committee": null,
+    "result": "계류",
+    "proc_date": null,
+    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_6633FDC752C7473DB3D057883F353D&ageFrom=22&ageTo=22",
+    "proposer": "고민정의원 등 10인"
+   },
+   {
+    "id": "PRC_F1AA389A88984A3E92AF4C077CE4C8",
+    "no": "2224082",
+    "name": "교육공무원법 일부개정법률안",
+    "date": "2026-12-18",
+    "age": 22,
+    "committee": null,
+    "result": "계류",
+    "proc_date": null,
+    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_F1AA389A88984A3E92AF4C077CE4C8&ageFrom=22&ageTo=22",
+    "proposer": "고민정의원 등 10인"
+   },
    {
     "id": "PRC_E5BE36F225F745C0BD4B16441EA3D7",
     "no": "2224037",
     "name": "고등교육법 일부개정법률안",
     "date": "2026-12-17",
     "age": 22,
-    "committee": null,
+    "committee": "교육위원회",
     "result": "계류",
     "proc_date": null,
     "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_E5BE36F225F745C0BD4B16441EA3D7&ageFrom=22&ageTo=22",
@@ -473,30 +471,6 @@
     "proc_date": "2025-11-06",
     "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_D2B5C0K9K1J5H1I6G5H0P0P8N0O9N3&ageFrom=22&ageTo=22",
     "proposer": "고민정의원 등 10인"
-   },
-   {
-    "id": "PRC_Z2X5W0X8E2F7E1E3C5D4C3X2Y4W6X7",
-    "no": "2212833",
-    "name": "옥외광고물 등의 관리와 옥외광고산업 진흥에 관한 법률 일부개정법률안",
-    "date": "2025-09-09",
-    "age": 22,
-    "committee": "행정안전위원회",
-    "result": "계류",
-    "proc_date": null,
-    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_Z2X5W0X8E2F7E1E3C5D4C3X2Y4W6X7&ageFrom=22&ageTo=22",
-    "proposer": "고민정의원 등 11인"
-   },
-   {
-    "id": "PRC_G2E5D0E8L2M7K1L3J5I6I0R9R3P1Q2",
-    "no": "2212827",
-    "name": "정당법 일부개정법률안",
-    "date": "2025-09-09",
-    "age": 22,
-    "committee": "행정안전위원회",
-    "result": "계류",
-    "proc_date": null,
-    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_G2E5D0E8L2M7K1L3J5I6I0R9R3P1Q2&ageFrom=22&ageTo=22",
-    "proposer": "고민정의원 등 11인"
    }
   ],
   "source": {
