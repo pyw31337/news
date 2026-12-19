@@ -4,18 +4,23 @@ set -u
 B="${NB_HOME:-$HOME/Developer/newsboard-local}"; cd "$B" || exit 1
 mkdir -p logs upload-queue; exec >> "$B/logs/run-$(date +%Y%m%d).log" 2>&1
 echo "== start $(date)"
-if ! mkdir "$B/.lock" 2>/dev/null; then
-  lock_pid="$(cat "$B/.lock/pid" 2>/dev/null || true)"
-  if [ -n "$lock_pid" ] && kill -0 "$lock_pid" 2>/dev/null; then
-    echo "already running (pid $lock_pid)"
-    exit 0
+if [ "${NB_RUN_REEXEC:-}" = "1" ]; then
+  # run.sh 가 갱신되어 같은 PID 로 다시 실행된 경우 — 락은 그대로 잡고 있다.
+  printf '%s\n' "$$" > "$B/.lock/pid"
+else
+  if ! mkdir "$B/.lock" 2>/dev/null; then
+    lock_pid="$(cat "$B/.lock/pid" 2>/dev/null || true)"
+    if [ -n "$lock_pid" ] && kill -0 "$lock_pid" 2>/dev/null; then
+      echo "already running (pid $lock_pid)"
+      exit 0
+    fi
+    echo "removing stale lock${lock_pid:+ (pid $lock_pid is not running)}"
+    rm -f "$B/.lock/pid"
+    rmdir "$B/.lock" 2>/dev/null || { echo "lock is being acquired; exiting"; exit 0; }
+    mkdir "$B/.lock" 2>/dev/null || { echo "already running"; exit 0; }
   fi
-  echo "removing stale lock${lock_pid:+ (pid $lock_pid is not running)}"
-  rm -f "$B/.lock/pid"
-  rmdir "$B/.lock" 2>/dev/null || { echo "lock is being acquired; exiting"; exit 0; }
-  mkdir "$B/.lock" 2>/dev/null || { echo "already running"; exit 0; }
+  printf '%s\n' "$$" > "$B/.lock/pid"
 fi
-printf '%s\n' "$$" > "$B/.lock/pid"
 trap 'rm -f "$B/.lock/pid"; rmdir "$B/.lock" 2>/dev/null || true' EXIT
 export PATH=/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin
 bounded_fetch() {
@@ -46,6 +51,19 @@ cd news || exit 1
 # 작업 중인 소스나 수집 결과를 초기화하지 않는다. 원격 변경은 fast-forward일 때만 반영한다.
 GIT_SSH_COMMAND="ssh -o ConnectTimeout=15 -o ServerAliveInterval=5 -o ServerAliveCountMax=2" \
 bounded_fetch origin "" . && git merge -q --ff-only origin/main || echo "source update deferred; local checkout retained"
+# $B/run.sh 는 설치 때 복사된 사본이라 저장소(local/run.sh)의 수정이 저절로 반영되지 않는다.
+# 그 사이 수정(원격 observability·db/articles 보존, 삭제 파일 복원)이 빠진 옛 사본이 계속 돌아
+# 로컬 업로드가 CI 가 남긴 observability/latest.json 과 기사 묶음을 옛 상태로 되돌렸다(2026-12-15~19).
+# 저장소 사본과 다르면 백업을 남기고 새 사본으로 다시 실행한다.
+if [ "${NB_RUN_REEXEC:-}" != "1" ] && [ -r local/run.sh ] && ! cmp -s local/run.sh "$B/run.sh"; then
+  cp -p "$B/run.sh" "$B/run.sh.bak-$(date +%Y%m%d%H%M%S)" 2>/dev/null || true
+  if cp local/run.sh "$B/run.sh.new" && chmod +x "$B/run.sh.new" && mv -f "$B/run.sh.new" "$B/run.sh"; then
+    echo "run.sh가 저장소 사본과 달라 갱신했습니다 — 새 파일로 다시 시작합니다"
+    export NB_RUN_REEXEC=1
+    exec bash "$B/run.sh"
+  fi
+  rm -f "$B/run.sh.new"
+fi
 # data는 절대 reset하지 않는다. 원격보다 앞선 로컬 커밋이 업로드 대기열이다.
 if [ ! -d data ]; then git clone -q -b data "$R" data
 elif [ ! -e data/.git ]; then echo "data가 Git 저장소가 아닙니다. 기존 데이터를 보호하기 위해 중단합니다."; exit 1
