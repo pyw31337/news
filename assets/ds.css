@@ -101,7 +101,7 @@ q.ds-say::before{content:'“'}q.ds-say::after{content:'”'}
 @keyframes dsflow{to{stroke-dashoffset:-18}}
 .ds-lk{fill:none;stroke:var(--ds-violet);stroke-width:1.5;stroke-dasharray:3 4;opacity:.55;animation:dsflow 2s linear infinite}
 .ds-ax{stroke:var(--ds-line);stroke-width:1}.ds-tk line{stroke:#cfd3e0}.ds-tk text{font-size:12px;fill:var(--ds-mute);text-anchor:middle;font-family:var(--ds-sans);font-weight:600}
-.ds-n{position:absolute;left:0;top:0;transform:translate(calc(var(--x) - 50%),calc(var(--y) - 50%));transition:transform .6s cubic-bezier(.3,1.4,.5,1);border:0;background:none;padding:0;cursor:pointer;display:grid;justify-items:center;font:inherit;animation:dspop .5s var(--d) both cubic-bezier(.3,1.6,.5,1)}
+.ds-n{position:absolute;left:0;top:0;transform:translate(calc(var(--x, 0px) - 50%),calc(var(--y, 0px) - 50%));transition:transform .6s cubic-bezier(.3,1.4,.5,1);border:0;background:none;padding:0;cursor:pointer;display:grid;justify-items:center;font:inherit;animation:dspop .5s var(--d, 0s) both cubic-bezier(.3,1.6,.5,1)}
 .ds-n i{display:grid;place-items:center;width:calc(var(--r)*2);height:calc(var(--r)*2);border-radius:50%;background:#fff;box-shadow:0 0 0 2.5px var(--ds-brand),0 4px 10px -2px rgba(255,77,46,.4);font-style:normal;font-size:.6875rem;font-weight:var(--ds-w-black);color:var(--ds-brand)}
 .ds-n span{position:absolute;top:calc(var(--r)*2 + 3px);font-size:.625rem;font-weight:var(--ds-w-bold);color:var(--ds-ink-2);white-space:nowrap}
 .ds-n.on i{background:var(--ds-brand);color:#fff;box-shadow:0 0 0 4px rgba(255,77,46,.2),0 6px 14px -2px rgba(255,77,46,.55)}

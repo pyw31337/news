@@ -101,7 +101,7 @@ button{font:inherit;color:inherit;letter-spacing:inherit;background:none;border:
 .hbars-v{font-weight:var(--fw-semibold);font-variant-numeric:tabular-nums;color:var(--c-ink-2);min-width:2.5em;text-align:right}
 
 /* 세로 막대(연도) */
-.vbars{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:var(--vb-gap,6px);align-items:end;height:var(--vb-h,140px);padding-bottom:22px;position:relative}
+.vbars{display:grid;grid-template-columns:repeat(var(--n, 0),minmax(0,1fr));gap:var(--vb-gap,6px);align-items:end;height:var(--vb-h,140px);padding-bottom:22px;position:relative}
 .vbars::after{content:"";position:absolute;left:0;right:0;bottom:22px;border-top:1px solid var(--c-line)}
 .vbars-i{height:100%;display:flex;flex-direction:column;justify-content:flex-end;position:relative}
 .vbars-f{display:block;background:var(--c-ink-4);border-radius:3px 3px 0 0;min-height:2px}
