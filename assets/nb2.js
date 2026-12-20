@@ -20,7 +20,7 @@ function popList(btn,opts,cur,onPick,o={}){closePop();const list=document.create
   list.onkeydown=e=>{const i=bs.indexOf(document.activeElement);if(e.key==='ArrowDown'){e.preventDefault();bs[(i+1)%bs.length].focus()}else if(e.key==='ArrowUp'){e.preventDefault();bs[(i-1+bs.length)%bs.length].focus()}else if(e.key==='Escape'){closePop();btn.focus()}else if(e.key==='Tab')closePop()}}
 window.NBPop=popList;
 /* <select> → .ds-select (원래 select는 숨겨 값·change 이벤트 유지) */
-function enhanceSelect(s){if(s.dataset.ds)return;s.dataset.ds=1;const btn=document.createElement('button');btn.type='button';btn.className='ds-select';btn.setAttribute('aria-haspopup','listbox');btn.setAttribute('aria-expanded','false');
+function enhanceSelect(s){return;/* LDS §30: 공통 lds-controls 가 모든 select 를 시트/팝오버로 바꾼다 */if(s.dataset.ds)return;s.dataset.ds=1;const btn=document.createElement('button');btn.type='button';btn.className='ds-select';btn.setAttribute('aria-haspopup','listbox');btn.setAttribute('aria-expanded','false');
   const lab=s.getAttribute('aria-label');if(lab)btn.setAttribute('aria-label',lab);
   const sync=()=>{const o=s.options[s.selectedIndex];btn.innerHTML=`<span>${E(o?o.text:'')}</span>${I('chevron-down')}`;btn.disabled=s.disabled};sync();
   s.classList.add('ds-native');s.tabIndex=-1;s.setAttribute('aria-hidden','true');s.after(btn);
