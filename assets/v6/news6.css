@@ -405,10 +405,12 @@ html[data-lets-theme=dark] .sw[aria-checked=true]{background:var(--c-accent)}
   .gh-search{width:180px}
 }
 @media (max-width:719px){
-  .gh-row{flex-wrap:wrap;gap:8px;height:auto;padding-top:8px;padding-bottom:10px}
-  .gh .brand{order:1;margin-right:auto}
-  .gh-bell{order:2}.gh-av{order:3}
-  .gh-search{order:4;width:100%}
+  /* 로고 · 검색 · 마이페이지를 한 줄로(320px 기준): 검색창이 남는 폭을 쓴다 */
+  .gh-row{flex-wrap:nowrap;gap:8px;height:56px;padding-top:0;padding-bottom:0}
+  .gh .brand{order:1;flex:none;margin-right:0}
+  .gh-search{order:2;flex:1 1 0;width:auto;min-width:0}
+  .gh-bell{order:3;flex:none}.gh-av{order:4;flex:none}
+  .gh-search input{height:40px;padding-right:8px}
   .gh-nav{position:fixed;left:0;right:0;bottom:0;z-index:60;height:auto;margin:0;gap:0;justify-content:space-around;background:var(--c-surface);border-top:1px solid var(--c-line);padding:4px 8px calc(4px + env(safe-area-inset-bottom))}
   .gh-nav a{flex:1;flex-direction:column;justify-content:center;gap:2px;min-height:50px;padding:4px 2px;font-size:12px;border-radius:10px}
   .gh-nav a[aria-current=page]::after{display:none}
@@ -756,4 +758,10 @@ html[data-lets-theme=dark] .sw[aria-checked=true]{background:var(--c-accent)}
 @media (max-width:719px){
   .s-chip{height:40px}
   .sec6-more{min-height:40px}
+}
+
+@media (max-width:359px){
+  .gh .brand{gap:6px;font-size:18px}
+  .gh .brand-sym{width:26px;height:26px}
+  .gh-search .ic{left:9px}.gh-search input{padding-left:30px}
 }
