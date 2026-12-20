@@ -1,11 +1,11 @@
-# 스토리 그룹·말 바꾸기 단위 검사. 실제 표본(tests/fixtures)으로 돌리며 외부 호출·LLM 없음.
+# 스토리 그룹·말 바꾸기·장부·썸네일 등 단위 검사. 실제 표본(tests/fixtures)으로 돌리며 외부 호출·LLM 없음.
 name: story-tests
 on:
   push:
     branches: [main]
-    paths: ['scripts/v4/**', 'tests/**', 'assets/v5/**', 'assets/v6/**', 'scripts/news_ledger/**', 'scripts/ci/**', 'scripts/entity_pool_store.py', 'scripts/image_hires.py', 'scripts/og_backfill.py', 'scripts/collect.py', 'scripts/db.py']
+    paths: ['scripts/**', 'tests/**', 'assets/v5/**', 'assets/v6/**', '.github/workflows/story-tests.yml']
   pull_request:
-    paths: ['scripts/v4/**', 'tests/**', 'assets/v5/**', 'assets/v6/**', 'scripts/news_ledger/**', 'scripts/ci/**', 'scripts/entity_pool_store.py', 'scripts/image_hires.py', 'scripts/og_backfill.py', 'scripts/collect.py', 'scripts/db.py']
+    paths: ['scripts/**', 'tests/**', 'assets/v5/**', 'assets/v6/**', '.github/workflows/story-tests.yml']
 permissions:
   contents: read
 jobs:
@@ -17,10 +17,9 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
       - run: pip install Pillow kiwipiepy pytest
-      - run: python3 tests/test_stance.py
-      - run: python3 tests/test_story_groups.py
-      - run: python3 -m pytest tests/test_track_threads.py tests/test_ledger_analyze.py -q
-      - run: python3 -m pytest tests/test_news_photos.py -q
+      # 어제 추가된 6개(test_news_ledger·test_ledger_analyze·test_fill_thumbs·test_families_curated·test_track_threads·test_news_clean_logos)를
+      # 포함해 tests/ 전체를 한 번에 돌린다. 개별 파일 목록을 또 적지 않는다.
+      - run: python3 -m pytest tests -q
       - run: bash tests/ci_commit_data_branch.sh
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
