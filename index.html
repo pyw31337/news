@@ -2,7 +2,9 @@
 <html lang="ko" data-lets-app="news" data-lets-nobell data-lets-noaccount>
 <head>
 <script>window.LETS_SEARCH={};</script>
-<script defer src="https://pyw31337.github.io/lets/sdk/lets-auth.js?v=20261215a"></script>
+<script defer src="https://pyw31337.github.io/lets/sdk/lets-auth.js?v=20261220a"></script>
+<link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-common.css?v=20261220a">
+<script defer src="https://pyw31337.github.io/lets/sdk/lds-motion.js?v=5.9.0"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="nb-base" content="./">
@@ -11,8 +13,8 @@
 <meta name="description" content="수천 건의 기사를 같은 사건끼리 썸네일과 언론사 로고로 묶어 보여주고, 끝나지 않은 사건을 원문으로 추적합니다.">
 <title>렛츠뉴스 · 오늘</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-tokens.css?v=1.0.0">
-<link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-base.css?v=1.0.0">
+<link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-tokens.css?v=5.9.0">
+<link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-base.css?v=5.9.0">
 <link rel="stylesheet" href="https://pyw31337.github.io/lets/css/spacing.css">
 <link rel="stylesheet" href="assets/nbp/tokens.css?v=20261212b">
 <link rel="stylesheet" href="assets/v5/news.css?v=20261217g">
@@ -73,7 +75,7 @@
 
 <header id="gh" data-active="today"></header>
 
-<main id="main"><div class="wrap"><div class="skel" aria-busy="true"><i></i><i></i><i></i></div></div></main>
+<main id="main"><div class="wrap"><div class="lds-skeleton-group" aria-busy="true" aria-label="불러오는 중"><span class="lds-skeleton lds-skeleton--title"></span><span class="lds-skeleton lds-skeleton--text"></span><span class="lds-skeleton lds-skeleton--text"></span><span class="lds-skeleton lds-skeleton--block"></span></div></div></main>
 
 <footer id="gf"></footer>
 
@@ -83,6 +85,6 @@
 
 <script src="assets/v6/shell.js?v=20261218a"></script>
 <script src="assets/v6/fx.js?v=20261217g" defer></script>
-<script src="assets/v5/news.js?v=20261217-v6i" defer></script>
+<script src="assets/v5/news.js?v=20261220a" defer></script>
 </body>
 </html>

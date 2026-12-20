@@ -49,6 +49,7 @@
       btn.setAttribute('data-lets-image', img || '');
       btn.setAttribute('data-lets-url', ORIGIN + 'issue/' + id);
       btn.setAttribute('aria-pressed', 'false');
+      btn.setAttribute('data-lds-heart', 'true');
       btn.setAttribute('aria-label', title.trim() ? title.trim() + ' 좋아요' : '이슈 좋아요');
       btn.title = '좋아요 — 마이페이지에 모읍니다';
       btn.innerHTML = HEART;
@@ -79,6 +80,18 @@
       '<button type="button" class="nb-pref-b down" data-re-val="-1" aria-pressed="false" aria-label="별로예요" title="별로예요 — 맞춤 추천에서 줄입니다">' + THUMB_DOWN + '</button>';
     return host;
   }
+
+  /* 01 하트 터뜨리기 — 좋아요를 켜는 클릭에서만. lets-auth 가 document 캡처에서 이벤트를 멈추므로 window 캡처에서 먼저 본다. */
+  window.addEventListener('click', function (e) {
+    var btn = e.target.closest && e.target.closest('[data-lets-like]');
+    if (!btn || !window.LDSMotion) return;
+    var A = window.LetsAuth;
+    if (A && !A.token) return;
+    if (btn.getAttribute('aria-pressed') === 'true') return;
+    var host = btn.closest('.nb-icard, .lead, .srow, .card, .dhead, .ds-head') || btn;
+    var ph = host.querySelector && host.querySelector('img');
+    window.LDSMotion.heartBurst(btn, { target: ph || host, size: 112 });
+  }, true);
 
   var timer = null;
   function schedule() {
@@ -196,12 +209,12 @@
     }).join('') + '</div>';
   }
   function heart(id, title, cat, img) {
-    return '<button type="button" class="nb-like nb-like-flat" data-lets-like="i:' + esc(id) + '" data-lets-title="' + esc(title) + '" data-lets-subtitle="' + esc(cat || '뉴스 이슈') + '" data-lets-image="' + esc(img || '') + '" data-lets-url="' + ORIGIN + 'issue/' + esc(id) + '" aria-pressed="false" aria-label="좋아요" title="좋아요 — 마이페이지에 모읍니다">' + HEART + '</button>';
+    return '<button type="button" class="nb-like nb-like-flat" data-lets-like="i:' + esc(id) + '" data-lets-title="' + esc(title) + '" data-lets-subtitle="' + esc(cat || '뉴스 이슈') + '" data-lets-image="' + esc(img || '') + '" data-lets-url="' + ORIGIN + 'issue/' + esc(id) + '" aria-pressed="false" data-lds-heart="true" aria-label="좋아요" title="좋아요 — 마이페이지에 모읍니다">' + HEART + '</button>';
   }
   function card(it, x) {
     var tags = facetsOf(it);
     return '<article class="nb-icard">' +
-      (it.image ? '<a class="nb-ithumb" href="' + ORIGIN + 'issue/' + esc(it.id) + '"><img src="' + esc(it.image) + '" alt="" loading="lazy" referrerpolicy="no-referrer"></a>' : '<a class="nb-ithumb ph" href="' + ORIGIN + 'issue/' + esc(it.id) + '">N</a>') +
+      (it.image ? '<a class="nb-ithumb" href="' + ORIGIN + 'issue/' + esc(it.id) + '"><img src="' + esc(it.image) + '" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-lds-blur></a>' : '<a class="nb-ithumb ph" href="' + ORIGIN + 'issue/' + esc(it.id) + '">N</a>') +
       '<div class="nb-ibody"><div class="nb-imeta"><span class="cat">' + esc(it.cat || '뉴스') + '</span><span>' + esc(it.press || '') + '</span><span>' + esc(String(it.date || '').slice(5).replace('-', '.')) + '</span></div>' +
       '<a class="nb-ititle" href="' + ORIGIN + 'issue/' + esc(it.id) + '">' + esc(it.title) + '</a>' +
       (x ? reasonsHTML(x.reasons) : '') + '</div>' +
