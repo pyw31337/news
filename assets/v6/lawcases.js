@@ -86,7 +86,7 @@
     root.className = 'lc-list feed';
     root.innerHTML = html + '</ul></section>';
     $more.hidden = rows.length <= S.shown;
-    $more.textContent = '더 보기 (' + (rows.length - S.shown) + ')';
+    $more.textContent = '더 보기';
   }
 
   /* ── 법별 카드 ── */
@@ -100,18 +100,18 @@
     var kinds = {};
     cs.forEach(function (c) { kinds[c.kind] = (kinds[c.kind] || 0) + 1; });
     var kt = KIND_ORDER.filter(function (k) { return kinds[k]; }).map(function (k) {
-      return '<span class="lc-kind ' + KIND_CLS[k] + '">' + esc(k) + ' ' + kinds[k] + '</span>';
+      return '<span class="lc-kind ' + KIND_CLS[k] + '">' + esc(k) + '</span>';
     }).join('');
     var top = cs[0];
     return '<article class="lc-law' + (open ? ' open' : '') + '" data-law="' + esc(law.law) + '">' +
       '<div class="lc-law-top"><div class="lc-law-h"><h2>' + esc(law.law) + '</h2>' +
       (law.re_category ? '<span class="lc-pill">' + esc(law.re_category) + '</span>' : '') + '</div>' +
-      '<div class="lc-law-n"><p><b>' + cs.length + '</b>건</p>' + (law.latest ? '<span>' + esc(fd(law.latest)) + '</span>' : '') + '</div></div>' +
+      '<div class="lc-law-n">' + (law.latest ? '<small>최근 보도</small><span>' + esc(fd(law.latest)) + '</span>' : '') + '</div></div>' +
       '<div class="lc-kinds">' + kt + '</div>' +
       (!open && top ? '<a class="lc-lead-t" href="' + esc(top.url) + '" target="_blank" rel="noopener">' + esc(top.title) + '</a>' : '') +
       (open ? '<ul class="lc-cases">' + cs.map(function (c) { return caseRow(c, false); }).join('') + '</ul>' : '') +
       '<div class="lc-law-f"><button class="lc-toggle" type="button" data-law="' + esc(law.law) + '" aria-expanded="' + open + '">' +
-      (open ? '접기' : '사건 ' + cs.length + '건 펼치기') + '<svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg></button>' +
+      (open ? '접기' : '사건 펼치기') + '<svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg></button>' +
       '<span class="lc-law-l">' + primary + '<a href="' + esc(links.cases || '') + '" target="_blank" rel="noopener">판례</a></span></div></article>';
   }
   function drawLaws() {
@@ -122,7 +122,7 @@
     root.className = 'lc-list laws';
     root.innerHTML = rows.slice(0, shown).map(lawNode).join('');
     $more.hidden = rows.length <= shown;
-    $more.textContent = '더 보기 (' + (rows.length - shown) + ')';
+    $more.textContent = '더 보기';
   }
 
   function emptyMsg() {
@@ -136,11 +136,12 @@
   function draw() { if (S.view === 'laws') drawLaws(); else drawFeed(); }
 
   /* ── 요약·칩 ── */
+  /* 수집 건수는 화면에 올리지 않는다(CLAUDE.md §7-4). 가장 최근 보도 날짜만 보인다. */
   function drawStats() {
-    var today = S.cases.filter(function (c) { return days((c.date || '').slice(0, 10)) <= 0; }).length;
-    var judged = S.cases.filter(function (c) { return c.kind === '판결·처벌'; }).length;
-    var bits = [['법', S.laws.length], ['사건', S.cases.length], ['판결·처벌', judged], ['오늘 보도', today]];
-    $stats.innerHTML = bits.map(function (b) { return '<span><b>' + b[1] + '</b>' + b[0] + '</span>'; }).join('');
+    var last = S.cases.length ? String(S.cases[0].date || '').slice(0, 10) : '';
+    var n = last ? days(last) : 999;
+    var rel = n <= 0 ? '오늘' : n === 1 ? '어제' : '';
+    $stats.innerHTML = last ? '<span><b>' + (rel ? rel + ' · ' : '') + esc(fd(last)) + '</b>가장 최근 보도</span>' : '';
   }
   function chipRow($el, list, key, all) {
     $el.innerHTML = [all].concat(list).map(function (c) {
