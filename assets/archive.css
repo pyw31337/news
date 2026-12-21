@@ -266,3 +266,7 @@ html[data-lets-theme="dark"] .tools small, html[data-lets-theme="dark"] .tools .
   background: hsl(var(--h, 220) 55% 92%); color: hsl(var(--h, 220) 45% 32%); font-size: 12px; font-style: normal; font-weight: 700; }
 .c2-src .pbrand__n { color: inherit; }
 html[data-lets-theme="dark"] .pbrand img { background: #F4F4F5; padding: 1px; }
+
+/* 320px 기준(LDS §31): 작은 링크·토글은 보이는 크기는 두고 터치 영역만 40px 이상으로 */
+.toggle,.tl-more,.issue{position:relative}
+.toggle::after,.tl-more::after,.issue::after{content:"";position:absolute;inset:-10px -6px}
