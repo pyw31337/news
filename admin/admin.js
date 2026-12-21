@@ -2,7 +2,8 @@
 const $=s=>document.querySelector(s),app=$('#app');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const REPO='pyw31337/news';
-const kst=t=>t?new Date(t).toLocaleString('ko-KR',{timeZone:'Asia/Seoul',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false})+' KST':'—';
+const ldsDT=(v,o)=>{o=o||{};const d=v instanceof Date?v:new Date(v);if(isNaN(d))return '';const p={};new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit',weekday:'short',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).formatToParts(d).forEach(x=>{p[x.type]=x.value});const dow={Sun:'일',Mon:'월',Tue:'화',Wed:'수',Thu:'목',Fri:'금',Sat:'토'}[p.weekday];const out=(o.short?p.year.slice(2):p.year)+'.'+p.month+'.'+p.day+' ('+dow+')';return o.time===false?out:out+' '+(p.hour==='24'?'00':p.hour)+':'+p.minute+':'+p.second}; /* LDS §27 */
+window.ldsDT=ldsDT;const kst=t=>t?ldsDT(t,{short:true})+' KST':'—';
 const ago=t=>{if(!t)return'—';const m=(Date.now()-new Date(t))/6e4;return m<60?(m|0)+'분 전':m<1440?(m/60|0)+'시간 전':(m/1440|0)+'일 전'};
 const bytes=n=>n==null?'—':n<1024?n+' B':n<1048576?(n/1024).toFixed(1)+' KB':(n/1048576).toFixed(2)+' MB';
 const num=n=>n==null?'—':Number(n).toLocaleString('ko-KR');

@@ -96,7 +96,7 @@ async ai(el){const{E,N,AGO,bars,stackBars,tog,aik}=B();const S=await get(),A=(ST
    <section class="card"><h3>클라우드 봇(GitHub Actions) 최근 7일 실행</h3>${hl(S.schedule.workflows.filter(w=>w.live&&w.live.runs).map(w=>[w.name,w.live.runs,null,`성공 ${w.live.ok} · 실패 ${w.live.fail}${w.live.cancel?` · 취소 ${w.live.cancel}`:''}${w.live.avg_min?` · 평균 ${w.live.avg_min}분`:''}`]),{sub:1,col:'#0f1630'})}</section></div>`},
 async sched(el){const{E,N,bars,tog,md}=B();const S=await get(),C=S.schedule,R=C.runs,last=R.at(-1)||{};
   const r24=R.filter(r=>Date.now()-new Date(r.at)<864e5),art=r=>(r.naver||0)+(r.google||0);
-  const t=s=>new Date(s).toLocaleString('ko-KR',{timeZone:'Asia/Seoul',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false});
+  const t=s=>(window.ldsDT?window.ldsDT(s,{short:true}):String(s));
   const cr=c=>{const m=c.split(' ');return m.length>=5?`${m[0]}분 ${m[1]}시 ${m[4]!=='*'?'요일 '+m[4]:''}`:c};
   return`${sec('수집 일정과 회차별 수집량','회차마다 언제 돌아서 몇 건을 모았나')}
   <div class="kpis">${kpi('최근 24시간 수집',N(r24.length)+'회','목표 48회')}${kpi('마지막 회차',last.at?t(last.at):'—',`네이버 ${N(last.naver)} · 구글 ${N(last.google)} · 해외 ${N(last.glob)}`)}
