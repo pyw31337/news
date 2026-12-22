@@ -6,6 +6,8 @@
 - 동명이인: 제목의 직함·분야 단서(의원·배우·선수…)로 고르고, 단서가 없으면 더 유명한 사람에게. amb에 후보 수를 남겨 나중에 바로잡을 수 있게
 - 명부에 없는 새 인물: '배우 ○○○', '○○○ 의원' 같은 표현이 서로 다른 기사 3건 이상이면 discovered.json에 올려 다음 명부에 넣음"""
 import os, re, sys, json, gzip, glob, hashlib, collections, time
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from name_guard import not_a_person
 ROOT = sys.argv[1] if len(sys.argv) > 1 else 'data'
 PD = os.path.join(ROOT, 'db', 'people'); TD = os.path.join(PD, 't'); os.makedirs(TD, exist_ok=True)
 DEADLINE = time.time() + float(os.environ.get('PEOPLE_SEC', '240'))
@@ -19,7 +21,7 @@ def jw(p, o, gz=False):
 REG = jl(os.path.join(PD, 'registry.json.gz'), [])
 DISC = jl(os.path.join(PD, 'discovered.json'), {})
 for n, v in DISC.items():
-    if v.get('ok'): REG.append(dict(id='nw:' + n, n=n, d=v.get('role', ''), k=v.get('k', ''), sl=1, src='news'))
+    if v.get('ok') and not not_a_person(n): REG.append(dict(id='nw:' + n, n=n, d=v.get('role', ''), k=v.get('k', ''), sl=1, src='news'))
 if not REG: print('people: 명부 없음(people.yml 먼저)'); raise SystemExit(0)
 JOSA = set('은 는 이 가 을 를 의 에 와 과 도 만 께 랑 이랑 에게 한테 에서 으로 로 과의 와의 이다 였다 이었다 측 씨 등 측은 씨는 씨가 씨의 부부 일가 母 父'.split())
 ROLE = ('의원', '대표', '장관', '대통령', '총리', '위원장', '후보', '시장', '지사', '군수', '구청장', '판사', '검사', '변호사', '대법관', '감독', '선수', '코치', '회장', '부회장', '사장',
@@ -100,7 +102,7 @@ for f in todo:
             x['last'] = max(x.get('last', ''), t[:10]); x['first'] = min(x.get('first') or '9', t[:10] or '9')
         if not gl:
             for n, role in discover(title, a['url']):
-                if n[0] not in SUR or n in IDX: continue
+                if n[0] not in SUR or n in IDX or not_a_person(n): continue
                 v = DISC.setdefault(n, dict(role=role, k=DK.get(role, ''), u=[]))
                 if a['url'] not in v['u'] and len(v['u']) < 5: v['u'].append(a['url'])
                 if len(v['u']) >= 3: v['ok'] = 1
