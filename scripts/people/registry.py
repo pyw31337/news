@@ -9,8 +9,10 @@ POL = sys.argv[2] if len(sys.argv) > 2 else 'pol_db'
 HIST = sys.argv[3] if len(sys.argv) > 3 else 'hist'
 PD = os.path.join(ROOT, 'db', 'people'); os.makedirs(PD, exist_ok=True); RP = os.path.join(PD, 'registry.json.gz')
 SP = 'https://query.wikidata.org/sparql'; UA = {'User-Agent': 'NewsBoard/1.0 (https://github.com/pyw31337/news)', 'Accept': 'application/sparql-results+json'}
+T0 = time.time(); BUDGET = int(os.environ.get('REGISTRY_BUDGET_SEC', '1560'))  # 워크플로 제한(30분) 전에 위키데이터 요청을 멈추고 지난 명부와 합쳐 저장
 def sparql(q):
     for i in range(4):
+        if time.time() - T0 > BUDGET: print('시간 예산 소진, 위키데이터 요청 건너뜀'); return None
         try: return json.loads(urllib.request.urlopen(urllib.request.Request(SP + '?' + urllib.parse.urlencode({'query': q}), headers=UA), timeout=150).read())['results']['bindings']
         except Exception as e: print('wikidata 재시도', i, str(e)[:80]); time.sleep(65 if '429' in str(e) else 15 + 15 * i)
     return None
