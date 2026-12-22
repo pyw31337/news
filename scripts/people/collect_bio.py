@@ -10,6 +10,7 @@
 결과물: data/people_bio.json 및 data/people_bio.json.gz
 """
 
+import copy
 import glob
 import gzip
 import html
@@ -529,8 +530,8 @@ def load_politicians_archive(result):
                 "events": p_events
             }
             result.setdefault(name, person_obj)
-            if pid:
-                result[f"pol:{pid}"] = person_obj
+            if pid:   # 이름 항목에 뒤에 붙는 사건이 ID 항목으로 새지 않게 따로 둔다
+                result[f"pol:{pid}"] = copy.deepcopy(person_obj)
 
 
 def load_legal_people(result):
@@ -601,7 +602,7 @@ def load_legal_people(result):
                 }
                 result[name_clean] = person_obj
                 if qid:
-                    result[f"wd:{qid}"] = person_obj
+                    result[f"wd:{qid}"] = copy.deepcopy(person_obj)
         print(f"Loaded {len(justices)} justices successfully.")
     except Exception as e:
         print(f"Warning: load justices failed: {e}")
@@ -652,6 +653,39 @@ def load_legal_people(result):
         print(f"Warning: load judges failed: {e}")
 
 
+OWN_ID = re.compile(r"wikidata\.org/wiki/(Q\d+)$")
+
+
+def drop_name_copies(result):
+    """`wd:Q…` 항목에 이름만 보고 복사된 남의 전기를 걷어낸다.
+
+    영화감독 김기덕(wd:Q212990)에게 지방의원 김기덕의 당선 이력이 붙어 렛츠피플에 공개된 사고(2026-12-22)의 원인이다.
+    2026-12-04에 복사 코드는 없앴지만, 증분 수집이 예전 파일을 이어 쓰면서 오염이 계속 되살아났다.
+    위키데이터 항목에는 출처 링크가 바로 그 ID 인 사건과 사람이 검수한 사건(REVIEWED_EVENTS)만 남긴다.
+    """
+    cleaned = 0
+    for key, info in result.items():
+        if not re.fullmatch(r"wd:Q\d+", key) or key in REVIEWED_EVENTS or not isinstance(info, dict):
+            continue
+        events = info.get("events") or []
+        own = [e for e in events if (m := OWN_ID.search(e.get("url") or "")) and m.group(1) == key[3:]]
+        if len(own) == len(events):
+            continue
+        result[key] = {**info, "events": own}
+        if not own:   # 직함·소속·생년까지 모두 남의 것이다
+            result[key] = {"kind": "public", "role_title": "", "org": "", "military": "", "birth_desc": "", "events": []}
+        elif own[0].get("title"):
+            result[key].update(role_title=own[0]["title"], org="", birth_desc="", military="")
+        cleaned += 1
+    return cleaned
+
+
+def same_person(info, birth):
+    """이름이 같은 항목이 이 생년월일의 사람인가. 생년월일이 없으면 확인할 수 없으므로 아니라고 본다."""
+    known = re.sub(r"\D", "", str(info.get("birth_desc") or ""))
+    return len(known) == 8 and known == re.sub(r"\D", "", str(birth or ""))
+
+
 def load_gov_winners(result):
     """data/gov/winners_*.json 에서 전국 시도지사, 구청장, 시장, 군수, 교육감 당선인 파싱"""
     print("Loading local election winners from data/gov/winners_*.json...")
@@ -698,7 +732,7 @@ def load_gov_winners(result):
             if name in result:
                 # 이름만 같은 지방선거 당선인을 정밀 검증 인물에 합치면
                 # 전혀 다른 이력이 섞인다. 식별자 없는 보조 명부는 병합하지 않는다.
-                if name in VERIFIED_PROFILES:
+                if name in VERIFIED_PROFILES or not same_person(result[name], birth):
                     continue
                 # 기존 인물에 지방선거 당선 이력 추가
                 p = result[name]
@@ -872,7 +906,7 @@ def load_registry_index(result):
                 }
                 result.setdefault(name, person_obj)
                 if qid:
-                    result[qid] = person_obj
+                    result[qid] = copy.deepcopy(person_obj)
                 indexed += 1
 
         print(f"Indexed {indexed} public figures from global registry.")
@@ -1003,10 +1037,12 @@ def main():
 
     result = {}
 
-    if incremental and os.path.exists(OUT_FILE):
-        print(f"Loading existing database from {OUT_FILE}...")
+    # 주간 재구축은 .gz 만 저장한다. 비압축 파일은 옛 판본일 수 있으므로 .gz 가 있으면 언제나 그것을 이어 쓴다.
+    base = OUT_GZ if os.path.exists(OUT_GZ) else OUT_FILE
+    if incremental and os.path.exists(base):
+        print(f"Loading existing database from {base}...")
         try:
-            with open(OUT_FILE, "r", encoding="utf-8") as f:
+            with (gzip.open if base == OUT_GZ else open)(base, "rt", encoding="utf-8") as f:
                 result = json.load(f)
             print(f"Loaded {len(result):,} existing entity profiles.")
         except Exception as e:
@@ -1109,6 +1145,7 @@ def main():
     load_discovered_figures(result)
     enrich_recent_events_from_today(result)
 
+    print(f"Removed name-copied biographies from {drop_name_copies(result):,} Wikidata entries.")
     for person_id, events in REVIEWED_EVENTS.items():
         result[person_id] = {"kind": "politician", "events": events}
 
