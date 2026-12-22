@@ -54,11 +54,11 @@ main{display:block;min-height:60vh}
 .sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:var(--s-3);margin-bottom:var(--s-4);padding-bottom:var(--s-3);border-bottom:1px solid var(--c-line)}
 .sec-h h2{font-size:var(--fs-xl);font-weight:800;letter-spacing:var(--ls-head)}
 .sec-h small{font-size:var(--fs-sm);color:var(--c-ink-3);font-weight:500}
-.sec-h .more{display:inline-flex;align-items:center;min-height:var(--lds-hit,44px);font-size:var(--fs-sm);font-weight:600;color:var(--c-accent)}
+.sec-h .more{display:inline-flex;align-items:center;min-height:var(--lds-btn-h, 40px);font-size:var(--fs-sm);font-weight:600;color:var(--c-accent)}
 
 /* 칩 / 탭 : 줄바꿈, 선택 = 채움 */
 .chips{display:flex;flex-wrap:wrap;gap:var(--s-2)}
-.chip{display:inline-flex;align-items:center;gap:var(--s-2);min-height:var(--lds-hit,44px);padding:0 var(--s-4);border-radius:var(--r-full);background:var(--c-sunken);color:var(--c-ink-2);font-size:var(--fs-sm);font-weight:600;transition:background .14s,color .14s,transform .08s}
+.chip{display:inline-flex;align-items:center;gap:var(--s-2);min-height:var(--lds-btn-h, 40px);padding:0 var(--s-4);border-radius:var(--r-full);background:var(--c-sunken);color:var(--c-ink-2);font-size:var(--fs-sm);font-weight:600;transition:background .14s,color .14s,transform .08s}
 .chip:hover{background:var(--c-sunken-2)}
 .chip:active{transform:scale(.97)}
 .chip[aria-pressed=true],.chip[aria-selected=true]{background:var(--c-ink-1);color:var(--c-bg)}
@@ -119,7 +119,7 @@ main{display:block;min-height:60vh}
 .plain .s{font-size:var(--fs-sm);color:var(--c-ink-3)}
 .fold{display:none}
 .open .fold{display:list-item}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s-2);min-height:var(--lds-hit,44px);padding:0 var(--s-5);margin-top:var(--s-4);border-radius:var(--r-full);background:var(--c-sunken);font-size:var(--fs-sm);font-weight:700;transition:background .14s,transform .08s}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s-2);min-height:var(--lds-btn-h, 40px);padding:0 var(--s-5);margin-top:var(--s-4);border-radius:var(--r-full);background:var(--c-sunken);font-size:var(--fs-sm);font-weight:700;transition:background .14s,transform .08s}
 .btn:hover{background:var(--c-sunken-2)}
 .btn:active{transform:scale(.97)}
 

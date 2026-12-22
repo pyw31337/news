@@ -84,7 +84,7 @@ q.ds-say::before{content:'“'}q.ds-say::after{content:'”'}
 .ds-rel li+li{border-top:1px solid var(--ds-line)}.ds-rel a{display:block;padding:12px 0}
 .ds-rt{display:block;font-size:.9375rem;font-weight:var(--ds-w-bold);line-height:1.45;color:var(--ds-ink)}
 .ds-rm{display:flex;align-items:center;gap:5px;margin-top:5px;font-size:.75rem;color:var(--ds-mute);font-weight:var(--ds-w-med)}
-.ds-more{margin-top:8px}.ds-more summary{list-style:none;display:flex;align-items:center;justify-content:center;gap:4px;height:42px;border-radius:var(--ds-r-m);background:#fff;box-shadow:inset 0 0 0 1px var(--ds-line);font-size:.8125rem;font-weight:var(--ds-w-bold);color:var(--ds-ink-2);cursor:pointer}
+.ds-more{margin-top:8px}.ds-more summary{list-style:none;display:flex;align-items:center;justify-content:center;gap:4px;height:var(--lds-btn-h, 40px);border-radius:var(--ds-r-m);background:#fff;box-shadow:inset 0 0 0 1px var(--ds-line);font-size:.8125rem;font-weight:var(--ds-w-bold);color:var(--ds-ink-2);cursor:pointer}
 .ds-more summary::-webkit-details-marker{display:none}.ds-more[open] summary .ds-i{transform:rotate(180deg)}.ds-more[open] summary span{font-size:0}.ds-more[open] summary span::after{content:'접기';font-size:.8125rem}.ds-more .ds-rel{margin-top:8px}
 /* 과거와 연결된 사건 */
 .ds-past{display:grid;gap:10px}

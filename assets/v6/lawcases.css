@@ -87,7 +87,7 @@
 .lc-law-l a:hover{text-decoration:underline;text-underline-offset:3px}
 
 .lc-foot{display:grid;justify-items:center;gap:14px;padding:26px 0 8px}
-.lc-more{height:42px;padding:0 22px;border:1px solid var(--c-line-strong);border-radius:999px;background:var(--c-surface);color:var(--c-head);font:inherit;font-size:14px;font-weight:800;cursor:pointer}
+.lc-more{height:var(--lds-btn-h, 40px);padding:0 22px;border:1px solid var(--c-line-strong);border-radius:999px;background:var(--c-surface);color:var(--c-head);font:inherit;font-size:14px;font-weight:800;cursor:pointer}
 .lc-more:hover{background:var(--c-sunken)}
 .lc-src{margin:0;font-size:12px;color:var(--c-ink-3);text-align:center;line-height:1.6}
 .lc-src a{color:var(--c-ink-3);text-decoration:underline;text-underline-offset:2px}
@@ -116,7 +116,7 @@
 /* 320px 기준(LDS §31): 터치 40px 이상·글자 12px 이상·한 줄 가로 넘침 0 */
 @media (max-width:719px){
   .lc-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px}
-  .lc-seg button{height:44px}
+  .lc-seg button{height:36px}
   .lc-q input{height:44px}
   .lc-cat-btn,#lcKinds .lc-cat-btn{height:40px;font-size:13px}
   .lc-toggle{height:40px;font-size:13px}
