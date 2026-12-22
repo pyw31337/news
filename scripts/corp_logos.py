@@ -58,9 +58,11 @@ SYMBOL = {'Bank of Korea Logo.svg', 'Kepco logo ko-en.svg', 'Shinsegae logo.svg'
           'Hyundai Motor Company logo.svg', 'Hyundai Steel logo.svg', 'Hana Financial Group Logo (eng).svg', 'Logo of Woori Bank.svg', 'NVIDIA logo.svg', 'Lotte Chemical Logo.svg',
           'NACF (NongHyup) Logo with wordmark.svg', '330px-KB_logo.svg.png', 'HD Hyundai logo.svg', 'GS logo (South Korean company).svg', 'Nongshim Logo.svg', 'Airbnb Logo Bélo.svg',
           'Broadcom logo (2016-present).svg', 'Lotte chilsung beverage.png', 'IonQ corp logo.svg'}
+# 공용 심볼 풀(lets/assets/shared/brands)에 있는 회사
+POOL = {'naver': '네이버', 'amazon': '아마존'}
 SPACED = ['LG CNS', '일라이 릴리']                     # 이름 안에 빈칸이 있는 회사
 # 보관한 로고가 아직 없는 회사 — 첫 글자 원으로 보인다
-PLAIN = ('네이버 카카오 카카오뱅크 카카오페이 기아자동차 테슬라 아마존 메타플랫폼스 팔란티어 신한은행 신한금융지주 신한금융그룹 신한금융 신한투자증권 IBK기업은행 토스뱅크 케이뱅크 '
+PLAIN = ('카카오 카카오뱅크 카카오페이 기아자동차 테슬라 메타플랫폼스 팔란티어 신한은행 신한금융지주 신한금융그룹 신한금융 신한투자증권 IBK기업은행 토스뱅크 케이뱅크 '
          '두산에너빌리티 두산그룹 두산로보틱스 효성중공업 LIG넥스원 현대로템 현대건설 대우건설 현대모비스 아시아나항공 제주항공 넥슨 크래프톤 넷마블 펄어비스 유한양행 에코프로비엠 에코프로 고려아연 '
          '영풍 CJ제일제당 CJ대한통운 CJ그룹 CJ올리브영 삼양식품 오뚜기 BBQ 무신사 야놀자 우아한형제들 틱톡 알리바바 텐센트 샤오미 소프트뱅크 퀄컴 마이크론 오라클 화이자 노보노디스크 보잉').split()
 
@@ -93,6 +95,8 @@ def main():
             except Exception: pass
         return src, words, None
     with ThreadPoolExecutor(8) as ex: got = list(ex.map(one, CORPS.items()))
+    for k, words in POOL.items():
+        got.append((k, words, urllib.request.urlopen(f'https://pyw31337.github.io/lets/assets/shared/brands/{k}/symbol.png', timeout=30).read()))
     if a.insu:
         P = json.load(open(os.path.join(a.insu, 'data', 'provider_catalog.json'), encoding='utf-8'))
         P = P.get('providers', P) if isinstance(P, dict) else P

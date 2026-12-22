@@ -29,12 +29,29 @@
     else { s = doc.createElement('span'); s.className = 'corp-logo corp-logo--init'; s.setAttribute('data-ch', name.charAt(0)); s.setAttribute('aria-hidden', 'true'); }
     return s;
   }
+  /* 이름 바로 왼쪽에 이미 로고·사진이 있으면(목록·표의 배지) 겹쳐 붙이지 않는다 */
+  function hasBadge(t) {
+    var el = t.parentElement, i, p, r, tr, im, k;
+    if (/\S/.test(t.data.slice(0, t.data.search(re)))) return false;
+    tr = doc.createRange(); tr.selectNodeContents(t); r = tr.getBoundingClientRect();
+    if (!r.width) return false;
+    for (i = 0; i < 4 && el; i++, el = el.parentElement) {
+      p = el.querySelectorAll('img,svg,[class*="logo"],[class*="av"],[class*="sym"],[class*="badge"]');
+      if (p.length > 12) return false;
+      for (k = 0; k < p.length; k++) {
+        im = p[k].getBoundingClientRect();
+        if (im.width && im.width <= 72 && im.right <= r.left + 2 && r.left - im.right < 28 && im.top < r.bottom && im.bottom > r.top) return true;
+      }
+    }
+    return false;
+  }
   function scan(rootEl) {
     var w = doc.createTreeWalker(rootEl, NodeFilter.SHOW_TEXT), list = [], n;
     while ((n = w.nextNode())) if (n.data.length > 1 && n.parentElement && !n.parentElement.closest(SKIP)) list.push(n);
     list.forEach(function (t) {
       var box = t.parentElement.closest(BLOCK) || t.parentElement, seen = {};
       box.querySelectorAll('.corp-logo[data-n]').forEach(function (x) { seen[x.getAttribute('data-n')] = 1; });
+      re.lastIndex = 0; if (!re.test(t.data)) return; re.lastIndex = 0; if (hasBadge(t)) return;
       find(t.data, re, seen).reverse().forEach(function (h) {
         var at = t.splitText(h[0]), el = mark(h[1]);
         el.setAttribute('data-n', h[1].replace(/\s/g, ''));

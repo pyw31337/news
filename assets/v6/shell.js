@@ -122,7 +122,7 @@
   };
   S.esc = esc;
   /* 기업명 앞에 로고(공통 셸을 쓰는 모든 화면) */
-  (function () { var s = doc.createElement('script'); s.src = ROOT + 'assets/v6/corp.js?v=20261222a'; s.async = true; doc.head.appendChild(s); })();
+  (function () { var s = doc.createElement('script'); s.src = ROOT + 'assets/v6/corp.js?v=20261222b'; s.async = true; doc.head.appendChild(s); })();
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', mount); else mount();
 })();
 
