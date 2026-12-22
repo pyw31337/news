@@ -767,3 +767,7 @@ a.wk-card:hover .wk-t{text-decoration:underline}
 /* 세그먼트 필터: 한 줄이면 캡슐, 두 줄 이상으로 줄바꿈되면 둥근 사각형(lib.js가 .is-wrap 토글) */
 .seg.is-wrap{border-radius:var(--r-lg)}
 .seg.is-wrap .seg-i{border-radius:var(--r-md)}
+
+/* 간트: 날짜·제목 모두 왼쪽 정렬(버튼 기본 가운데 정렬 방지) */
+.gantt .gantt-d,.gantt .gantt-l{justify-self:start;text-align:left}
+.gantt button.gantt-l{display:block;margin:0;padding:0;border:0;background:none;font:inherit;font-size:var(--fs-sm);font-weight:var(--fw-semibold);color:var(--c-ink-1);cursor:help;text-align:left}
