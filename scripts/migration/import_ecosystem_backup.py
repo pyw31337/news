@@ -15,7 +15,7 @@ sync_to_external_vault.py가 만든 볼트/machines/<이름>/ 사본으로 아�
   6. 점검       저장소마다 git fetch·상태, GitHub 접근(배포 키) 확인, 결과를 볼트/manifests에 기록
 
 사용 (아이맥 터미널, 외장하드 연결 후)
-  V="/Volumes/My Passport for Mac/LETS_DATA_VAULT"
+  V="/Volumes/LETS-Developer/LETS_DATA_VAULT"
   python3 "$V/import_ecosystem_backup.py" --dry-run
   python3 "$V/import_ecosystem_backup.py" --brew
   여러 번 실행해도 된다(이미 복원된 것은 건너뛴다).
@@ -34,7 +34,16 @@ from datetime import datetime
 from pathlib import Path
 
 HOME = Path.home()
-DEFAULT_VAULT = Path("/Volumes/My Passport for Mac/LETS_DATA_VAULT")
+def default_vault() -> Path:
+    """집 외장하드(UX550A 안의 LETS-Developer 볼륨)를 먼저, 없으면 연결된 외장하드에서 찾는다.
+    회사 외장하드(My Passport)는 2026-12 에 반납했다."""
+    home = Path("/Volumes/LETS-Developer/LETS_DATA_VAULT")
+    if home.exists() or not Path("/Volumes").exists():
+        return home
+    return next((v / "LETS_DATA_VAULT" for v in sorted(Path("/Volumes").iterdir()) if (v / "LETS_DATA_VAULT").is_dir()), home)
+
+
+DEFAULT_VAULT = default_vault()
 
 
 def run(cmd, **kw) -> subprocess.CompletedProcess:

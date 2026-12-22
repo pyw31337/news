@@ -40,7 +40,7 @@ powershell -ExecutionPolicy Bypass -File local\install-windows.ps1
 ### 1단계 — 맥미니에서 외장하드로 내보내기
 맥미니 디스크가 꽉 차 있어도 되도록, 스크립트를 외장하드에 내려받아 실행합니다. 맥미니 디스크에는 아무것도 쓰지 않습니다.
 ```bash
-V="/Volumes/My Passport for Mac/LETS_DATA_VAULT"
+V="/Volumes/LETS-Developer/LETS_DATA_VAULT"
 curl -fsSL https://raw.githubusercontent.com/pyw31337/news/main/scripts/migration/sync_to_external_vault.py -o "$V/sync_to_external_vault.py"
 python3 "$V/sync_to_external_vault.py" --dry-run   # 무엇을 할지 확인
 python3 "$V/sync_to_external_vault.py"             # 실제 실행(다시 실행하면 바뀐 것만 이어서 복사)
@@ -55,7 +55,7 @@ python3 "$V/sync_to_external_vault.py"             # 실제 실행(다시 실행
 ### 2단계 — 아이맥에서 복원
 아이맥에 외장하드를 연결하고 실행합니다. 아이맥도 같은 사용자 이름(`pyw31337`)과 `~/Developer` 경로를 씁니다.
 ```bash
-V="/Volumes/My Passport for Mac/LETS_DATA_VAULT"
+V="/Volumes/LETS-Developer/LETS_DATA_VAULT"
 curl -fsSL https://raw.githubusercontent.com/pyw31337/news/main/scripts/migration/import_ecosystem_backup.py -o "$V/import_ecosystem_backup.py"
 python3 "$V/import_ecosystem_backup.py" --dry-run    # 무엇을 할지 확인
 python3 "$V/import_ecosystem_backup.py" --brew       # 실제 복원(Homebrew 패키지 포함)

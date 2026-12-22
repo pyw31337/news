@@ -39,7 +39,16 @@ from datetime import datetime
 from pathlib import Path
 
 HOME = Path.home()
-DEFAULT_VAULT = Path("/Volumes/My Passport for Mac/LETS_DATA_VAULT")
+def default_vault() -> Path:
+    """집 외장하드(UX550A 안의 LETS-Developer 볼륨)를 먼저, 없으면 연결된 외장하드에서 찾는다.
+    회사 외장하드(My Passport)는 2026-12 에 반납했다."""
+    home = Path("/Volumes/LETS-Developer/LETS_DATA_VAULT")
+    if home.exists() or not Path("/Volumes").exists():
+        return home
+    return next((v / "LETS_DATA_VAULT" for v in sorted(Path("/Volumes").iterdir()) if (v / "LETS_DATA_VAULT").is_dir()), home)
+
+
+DEFAULT_VAULT = default_vault()
 EXCLUDES = ["venv/", ".venv/", "node_modules/", "__pycache__/", ".pytest_cache/", ".mypy_cache/",
             ".ruff_cache/", ".cache/", ".wrangler/tmp/", "_site/", "_site-preview/", ".DS_Store", "*.pyc", ".Trash/"]
 SKIP_DIRS = {e.rstrip("/") for e in EXCLUDES if e.endswith("/")}
