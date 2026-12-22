@@ -2,7 +2,8 @@
 """누적 추적 — 날짜별 아카이브(data/archive/*.json)의 이슈·기사를 이어 붙여 '며칠째 이어지는 사건'을 만든다.
 
 같은 사건이 날마다 새 이슈 id로 잡히므로, 날짜를 가로질러 같은 인물·핵심어를 나눠 가진 이슈를 한 줄로 잇는다.
-  - 흔한 말(대통령·이재명·코스피 …)은 연결 근거에서 뺀다(전체 이슈의 2% 이상에 나오는 말).
+  - 흔한 말(대통령·이재명·코스피 …)은 연결 근거에서 뺀다(전체 이슈의 1%를 넘게 나오는 말).
+  - 서로 다른 말이 3개 이상(아주 드문 말이면 2개) 겹쳐야 잇는다. 한 단어만 겹치면 잇지 않는다.
   - 각 이슈는 앞선 60일 안에서 가장 많이 겹치는 이슈 하나에만 잇는다(사슬이 한 덩어리로 커지는 것 방지).
   - 보도일이 2일 이상인 묶음 = 추적 사건. 최근 일주일 안에 새로 시작한 사건(아직 하루치)도 '새로 시작'으로 올려 앞으로 이어지는지 지켜본다.
 외부 호출·LLM 없음, 같은 입력이면 같은 출력(RULE #75·§7). 결과: <out>/v4_tracks.json
@@ -14,8 +15,10 @@ from datetime import date, datetime, timezone, timedelta
 KST = timezone(timedelta(hours=9))
 DAY = re.compile(r'^(\d{4}-\d{2}-\d{2})\.json$')
 JOSA = re.compile(r'(은|는|이|가|을|를|의|에|에서|로|으로|과|와|도|만)$')
+INFLECT = re.compile(r'(?<=..)(한|하다|하는|했다|해|할|된|되는|됐다|될|인|적|안|서|며)$')
 TAG = re.compile(r'^\s*(\[[^\]]*\]|【[^】]*】|\([^)]*\))\s*')
 MAX_EV = 6
+LINK3, LINK2 = 1.73, 1.7
 # 매일 반복되는 지수·기관·일반어는 같은 사건을 잇는 근거로 쓰지 않는다(뉴욕증시·AI 같은 말이 수백 건을 한 사건으로 뭉치던 문제)
 GENERIC_LINK = set("AI 뉴욕증시 코스피 코스닥 환율 유가 금리 물가 수출 수입 정부 대통령 국회 검찰 경찰 법원 장관 의원 시장 기업 투자 주가 실적 매출 영업이익 삼성전자 삼성 현대차".split())
 
@@ -83,19 +86,22 @@ def build(rows, today=None):
     N = len(rows)
     if not N:
         return {'threads': []}
+    # 인물·키워드·제목에 같은 말이 겹쳐 나와도 근거는 한 번만 센다. (예전에는 한 단어가 세 번 세어져
+    # '탄핵' 하나만 겹쳐도 전기료 기사가 탄핵 사건에 붙었다 — 2026-12-22)
     toks, df = [], collections.Counter()
     for _, it, _m in rows:
         t = set()
         for e in it.get('entities') or []:
             if _stem(str(e)) not in GENERIC_LINK:
-                t.add('E:' + _stem(str(e)))
+                t.add(_stem(str(e)))
         for k in (it.get('keywords') or [])[:8]:
             if len(str(k)) >= 2 and _stem(str(k)) not in GENERIC_LINK:
-                t.add('K:' + _stem(str(k)))
+                t.add(_stem(str(k)))
         for w in re.findall(r'[0-9A-Za-z가-힣]{2,}', clean_title(it.get('title'))):
             w = _stem(w)
             if w not in GENERIC_LINK:
-                t.add('T:' + w)
+                t.add(w)
+        t = {w for w in t if not (INFLECT.search(w) and INFLECT.sub('', w) in t)}   # '참담'·'참담한'은 한 말로 센다
         toks.append(t)
         df.update(t)
     idf = {w: math.log(N / c) for w, c in df.items()}
@@ -106,6 +112,9 @@ def build(rows, today=None):
             if w not in common:
                 inv[w].append(i)
     days = [_ord(d) for d, _, _ in rows]
+    # 서로 다른 말 3개 이상이 겹치거나, 아주 드문 말 2개가 겹칠 때만 같은 사건으로 잇는다.
+    # 기준은 전체 기사 수(lnN)에 맞춰 움직여 아카이브가 쌓여도 엄격함이 유지된다.
+    need3, need2 = LINK3 * math.log(max(N, 2)), LINK2 * math.log(max(N, 2))
     parent = list(range(N))
 
     def find(a):
@@ -125,7 +134,7 @@ def build(rows, today=None):
                     sh[j] += 1
         best, bs = None, 0
         for j, s in sc.items():
-            if (sh[j] >= 3 and s >= 10) or (sh[j] >= 2 and s >= 8):
+            if (sh[j] >= 3 and s >= need3) or (sh[j] == 2 and s >= need2):
                 if s > bs:
                     best, bs = j, s
         if best is not None:
@@ -145,6 +154,12 @@ def build(rows, today=None):
         # 대표 제목·사진: 보도가 가장 많았던 이슈
         top = max(idx, key=lambda i: ((rows[i][1].get('mentions') or 0), days[i]))
         it0 = rows[top][1]
+        # 사슬로 이어지다 대표 보도와 겹치는 말이 하나도 없게 된 기사는 이 사건에서 뺀다
+        idx = [i for i in idx if i == top or toks[i] & toks[top]]
+        dset = sorted({rows[i][0] for i in idx})
+        if len(dset) < 2 and days[top] < last_day - 6:
+            continue
+        fresh = len(dset) < 2
         img = ''
         for i in sorted(idx, key=lambda i: -(rows[i][1].get('mentions') or 0)):
             im = rows[i][1].get('image') or ''
@@ -171,6 +186,8 @@ def build(rows, today=None):
                 seen_titles.add(k)
                 dedup_ev.append(e)
         ev = list(reversed(dedup_ev))
+        if not fresh and len(ev) < 2:
+            continue   # 같은 제목의 기사 한 건이 이틀 목록에 남아 있던 것뿐, 이어진 보도가 아니다
         out.append({
             'id': 't' + hashlib.sha1((rows[idx[0]][0] + str(rows[idx[0]][1].get('id') or rows[idx[0]][1].get('title'))).encode('utf-8')).hexdigest()[:9],
             'title': clean_title(it0.get('title')),

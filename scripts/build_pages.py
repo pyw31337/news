@@ -292,19 +292,20 @@ def page(path, title, desc, img=None):
     url = ORIGIN + quote(path, safe='/') + ('/' if path else '')
     t, d = esc(cut(title, 90)), esc(cut(desc or '포털에서 가장 많이 회자된 오늘의 이슈와, 인물·장소·사건의 흐름', 160))
     im = esc(img if img and img.startswith('http') else (ORIGIN + img) if img and img.startswith('media/') else DEF_IMG)
-    og = f'''<!--OG-->
-<meta property="og:type" content="{'article' if path else 'website'}">
-<meta property="og:site_name" content="렛츠뉴스">
-<meta property="og:title" content="{t}">
-<meta property="og:description" content="{d}">
-<meta property="og:image" content="{im}">{'<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">' if im == DEF_IMG else ''}
-<meta property="og:url" content="{esc(url)}">
-<meta property="og:locale" content="ko_KR">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="canonical" href="{esc(url)}">
-<!--/OG-->'''
-    h = re.sub(r'<!--OG-->.*?<!--/OG-->', og, T, flags=re.S)
-    h = re.sub(r'<title>.*?</title>', '<title>%s</title>' % (t + (' · 렛츠뉴스' if path else '')), h, flags=re.S)
+    # 공유 카드: 셸(index.html)의 brand 블록에 있는 og·twitter 값을 이 페이지 값으로 바꾼다.
+    # (예전에는 없어진 <!--OG--> 표식을 찾다가 아무것도 바꾸지 못해 모든 이슈가 같은 제목·그림으로 공유됐다)
+    vals = {'og:type': 'article' if path else 'website', 'og:title': t, 'og:description': d, 'og:url': esc(url),
+            'og:image': im, 'og:image:alt': t, 'twitter:title': t, 'twitter:description': d, 'twitter:image': im}
+    h = T
+    for k, v in vals.items():
+        h, hit = re.subn(r'(<meta (?:property|name)="%s" content=")[^"]*' % re.escape(k), lambda m, v=v: m.group(1) + v, h)
+        if not hit:
+            raise SystemExit('[pages] 셸에 %s 메타가 없습니다 — 공유 카드가 일반값으로 남습니다' % k)
+    if im != DEF_IMG:   # 크기·형식은 기본 그림에만 맞는 값이다
+        h = re.sub(r'<meta property="og:image:(?:width|height|type)" content="[^"]*">\n?', '', h)
+    canon = '<link rel="canonical" href="%s">' % esc(url)
+    h = re.sub(r'<link rel="canonical"[^>]*>', lambda m: canon, h) if 'rel="canonical"' in h else h.replace('</head>', canon + '\n</head>', 1)
+    h = re.sub(r'<title>.*?</title>', lambda m: '<title>%s</title>' % (t + (' · 렛츠뉴스' if path else '')), h, flags=re.S)
     h = re.sub(r'(<meta name="description" content=")[^"]*', lambda m: m.group(1) + d, h)
     if path is None: return h
     h = rebase(h, '../' * (path.count('/') + 1))

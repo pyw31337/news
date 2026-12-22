@@ -459,10 +459,41 @@ def case_age(start, today):
     return str(months), "개월째"
 
 
+# 자동 편입 사건용 단계 근거: 제목에 절차 낱말이 직접 적힌 경우만(news.js::LANE_PROC 와 같은 규칙).
+AUTO_LANE = [
+    ("court", r"기소(?!권)|재판(?!소|부|관)|공판|선고|[1-3]심|항소|상고|징역|무죄|유죄|벌금형"),
+    ("investigate", r"수사(?!권|관|기관|청|처|본부|반|대)|압수수색|체포|구속|송치|입건|소환|청문회"),
+    ("announce", r"발표|공약|추진|예고|발의|지명|착수|출범"),
+]
+
+
+def auto_lane(titles):
+    """최근 보도 제목부터 보며 단계를 정한다. 근거가 없으면 빈 값(화면은 단계를 그리지 않는다).
+    '유야무야·종결'은 자동으로 붙이지 않는다 — 진행 중인 사건·실존 인물을 단정하지 않기 위해서다."""
+    for t in reversed([x for x in titles if x]):
+        t = re.sub(r"불기소|재판소원", "", t)
+        for lane, pat in AUTO_LANE:
+            if re.search(pat, t):
+                return lane
+    return ""
+
+
+CONT_GENERIC = set("대통령 정부 국회 검찰 경찰 법원 교수 의원 장관 대표 여성 남성 혐의 의혹 논란 발표 추진".split())
+
+
+def same_story(issue, title):
+    """지난 보도가 정말 이 사건의 앞선 보도인지: 제목·인물·키워드에서 서로 다른 말이 2개 이상 겹쳐야 한다."""
+    def tk(s):
+        return {re.sub(r"(에서|으로|에게|은|는|이|가|을|를|의|에|로|와|과|도)$", "", w) if len(w) > 2 else w
+                for w in re.findall(r"[0-9A-Za-z가-힣]{2,}", str(s or ""))}
+    a = tk(" ".join([issue.get("title", "")] + [str(x) for x in (issue.get("entities") or []) + (issue.get("keywords") or [])]))
+    return len((a & tk(title)) - CONT_GENERIC) >= 2
+
+
 def issue_level(today_doc, today):
     out = []
     for i in today_doc.get("issues", []) or []:
-        cont = [c for c in (i.get("continuity") or []) if d(c.get("date"))]
+        cont = [c for c in (i.get("continuity") or []) if d(c.get("date")) and same_story(i, c.get("title"))]
         cont.sort(key=lambda c: c["date"])
         out.append({
             "date": today, "title": i.get("title", ""), "url": i.get("url", ""),
@@ -538,7 +569,7 @@ def build_cases(seed_cases, items, today, issue_items_=None, target=300):  # 편
                     seen_dates.add(k)
                     clean.append({"date": k, "title": one_line(t.get("title", ""), 90), "url": t.get("url", "")})
             cases.append({
-                "id": cid, "title": one_line(i["title"], 46), "lane": infer_lane(" ".join([i["title"]] + [c.get("stage", "") for c in recent[-2:]])), "last_date": today.isoformat(),
+                "id": cid, "title": one_line(i["title"], 46), "lane": auto_lane([c.get("title", "") for c in recent[-2:]] + [i["title"]]), "last_date": today.isoformat(),
                 "age": case_age(start, today)[0], "age_unit": case_age(start, today)[1],
                 "last": "오늘 보도", "last_today": True, "last_quiet": False,
                 "trail": [{"date": short_date(d(t["date"])), "iso": str(t["date"])[:10], "title": t["title"], "url": t["url"]} for t in clean[-3:]],
@@ -548,7 +579,7 @@ def build_cases(seed_cases, items, today, issue_items_=None, target=300):  # 편
 
     # 레인 순서대로, 레인 안에서는 최근 보도순
     ordered = []
-    for lane in [l["id"] for l in LANES]:
+    for lane in [l["id"] for l in LANES] + [""]:   # 단계 근거가 없는 자동 사건은 맨 뒤
         part = [c for c in cases if c["lane"] == lane]
         part.sort(key=lambda c: c.get("last_date", ""), reverse=True)
         ordered.extend(part)
