@@ -4,6 +4,8 @@
 결과: <data>/db/people/registry.json.gz = [{id, n(이름), al(다른 이름), d(설명), k(분야), sl(유명도), b(출생 연도), src}]
 일주일에 한 번 다시 만듦(people.yml). 위키데이터가 막혀도 지난 명부를 지우지 않고 합쳐서 유지."""
 import os, re, sys, json, gzip, time, glob, urllib.request, urllib.parse
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from name_guard import not_a_person
 ROOT = sys.argv[1] if len(sys.argv) > 1 else 'data'
 POL = sys.argv[2] if len(sys.argv) > 2 else 'pol_db'
 HIST = sys.argv[3] if len(sys.argv) > 3 else 'hist'
@@ -83,7 +85,7 @@ except Exception as e: print('연표 대상 없음', e)
 # 5) 뉴스에서 새로 찾은 인물(mentions.py가 쌓음)
 try:
     for n, v in json.load(open(os.path.join(PD, 'discovered.json'))).items():
-        if v.get('ok') and not any(p['n'] == n for p in R.values() if p.get('k') == v.get('k')): add('nw:' + n, n, d=v.get('role', ''), k=v.get('k', ''), sl=1, src='news')
+        if v.get('ok') and not not_a_person(n) and not any(p['n'] == n for p in R.values() if p.get('k') == v.get('k')): add('nw:' + n, n, d=v.get('role', ''), k=v.get('k', ''), sl=1, src='news')
 except Exception: pass
 # 위키데이터가 막힌 회차: 지난 명부를 그대로 이어서(지우지 않음)
 for pid, p in OLD.items():

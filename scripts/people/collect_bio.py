@@ -19,6 +19,8 @@ import re
 import subprocess
 import sys
 import tarfile
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from name_guard import not_a_person
 from collections import Counter
 from datetime import datetime
 
@@ -902,7 +904,7 @@ def load_discovered_figures(result):
         added = 0
         updated = 0
         for name, info in disc.items():
-            if not name or len(name) < 2 or not info.get("ok"):
+            if not name or len(name) < 2 or not info.get("ok") or not_a_person(name):
                 continue
             role = info.get("role") or "공인"
             cat = info.get("k") or ""
