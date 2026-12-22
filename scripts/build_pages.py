@@ -189,6 +189,16 @@ def _build_news_ledger(site):
     except Exception as ex:
         print('  [ledger] 분석 예외:', ex)
 
+def _build_upcoming(site):
+    """앞으로 일정: 기사 장부·오늘 데이터의 제목에 적힌 날짜 → v4_home.json 의 upcoming. 로컬 파일만 읽는다."""
+    try:
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'v4'))
+        import upcoming
+        r = upcoming.build(site, os.path.join(os.getcwd(), 'news_ledger', 'n'))
+        print('  [upcoming] 앞으로 일정 %s' % ('건너뜀' if r is None else '%d건' % len(r)))
+    except Exception as ex:
+        print('  [upcoming] 건너뜀(기존 일정 유지):', ex)
+
 def _build_entity_lite(site):
     """추적·일정 카드용 인물 사진 목록(이름 → 공개 사진 주소). data/entity_media.json의 인물만 가볍게 뽑는다."""
     try:
@@ -254,6 +264,7 @@ def _build_lawcases(site):
 _build_v4_home(SITE)
 _build_v4_archive(SITE)
 _build_lawcases(SITE)
+_build_upcoming(SITE)          # 인물 사진(entity_lite)이 일정 제목의 이름을 쓰므로 먼저 만든다
 _build_entity_lite(SITE)
 _build_track_threads(SITE)
 _build_news_ledger(SITE)
@@ -287,7 +298,7 @@ def rebase(h, prefix):
     return h
 
 
-def page(path, title, desc, img=None):
+def page(path, title, desc, img=None, main='', head=''):
     from urllib.parse import quote
     url = ORIGIN + quote(path, safe='/') + ('/' if path else '')
     t, d = esc(cut(title, 90)), esc(cut(desc or '포털에서 가장 많이 회자된 오늘의 이슈와, 인물·장소·사건의 흐름', 160))
@@ -309,6 +320,8 @@ def page(path, title, desc, img=None):
     h = re.sub(r'(<meta name="description" content=")[^"]*', lambda m: m.group(1) + d, h)
     if path is None: return h
     h = rebase(h, '../' * (path.count('/') + 1))
+    if head: h = h.replace('</head>', head + '\n</head>', 1)
+    if main: h = re.sub(r'(<main id="main">).*?(</main>)', lambda m: m.group(1) + main + m.group(2), h, count=1, flags=re.S)
     out = os.path.join(SITE, path); os.makedirs(out, exist_ok=True)
     open(os.path.join(out, 'index.html'), 'w', encoding='utf-8').write(h)
     return 1
@@ -321,20 +334,26 @@ n = 0
 for v, t in (('market', '마켓·정책'), ('weather', '전국 기상특보'), ('people', '화제 — 인물·기자·기업·장소'), ('timeline', '타임라인 비교'), ('map', '관계로 보는 오늘'), ('voice', '민심·영상'), ('settings', '설정')):
     n += page('market/archive', '마켓 아카이브', '')
     n += page(v, t, '')
-def issue_page(i, done):
+import seo_pages
+_seo = []                      # 사이트맵·RSS 에 넣을 이슈(정적 페이지를 만든 것만)
+def issue_page(i, done, day='', listed=False):
     """이슈 한 건의 정적 페이지(OG 메타 포함 셸 복사). 이미 만든 id는 건너뛴다."""
     iid = str(i.get('id') or '')
     if not iid or iid in done: return 0
     done.add(iid)
     sm = i.get('summary'); sm = ' '.join(sm) if isinstance(sm, list) else (sm or '')
     img = i.get('image') or next((g.get('img') for g in i.get('gallery') or [] if g.get('img')), '')
-    return page('issue/' + iid, i['title'], sm or i.get('lead') or ((i.get('ai') or {}).get('deep') or '') or ('언론사 %d곳 · 기사 %d건이 다룬 오늘의 이슈 %d위' % (i.get('presses', 0), i.get('mentions', 0), i.get('rank', 0))), img)
+    if listed: _seo.append((i, day))
+    url = ORIGIN + 'issue/' + iid + '/'
+    return page('issue/' + iid, i['title'], sm or i.get('lead') or ((i.get('ai') or {}).get('deep') or '') or ('언론사 %d곳 · 기사 %d건이 다룬 오늘의 이슈 %d위' % (i.get('presses', 0), i.get('mentions', 0), i.get('rank', 0))), img,
+                main=seo_pages.body(i, day, ORIGIN), head=seo_pages.jsonld(i, day, url))
 _done_issues = set()
+_today = str(D.get('updated') or D.get('date') or '')
 for i in D.get('issues', []):
-    n += issue_page(i, _done_issues)
+    n += issue_page(i, _done_issues, _today, True)
 for i in D.get('more', []) or []:
     # 홈 '이슈 밖에서 읽을 만한 기사'도 ?issue= 링크를 쓰므로 OG 페이지를 함께 만든다.
-    n += issue_page(i, _done_issues)
+    n += issue_page(i, _done_issues, _today)
 try:
     # 지난 이슈 심층 링크: 오늘 TOP 10에서 내려간 이슈도 /news/issue/<id>/ 로 열리게
     # 최근 14일치 아카이브(data/archive/<날짜>.json)에서 OG 페이지를 함께 만든다.
@@ -343,9 +362,10 @@ try:
     for _d in [str(x) for x in _idx][:14]:
         _day = load(os.path.join(SITE, 'data', 'archive', '%s.json' % _d))
         for _i in _day.get('issues', []) or []:
-            n += issue_page(_i, _done_issues)
+            n += issue_page(_i, _done_issues, _d, True)
 except Exception as ex:
     print('  [issue-archive] 지난 이슈 페이지 생성 건너뜀:', ex)
+print('  [seo] sitemap %d개 주소 · feed %d건' % seo_pages.write(SITE, ORIGIN, _seo, _today))
 for e in D.get('entities', []):
     if safe(e['name']): n += page('entity/' + e['name'], e['name'] + ' — 타임라인', (e.get('wiki') or {}).get('desc') or (e.get('timeline') or [{}])[0].get('title', ''), (e.get('wiki') or {}).get('thumb'))
 for r in D.get('reporters', []):

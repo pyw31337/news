@@ -109,7 +109,7 @@ def test_지난_오늘은_하루치_8줄만_낸다(tmp_path):
 def test_서비스워커는_시각_쿼리가_달라도_한_벌만_저장한다():
     sw = open(os.path.join(ROOT, "sw.js"), encoding="utf-8").read()
     harness = r"""
-const H={},m=new Map(),c={addAll(){},add:async()=>{},put:async(k,r)=>{m.set(k,r)},delete:async k=>m.delete(k.url||k),keys:async()=>[...m.keys()].map(url=>({url}))};
+const importScripts=()=>{},H={},m=new Map(),c={addAll(){},add:async()=>{},put:async(k,r)=>{m.set(k,r)},delete:async k=>m.delete(k.url||k),keys:async()=>[...m.keys()].map(url=>({url}))};
 global.self={addEventListener:(t,f)=>H[t]=f,skipWaiting(){},clients:{claim(){}}};global.location={origin:'https://a.b'};
 global.caches={open:async()=>c,match:async k=>m.get(k.url||k)};
 let up=true;global.fetch=async()=>{if(!up)throw 1;return{ok:true,redirected:false,clone(){return{n:1}}}};

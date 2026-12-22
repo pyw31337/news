@@ -877,10 +877,10 @@ document.addEventListener('pointermove', trAt);
     return '<div class="t-ph ph-art"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + (LANE_IC[lane] || LANE_IC.announce) + '"/></svg></div>';
   }
   function caseCard(c) {
-    var d = daysFrom(c.start), st = caseState(c), on = NB() && NB().isFollow(c.id);
+    var d = daysFrom(c.start), st = caseState(c), on = followedAny(c).length > 0;
     var tr = arr(c.trail).slice(-3);
     return '<article class="t-case' + (c.auto ? ' auto' : '') + '" data-lane="' + esc(c.lane) + '" data-case="' + esc(c.id) + '"' + (TRK_LANE && c.lane !== TRK_LANE ? ' hidden' : '') + '>' +
-      '<button type="button" class="t-follow" data-follow="' + esc(c.id) + '" aria-pressed="' + (on ? 'true' : 'false') + '" aria-label="' + esc(c.title) + ' 추적 알림 받기" title="' + (on ? '추적 중 · 누르면 해제' : '추적 알림 받기') + '">' + ic('i-bell') + '</button>' +
+      '<button type="button" class="t-follow" data-follow="' + esc(c.id) + '" data-ids="' + esc(idsOf(c).join(' ')) + '" aria-pressed="' + (on ? 'true' : 'false') + '" aria-label="' + esc(c.title) + ' 추적 알림 받기" title="' + (on ? '추적 중 · 누르면 해제' : '추적 알림 받기') + '">' + ic('i-bell') + '</button>' +
       tPhoto(trackPhoto(c.title, c.trail), c.title, c.lane) + '<div class="t-bd">' +
       '<h3>' + esc(c.title) + '</h3><div class="t-age">' + (d != null ? '<b class="num"><span data-count="' + d + '">' + d + '</span>일째</b>' : '') + (st.txt ? '<span class="pill ' + st.pill + '">' + (st.f === 'live' ? '<i class="d"></i>' : '') + esc(st.txt) + '</span>' : '') + '</div>' +
       laneSteps(c.lane, V && V.tracked && V.tracked.lanes) +
@@ -918,8 +918,10 @@ document.addEventListener('pointermove', trAt);
       pairSide(p.new, 'now') + '</div>' +
       (p.context ? '<p class="pr-c">' + esc(p.context) + (p.context_url ? ' <a href="' + url(p.context_url) + '" target="_blank" rel="noopener noreferrer">' + esc(p.context_label || '근거 보도') + '</a>' : '') + '</p>' : '') + '</article>';
   }
+  function upTitle(u) { return /^https?:/.test(u.url || '') ? '<a href="' + url(u.url) + '" target="_blank" rel="noopener noreferrer">' + esc(u.title) + '</a>' : esc(u.title); }
+  function upNote(u) { var x = u.note || (u.press ? u.press + (u.presses > 1 ? ' 등 언론사 ' + u.presses + '곳' : '') + (u.reported ? ' · ' + fd(u.reported, { short: true }) + ' 보도' : '') : ''); return x ? '<small>' + esc(x) + '</small>' : ''; }
   function upPhoto(u) {
-    var ph = trackPhoto(u.title, []);
+    var ph = trackPhoto(u.title, []); if (ph && ph.kind !== 'person') ph = null;   // 낱말만 겹친 다른 기사 사진을 일정 사진으로 쓰지 않는다
     return ph ? '<div class="t-up-ph' + (ph.kind === 'person' ? ' person' : '') + '"><svg class="fb" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M8 3v4M16 3v4"/></svg><img data-lds-blur src="' + surl(ph.src) + '" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add(\'nophoto\');this.remove()"></div>' :
       '<div class="t-up-ph ph-art"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M8 3v4M16 3v4"/></svg></div>';
   }
@@ -930,7 +932,7 @@ document.addEventListener('pointermove', trAt);
     if (TA.state === 'loading') return; TA.state = 'loading';
     getJSON('data/ledger/analysis/track_history.json?ts=' + Math.floor(Date.now() / 3600000)).then(function (h) { TA.hist = h || {}; }).catch(function () { TA.hist = {}; })
       .then(function () { return getJSON('data/v4_tracks.json?ts=' + Math.floor(Date.now() / 1800000)); }).then(function (j) { TA.list = groupThreads(arr(j.threads)); }).catch(function () { TA.list = []; TA.err = 1; })
-      .then(function () { TA.state = 'done'; fillThreads(); fillCases(); });
+      .then(function () { TA.state = 'done'; fillThreads(); fillCases(); if (currentRoute.name === 'me') { softRender(); NB().bell(bellCount()); } });
   }
   function taState(t) { var d = daysFrom(t.last); if (d == null) return 'old'; d = -d >= 0 ? d : d; return d <= 3 ? 'live' : d <= 30 ? 'recent' : 'old'; }
   function taPhoto(t) {
@@ -967,7 +969,7 @@ document.addEventListener('pointermove', trAt);
 var LANE_PROC = [['court', /기소(?!권)|재판(?!소|부|관)|공판|선고|[1-3]심|항소|상고|징역|무죄|유죄|벌금형/], ['investigate', /수사(?!권|관|기관|청|처|본부|반|대)|압수수색|체포|구속|송치|입건|소환|청문회/], ['announce', /발표|공약|추진|예고|발의|지명|착수|출범/]];
 function laneOf(title) { var s = String(title || '').replace(/불기소|재판소원/g, ''); for (var i = 0; i < LANE_PROC.length; i++) if (LANE_PROC[i][1].test(s)) return LANE_PROC[i][0]; return ''; }
 function inferLane(t) { var core = coreToks(t.title), ev = arr(t.ev); for (var i = ev.length - 1; i >= 0; i--) { var w = coreToks(ev[i][1]), hit = Object.keys(w).filter(function (x) { return core[x]; }).length, l = hit >= 2 ? laneOf(ev[i][1]) : ''; if (l) return l; } return laneOf(t.title); }
-function threadCase(t) { return { id: t.id, title: t.title, lane: inferLane(t), start: t.start, last_date: t.last, auto: true, trail: arr(t.ev).map(function (e) { return { date: fd(e[0], { short: true }), iso: e[0], title: e[1], url: e[2] }; }) }; }
+function threadCase(t) { return { id: t.id, ids: idsOf(t), title: t.title, lane: inferLane(t), start: t.start, last_date: t.last, auto: true, trail: arr(t.ev).map(function (e) { return { date: fd(e[0], { short: true }), iso: e[0], title: e[1], url: e[2] }; }) }; }
 var TOPIC_ORDER = ['정치', '사회', '경제', '세계', '과학', '문화·연예', '스포츠', '기타'];
 var TOPIC_RULES = [['정치', /대통령|국회|의원|정당|민주당|국민의힘|탄핵|선거|장관|청문|영부인|대법원장/g], ['경제', /코스피|주가|환율|금리|부동산|아파트|수출|기업|삼성전자|현대차|매출|영업이익/g], ['세계', /미국|중국|일본|러시아|우크라|이스라엘|트럼프|유럽|나토|관세/g], ['과학', /엔비디아|젠슨|GPU|인공지능|반도체|우주|누리호|로켓|로봇/g], ['문화·연예', /배우|가수|영화|드라마|방송|콘서트|아이돌|예능/g], ['스포츠', /축구|야구|농구|올림픽|월드컵|선수|감독|리그/g], ['사회', /수능|교육부|학교|학생|경찰|검찰|법원|재판|화재|사고|병원|리트|로스쿨|만점/g]];
 function topicOf(text, cat) { var s = String(text || ''), best = '', bs = 0; TOPIC_RULES.forEach(function (r) { var m = s.match(r[1]), n = m ? m.length : 0; if (n > bs) { bs = n; best = r[0]; } }); if (best) return best; if (['정치', '사회', '경제', '세계', '스포츠'].indexOf(cat) >= 0) return cat; if (cat === '과학' || cat === 'IT') return '과학'; if (cat === '문화' || cat === '연예') return '문화·연예'; return '기타'; }
@@ -976,10 +978,12 @@ function evText(x) { return x.title + ' ' + arr(x.ent).join(' ') + ' ' + arr(x.e
 /* 같은 사건 판정: 같은 원문을 공유하거나, 두 '대표 제목'의 핵심어가 3개 이상·절반 넘게 겹칠 때만.
    (연표 전체·인물 이름까지 섞어 비교하면 조희대 탄핵 카드에 전기료 기사가 붙는다) */
 function sameEvent(a, b) { var ua = {}; arr(a.ev || a.trail).forEach(function (e) { var u = Array.isArray(e) ? e[2] : e.url; if (/^https?:/.test(u || '')) ua[u] = 1; }); if (arr(b.ev || b.trail).some(function (e) { return ua[Array.isArray(e) ? e[2] : e.url]; })) return true; var ta = Object.keys(coreToks(a.title)), tb = coreToks(b.title), nb = Object.keys(tb).length, sh = ta.filter(function (w) { return tb[w]; }).length; return sh >= 3 && sh / Math.min(ta.length, nb) >= 0.5; }
-function mergeThread(g, t) { var seen = {}; g.ev.concat(t.ev).forEach(function (e) { seen[e[0] + '|' + e[1]] = e; }); g.ev = Object.keys(seen).map(function (k) { return seen[k]; }).sort(function (a, b) { return String(a[0]).localeCompare(String(b[0])); }); g.n = (g.n || 0) + (t.n || 0); g.pr = Math.max(g.pr || 0, t.pr || 0); g.start = g.start < t.start ? g.start : t.start; g.last = g.last > t.last ? g.last : t.last; g.days = {}; g.ev.forEach(function (e) { g.days[e[0]] = 1; }); g.days = Object.keys(g.days).length; g.ent = arr(g.ent).concat(arr(t.ent)).filter(function (e, i, a) { return a.indexOf(e) === i; }).slice(0, 5); if (!g.img) g.img = t.img; g.new = !!(g.new && t.new); g.cat = topicOf(evText(g), g.cat); return g; }
+function idsOf(x) { return x.ids || [x.id]; }
+function followedAny(x) { var f = NB() ? NB().follows() : []; return idsOf(x).filter(function (i) { return f.indexOf(i) >= 0; }); }
+function mergeThread(g, t) { g.ids = idsOf(g).concat(idsOf(t)); var seen = {}; g.ev.concat(t.ev).forEach(function (e) { seen[e[0] + '|' + e[1]] = e; }); g.ev = Object.keys(seen).map(function (k) { return seen[k]; }).sort(function (a, b) { return String(a[0]).localeCompare(String(b[0])); }); g.n = (g.n || 0) + (t.n || 0); g.pr = Math.max(g.pr || 0, t.pr || 0); g.start = g.start < t.start ? g.start : t.start; g.last = g.last > t.last ? g.last : t.last; g.days = {}; g.ev.forEach(function (e) { g.days[e[0]] = 1; }); g.days = Object.keys(g.days).length; g.ent = arr(g.ent).concat(arr(t.ent)).filter(function (e, i, a) { return a.indexOf(e) === i; }).slice(0, 5); if (!g.img) g.img = t.img; g.new = !!(g.new && t.new); g.cat = topicOf(evText(g), g.cat); return g; }
 function groupThreads(list) { var out = []; arr(list).forEach(function (t) { var g = null; for (var i = 0; i < out.length; i++) { if (sameEvent(out[i], t)) { g = out[i]; break; } } if (g) mergeThread(g, t); else { t.cat = topicOf(evText(t), t.cat); out.push(t); } }); return out; }
 function groupedHtml(rows) { return TOPIC_ORDER.map(function (topic) { var rs = rows.filter(function (c) { return (c.topic || topicOf(evText(c), c.cat)) === topic; }); if (!rs.length) return ''; return '<section class="t-topic" aria-label="' + esc(topic) + '"><h3 class="t-topic-h">' + esc(topic) + ' <span class="num">' + rs.length + '건</span></h3><div class="t-cases">' + rs.map(caseCard).join('') + '</div></section>'; }).join(''); }
-function allCases() { var out = arr(V && V.tracked && V.tracked.cases).map(function (c) { c.topic = topicOf(evText(c), c.cat); return c; }); arr(TA.list).forEach(function (t) { var tc = threadCase(t); tc.topic = t.cat || topicOf(evText(t), t.cat); tc.ent = t.ent; var hit = null; for (var i = 0; i < out.length; i++) { if (sameEvent(out[i], tc)) { hit = out[i]; break; } } if (!hit) { out.push(tc); return; } var seen = {}; arr(hit.trail).concat(tc.trail).forEach(function (e) { seen[(e.iso || e.date) + '|' + e.title] = e; }); hit.trail = Object.keys(seen).map(function (k) { return seen[k]; }).sort(function (a, b) { return String(a.iso || a.date).localeCompare(String(b.iso || b.date)); }); if (tc.start && (!hit.start || tc.start < hit.start)) hit.start = tc.start; if (tc.last_date && (!hit.last_date || tc.last_date > hit.last_date)) hit.last_date = tc.last_date; }); return out; }
+function allCases() { var out = arr(V && V.tracked && V.tracked.cases).map(function (c) { c.topic = topicOf(evText(c), c.cat); return c; }); arr(TA.list).forEach(function (t) { var tc = threadCase(t); tc.topic = t.cat || topicOf(evText(t), t.cat); tc.ent = t.ent; var hit = null; for (var i = 0; i < out.length; i++) { if (sameEvent(out[i], tc)) { hit = out[i]; break; } } if (!hit) { out.push(tc); return; } hit.ids = idsOf(hit).concat(idsOf(tc).filter(function (i) { return idsOf(hit).indexOf(i) < 0; })); var seen = {}; arr(hit.trail).concat(tc.trail).forEach(function (e) { seen[(e.iso || e.date) + '|' + e.title] = e; }); hit.trail = Object.keys(seen).map(function (k) { return seen[k]; }).sort(function (a, b) { return String(a.iso || a.date).localeCompare(String(b.iso || b.date)); }); if (tc.start && (!hit.start || tc.start < hit.start)) hit.start = tc.start; if (tc.last_date && (!hit.last_date || tc.last_date > hit.last_date)) hit.last_date = tc.last_date; }); return out; }
 function fillCases() {
   var box = document.getElementById('cases'); if (!box) return;
   var all = allCases(), rows = TRK_LANE ? all.filter(function (c) { return c.lane === TRK_LANE; }) : all;
@@ -990,11 +994,11 @@ function fillCases() {
   if (more) more.innerHTML = rows.length > TA.casesShown ? '<button type="button" class="btn ta-more" data-cmore="1">추적 사건 더 보기 · ' + n(Math.min(24, rows.length - TA.casesShown)) + '건 ↓</button>' : '';
 }
 function taFilter() {
-    var q = TA.q.trim().toLowerCase(), toks = q ? q.split(/\s+/) : [];
+    var toks = SYN.tokens(TA.q);
     return arr(TA.list).filter(function (t) {
       if (TA.cat && t.cat !== TA.cat) return false;
       if (TA.st && taState(t) !== TA.st) return false;
-      if (toks.length) { var h = (t.title + ' ' + arr(t.ent).join(' ') + ' ' + arr(t.ev).map(function (e) { return e[1]; }).join(' ')).toLowerCase(); for (var i = 0; i < toks.length; i++) if (h.indexOf(toks[i]) < 0) return false; }
+      if (toks.length && !SYN.all(toks, t.title + ' ' + arr(t.ent).join(' ') + ' ' + arr(t.ev).map(function (e) { return e[1]; }).join(' '))) return false;
       return true;
     });
   }
@@ -1018,8 +1022,9 @@ function taFilter() {
       lanes.map(function (l) { return '<button type="button" role="tab" class="t-tab" data-lane="' + esc(l.id) + '" aria-selected="' + (TRK_LANE === l.id) + '">' + esc(l.name) + ' <span class="c num" data-lane-count="' + esc(l.id) + '" data-lds-roll>' + l.count + '</span></button>'; }).join('') + '</div>';
     if (up.length) {
       var u0 = up[0], dn = -daysFrom(u0.date);
-      s += '<section class="sec6" aria-labelledby="t-up"><div class="sec6-h"><h2 id="t-up">앞으로 일정 &amp; 긴급 일정</h2></div><div class="t-up' + (up.length < 2 ? ' solo' : '') + '"><div class="t-up-main"><div class="dd"><span class="num">' + esc(fd(u0.date, { short: true })) + '</span>' + (dn > 0 ? '<em class="num">D-' + dn + '</em>' : '<em>오늘</em>') + '</div><div class="t-up-t"><b>' + esc(u0.title) + '</b>' + (u0.note ? '<small>' + esc(u0.note) + '</small>' : '') + '</div>' + upPhoto(u0) + '</div>' +
-        up.slice(1, 3).map(function (u) { return '<div class="o"><span class="dt">' + esc(fd(u.date, { short: true })) + '</span><b>' + esc(u.title) + '</b></div>'; }).join('') + '</div></section>';
+      s += '<section class="sec6" aria-labelledby="t-up"><div class="sec6-h"><h2 id="t-up">앞으로 일정 ' + info('기사 제목에 날짜가 적힌 재판·국회·정책 일정을 모았습니다. 제목은 보도된 그대로이며, 기일은 바뀔 수 있어요.') + '</h2></div><div class="t-up solo"><div class="t-up-main"><div class="dd"><span class="num">' + esc(fd(u0.date, { short: true })) + '</span>' + (dn > 0 ? '<em class="num">D-' + dn + '</em>' : '<em>오늘</em>') + '</div><div class="t-up-t"><b>' + upTitle(u0) + '</b>' + upNote(u0) + '</div>' + upPhoto(u0) + '</div></div>' +
+        (up.length > 1 ? '<ul class="t-upl">' + up.slice(1).map(function (u, i) { var k = -daysFrom(u.date); return '<li' + (i > 5 ? ' class="fold-u" hidden' : '') + '><span class="dt num">' + esc(fd(u.date, { short: true })) + '<em>' + (k > 0 ? 'D-' + k : '오늘') + '</em></span><div><b>' + upTitle(u) + '</b>' + upNote(u) + '</div></li>'; }).join('') + '</ul>' +
+          (up.length > 7 ? '<button type="button" class="btn ta-more" data-umore="1">일정 ' + (up.length - 7) + '건 더 보기 ↓</button>' : '') : '') + '</section>';
     }
     s += '<section class="sec6" aria-labelledby="t-cs"><div class="sec6-h"><h2 id="t-cs">추적 중인 사건 <span class="num" id="tCasesCount" data-lds-roll>' + cases.length + '건</span></h2></div><div id="cases">' + groupedHtml(cases.map(function (c) { c.topic = topicOf(evText(c), c.cat); return c; })) + '</div><div id="casesMore"></div></section>';
     s += '<section class="sec6" aria-labelledby="t-al"><div class="sec6-h"><h2 id="t-al">이어지는 사건 모아보기 ' + info('날짜별로 쌓인 보도에서 같은 인물·핵심어로 이어지는 사건을 자동으로 묶었습니다. 보도일이 이틀 이상이거나 이번 주 새로 시작한 사건입니다.') + '</h2></div>' +
@@ -1034,11 +1039,16 @@ function taFilter() {
   }
 
   /* ── 검색 ── */
-  function reEsc(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+  /* 유의어 규칙은 assets/v6/syn.js 한 곳에 있다. EXACT 는 '입력한 말만 찾기' */
+  var SYN = window.NBSyn, EXACT = false, EXACT_Q = '';
   function hl(text, toks) {
-    var s = String(text || ''); if (!toks.length) return esc(s);
-    var re = new RegExp('(' + toks.map(reEsc).join('|') + ')', 'gi');
+    var s = String(text || ''), re = SYN.mark(toks); if (!re) return esc(s);
     return s.split(re).map(function (p, i) { return i % 2 ? '<mark>' + esc(p) + '</mark>' : esc(p); }).join('');
+  }
+  function synNote(toks, raw) {
+    var x = toks.filter(function (t) { return t.alts.length; });
+    if (EXACT) return SYN.tokens(raw).some(function (t) { return t.alts.length; }) ? '<p class="q-note q-syn">입력한 말만 찾았어요. <button type="button" class="btn q-more" data-adv="syn">비슷한 말도 찾기</button></p>' : '';
+    return x.length ? '<p class="q-note q-syn">' + x.map(function (t) { return '‘' + esc(t.t) + '’ → ' + esc(t.alts.slice(0, 4).join(' · ')); }).join(', ') + '도 함께 찾았어요. <button type="button" class="btn q-more" data-adv="syn">입력한 말만 찾기</button></p>' : '';
   }
   function searchPool() {
     var pool = [], seen = {};
@@ -1059,7 +1069,7 @@ function taFilter() {
     return pool;
   }
   /* ── 누적 기사 검색(월별 샤드) + 상세검색(서버 전문) ── */
-  var PAST = { man: null, shards: {}, state: 'idle', cbs: [], all: false, base: 'data/ledger/' };
+  var PAST = { man: null, shards: {}, state: 'idle', cbs: [], all: false, more: 6, base: 'data/ledger/' };
   var ADV = { open: false, from: '', to: '', press: '', server: false, srv: null };
   var WORKER = 'https://newsboard-sync.pyw213.workers.dev';
   /* 기사 장부(data/ledger, 2005~) 우선, 없으면 예전 색인(data/search). 최근 6개월만 먼저 읽고, 기간을 고르거나 '전체 기간'을 누르면 필요한 달만 더 읽는다. */
@@ -1067,7 +1077,7 @@ function taFilter() {
     var ms = arr(PAST.man && PAST.man.months);
     if (PAST.all) return ms;
     if (ADV.from || ADV.to) return ms.filter(function (x) { return (!ADV.from || x.m >= ADV.from) && (!ADV.to || x.m <= ADV.to); });
-    return ms.slice(0, 6);
+    return ms.slice(0, PAST.more);
   }
   function loadPast(cb) {
     PAST.cbs.push(cb); if (PAST.state === 'loading') return; PAST.state = 'loading';
@@ -1087,9 +1097,7 @@ function taFilter() {
       if (adv.from && m < adv.from) return; if (adv.to && m > adv.to) return;
       PAST.shards[m].forEach(function (x) {
         if (adv.press && String(x.p).toLowerCase().indexOf(adv.press.toLowerCase()) < 0) return;
-        var h = (x.t + ' ' + x.p + ' ' + x.k).toLowerCase();
-        for (var i = 0; i < toks.length; i++) if (h.indexOf(toks[i]) < 0) return;
-        out.push(x);
+        if (SYN.all(toks, x.t + ' ' + x.p + ' ' + (x.k || ''))) out.push(x);
       });
     });
     return out;
@@ -1109,9 +1117,10 @@ function taFilter() {
         '<label class="chk"><input type="checkbox" name="server"' + (ADV.server ? ' checked' : '') + '> 전문검색 포함 (인물·사건 연표 전체, 서버 조회)</label>' +
         '<button type="submit" class="btn">검색</button></form>' : '');
   }
+  function rawQ(toks) { return toks.map(function (t) { return t.t; }).join(' '); }
   function srvRows(toks) {
     var r = ADV.srv; if (!ADV.server) return '';
-    if (!r || r.q !== toks.join(' ')) return '<p class="q-note">서버 전문검색 중…</p>';
+    if (!r || r.q !== rawQ(toks)) return '<p class="q-note">서버 전문검색 중…</p>';
     if (r.err) return '<p class="q-note">서버 전문검색에 연결하지 못했어요. 잠시 뒤 다시 시도해 주세요.</p>';
     if (!r.items.length) return '<p class="q-note">서버 전문검색(인물·사건 연표)에서는 찾지 못했어요.</p>';
     return '<h2 class="q-sub">인물·사건 연표 전문검색 ' + r.items.length + '건</h2><div class="q-list">' + r.items.map(function (e) {
@@ -1120,9 +1129,9 @@ function taFilter() {
     }).join('') + '</div>';
   }
   function fetchSrv(toks) {
-    var q = toks.join(' '); if (!ADV.server || (ADV.srv && ADV.srv.q === q)) return;
+    var q = rawQ(toks); if (!ADV.server || (ADV.srv && ADV.srv.q === q)) return;
     ADV.srv = null;
-    fetch(WORKER + '/archive/search?q=' + encodeURIComponent(toks.join(' ')) + '&n=40').then(function (r) { if (!r.ok) throw 0; return r.json(); })
+    fetch(WORKER + '/archive/search?q=' + encodeURIComponent(q) + '&n=40').then(function (r) { if (!r.ok) throw 0; return r.json(); })
       .then(function (j) { ADV.srv = { q: q, items: arr(j.items) }; }).catch(function () { ADV.srv = { q: q, items: [], err: 1 }; })
       .then(function () { fillPast(); });
   }
@@ -1132,13 +1141,17 @@ function taFilter() {
     box.removeAttribute('aria-busy');
     var toks = PASTCTX.toks;
     loadPast(function () {
-      var res = pastFind(toks, ADV), tot = res.length, today = PASTCTX.todayTitles || {};
+      var res = pastFind(toks, ADV);
+      // 최근 6개월에 거의 없으면 한 번만 1년 반까지 넓혀 찾는다(기간을 직접 고른 경우는 그대로)
+      if (PAST.man && res.length < 5 && PAST.more < 18 && !PAST.all && !ADV.from && !ADV.to && arr(PAST.man.months).length > PAST.more) { PAST.more = 18; fillPast(); return; }
+      var tot = res.length, today = PASTCTX.todayTitles || {};
       res = res.filter(function (x) { return !today[x.t]; });
       var head = '<div class="q-pasth"><h2 class="q-sub">지난 기사 ' + (PAST.man ? n(tot) + '건' : '') + '</h2>' + advHTML() + '</div>';
       var body = !PAST.man ? '<p class="q-note">지난 기사 색인을 불러오지 못했어요.</p>' :
         res.length ? '<div class="q-list">' + res.slice(0, PASTCTX.limit).map(function (x) { return pastRow(x, toks); }).join('') + '</div>' +
           (res.length > PASTCTX.limit ? '<button type="button" class="btn q-more" data-adv="more">더 보기 (' + n(res.length - PASTCTX.limit) + '건 남음)</button>' : '') :
         '<p class="q-note">' + (ADV.from || ADV.to || ADV.press ? '조건에 맞는 지난 기사가 없어요.' : '지난 기사에서도 찾지 못했어요.') + '</p>';
+      if (PAST.man && tot < 5) body += '<p class="q-note"><a class="btn q-more" target="_blank" rel="noopener noreferrer" href="https://search.naver.com/search.naver?where=news&amp;query=' + encodeURIComponent(PASTCTX.raw) + '">네이버 뉴스에서 “' + esc(PASTCTX.raw) + '” 찾기</a></p>';
       var ms = arr(PAST.man && PAST.man.months), loaded = Object.keys(PAST.shards).sort(), rng = '';
       if (ms.length) {
         rng = '<p class="q-note">' + (loaded[0] || '') + ' ~ ' + (loaded[loaded.length - 1] || '') + ' 기사 ' + n(loaded.reduce(function (a, m) { return a + PAST.shards[m].length; }, 0)) + '건의 제목·언론사·키워드를 찾았어요.' +
@@ -1149,19 +1162,19 @@ function taFilter() {
     });
   }
   function viewSearch(q) {
-    var toks = String(q || '').toLowerCase().split(/\s+/).filter(Boolean).slice(0, 5);
+    if (q !== EXACT_Q) { EXACT = false; EXACT_Q = q; }
+    var toks = SYN.tokens(q, EXACT);
+    PAST.more = 6;
     var head = '<div class="q-head"><h1>' + (toks.length ? '“<em>' + esc(q) + '</em>” 검색 결과' : '검색') + '</h1>';
     if (!toks.length) return '<div class="v6">' + head + '<p>궁금한 사건·인물·키워드를 위 검색창에 입력해 보세요.</p></div></div>';
     var res = searchPool().map(function (o) {
-      var h = o.hay.toLowerCase(), all = toks.every(function (t) { return h.indexOf(t) >= 0; });
-      if (!all) return null;
-      var inTitle = toks.every(function (t) { return o.title.toLowerCase().indexOf(t) >= 0; });
-      o.sc = (inTitle ? 2 : 1); return o;
+      if (!SYN.all(toks, o.hay)) return null;
+      o.sc = SYN.all(toks, o.title) ? 2 : 1; return o;
     }).filter(Boolean).sort(function (a, b) { return b.sc - a.sc || String(b.t).localeCompare(String(a.t)); });
     var total = res.length; res = res.slice(0, 40);
     var tt = {}; res.forEach(function (o) { tt[o.title] = 1; });
-    PASTCTX = { toks: toks, limit: 40, todayTitles: tt };
-    head += '<p>' + (total ? '오늘 모은 기사·사건 중 ' + n(total) + '건이 맞아요.' : '오늘 모은 기사에서는 찾지 못했어요.') + ' 아래에서 지난 기사도 함께 찾아요.</p></div>';
+    PASTCTX = { toks: toks, raw: String(q || '').trim(), limit: 40, todayTitles: tt };
+    head += '<p>' + (total ? '오늘 모은 기사·사건 중 ' + n(total) + '건이 맞아요.' : '오늘 모은 기사에서는 찾지 못했어요.') + ' 아래에서 지난 기사도 함께 찾아요.</p>' + synNote(toks, q) + '</div>';
     var pb = '<section id="pastBox" class="q-past" data-lds-skeleton="3" aria-busy="true"></section>';
     if (!total) return '<div class="v6">' + head + pb + '</div>';
     return '<div class="v6">' + head + '<div class="q-list">' + res.map(function (o) {
@@ -1176,7 +1189,7 @@ function taFilter() {
   function fillKwPast() {
     var box = document.getElementById('kwPast'); if (!box) return;
     box.removeAttribute('aria-busy');
-    var w = box.getAttribute('data-kw'), toks = [String(w).toLowerCase()];
+    var w = box.getAttribute('data-kw'), toks = SYN.tokens(w);
     var tt = {}; kwMatch(w).forEach(function (g) { tt[g.title] = 1; });
     loadPast(function () {
       box.removeAttribute('aria-busy');
@@ -1187,20 +1200,28 @@ function taFilter() {
     });
   }
   function kwMatch(w) {
-    var t = String(w).toLowerCase();
+    var t = SYN.tokens(w); if (!t.length) return [];
     return arr(V && V.story_groups && V.story_groups.groups).filter(function (g) {
-      return (g.title + ' ' + arr(g.items).map(function (x) { return x.title; }).join(' ')).toLowerCase().indexOf(t) >= 0;
+      return SYN.all(t, g.title) || arr(g.items).some(function (x) { return SYN.all(t, x.title); });
     }).sort(byHotDesc);
   }
+  /* 추적 중인 사건: 편집 선정 사건과, 누적 보도에서 자동으로 이은 사건(TA.list)을 함께 본다 */
   function followedCases() {
-    var ids = NB() ? NB().follows() : [];
-    return arr(V && V.tracked && V.tracked.cases).filter(function (c) { return ids.indexOf(c.id) >= 0; });
+    return (TA.list ? allCases() : arr(V && V.tracked && V.tracked.cases)).filter(function (c) { return followedAny(c).length; });
+  }
+  function needThreads() {      // 자동 사건을 구독했는데 아직 목록이 없으면 불러와야 이름·새 보도를 보일 수 있다
+    var ids = {}; arr(V && V.tracked && V.tracked.cases).forEach(function (c) { ids[c.id] = 1; });
+    return !TA.list && NB() && NB().follows().some(function (i) { return !ids[i]; });
   }
   function newToday(c) { var d = today(); return arr(c.trail).filter(function (t) { return t.iso === d; }).length || (c.last_today ? 1 : 0); }
+  var LATEST = null;              // 오늘 보도가 있는 누적 추적 사건(가벼운 목록)
   function bellCount() {
     if (!NB()) return 0;
     var p = NB().prefs(), k = 0;
-    if (p.trackAlert) k += followedCases().filter(function (c) { return c.last_today; }).length;
+    if (p.trackAlert) {
+      k += followedCases().filter(newToday).length;
+      if (!TA.list && LATEST) NB().follows().forEach(function (i) { if (LATEST.date === today() && LATEST.today[i]) k++; });
+    }
     if (p.kwAlert) k += NB().keywords().filter(function (w) { return kwMatch(w).length; }).length;
     return k;
   }
@@ -1229,7 +1250,7 @@ function taFilter() {
     var A = window.LetsAuth, user = A && A.user, name = user && (user.name || user.email) || '';
     var follows = followedCases(), scraps = NB().scraps(), reads = NB().reads(), kws = NB().keywords(), prefs = NB().prefs();
     var lanes = arr(V && V.tracked && V.tracked.lanes);
-    var todayNew = follows.filter(function (c) { return c.last_today; }).length;
+    var todayNew = follows.filter(newToday).length;
     var kwHit = kws.filter(function (w) { return kwMatch(w).length; }).length;
     var note = (prefs.trackAlert && todayNew) ? '오늘 관심 이슈 <b>' + todayNew + '건</b>에 새로운 보도가 있습니다.' :
       (prefs.kwAlert && kwHit) ? '관심 키워드 <b>' + kwHit + '개</b>와 관련된 오늘 보도가 있습니다.' :
@@ -1283,9 +1304,16 @@ function taFilter() {
       tg('kwAlert', 'i-bell', '키워드 속보 알림 받기', '관심 키워드가 오늘 보도에 나오면 상단과 벨에 알려요', prefs.kwAlert) +
       tg('weekly', 'i-news', '주간 이슈 요약 뉴스레터', '설정만 저장돼요 · 이메일 발송은 준비 중입니다', prefs.weekly) +
       tg('trackAlert', 'i-hourglass', '이슈 추적 실시간 알림', '추적 중인 사건에 오늘 보도가 있으면 알려요', prefs.trackAlert) +
+      tg('daily', 'i-bell', '하루 한 번 요약 알림', '<span id="dailyNote">정오~밤 10시 사이, 새 보도가 있을 때만 한 번 알려요</span>', window.NBAlert && window.NBAlert.isOn()) +
       tg('dark', 'i-moon', '다크 모드 설정', '', NB().theme() === 'dark') + '</div></div>' +
       (A ? '<p class="m-guide"><button type="button" class="chip" data-act="activity">계정·로그인·좋아요 기록 열기</button></p>' : '') + '</section></div>';
     return s;
+  }
+  var DAILY = { bg: '켜짐 · 닫아 둬도 브라우저가 확인해 하루 한 번 알려요. 확인 시각은 브라우저가 정해요', open: '켜짐 · 이 브라우저에서는 렛츠뉴스를 열어 둔 동안에만 알려요. 크롬에서 앱으로 설치하면 닫아 둬도 받을 수 있어요',
+    denied: '브라우저에서 알림이 차단돼 있어요. 주소창 왼쪽의 사이트 설정에서 알림을 허용해 주세요', none: '이 브라우저는 알림을 지원하지 않아요. 아이폰은 홈 화면에 추가한 뒤 켤 수 있어요', off: '' };
+  function fillDaily() {
+    var A = window.NBAlert, el = document.getElementById('dailyNote'); if (!A || !el) return;
+    A.mode().then(function (m) { var e2 = document.getElementById('dailyNote'); if (e2 && DAILY[m]) e2.textContent = DAILY[m]; });
   }
   function searchBox() { var i = document.getElementById('gh-q'); if (i && currentRoute.name === 'search') i.value = currentRoute.q || ''; else if (i && !i.matches(':focus')) i.value = ''; }
 
@@ -1647,13 +1675,15 @@ function taFilter() {
         window.LDSMotion.heartBurst(t, { target: scImg || sc, size: 112 });
       }
     } else if (t.matches('[data-follow]')) {
-      var fid = t.getAttribute('data-follow'), fon = NB().toggleFollow(fid);
+      var fid = t.getAttribute('data-follow'), was = followedAny({ id: fid, ids: (t.getAttribute('data-ids') || fid).split(' ') }), fon = !was.length;
+      if (fon) NB().toggleFollow(fid); else was.forEach(function (i) { NB().toggleFollow(i); });
       t.setAttribute('aria-pressed', fon ? 'true' : 'false'); t.title = fon ? '추적 중 · 누르면 해제' : '추적 알림 받기';
       if (fon && window.LDSMotion) window.LDSMotion.setButtonDone(t, { resetAfter: 1600 });
       NB().bell(bellCount());
     } else if (t.matches('[data-tcat]')) { TA.cat = t.getAttribute('data-tcat'); TA.shown = 24; fillThreads();
     } else if (t.matches('[data-tst]')) { TA.st = t.getAttribute('data-tst'); TA.shown = 24; fillThreads();
     } else if (t.matches('[data-pmore]')) { document.querySelectorAll('.fold-r').forEach(function (x) { x.hidden = false; x.classList.remove('fold-r'); }); t.remove();
+    } else if (t.matches('[data-umore]')) { document.querySelectorAll('.fold-u').forEach(function (x) { x.hidden = false; }); t.remove();
     } else if (t.matches('[data-tmore]')) { TA.shown += 24; fillThreads(); } else if (t.matches('[data-cmore]')) { TA.casesShown += 24; fillCases();
     } else if (t.matches('.t-tab')) {
       TRK_LANE = t.getAttribute('data-lane') || '';
@@ -1671,7 +1701,7 @@ function taFilter() {
       var row = document.getElementById('phRow'); if (row) row.scrollBy({ left: +t.getAttribute('data-scroll') * (row.clientWidth * 0.8), behavior: 'smooth' });
     } else if (t.matches('[data-adv]')) {
       var av = t.getAttribute('data-adv');
-      if (av === 'toggle') ADV.open = !ADV.open; else if (av === 'more' && PASTCTX) PASTCTX.limit += 60; else if (av === 'all') PAST.all = true;
+      if (av === 'toggle') ADV.open = !ADV.open; else if (av === 'more' && PASTCTX) PASTCTX.limit += 60; else if (av === 'all') PAST.all = true; else if (av === 'syn') { EXACT = !EXACT; softRender(); return; }
       fillPast();
     } else if (t.matches('[data-hero]')) {
       var hg = HERO.list[+t.getAttribute('data-hero')]; if (!hg) return;
@@ -1690,6 +1720,11 @@ function taFilter() {
       if (sc) { NB().toggleScrap(sc); softRender(); }
     } else if (t.matches('[data-pref]')) {
       var pk = t.getAttribute('data-pref'), nv = t.getAttribute('aria-checked') !== 'true';
+      if (pk === 'daily') {
+        if (!window.NBAlert) return;
+        (nv ? window.NBAlert.enable() : window.NBAlert.disable()).then(function () { softRender(); });
+        return;
+      }
       t.setAttribute('aria-checked', String(nv));
       if (pk === 'dark') NB().setTheme(nv ? 'dark' : 'light'); else NB().setPref(pk, nv);
       if (pk !== 'dark') { NB().bell(bellCount()); softRender(); }
@@ -1785,10 +1820,18 @@ function taFilter() {
     else l = dayLine(date, '');
     return [l, rt];
   }
+  /* 같은 이슈가 ?issue=ID 와 issue/ID/ 두 주소로 열리므로 검색엔진에는 정적 주소 하나로 알린다 */
+  function setCanon() {
+    var r = currentRoute, l = document.querySelector('link[rel="canonical"]'), h = r.name === 'home' ? '' : r.name === 'issue' ? 'issue/' + encodeURIComponent(r.id) + '/' : null;
+    if (h == null) { if (l) l.remove(); return; }
+    if (!l) { l = document.createElement('link'); l.rel = 'canonical'; document.head.appendChild(l); }
+    l.href = 'https://pyw31337.github.io' + ROOT + h;
+  }
   function render(soft) {
     currentRoute = route();
     var rn = currentRoute.name, menu = rn === 'home' ? 'today' : (rn === 'sections' || rn === 'track' || rn === 'me') ? rn : '';
     document.title = TITLES[rn] || '렛츠뉴스 · 오늘';
+    setCanon();
     if (NB()) NB().setActive(menu);
     var html;
     if (rn === 'moved') html = viewMoved(currentRoute);
@@ -1817,7 +1860,7 @@ function taFilter() {
       NB().setSub(sb[0], sb[1]); NB().bell(D ? bellCount() : 0); searchBox();
     }
     if (!soft && rn !== 'issue') window.scrollTo(0, 0);
-    if (rn === 'search') fillPast(); else if (rn === 'me') fillKwPast();
+    if (rn === 'search') fillPast(); else if (rn === 'me') { fillKwPast(); if (needThreads()) loadThreads(); fillDaily(); }
     initPull();
     if (rn === 'issue') hydratePeople();
     document.dispatchEvent(new Event('lds:rendered'));
@@ -1840,6 +1883,7 @@ function taFilter() {
       getJSON('data/entity_lite.json?ts=' + Math.floor(Date.now() / 86400000)).catch(function () { return {}; })
     ]).then(function (r) {
       D = r[0]; V = r[1]; PRESS = r[2] || {}; ENT = r[3] || {}; render();
+      if (needThreads() && currentRoute.name !== 'me') getJSON('data/v4_track_latest.json' + bust).then(function (j) { LATEST = j; NB().bell(bellCount()); }).catch(function () {});
       var A = window.LetsAuth;
       if (A && A.on && !load.bound) { load.bound = true; ['ready', 'auth'].forEach(function (ev) { A.on(ev, function () { if (currentRoute.name === 'me') softRender(); }); }); }
     });

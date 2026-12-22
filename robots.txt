@@ -1,7 +1,14 @@
 # 렛츠뉴스 public site policy
 # This file is an advisory crawler policy. It cannot replace authentication,
 # signed URLs, rate limiting, or copyright controls at the edge.
+# 참고: 크롤러는 호스트 맨 위(pyw31337.github.io/robots.txt)만 읽는다. 이 파일은 정책을 적어 두는 곳이고,
+# 사이트맵은 Google Search Console·네이버 서치어드바이저에 주소를 직접 등록해야 한다.
 User-agent: *
+# 화면이 본문을 그리는 데 쓰는 파일만 연다(나머지 /data/ 는 대량 복제 방지로 닫아 둔다)
+Allow: /data/today_lite.json
+Allow: /data/v4_home.json
+Allow: /data/entity_lite.json
+Allow: /data/archive/
 Disallow: /data/
 Disallow: /admin/
 Disallow: /api/
@@ -16,3 +23,5 @@ Disallow: /showcase/
 
 # Keep the public landing page discoverable while opting out of bulk mirrors.
 Allow: /
+
+Sitemap: https://pyw31337.github.io/news/sitemap.xml

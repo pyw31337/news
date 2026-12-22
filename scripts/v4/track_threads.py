@@ -221,6 +221,10 @@ def main():
     p = os.path.join(a.out, 'v4_tracks.json')
     with open(p, 'w', encoding='utf-8') as f:
         json.dump(res, f, ensure_ascii=False, separators=(',', ':'))
+    # 하루 한 번 요약 알림(assets/v6/alert.js)이 읽는 가벼운 파일: 마지막 날에 보도가 있던 사건의 이름만
+    day = res['range']['to']
+    with open(os.path.join(a.out, 'v4_track_latest.json'), 'w', encoding='utf-8') as f:
+        json.dump({'date': day, 'today': {t['id']: t['title'] for t in res['threads'] if t['last'] == day}}, f, ensure_ascii=False, separators=(',', ':'))
     th = res['threads']
     print('[track] 누적 추적 %d건(2일 이상 %d, 새로 시작 %d) → %s (%.0fKB)' % (len(th), sum(1 for t in th if not t['new']), sum(1 for t in th if t['new']), p, os.path.getsize(p) / 1024))
     return 0
