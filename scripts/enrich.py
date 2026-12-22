@@ -741,7 +741,7 @@ def acc(prev, now):
         by[x['id']] = x
     return [by[k] for k in order]
 cur['issues'] = sorted(acc(old.get('issues', []), cur['issues']), key=lambda x: (x.get('peak', 999), -x.get('seen', 0)))
-cur['more'] = acc(old.get('more', []), [dict(m, rank=k + 11) for k, m in enumerate(D.get('more', []))])[-300:]
+cur['more'] = acc(old.get('more', []), [dict(m, rank=k + 11) for k, m in enumerate(D.get('more', []))])[-800:]
 tk = {t['keyword']: t for t in old.get('trends', [])}; tk.update({t['keyword']: t for t in cur['trends']}); cur['trends'] = list(tk.values())[-100:]
 wkey = lambda w: w.get('word') if isinstance(w, dict) else (w[0] if isinstance(w, list) and w else str(w))
 wk = {wkey(w): w for w in old.get('words', [])}; wk.update({wkey(w): w for w in cur['words']}); cur['words'] = list(wk.values())[-80:]

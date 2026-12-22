@@ -625,8 +625,8 @@ data = dict(updated=NOW.isoformat(), date=today,
             sections={k: build_section_rows([gn, dm, mr], k, 12, issue_images_by_url, issue_images_by_title) for k in SECTIONS})
 # TOP 10 밖 상위 이슈(11~40위)도 아카이브용으로 가볍게 남김
 top_ids = {id(c) for c in top}; more = []
-for c in clusters[:60]:
-    if id(c) in top_ids or len(more) >= 30: continue
+for c in clusters[:220]:
+    if id(c) in top_ids or len(more) >= 120: continue
     A = c['arts']
     nv = [a for a in A if a.get('img') and a['src'].startswith('naver')]
     if not nv: nv = [a for a in A if a['src'].startswith('naver')]
