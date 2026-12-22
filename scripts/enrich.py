@@ -154,7 +154,9 @@ def comments(naver_url, n=20):
     try: r = json.loads(t[t.index('(') + 1:t.rindex(')')])['result']
     except Exception: return None
     return dict(url='https://n.news.naver.com/article/comment/%s/%s' % (oid, aid), count=(r.get('count') or {}).get('comment', 0), graph=r.get('graph'),
-                list=[dict(text=c['contents'][:300], like=c['sympathyCount'], dislike=c['antipathyCount']) for c in r.get('commentList', []) if c.get('contents')])
+                list=[dict(text=c['contents'][:300], like=c['sympathyCount'], dislike=c['antipathyCount'],
+                          no=c.get('commentNo'), nick=(c.get('userName') or '')[:30], uid=(c.get('maskedUserId') or '')[:20],
+                          at=(c.get('modTime') or c.get('regTime') or '')[:19]) for c in r.get('commentList', []) if c.get('contents')])
 
 STOPC = set('기사 기자 진짜 정말 그냥 지금 사람 생각 나라 국민 우리 이거 저거 그거 이게 하나 이번 역시 무슨 자기 너무 계속'.split())
 def opinion(issue):

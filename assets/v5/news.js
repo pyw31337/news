@@ -13,6 +13,33 @@
   var PEOPLE = 'https://pyw31337.github.io/people/people.html?q=';
   var ASSET = 'https://pyw31337.github.io/asset/';
   var PEOPLE_HOME = 'https://pyw31337.github.io/people/';
+  /* 위키백과가 연결되듯 이름이 렛츠피플의 한 사람과 정확히 맞으면 그 사람의 상세 페이지(person.html?id=)로 잇는다.
+     동명이인이 여럿이면 사람을 고르는 검색 화면(people.html?q=)으로, 없으면 아무것도 만들지 않는다(이름만으로 추측해 잇지 않음). */
+  var PEOPLE_BUCKETS = {};
+  function peopleBucket(name) {
+    var q = String(name || '').normalize('NFKC').toLowerCase().replace(/\s+/g, ' ').trim();
+    var b = Array.from(q).reduce(function (n, c) { return (n * 31 + c.codePointAt(0)) % 256; }, 0).toString(16);
+    return { q: q, b: b.length < 2 ? '0' + b : b };
+  }
+  function resolvePerson(name) {
+    var k = peopleBucket(name);
+    if (!k.q) return Promise.resolve([]);
+    if (!PEOPLE_BUCKETS[k.b]) PEOPLE_BUCKETS[k.b] = fetch(PEOPLE_HOME + 'data/search/exact/' + k.b + '.json').then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; });
+    return PEOPLE_BUCKETS[k.b].then(function (tb) { return Object.prototype.hasOwnProperty.call(tb, k.q) ? tb[k.q] : []; });
+  }
+  function hydratePeople() {
+    var box = document.getElementById('relPeople'); if (!box) return;
+    var names = (box.getAttribute('data-names') || '').split('|').filter(Boolean).slice(0, 14);
+    Promise.all(names.map(function (n) { return resolvePerson(n).then(function (rows) { return { n: n, rows: rows }; }); })).then(function (res) {
+      var out = res.filter(function (x) { return x.rows.length; }).map(function (x) {
+        if (x.rows.length > 1) return '<a href="' + PEOPLE + encodeURIComponent(x.n) + '" target="_blank" rel="noopener">' + esc(x.n) + ' <small>동명 ' + x.rows.length + '명 · 렛츠피플 ↗</small></a>';
+        var r = x.rows[0], photo = /^https:/.test(r[8] || '') ? '<img src="' + esc(r[8]) + '" alt="" width="28" height="28" loading="lazy" style="border-radius:50%;object-fit:cover;vertical-align:middle;margin-right:6px">' : '';
+        return '<a href="' + PEOPLE_HOME + 'person.html?id=' + encodeURIComponent(r[0]) + '" target="_blank" rel="noopener">' + photo + esc(x.n) + ' <small>' + esc(r[4] || '렛츠피플') + ' · 상세 ↗</small></a>';
+      });
+      if (!out.length) return;
+      box.querySelector('.rel').innerHTML = out.join(''); box.hidden = false;
+    });
+  }
 
   var $main = document.getElementById('main');
     var D = null, V = null;
@@ -1367,9 +1394,9 @@ function taFilter() {
           tl5.map(function (t) { return '<li>' + artRow(t, '', hotMark(it, 'hot-sm')) + '</li>'; }).join('') + '</ul></section>';
       }
     }
-    if (rel.length) {
-      s += '<section class="sec"><div class="sec-h"><h2>관련 인물 ' + info('인물 정보는 렛츠피플의 DB를 그대로 씁니다. 눌러서 약력·관계를 확인하세요.') + '</h2></div><div class="rel">' +
-        rel.map(function (p) { return '<a href="' + PEOPLE + encodeURIComponent(p) + '" target="_blank" rel="noopener">' + esc(p) + ' <small>렛츠피플 ↗</small></a>'; }).join('') + '</div></section>';
+    var relNames = arr(it.entities).filter(function (e) { return typeof e === 'string' && e.length >= 2; });
+    if (relNames.length) {
+      s += '<section class="sec" id="relPeople" hidden data-names="' + esc(relNames.join('|')) + '"><div class="sec-h"><h2>관련 인물 ' + info('인물 정보는 렛츠피플의 DB를 그대로 씁니다. 눌러서 약력·관계·경력을 확인하세요. 이름이 렛츠피플의 한 사람과 정확히 맞을 때만 상세 페이지로 잇습니다.') + '</h2></div><div class="rel"></div></section>';
     }
     /* 보도 흐름·언론사별·지난 맥락·독자 반응은 탭으로 가리지 않고 모두 펼쳐 보여 준다. */
     tabs.forEach(function (t) {
@@ -1704,6 +1731,7 @@ function taFilter() {
     if (!soft && rn !== 'issue') window.scrollTo(0, 0);
     if (rn === 'search') fillPast(); else if (rn === 'me') fillKwPast();
     initPull();
+    if (rn === 'issue') hydratePeople();
     document.dispatchEvent(new Event('lds:rendered'));
     if (window.LdsInfo && window.LdsInfo.init) { try { window.LdsInfo.init(); } catch (x) {} }
     var rb = document.getElementById('retry'); if (rb) rb.onclick = function () { load(rb); };
