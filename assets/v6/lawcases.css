@@ -134,3 +134,9 @@
   .lc-law-l{margin-left:auto}
 }
 @media (prefers-reduced-motion:reduce){.lc-toggle .ic{transition:none}}
+
+/* 원장을 읽는 동안 칩 줄과 최근 보도일 자리를 미리 비운다(실측 높이) */
+.lc-stats{min-height:24px}#lcCats{min-height:66px;align-content:flex-start}#lcKinds{min-height:28px}
+@media (max-width:1023px){#lcCats{min-height:102px}}
+@media (max-width:719px){.lc-stats{min-height:48px}#lcCats,#lcKinds{min-height:42px}}
+.lc-list:has(.lc-skel){min-height:100vh}
