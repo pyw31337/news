@@ -100,7 +100,7 @@ button{font:inherit;color:inherit;letter-spacing:inherit;background:none;border:
 .sh-t .ic{width:20px;height:20px;color:var(--c-accent)}
 .sh-n{font-size:var(--fs-sm);font-weight:500;color:var(--c-ink-3);font-variant-numeric:tabular-nums}
 .sh-a{margin-left:auto;min-width:0;max-width:100%;display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:8px var(--s-4)}
-.sh-more{display:inline-flex;align-items:center;gap:4px;min-height:44px;height:44px;padding:0 16px;border-radius:var(--r-full);font-size:12px;font-weight:700;color:var(--c-ink-3);white-space:nowrap;transition:background .15s,color .15s}
+.sh-more{display:inline-flex;align-items:center;gap:4px;min-height:var(--lds-btn-h, 40px);height:var(--lds-btn-h, 40px);padding:0 16px;border-radius:var(--r-full);font-size:12px;font-weight:700;color:var(--c-ink-3);white-space:nowrap;transition:background .15s,color .15s}
 .sh-more:hover{background:var(--c-accent-soft);color:var(--c-accent)}
 .sh-more .ic{width:11px;height:11px;color:var(--c-ink-4)}
 .sh-more:hover .ic{color:var(--c-accent)}
@@ -187,7 +187,7 @@ a.pair-t:hover{text-decoration:underline;text-underline-offset:3px}
 .info-tip{position:absolute;top:calc(100% + 8px);right:0;z-index:60;width:max-content;max-width:min(280px,calc(100vw - 32px));padding:10px 14px;border-radius:12px;background:rgba(25,31,40,.96);color:#fff;font-size:.78rem;line-height:1.45;box-shadow:0 12px 28px rgba(0,0,0,.3);white-space:normal;text-align:left}
 .info-tip[hidden]{display:none} .info-tip--above{top:auto;bottom:calc(100% + 8px);}
 .fchips{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2,8px);margin:calc(-1 * var(--s-1)) 0 var(--sp-6,24px)}
-.fchip{display:inline-flex;align-items:center;justify-content:center;line-height:1;height:44px;min-height:44px;flex:0 0 auto;white-space:nowrap;padding:0 13px;border-radius:var(--r-full);background:var(--c-sunken);color:var(--c-ink-2);font-size:12px;font-weight:700;font-variant-numeric:tabular-nums}
+.fchip{display:inline-flex;align-items:center;justify-content:center;line-height:1;height:var(--lds-btn-h, 40px);min-height:var(--lds-btn-h, 40px);flex:0 0 auto;white-space:nowrap;padding:0 13px;border-radius:var(--r-full);background:var(--c-sunken);color:var(--c-ink-2);font-size:12px;font-weight:700;font-variant-numeric:tabular-nums}
 .fchip:hover{background:var(--c-accent-soft);color:var(--c-accent)}
 .fchip.on{background:var(--c-ink-1);color:var(--c-bg)}
 #flip[data-filter="person"] .fl:not([data-stype="person"]),#flip[data-filter="press"] .fl:not([data-stype="press"]),#flip[data-filter="org"] .fl:not([data-stype="org"]){display:none}
@@ -347,7 +347,7 @@ a.top3-t:hover{color:var(--c-accent);text-decoration:underline;text-underline-of
 .top3-latest a:hover{color:var(--c-accent);text-decoration:underline;text-underline-offset:3px}
 .top3-deep{margin-top:var(--s-5);font-size:var(--fs-sm)}
 .top3-deep a{display:inline-block;min-height:44px;line-height:22px;padding-top:11px;padding-bottom:11px;color:var(--c-ink-3);font-weight:700}
-.top3-deep a:hover{color:var(--c-accent)} .hero-cta{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:var(--r-full);background:var(--c-ink-1);color:var(--c-bg);font-size:14px;font-weight:700} .hero-cta:hover{background:var(--c-accent);color:#fff} @media (max-width:767px){.hero-cta{width:100%}}
+.top3-deep a:hover{color:var(--c-accent)} .hero-cta{display:inline-flex;align-items:center;justify-content:center;min-height:var(--lds-btn-h, 40px);padding:0 18px;border-radius:var(--r-full);background:var(--c-ink-1);color:var(--c-bg);font-size:14px;font-weight:700} .hero-cta:hover{background:var(--c-accent);color:#fff} @media (max-width:767px){.hero-cta{width:100%}}
 
 /* ── 좁은 화면 ────────────────────────────────────────── */
 @media (max-width:1279px){
@@ -489,7 +489,7 @@ a.top3-t:hover{color:var(--c-accent);text-decoration:underline;text-underline-of
 
 /* 타임라인: 날짜 칩 + 왼쪽 시간 레일 */
 .tl-days{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px;scrollbar-width:thin}
-.tl-chip{flex:none;border:1.5px solid var(--c-line-strong);background:var(--c-surface);color:var(--c-ink-2);border-radius:var(--r-full);min-height:44px;padding:10px 14px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}
+.tl-chip{flex:none;border:1.5px solid var(--c-line-strong);background:var(--c-surface);color:var(--c-ink-2);border-radius:var(--r-full);min-height:var(--lds-btn-h, 40px);padding:10px 14px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}
 .tl-chip.on{background:var(--c-ink-1);border-color:var(--c-ink-1);color:var(--c-bg)}
 .tl-day{margin:var(--s-6) 0 var(--s-7)}
 .tl-date{font-size:var(--fs-lg);font-weight:800;margin:0 0 var(--s-3)}
