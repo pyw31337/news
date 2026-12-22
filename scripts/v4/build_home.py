@@ -1280,7 +1280,7 @@ def main():
     try:
         import story_groups
         sg = story_groups.build_story_groups(today_doc, major_press=set(MAJOR_PRESS), extra_photos=(load_json(os.path.join(data_dir, "story_photos.json"), {}) or {}).get("ok"))
-        out["story_groups"] = {"groups": sg["groups"][:60], "home": sg["home"]}
+        out["story_groups"] = {"groups": sg["groups"][:100], "home": sg["home"]}
         out["warnings"].extend(sg["warnings"])
     except Exception as e:  # noqa: BLE001
         out["warnings"].append(f"스토리 그룹 생성 실패: {type(e).__name__}")
