@@ -277,7 +277,7 @@
       : '';
     return '<article class="rec" id="rec-track-' + esc(r.id) + '">' +
       '<div class="tk"><div class="tk-h"><h3>' + hl(r.title) + '</h3>' +
-        '<p class="tk-meta"><span class="lane">' + esc(r.lane_name || '') + '</span>' +
+        '<p class="tk-meta">' + (r.lane_name ? '<span class="lane">' + esc(r.lane_name) + '</span>' : '') +
         '<span>시작 ' + esc(fmt(r.start)) + '</span>' +
         (r.last && r.last !== r.start ? '<span>최근 ' + esc(fmt(r.last)) + '</span>' : '') +
         '<span>' + evs.length + '건의 보도</span></p></div>' +

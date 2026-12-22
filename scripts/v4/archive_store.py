@@ -290,9 +290,10 @@ def track_record(*, rid, title, lane, start, events, status="", auto=False, upda
         ev.append({"date": dt, "title": ttl, "url": e.get("url") or ""})
     ev.sort(key=lambda x: x["date"])
     last = max([iso(start)] + [e["date"] for e in ev]) if (start or ev) else ""
+    lane = lane or ("" if auto else "announce")   # 자동 사건은 단계 근거가 없으면 비워 둔다
     return {
-        "id": rid, "title": title, "lane": lane or "announce",
-        "lane_name": LANE_NAME.get(lane or "announce", ""),
+        "id": rid, "title": title, "lane": lane,
+        "lane_name": LANE_NAME.get(lane, ""),
         "start": iso(start) or (ev[0]["date"] if ev else ""), "last": last,
         "status": status or "", "events": ev, "auto": bool(auto), "updated": updated,
     }
@@ -401,8 +402,8 @@ def merge_track(old, new):
     else:
         merged["status"] = new.get("status") or old.get("status") or ""
     merged["title"] = new.get("title") or old.get("title") or ""
-    merged["lane"] = new.get("lane") or old.get("lane") or "announce"
-    merged["lane_name"] = LANE_NAME.get(merged["lane"], new.get("lane_name") or "")
+    merged["lane"] = (new.get("lane") or "") if new.get("auto") else (new.get("lane") or old.get("lane") or "announce")
+    merged["lane_name"] = LANE_NAME.get(merged["lane"], "")
     merged["auto"] = bool(old.get("auto") and new.get("auto"))
     merged["updated"] = new.get("updated") or old.get("updated")
     return merged
