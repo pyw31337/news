@@ -37,8 +37,8 @@ jobs:
         run: python scripts/entity_pool_store.py unpack data
       - name: 기사·엔티티 원본 수집
         # 원본 수집이 멈춘 회차는 불완전한 today.json을 만들 수 있으므로 실패로 남긴다.
-        # 7분을 넘기면 다음 30분 회차가 대신 실행한다.
-        timeout-minutes: 7
+        # 10분을 넘기면 다음 30분 회차가 대신 실행한다. (2026-12-22 수집 확대 뒤 약 5분 걸려 7→10분)
+        timeout-minutes: 10
         run: python scripts/collect.py
       - name: 인물 사진·로고·국기 WebP 보관(여러 화면에서 반복해 쓰는 그래픽이라 먼저 확보)
         continue-on-error: true
