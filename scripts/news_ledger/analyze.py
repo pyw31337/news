@@ -4,12 +4,12 @@
 입력  <ledger>/n/YYYY-MM.json (news_ledger.py 가 만든 월별 샤드)
 출력  <out>/analysis/
   trends.json        많이 나온 말 400개의 월별 건수 + 최근 급상승 말   → 검색 칩·추이
-  onthisday.json     '오늘' 월-일별로 지난 해 같은 날의 가장 널리 보도된 기사(연도당 2건)
+  onthisday/MM-DD.json  그 월-일에 지난 해 같은 날의 가장 널리 보도된 기사(연도당 2건)
   track_history.json 추적 사건(v4_tracks.json)마다 장부에서 찾은 첫 보도·연도별 보도량·이른 기사 3건
 화면에는 실측 값(건수·날짜·제목)만 낸다. 제목에 실제로 들어 있는 말만 센다.
 사용: python scripts/news_ledger/analyze.py <장부폴더> <out폴더> [v4_tracks.json]
 """
-import collections, json, os, re, sys
+import collections, datetime as dt, json, os, re, sys
 
 JOSA = re.compile(r'(에서|으로|에게|까지|부터|은|는|이|가|을|를|의|에|로|과|와|도|만)$')
 TOK = re.compile(r'[가-힣]{2,}|[A-Za-z][A-Za-z0-9]{1,}')
@@ -95,6 +95,19 @@ def onthisday(shards):
     return out
 
 
+def write_onthisday(d, otd, base=None):
+    """하루치씩 나눠 낸다(onthisday/MM-DD.json). 화면은 오늘 8줄만 쓰는데 1년치 600KB를 받던 문제(2026-12-22).
+    배포가 며칠 멈춰도 비지 않게 어제 전후 열흘치만 만든다."""
+    base = base or (dt.datetime.now(dt.timezone.utc) + dt.timedelta(hours=9)).date()
+    out = os.path.join(d, 'onthisday')
+    os.makedirs(out, exist_ok=True)
+    for k in range(-2, 9):
+        day = base + dt.timedelta(days=k)
+        rows = [r for r in otd.get(day.strftime('%m-%d'), []) if r[0] < day.year]
+        with open(os.path.join(out, day.strftime('%m-%d') + '.json'), 'w', encoding='utf-8') as f:
+            json.dump(sorted(rows, key=lambda r: -r[0])[:8], f, ensure_ascii=False, separators=(',', ':'))
+
+
 # 지역·정당·지수·대기업 단독 이름은 사건 이력이 아니라 흔한 말의 이력이라 뺀다(2005년부터 수백 건으로 부풀던 문제)
 GENERIC_ENT = set('삼성 삼성전자 현대차 코스피 코스닥 유럽 이란 민주당 국민의힘 강원 진주 보령 영등포 우크라 AI 정부 국회 검찰 경찰 법원 서울 한국 미국 중국 일본'.split())
 
@@ -152,9 +165,10 @@ def main(argv):
     tr = None
     if len(argv) > 3 and os.path.isfile(argv[3]):
         tr = json.load(open(argv[3], encoding='utf-8'))
-    for name, obj in (('trends.json', trends(shards)), ('onthisday.json', onthisday(shards)), ('track_history.json', track_history(shards, tr))):
+    for name, obj in (('trends.json', trends(shards)), ('track_history.json', track_history(shards, tr))):
         with open(os.path.join(d, name), 'w', encoding='utf-8') as f:
             json.dump(obj, f, ensure_ascii=False, separators=(',', ':'))
+    write_onthisday(d, onthisday(shards))
     print('장부 분석: 월 %d개, 급상승 %d, 이력 사건 %d' % (len(shards), len(json.load(open(os.path.join(d, 'trends.json')))['rising']),
                                               len(json.load(open(os.path.join(d, 'track_history.json'))))))
     return 0
