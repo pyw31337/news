@@ -786,3 +786,26 @@ html[data-lets-theme=dark] .sw[aria-checked=true]{background:var(--c-accent)}
 .art-thumb.is-press{display:grid;place-items:center;border:1px solid var(--c-line)}
 .art-thumb.is-press img{width:28px;height:28px;object-fit:contain;border-radius:6px}
 @media(min-width:900px){.nf,.pd{display:grid;grid-template-columns:1fr 1fr;column-gap:var(--s-6)}.nf li:nth-child(2),.pd li:nth-child(2){border-top:0;padding-top:0}}
+
+/* ── 앞으로 일정 목록 · 유의어 안내 · 검색엔진용 본문(2026-12-22) ── */
+.t-up b a,.t-upl b a{color:inherit;text-decoration:none}
+.t-up b a:hover,.t-upl b a:hover{text-decoration:underline}
+.t-upl{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.t-upl li{display:flex;gap:16px;align-items:flex-start;padding:14px 18px;border:1px solid var(--c-line);border-radius:var(--r-card);background:var(--c-surface)}
+.t-upl li[hidden]{display:none}
+.t-upl .dt{flex:none;width:104px;font-size:13px;font-weight:600;color:var(--c-ink-3)}
+.t-upl .dt em{display:block;margin-top:2px;font-style:normal;font-size:15px;font-weight:800;color:var(--c-head)}
+.t-upl li>div{min-width:0}
+.t-upl b{display:block;font-size:14.5px;font-weight:700;line-height:1.45;letter-spacing:-.02em}
+.t-upl small{display:block;margin-top:3px;font-size:12px;color:var(--c-ink-3)}
+.q-syn{margin-top:8px}
+.seo{padding:24px 0}
+.seo h1{font-size:24px;line-height:1.4;color:var(--c-head)}
+.seo li{margin:8px 0}
+@media(max-width:1023px){
+  .t-upl{grid-template-columns:minmax(0,1fr);gap:8px}
+  .t-upl li{padding:12px 14px;gap:2px;flex-direction:column}
+  .t-upl .dt{width:auto;display:flex;align-items:baseline;gap:8px}
+  .t-upl .dt em{margin:0}
+  .t-upl b a{display:block;padding:4px 0}
+}
