@@ -50,7 +50,7 @@ a.nb-chip:hover{background:var(--c-accent-soft);color:var(--c-accent)}
 .nb-empty h2{margin:0;font-size:22px;font-weight:900;letter-spacing:-.03em;color:var(--c-ink-1)}
 .nb-empty p{margin:10px 0 0;max-width:62ch;font-size:14px;line-height:1.72;color:var(--c-ink-2)}
 .nb-empty p b{color:var(--c-ink-1)}
-.nb-cta{display:inline-flex;align-items:center;height:42px;padding:0 18px;margin-top:18px;border-radius:99px;background:var(--c-ink-1);color:#fff;font-size:13px;font-weight:800;border:0;cursor:pointer}
+.nb-cta{display:inline-flex;align-items:center;height:var(--lds-btn-h, 40px);padding:0 18px;margin-top:18px;border-radius:99px;background:var(--c-ink-1);color:#fff;font-size:13px;font-weight:800;border:0;cursor:pointer}
 .nb-quiet{padding:6px 0;font-size:13.5px;color:var(--c-ink-3)}
 .nb-fine{margin-top:34px;padding-top:16px;border-top:1px solid var(--c-line);font-size:12px;line-height:1.7;color:var(--c-ink-3)}
 /* 이슈 카드에 붙는 하트(홈) — 카드 위치를 기준으로 */
