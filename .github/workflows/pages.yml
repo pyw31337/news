@@ -87,7 +87,7 @@ jobs:
           cp -r person e _site/
           python scripts/people/person_pages.py data pol_db _site
           python scripts/people/verify_person_identity.py _site/data/p
-          test -f _site/404.html
+          mkdir -p _site/docs && cp docs/thumbnail_coverage.json _site/docs/ && test -f _site/docs/thumbnail_coverage.json && test -f _site/404.html
       - uses: actions/configure-pages@v5
       # 재실행(attempt 2 이상)은 앞 시도가 올린 github-pages 아티팩트가 남아 있어
       # deploy-pages가 "Multiple artifacts named github-pages ... count is 2"로 실패한다.
