@@ -113,6 +113,22 @@ def naver_ranking(kind):
                              img=img.group(1) if img else ''))
     return arts
 
+NAVER_SECTIONS = [('100', '정치'), ('101', '경제'), ('102', '사회'), ('103', '문화'), ('104', '세계'), ('105', 'IT·과학')]
+
+def naver_section(sid, label):
+    """네이버 뉴스 섹션 헤드라인(분야별 최신 주요 기사). 제목·링크·언론사·썸네일만 읽는다."""
+    t = get('https://news.naver.com/section/%s' % sid, 'utf-8', 15)
+    arts, seen = [], set()
+    for li in (t or '').split('<li class="sa_item')[1:]:   # 항목 안에 중첩 li가 있어 구분자로 나눈다
+        m = re.search(r'href="https://n\.news\.naver\.com/mnews/article/(\d+/\d+)[^"]*" class="sa_text_title[^>]*>.*?<strong class="sa_text_strong">(.*?)</strong>', li, re.S)
+        if not m or m.group(1) in seen: continue
+        seen.add(m.group(1))
+        press = un((re.search(r'class="sa_text_press">(.*?)<', li, re.S) or [0, ''])[1])
+        img = (re.search(r'<img[^>]+data-src="([^"]+)"', li) or [0, ''])[1]
+        arts.append(dict(src='naver_section', section=label, title=un(m.group(2)), url='https://n.news.naver.com/article/' + m.group(1),
+                         press=press, img=html.unescape(img).split('?')[0] if img else '', related=1))
+    return arts
+
 def gnews(url, label):
     t = get(url, 'utf-8'); arts = []
     for it in re.findall(r'<item>(.*?)</item>', t, re.S):
@@ -152,7 +168,11 @@ def trends():
 
 def daum_section(path, label):
     url = 'https://news.daum.net%s' % path
-    t = get(url, 'utf-8', 12)
+    t = ''
+    for _try in range(3):   # 러너에서 간헐적으로 빈 응답이 와 한 회차가 통째로 0건이 되던 문제 — 빈 응답은 쉬었다 다시 받는다
+        t = get(url, 'utf-8', 15)
+        if t and 'v.daum.net/v/' in t: break
+        time.sleep(2 * (_try + 1))
     if not t: return []
     arts, seen = [], set()
     matches = re.findall(r'<a[^>]+href="(https://v\.daum\.net/v/\d+)"[^>]*>(.*?)</a>', t, re.S)
@@ -185,10 +205,40 @@ DAUM_SECTIONS = [
 ]
 
 MEDIA_RSS = [
+    # (언론사, 공식 RSS 주소, 분야) — 제목·링크·시각·대표 사진만 읽고 본문은 가져오지 않는다
     ('연합뉴스', 'https://www.yna.co.kr/rss/news.xml', '주요'),
-    ('SBS뉴스', 'https://news.sbs.co.kr/news/SectionRssFeed.do?sectionId=01&plink=RSSREADER', '주요'),
+    ('연합뉴스', 'https://www.yna.co.kr/rss/politics.xml', '정치'),
+    ('연합뉴스', 'https://www.yna.co.kr/rss/economy.xml', '경제'),
+    ('연합뉴스', 'https://www.yna.co.kr/rss/society.xml', '사회'),
+    ('연합뉴스', 'https://www.yna.co.kr/rss/international.xml', '세계'),
+    ('연합뉴스', 'https://www.yna.co.kr/rss/culture.xml', '문화'),
+    ('연합뉴스', 'https://www.yna.co.kr/rss/entertainment.xml', '연예'),
+    ('연합뉴스', 'https://www.yna.co.kr/rss/sports.xml', '스포츠'),
+    ('연합뉴스', 'https://www.yna.co.kr/rss/industry.xml', '경제'),
+    ('연합뉴스TV', 'https://www.yonhapnewstv.co.kr/browse/feed/', '주요'),
+    ('뉴시스', 'https://www.newsis.com/RSS/sokbo.xml', '주요'),
+    ('SBS뉴스', 'https://news.sbs.co.kr/news/SectionRssFeed.do?sectionId=01&plink=RSSREADER', '정치'),
+    ('SBS뉴스', 'https://news.sbs.co.kr/news/SectionRssFeed.do?sectionId=02&plink=RSSREADER', '경제'),
+    ('JTBC', 'https://fs.jtbc.co.kr/RSS/newsflash.xml', '주요'),
+    ('JTBC', 'https://fs.jtbc.co.kr/RSS/politics.xml', '정치'),
+    ('조선일보', 'https://www.chosun.com/arc/outboundfeeds/rss/?outputType=xml', '주요'),
+    ('동아일보', 'https://rss.donga.com/total.xml', '주요'),
+    ('한겨레', 'https://www.hani.co.kr/rss/', '주요'),
+    ('한겨레', 'https://www.hani.co.kr/rss/politics/', '정치'),
+    ('경향신문', 'https://www.khan.co.kr/rss/rssdata/total_news.xml', '주요'),
+    ('경향신문', 'https://www.khan.co.kr/rss/rssdata/politic_news.xml', '정치'),
+    ('세계일보', 'https://www.segye.com/Articles/RSSList/segye_recent.xml', '주요'),
+    ('국민일보', 'https://www.kmib.co.kr/rss/data/kmibRssAll.xml', '주요'),
+    ('오마이뉴스', 'http://rss.ohmynews.com/rss/ohmynews.xml', '주요'),
+    ('프레시안', 'https://www.pressian.com/api/v3/site/rss/news', '주요'),
     ('매일경제', 'https://www.mk.co.kr/rss/40300001/', '경제'),
-    ('동아일보', 'https://rss.donga.com/total.xml', '주요')
+    ('매일경제', 'https://www.mk.co.kr/rss/30200030/', '정치'),
+    ('매일경제', 'https://www.mk.co.kr/rss/50400012/', '사회'),
+    ('한국경제', 'https://www.hankyung.com/feed/all-news', '경제'),
+    ('한국경제', 'https://www.hankyung.com/feed/economy', '경제'),
+    ('머니투데이', 'https://rss.mt.co.kr/mt_news.xml', '경제'),
+    ('아시아경제', 'https://www.asiae.co.kr/rss/all.htm', '경제'),
+    ('전자신문', 'https://rss.etnews.com/Section901.xml', 'IT·과학'),
 ]
 
 def media_rss(press_name, url, label):
@@ -220,21 +270,28 @@ with ThreadPoolExecutor(12) as ex:
     fr_gn = [ex.submit(gnews, section_url(p), k) for k, p in SECTIONS.items()]
     fr_dm = [ex.submit(daum_section, p, k) for p, k in DAUM_SECTIONS]
     fr_rss = [ex.submit(media_rss, name, u, k) for name, u, k in MEDIA_RSS]
+    fr_nvs = [ex.submit(naver_section, sid, k) for sid, k in NAVER_SECTIONS]
 
     nv_pop, nv_memo = fr_nv[0].result(), fr_nv[1].result()
     tr = fr_tr.result()
     gn = [a for f in fr_gn for a in f.result()]
     dm = [a for f in fr_dm for a in f.result()]
-    mr = [a for f in fr_rss for a in f.result()]
+    _mr_seen, mr = set(), []
+    for f in fr_rss:   # 분야 피드끼리 겹치는 같은 기사(같은 링크)는 한 번만 센다
+        for a in f.result():
+            if a['url'] in _mr_seen: continue
+            _mr_seen.add(a['url']); mr.append(a)
+    nvs = [a for f in fr_nvs for a in f.result()]
 
-print('naver', len(nv_pop), len(nv_memo), 'daum', len(dm), 'rss', len(mr), 'google', len(gn), 'trends', len(tr))
+print('naver', len(nv_pop), len(nv_memo), 'naver_section', len(nvs), 'daum', len(dm), 'rss', len(mr), 'google', len(gn), 'trends', len(tr))
 
 # ---------- 2. 분석: 명사/개체 추출 + 이슈 클러스터링 ----------
-arts = nv_pop + nv_memo + dm + mr + gn
+arts = nv_pop + nv_memo + nvs + dm + mr + gn
 for a in arts:
     ns = nouns(a['title']); a['nouns'] = list(dict.fromkeys(n for n, _ in ns)); a['proper'] = list(dict.fromkeys(n for n, p in ns if p))
     if a['src'] == 'naver_popularDay': a['w'] = 6 - min(a.get('rank', 5), 5) + 1
     elif a['src'] == 'naver_popularMemo': a['w'] = (6 - min(a.get('rank', 5), 5)) * 0.8 + 1
+    elif a['src'] == 'naver_section': a['w'] = 2.4
     elif a['src'] == 'daum': a['w'] = 3.0
     elif a['src'] == 'rss': a['w'] = 2.2
     else: a['w'] = 1.5 + math.log1p(a.get('related', 1)) * 1.5
@@ -249,13 +306,22 @@ def sim(u, v):
     return sum(u[x] * v[x] for x in k) / (math.sqrt(sum(x * x for x in u.values())) * math.sqrt(sum(x * x for x in v.values())) + 1e-9)
 
 clusters = []
+_cl_idx = collections.defaultdict(set)   # 명사 → 그 명사가 들어간 군집 번호 (공통 명사가 없으면 유사도 0이라 비교 생략)
 for a in sorted(arts, key=lambda a: -a['w']):
     best, bs = None, 0
-    for c in clusters:
+    cand = set()
+    for n in a['v']: cand |= _cl_idx[n]
+    for ci in sorted(cand):
+        c = clusters[ci]
         s = max(sim(a['v'], b['v']) for b in c['arts'][:8])
-        if s > bs: best, bs = c, s
-    if best and bs >= 0.34: best['arts'].append(a)
-    else: clusters.append({'arts': [a]})
+        if s > bs: best, bs, bi = c, s, ci
+    if best and bs >= 0.34:
+        best['arts'].append(a)
+        if len(best['arts']) <= 8:
+            for n in a['v']: _cl_idx[n].add(bi)
+    else:
+        clusters.append({'arts': [a]})
+        for n in a['v']: _cl_idx[n].add(len(clusters) - 1)
 
 # 원출처·정정·전재: 통신사 기사를 받아쓴 전재는 독립 보도가 아니다. 제목에 통신사명이
 # 있거나 언론사가 통신사면 원출처를 통신사로 보고, 같은 원출처·같은 제목은 한 건으로 센다.
@@ -384,7 +450,7 @@ for i, (c, (d, im, src)) in enumerate(zip(top, ogs)):
         if a['url'] in seen: continue
         seen.add(a['url']); sources.append(dict(title=a['title'], url=a['url'], press=a['press'], origin=a.get('origin') or a['press'], correction=bool(a.get('correction')),
                                                 portal=portal_name(a['src']), img=a.get('img') or '',
-                                                kind={'naver_popularDay': '많이 본', 'naver_popularMemo': '댓글 많은', 'daum': '포털 주요', 'rss': '언론사 헤드라인'}.get(a['src'], a.get('section', ''))))
+                                                kind={'naver_popularDay': '많이 본', 'naver_popularMemo': '댓글 많은', 'naver_section': '섹션 헤드라인', 'daum': '포털 주요', 'rss': '언론사 헤드라인'}.get(a['src'], a.get('section', ''))))
     alt_img = next((a.get('img') for a in c['arts'] if a.get('img')), '')
     final_img = im or rep.get('img', '') or alt_img
     if not final_img and rep.get('url') and not rep['url'].startswith('https://news.google.com'):
@@ -618,7 +684,7 @@ issue_images_by_url = {**_cluster_by_url, **issue_images_by_url}
 issue_images_by_title = {**_cluster_by_title, **issue_images_by_title}
 
 data = dict(updated=NOW.isoformat(), date=today,
-            stats=dict(naver=len(nv_pop) + len(nv_memo), daum=len(dm), rss=len(mr), google=len(gn), trends=len(tr), clusters=len(clusters), reporters=len(reporters),
+            stats=dict(naver=len(nv_pop) + len(nv_memo) + len(nvs), daum=len(dm), rss=len(mr), google=len(gn), trends=len(tr), clusters=len(clusters), reporters=len(reporters),
                        presses=len(set(a['press'] for a in arts))),
             issues=issues, entities=entities, reporters=reporters, trends=tr[:20],
             links=[dict(a=a, b=b, n=n) for (a, b), n in co.most_common(60)],
