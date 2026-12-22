@@ -25,10 +25,13 @@ trap 'rm -f "$B/.lock/pid"; rmdir "$B/.lock" 2>/dev/null || true' EXIT
 export PATH=/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin
 bounded_fetch() {
   local remote="${1:-origin}" refspec="${2:-}"
+  # fetch 제한 — 30초는 짧다. 2026-12-22 실측: iMac data fetch 가 39초 걸려 매번 SIGTERM(early EOF)
+  # 으로 끊기고 업로드가 보류되어 data 브랜치 overlay 가 12-19 16:49 이후 멈췄다.
+  local seconds="${NB_FETCH_TIMEOUT:-300}"
   GIT_SSH_COMMAND="ssh -o ConnectTimeout=15 -o ServerAliveInterval=5 -o ServerAliveCountMax=2" \
     git -C "${3:-.}" fetch -q "$remote" $refspec &
   local child="$!" watchdog
-  ( sleep 30; kill -TERM "$child" 2>/dev/null || true ) & watchdog="$!"
+  ( sleep "$seconds"; kill -TERM "$child" 2>/dev/null || true ) & watchdog="$!"
   wait "$child"; local rc="$?"
   kill "$watchdog" 2>/dev/null || true
   wait "$watchdog" 2>/dev/null || true
@@ -96,7 +99,20 @@ sync_data(){
     git -C data cat-file -e origin/data:elite_network.json 2>/dev/null && git -C data update-index --add --cacheinfo "100644,$(git -C data rev-parse origin/data:elite_network.json),elite_network.json"
   fi
   git -C data diff --cached --quiet || git -C data -c user.name="newsboard-$(hostname -s)" -c user.email=local@users.noreply.github.com commit -qm "local data: $(date '+%Y-%m-%d %H:%M') KST"
+  local old_tip; old_tip=$(git -C data rev-parse -q --verify origin/data 2>/dev/null || true)
   bounded_fetch origin data data || { echo "원격 확인 실패: 로컬 큐에 보존"; queue_status; return 1; }
+  local new_tip; new_tip=$(git -C data rev-parse -q --verify origin/data 2>/dev/null || true)
+  if [ -n "$old_tip" ] && [ -n "$new_tip" ] && [ "$old_tip" != "$new_tip" ] && ! git -C data merge-base --is-ancestor "$old_tip" "$new_tip" 2>/dev/null; then
+    # 원격 히스토리가 재작성됨(collect.yml 이 .git 400MB 초과 시 squash·force push).
+    # 이때 로컬 트리를 origin/data 위에 그대로 커밋하면 마지막 fetch 이후 CI 가 쌓은 원격 변경을
+    # 오래된 로컬 사본으로 되돌리게 된다(2026-12-22 실측: 2,644파일·-60,290줄).
+    # 로컬 HEAD 는 백업 브랜치로 남기고 워킹트리를 원격본으로 맞춘다 — 다음 단계가 원격을 바탕으로 다시 만든다.
+    local bk; bk="backup-local-$(date '+%Y%m%d%H%M%S')"
+    git -C data branch -f "$bk" HEAD 2>/dev/null || true
+    git -C data reset -q --hard "$new_tip"
+    echo "원격 히스토리 재작성 감지 — 로컬 HEAD를 $bk 에 백업하고 원격본($(git -C data rev-parse --short HEAD))으로 맞춤"
+    queue_status; return 2
+  fi
   if ! git -C data merge-base --is-ancestor origin/data HEAD; then
     # 원격이 squash 등으로 히스토리가 재작성되었을 때 수백 개 구버전 커밋 rebase 루프 방지:
     # origin/data 기준으로 soft reset 후 로컬 변경분만 단일 커밋으로 깔끔하게 통합
