@@ -27,7 +27,7 @@ from imac_r2_read import KeepRedirect, read_json, request, request_headers
 WORKER = "https://newsboard-sync.pyw213.workers.dev"
 ARTIFACTS = "https://api.github.com/repos/pyw31337/news/actions/artifacts?name=article-images-inventory&per_page=5"
 REGISTRY = "https://raw.githubusercontent.com/pyw31337/news/media/r2.json"
-VOLUME_UUID = "0D8D8963-1040-473B-A823-554587144DD9"
+VOLUME_UUID = "303A6C00-CF99-4B8F-A850-34EE1B0175D2"
 IMAGE = re.compile(r"img/(?:[a-z0-9_-]+/)*[a-z0-9_-]+\.(?:webp|png|jpg|jpeg)", re.I)
 MAX_BYTES = 12 * 1024 * 1024
 MANIFEST_BYTES = 64 * 1024 * 1024

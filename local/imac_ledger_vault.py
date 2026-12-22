@@ -25,7 +25,7 @@ SHA = re.compile(r"[0-9a-f]{64}")
 
 def ensure_volume():
     info = plistlib.loads(subprocess.check_output(["/usr/sbin/diskutil", "info", "-plist", str(VAULT.parent)]))
-    if (info.get("VolumeUUID") != "0D8D8963-1040-473B-A823-554587144DD9"
+    if (info.get("VolumeUUID") != "303A6C00-CF99-4B8F-A850-34EE1B0175D2"
             or info.get("MountPoint") != str(VAULT.parent) or VAULT.resolve() != VAULT or not VAULT.is_dir()):
         raise SystemExit("Expected external volume unavailable.")
 
