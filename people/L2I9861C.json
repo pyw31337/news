@@ -110,51 +110,19 @@
  ],
  "bills": {
   "ages": [
-   "17",
-   "18",
-   "19",
-   "20",
-   "21",
    "22"
   ],
-  "lead_count": 190,
-  "co_count": 1756,
-  "passed": 45,
+  "lead_count": 95,
+  "co_count": 827,
+  "passed": 22,
   "by_result": {
-   "임기만료폐기": 73,
-   "대안반영폐기": 33,
-   "원안가결": 3,
-   "수정가결": 8,
-   "수정안반영폐기": 1,
-   "계류": 71,
-   "철회": 1
+   "계류": 72,
+   "대안반영폐기": 18,
+   "철회": 1,
+   "수정가결": 3,
+   "원안가결": 1
   },
   "by_month": {
-   "2020-06": 3,
-   "2020-07": 1,
-   "2020-08": 1,
-   "2020-12": 4,
-   "2021-01": 2,
-   "2021-02": 2,
-   "2021-03": 1,
-   "2021-05": 2,
-   "2021-08": 2,
-   "2021-12": 4,
-   "2022-03": 1,
-   "2022-05": 3,
-   "2022-06": 6,
-   "2022-07": 3,
-   "2022-10": 1,
-   "2022-11": 6,
-   "2023-01": 5,
-   "2023-03": 3,
-   "2023-04": 27,
-   "2023-06": 1,
-   "2023-07": 7,
-   "2023-08": 2,
-   "2023-09": 4,
-   "2023-11": 3,
-   "2023-12": 2,
    "2024-06": 9,
    "2024-07": 7,
    "2024-08": 3,
@@ -176,16 +144,28 @@
    "2026-06": 2,
    "2026-07": 3,
    "2026-10": 3,
-   "2026-12": 4
+   "2026-12": 5
   },
   "recent": [
+   {
+    "id": "PRC_W2W6U0V9D0B7C1A0B0Z6A2I0G4H9F2",
+    "no": "2224264",
+    "name": "도시 및 주거환경정비법 일부개정법률안",
+    "date": "2026-12-23",
+    "age": 22,
+    "committee": null,
+    "result": "계류",
+    "proc_date": null,
+    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_W2W6U0V9D0B7C1A0B0Z6A2I0G4H9F2&ageFrom=22&ageTo=22",
+    "proposer": "강대식의원 등 10인"
+   },
    {
     "id": "PRC_E72AE76F1BA644E19E1F04BEC31D29",
     "no": "2224189",
     "name": "도시 및 주거환경정비법 일부개정법률안",
     "date": "2026-12-22",
     "age": 22,
-    "committee": null,
+    "committee": "국토교통위원회",
     "result": "계류",
     "proc_date": null,
     "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_E72AE76F1BA644E19E1F04BEC31D29&ageFrom=22&ageTo=22",
@@ -525,18 +505,6 @@
     "result": "계류",
     "proc_date": null,
     "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_A2Y5Y0W9X3W0W0E8F4D6B2C3A0B9J5&ageFrom=22&ageTo=22",
-    "proposer": "강대식의원 등 10인"
-   },
-   {
-    "id": "PRC_M2K5G1H1F0G3E1F4D2E9L4M0K2J8J9",
-    "no": "2213947",
-    "name": "병역법 일부개정법률안",
-    "date": "2025-11-06",
-    "age": 22,
-    "committee": "국방위원회",
-    "result": "계류",
-    "proc_date": null,
-    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_M2K5G1H1F0G3E1F4D2E9L4M0K2J8J9&ageFrom=22&ageTo=22",
     "proposer": "강대식의원 등 10인"
    }
   ],
@@ -1783,7 +1751,7 @@
  ],
  "incidents": {
   "method": "자동 분류(기사 제목 키워드) — 사실 확인 전 단계 포함, 유무죄를 뜻하지 않음",
-  "updated": "2026-12-22",
+  "updated": "2026-12-24",
   "items": [
    {
     "date": "2024-03-22",
@@ -1803,7 +1771,7 @@
  },
  "media": {
   "method": "통계(연결된 기사 헤드라인 단어 빈도)",
-  "updated": "2026-12-22",
+  "updated": "2026-12-24",
   "top_words": [
    [
     "국민의힘",

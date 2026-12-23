@@ -68,42 +68,21 @@
  ],
  "bills": {
   "ages": [
-   "17",
-   "18",
-   "19",
-   "20",
-   "21",
    "22"
   ],
-  "lead_count": 113,
-  "co_count": 2020,
-  "passed": 45,
+  "lead_count": 93,
+  "co_count": 1508,
+  "passed": 38,
   "by_result": {
-   "임기만료폐기": 14,
-   "대안반영폐기": 39,
-   "수정가결": 3,
-   "계류": 53,
+   "계류": 54,
+   "대안반영폐기": 34,
    "철회": 1,
    "원안가결": 2,
+   "수정가결": 1,
    "수정안반영폐기": 1
   },
   "by_month": {
-   "2022-07": 1,
-   "2022-08": 1,
-   "2022-09": 2,
-   "2022-10": 1,
-   "2022-11": 2,
-   "2022-12": 1,
-   "2023-02": 1,
-   "2023-04": 1,
-   "2023-06": 1,
-   "2023-07": 1,
-   "2023-08": 4,
-   "2023-09": 1,
-   "2023-10": 1,
-   "2023-11": 1,
-   "2023-12": 1,
-   "2024-05": 2,
+   "2024-05": 1,
    "2024-06": 1,
    "2024-07": 3,
    "2024-08": 2,
@@ -127,9 +106,21 @@
    "2026-07": 2,
    "2026-09": 3,
    "2026-11": 8,
-   "2026-12": 4
+   "2026-12": 5
   },
   "recent": [
+   {
+    "id": "PRC_485459D736A148838362852A0ECF01",
+    "no": "2224304",
+    "name": "국민건강보험법 일부개정법률안",
+    "date": "2026-12-23",
+    "age": 22,
+    "committee": null,
+    "result": "계류",
+    "proc_date": null,
+    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_485459D736A148838362852A0ECF01&ageFrom=22&ageTo=22",
+    "proposer": "이인선의원 등 10인"
+   },
    {
     "id": "PRC_A64A29FAE45C4C02B833763CBA6D0A",
     "no": "2224154",
@@ -476,18 +467,6 @@
     "result": "계류",
     "proc_date": null,
     "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_D2E6C0C2B2C0A1A0I4J8H1G8G8E0F3&ageFrom=22&ageTo=22",
-    "proposer": "이인선의원 등 10인"
-   },
-   {
-    "id": "PRC_B2I5J1I0I2G8H1G0B0C9A0B6Z8Z0Y9",
-    "no": "2214065",
-    "name": "조세특례제한법 일부개정법률안",
-    "date": "2025-11-10",
-    "age": 22,
-    "committee": "재정경제기획위원회",
-    "result": "계류",
-    "proc_date": null,
-    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_B2I5J1I0I2G8H1G0B0C9A0B6Z8Z0Y9&ageFrom=22&ageTo=22",
     "proposer": "이인선의원 등 10인"
    }
   ],
