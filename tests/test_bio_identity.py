@@ -72,3 +72,14 @@ def test_assembly_years(tmp_path, monkeypatch):
     fresh = {}
     C.load_politicians_archive(fresh)
     check([e["d"] for e in fresh["김의원"]["events"]] == ["1970-01-01", "2024"], "22대 당선은 2024년으로 만든다")
+
+
+def test_assembly_birth_and_future_year():
+    from assembly_terms import with_century
+    cases = [("1991-00-00", [2], "1891-00-00"), ("1996-03-09", [5], "1896-03-09"), ("1996    ", [2], "1896    "), ("1990-05-01", [22], "1990-05-01"),
+             ("1923-01-01", [6, 7], "1923-01-01"), ("1991-00-00", [], "1991-00-00"), (None, [2], None), ("", [2], ""), ("1987", None, "1987")]
+    for birth, terms, want in cases:
+        check(with_century(birth, terms) == want, f"{birth} {terms}")
+        check(with_century(want, terms) == want, "다시 불러도 바뀌지 않는다")
+    check(C.parse_history_line("전) 국회 2030 부산세계박람회 유치지원 특위 위원")["d"] == "", "행사 이름의 미래 연도를 활동 연도로 읽지 않는다")
+    check(C.parse_history_line("2018 평창동계올림픽 특위 위원")["d"] == "2018", "지난 연도는 그대로 읽는다")

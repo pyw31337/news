@@ -4,6 +4,8 @@
 해외 IP(GitHub Actions)는 막힐 수 있어 한국 IP(회사 맥미니)에서 돌리는 것이 기본.
 사용: python collect_assembly.py OUT_DIR [--bills-ages 22]"""
 import json, os, sys, time, re, urllib.request, urllib.parse, concurrent.futures as cf, datetime as dt
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from assembly_terms import with_century  # noqa: E402
 OUT = sys.argv[1] if len(sys.argv) > 1 else 'pdata'
 AGES = [a for a in (os.environ.get('BILL_AGES') or '22').split(',') if a]
 KEY = os.environ.get('ASSEMBLY_KEY', '').strip()
@@ -82,7 +84,7 @@ def main():
         hist = [l.strip() for l in (c.get('MEM_TITLE') or r.get('BRF_HST') or '').replace('\r', '').split('\n') if l.strip()]
         P = {
             'id': cd, 'name': r['NAAS_NM'], 'hanja': r.get('NAAS_CH_NM'), 'en': r.get('NAAS_EN_NM'),
-            'birth': r.get('BIRDY_DT'), 'sex': r.get('NTR_DIV'), 'type': 'national_assembly',
+            'birth': with_century(r.get('BIRDY_DT'), a), 'sex': r.get('NTR_DIV'), 'type': 'national_assembly',
             'current': bool(c), 'party': (c.get('POLY_NM') if c else (terms[-1]['party'] if terms else None)),
             'district': c.get('ORIG_NM') if c else (terms[-1]['district'] if terms else None),
             'reelect': r.get('RLCT_DIV_NM'), 'ages': a, 'terms': terms, 'party_switches': switches,

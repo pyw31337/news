@@ -27,6 +27,9 @@ from datetime import datetime
 
 from reviewed_bio import REVIEWED_EVENTS
 
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from assembly_terms import ELECTION_YEAR, with_century  # noqa: E402
+
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 DATA_DIR = os.path.join(ROOT, "data")
 OUT_FILE = os.path.join(DATA_DIR, "people_bio.json")
@@ -372,6 +375,8 @@ def parse_history_line(line):
 
     m_year = re.search(r"(\d{4})", line)
     d = m_year.group(1) if m_year else ""
+    if d > str(datetime.now().year):   # '2030 부산세계박람회 유치지원 특위'의 2030 은 활동한 해가 아니라 행사 이름이다
+        d = ""
 
     typ = "career"
     stage = "사회 경력"
@@ -421,9 +426,6 @@ def parse_history_line(line):
 
 ASSEMBLY_SRC = "열린국회정보"
 ASSEMBLY_WIN = re.compile(r"제(\d+)대 국회의원 당선")
-# 제N대 국회의원 총선거가 치러진 해. 4년 간격이 아니어서 식으로 계산하면 틀린다(1948+4N-4 는 22대를 2032년으로 적었다).
-ELECTION_YEAR = {1: 1948, 2: 1950, 3: 1954, 4: 1958, 5: 1960, 6: 1963, 7: 1967, 8: 1971, 9: 1973, 10: 1978, 11: 1981,
-                 12: 1985, 13: 1988, 14: 1992, 15: 1996, 16: 2000, 17: 2004, 18: 2008, 19: 2012, 20: 2016, 21: 2020, 22: 2024}
 
 
 def general_election(age):
@@ -440,8 +442,7 @@ def fix_assembly_events(result):
     """국회 자료에서 온 사건의 연도를 바로잡는다. 증분 수집이 예전 파일을 이어 쓰므로 저장할 때마다 부른다(여러 번 불러도 같다).
 
     1) '제N대 국회의원 당선'의 연도를 그 총선이 치러진 해로 맞춘다.
-    2) 국회 자료가 1800년대생을 100년 뒤로 적은 생일을 되돌린다(조소앙 1887 → 1987).
-       첫 당선 때 만 25세가 안 되고, 100년을 빼면 25~80세가 되는 경우만 고친다.
+    2) 국회 자료가 1800년대생을 100년 뒤로 적은 생일을 되돌린다(assembly_terms.with_century).
     """
     wins = births = 0
     for info in result.values():
@@ -459,12 +460,8 @@ def fix_assembly_events(result):
                 event.update(d=year, desc=assembly_desc(terms[-1]))
                 wins += 1
         for event in events if terms else []:
-            wrong = str(event.get("d") or "")[:4]
-            if event.get("typ") != "birth" or not wrong.isdigit():
-                continue
-            first = ELECTION_YEAR[min(terms)]
-            right = str(int(wrong) - 100)
-            if first - int(wrong) >= 25 or not 25 <= first - int(right) <= 80:
+            wrong, right = str(event.get("d") or "")[:4], str(with_century(event.get("d"), terms) or "")[:4]
+            if event.get("typ") != "birth" or wrong == right:
                 continue
             if str(info.get("birth_desc") or "").startswith(wrong):
                 info["birth_desc"] = right + info["birth_desc"][4:]
@@ -533,7 +530,7 @@ def load_politicians_archive(result):
             p_events = []
             mil_str = ""
 
-            birth_dt = pdata.get("birth") or ""
+            birth_dt = with_century(pdata.get("birth"), [t.get("age") for t in pdata.get("terms") or []]) or ""
             if birth_dt:
                 p_events.append({
                     "d": birth_dt,
