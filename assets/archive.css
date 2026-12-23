@@ -344,3 +344,41 @@ html.nb-sheet-open,html.nb-sheet-open body{overflow:hidden}
   .lds-sheet .lds-opt .nb-opt-n{margin-left:auto;padding:0 8px 0 10px;font-size:12px;font-weight:600;color:var(--c-ink-4);font-variant-numeric:tabular-nums;flex:none}
   .lds-sheet .lds-opt[aria-selected="true"] .nb-opt-n{color:var(--c-ink-3)}
 }
+
+/* ── 2026-12-23 아카이브 필터 개편: 대분류 탭 → 주체·쟁점 → 검색창+검색 버튼, 기간은 목록 헤더 우측 ───── */
+.search-row{display:flex;align-items:center;gap:8px;min-width:0;margin-left:auto;flex:0 1 380px}
+.search-row .search{margin-left:0;flex:1 1 auto;min-width:0}
+.search-go{flex:none;box-sizing:border-box;height:var(--sp-hit,40px);padding:0 16px;border-radius:var(--r-full);border:1px solid var(--c-ink-1);background:var(--c-ink-1);color:var(--c-bg);font-size:13px;font-weight:700;white-space:nowrap;cursor:pointer}
+.search-go:hover{opacity:.88}
+.listbar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:var(--sp-rule,16px) 0 0}
+.listbar .countline{flex:1 1 auto;min-width:0;padding:0;flex-wrap:nowrap;align-items:center}
+.listbar .countline>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.listbar .period,.listbar .lds-pick.period{flex:none;margin:0}
+.listbar .lds-pick.period{box-sizing:border-box;height:36px;min-height:36px;font-size:12.5px}
+.listbar select.period{box-sizing:border-box;height:36px}
+
+/* 출처 머리글자 배지: 줄높이(19.2px)가 14px 상자보다 커서 글자가 아래로 밀리던 문제 → 글자를 배지 한가운데로 */
+.pbrand__mono{line-height:1;align-content:center;justify-content:center}
+
+@media (max-width:767px){
+  .tools-in{display:flex;flex-direction:column;align-items:stretch;gap:8px;padding:8px 0}
+  .tools-in .tabs{margin:0 -4px;padding:0 4px;max-width:calc(100% + 8px);align-self:stretch}
+  .tools-in .m-filters{order:2;padding:0;width:100%;min-width:0;box-sizing:border-box}
+  .tools-in .search-row{min-width:0;max-width:100%}
+  .tools-in .search-row{order:3;margin:0;flex:none;width:100%}
+  .tools-in .search-row .search{order:0;flex:1 1 auto;width:auto;min-width:0;margin:0}
+  .tools-in .search-go{box-sizing:border-box;height:var(--sp-hit,40px)}
+  .tools-in .m-filter-btn{box-sizing:border-box;height:var(--sp-hit,40px);min-height:var(--sp-hit,40px)}
+  .listbar{padding-top:12px}
+}
+
+@media (min-width:768px){
+  .tools-in{flex-wrap:wrap}
+  .tools-in .tabs{order:1;flex:1 1 auto}
+  .tools-in .filters{order:2;flex:0 0 100%;padding-top:10px}
+  .tools-in .chips{order:3;flex:0 0 100%}
+  .tools-in .search-row{order:4;flex:0 0 100%;max-width:none;margin:2px 0 0}
+  .tools-in .search-row .search{flex:1 1 auto;max-width:none}
+}
+.listbar .countline{gap:8px}
+.listbar .countline .chip{flex:none;height:28px;min-height:28px;padding:0 10px;font-size:12px}

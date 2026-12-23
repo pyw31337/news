@@ -367,8 +367,8 @@
     });
     var narrowed = tokens().length || cutLabel() || STATE.type !== 'all' || STATE.issue;
     document.getElementById('countline').innerHTML = narrowed
-      ? '<span><b>' + total + '</b>건 찾음' + (cutLabel() ? ' · ' + cutLabel() : '') + '</span><button type="button" class="chip" id="reset">조건 지우기</button>'
-      : '<span><b>' + total + '</b>건 · 쌓인 기록 전체</span><span>최근 것이 위에 옵니다</span>';
+      ? '<span><b>' + total + '</b>건 찾음</span><button type="button" class="chip" id="reset">조건 지우기</button>'
+      : '<span><b>' + total + '</b>건 · 쌓인 기록 전체</span>';
     if (!html) {
       html = '<div class="empty"><h2>' + (DATA.counts && (DATA.counts.flip + DATA.counts.track + DATA.counts.frame) ? '조건에 맞는 기록이 없습니다' : '아직 쌓인 기록이 없습니다') + '</h2>' +
         '<p>' + (DATA.counts && (DATA.counts.flip + DATA.counts.track + DATA.counts.frame)
@@ -645,6 +645,13 @@
       qTimer = setTimeout(function () { setQuery(input.value); }, 120);
     });
     document.querySelector('.search .x').addEventListener('click', function () { setQuery(''); input.focus(); });
+    /* 검색 버튼·엔터: 입력값을 바로 적용 */
+    function runSearch() { clearTimeout(qTimer); setQuery(input.value.trim()); }
+    var go = document.getElementById('searchGo');
+    if (go) go.addEventListener('click', runSearch);
+    input.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { e.preventDefault(); runSearch(); if (MQ.matches) input.blur(); }
+    });
     document.getElementById('period').addEventListener('change', function (e) { setPeriod(e.target.value); });
     Array.prototype.forEach.call(document.querySelectorAll('.tab'), function (t) {
       t.addEventListener('click', function () { setTab(t.getAttribute('data-tab')); });
