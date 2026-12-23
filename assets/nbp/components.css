@@ -771,3 +771,9 @@ a.wk-card:hover .wk-t{text-decoration:underline}
 /* 간트: 날짜·제목 모두 왼쪽 정렬(버튼 기본 가운데 정렬 방지) */
 .gantt .gantt-d,.gantt .gantt-l{justify-self:start;text-align:left}
 .gantt button.gantt-l{display:block;margin:0;padding:0;border:0;background:none;font:inherit;font-size:var(--fs-sm);font-weight:var(--fw-semibold);color:var(--c-ink-1);cursor:help;text-align:left}
+
+/* 2026-12-23 모바일 320px: DART 공시 목록 행이 카드 밖으로 넘치던 문제(그리드 칸 최소폭) */
+@media (max-width:767px){
+  .sec .card div[style*="display:grid"]{grid-template-columns:minmax(0,1fr)}
+  .sec .card div[style*="display:grid"]>*{min-width:0;max-width:100%}
+}

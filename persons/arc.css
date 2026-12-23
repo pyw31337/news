@@ -33,3 +33,7 @@
 
 .abb{display:flex;align-items:center;gap:8px;margin:8px 0 4px;padding:12px 14px;border-radius:14px;background:#1d2230;color:#fff;text-decoration:none;font-size:15px}
 .abb svg{width:20px;height:20px;flex:none}.abb span{font-weight:700}.abb small{margin-left:auto;opacity:.75;font-size:12px}
+
+/* 2026-12-23 모바일: 머리 로고 심볼과 '렛츠뉴스'를 한 줄로 (심볼이 블록이라 아래로 떨어지던 문제) */
+.top .brand{display:inline-flex;align-items:center;white-space:nowrap}
+.top .brand .brand-sym{display:inline-block;flex:none;margin-right:8px}

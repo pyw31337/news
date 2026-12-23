@@ -440,7 +440,7 @@
     }
     var issueBox = document.getElementById('chips');
     if (issueBox) {
-      if (!flipOn) { issueBox.innerHTML = ''; issueBox.hidden = true; return; }
+      if (!flipOn) { issueBox.innerHTML = ''; issueBox.hidden = true; paintMobileFilters(false); return; }
       var ic = issueCounts();
       var keys = Object.keys(ic).sort(function (a, b) { return ic[b] - ic[a]; }).slice(0, 10);
       issueBox.hidden = !keys.length;
@@ -455,7 +455,102 @@
         b.addEventListener('click', function () { setIssue(b.getAttribute('data-q-issue')); });
       });
     }
+    paintMobileFilters(flipOn);
   }
+
+  /* ── 모바일(≤767px): 주체·쟁점 칩을 1줄 접힘 버튼 + 백드롭 바텀시트로 ───── */
+  var MQ = window.matchMedia ? window.matchMedia('(max-width:767px)') : { matches: false };
+  var SHEET = { bg: null, trigger: null, key: null };
+  function closeSheet() {
+    var bg = SHEET.bg;
+    if (!bg || bg.hidden) return;
+    bg.classList.remove('is-open');
+    document.documentElement.classList.remove('nb-sheet-open');
+    if (SHEET.trigger) { SHEET.trigger.setAttribute('aria-expanded', 'false'); }
+    var t = SHEET.trigger; SHEET.trigger = null;
+    if (SHEET.key) { document.removeEventListener('keydown', SHEET.key); SHEET.key = null; }
+    setTimeout(function () { if (!bg.classList.contains('is-open')) bg.hidden = true; }, 220);
+    if (t && t.isConnected) t.focus({ preventScroll: true });
+  }
+  function openSheet(title, options, value, trigger, onPick) {
+    if (!SHEET.bg) {
+      var bg = document.createElement('div');
+      bg.className = 'm-sheet-backdrop';
+      bg.setAttribute('role', 'dialog');
+      bg.setAttribute('aria-modal', 'true');
+      bg.hidden = true;
+      bg.innerHTML = '<div class="m-sheet">' +
+        '<div class="m-sheet-handle" aria-hidden="true"></div>' +
+        '<div class="m-sheet-hd"><h3 class="m-sheet-title"></h3><button type="button" class="m-sheet-close" aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div>' +
+        '<div class="m-sheet-body"><div class="m-sheet-opts"></div></div></div>';
+      bg.addEventListener('click', function (e) {
+        if (e.target === bg || e.target.closest('.m-sheet-close')) closeSheet();
+      });
+      document.body.appendChild(bg);
+      SHEET.bg = bg;
+    }
+    var bg2 = SHEET.bg;
+    bg2.querySelector('.m-sheet-title').textContent = title;
+    bg2.setAttribute('aria-label', title);
+    var box = bg2.querySelector('.m-sheet-opts');
+    box.innerHTML = options.map(function (o, i) {
+      var sel = String(o.v) === String(value);
+      return '<button type="button" class="m-sheet-opt" data-i="' + i + '" aria-pressed="' + (sel ? 'true' : 'false') + '"><span>' + esc(o.n) + '</span>' +
+        (o.c != null ? '<small>' + o.c + '</small>' : '') +
+        (sel ? '<svg class="m-sheet-chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>' : '') + '</button>';
+    }).join('');
+    box.onclick = function (e) {
+      var b = e.target.closest('.m-sheet-opt');
+      if (!b) return;
+      var o = options[+b.getAttribute('data-i')];
+      closeSheet();
+      if (o) onPick(o.v);
+    };
+    if (SHEET.trigger && SHEET.trigger !== trigger) SHEET.trigger.setAttribute('aria-expanded', 'false');
+    SHEET.trigger = trigger || null;
+    if (trigger) trigger.setAttribute('aria-expanded', 'true');
+    bg2.hidden = false;
+    document.documentElement.classList.add('nb-sheet-open');
+    requestAnimationFrame(function () { bg2.classList.add('is-open'); });
+    if (SHEET.key) document.removeEventListener('keydown', SHEET.key);
+    SHEET.key = function (e) { if (e.key === 'Escape') closeSheet(); };
+    document.addEventListener('keydown', SHEET.key);
+    var cur = box.querySelector('[aria-pressed="true"]') || box.querySelector('.m-sheet-opt');
+    if (cur) cur.focus({ preventScroll: true });
+  }
+  function mBtn(kind, label, active) {
+    return '<button type="button" class="m-filter-btn' + (active ? ' is-active' : '') + '" data-mf="' + kind + '" aria-haspopup="dialog" aria-expanded="false">' +
+      '<span class="m-f-val">' + esc(label) + '</span>' +
+      '<svg class="m-f-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>';
+  }
+  function paintMobileFilters(flipOn) {
+    var m = document.getElementById('mfilters');
+    if (!m) return;
+    if (!flipOn || !DATA) { m.innerHTML = ''; m.hidden = true; return; }
+    var c = typeCounts(), ic = issueCounts();
+    var keys = Object.keys(ic).sort(function (a, b) { return ic[b] - ic[a]; }).slice(0, 10);
+    if (STATE.issue && keys.indexOf(STATE.issue) < 0) keys.push(STATE.issue);
+    var typeLabel = STATE.type === 'all' ? '모든 주체' : typeName(STATE.type);
+    var issueLabel = STATE.issue ? STATE.issue : '모든 쟁점';
+    m.hidden = false;
+    m.innerHTML = mBtn('type', typeLabel, STATE.type !== 'all') + (keys.length ? mBtn('issue', issueLabel, !!STATE.issue) : '');
+    Array.prototype.forEach.call(m.querySelectorAll('[data-mf]'), function (b) {
+      b.addEventListener('click', function () {
+        if (b.getAttribute('data-mf') === 'type') {
+          openSheet('주체', TYPES.map(function (t) { return { v: t.k, n: t.k === 'all' ? '모든 주체' : t.n, c: c[t.k] || 0 }; }), STATE.type, b, function (v) { setType(v); });
+        } else {
+          openSheet('쟁점', [{ v: '', n: '모든 쟁점' }].concat(keys.map(function (k) { return { v: k, n: k, c: ic[k] || 0 }; })), STATE.issue, b, function (v) { if ((v || '') !== STATE.issue) setIssue(v || ''); });
+        }
+      });
+    });
+  }
+  function syncPlaceholder() {
+    var q = document.getElementById('q');
+    if (!q) return;
+    if (!q.getAttribute('data-d-ph')) q.setAttribute('data-d-ph', q.getAttribute('placeholder') || '');
+    q.setAttribute('placeholder', MQ.matches ? (q.getAttribute('data-m-ph') || q.getAttribute('data-d-ph')) : q.getAttribute('data-d-ph'));
+  }
+  if (MQ.addEventListener) MQ.addEventListener('change', function () { syncPlaceholder(); if (!MQ.matches) closeSheet(); });
 
   /* ── 탭·검색·기간·주체·쟁점 ───────────────────────── */
   function paintTabs() {
@@ -542,6 +637,7 @@
 
   function init(d) {
     DATA = d;
+    syncPlaceholder();
     summary();
     var input = document.getElementById('q');
     input.addEventListener('input', function () {
