@@ -40,3 +40,35 @@ def test_bio_identity(tmp_path, monkeypatch):
     saved = json.loads(gzip.open(C.OUT_GZ, "rt", encoding="utf-8").read())
     check("새판본" in saved and "옛판본" not in saved, "오염된 옛 비압축 파일이 되살아나지 않는다")
     check(saved["wd:Q212990"]["events"] == [], "증분 수집 때마다 이름 복사본을 걷어낸다")
+
+
+def test_assembly_years(tmp_path, monkeypatch):
+    src = "열린국회정보(국회 공개 API)"
+    check([C.general_election(n) for n in (1, 2, 5, 9, 12, 13, 21, 22, 23, None)]
+          == ["1948", "1950", "1960", "1973", "1985", "1988", "2020", "2024", "", ""], "대수별 총선 연도")
+    win = lambda year, term: {"d": year, "typ": "election", "stage": "정치 활동", "title": f"제{term}대 국회의원 당선 · 가당 · 서울 (지역구)", "desc": "", "src": src}
+    birth = lambda day: {"d": day, "typ": "birth", "stage": "출생·성장", "title": f"출생 ({day})", "desc": f"{day} 출생", "src": src}
+    other = {"d": "1987", "typ": "career", "stage": "사회 경력", "title": "1987년 입사", "src": "언론 보도"}
+    data = {
+        "조소앙": {"birth_desc": "1987-00-00", "events": [win("1952", 2), birth("1987-00-00"), other]},
+        "현역": {"birth_desc": "1990-05-01", "events": [birth("1990-05-01"), win("2032", 22)]},
+        "대수모름": {"birth_desc": "1935", "events": [birth("1935")]},
+        "불명": {"birth_desc": "1967", "events": [win("1948", 1), birth("1967")]},
+        "미래": {"birth_desc": "2037", "events": [win("1992", 12), birth("2037")]},
+        "사건없음": {"events": None},
+    }
+    check(C.fix_assembly_events(data) == (3, 2), "틀린 당선 연도 3건과 생년 2건을 고친다")
+    check([e["d"] for e in data["조소앙"]["events"]] == ["1887-00-00", "1950", "1987"] and data["조소앙"]["birth_desc"] == "1887-00-00"
+          and "1987" not in data["조소앙"]["events"][0]["title"], "1887년생·1950년 당선이 되고 다른 출처의 1987년은 그대로다")
+    check(data["현역"]["events"][1]["d"] == "2024" and data["현역"]["birth_desc"] == "1990-05-01", "젊은 현역 의원의 생년은 건드리지 않는다")
+    check(data["대수모름"]["birth_desc"] == "1935" and data["불명"]["birth_desc"] == "1967"
+          and data["미래"]["birth_desc"] == "1937", "확인할 수 없는 생년은 추측하지 않는다")
+    check(C.fix_assembly_events(data) == (0, 0), "다시 불러도 바뀌지 않는다")
+
+    # 새로 만들 때도 처음부터 바르다
+    (tmp_path / "people").mkdir()
+    (tmp_path / "people" / "a.json").write_text(json.dumps({"name": "김의원", "id": "X1", "birth": "1970-01-01", "terms": [{"age": 22, "party": "가당", "district": "서울"}]}), encoding="utf-8")
+    monkeypatch.setenv("POLITICIANS_DIR", str(tmp_path))
+    fresh = {}
+    C.load_politicians_archive(fresh)
+    check([e["d"] for e in fresh["김의원"]["events"]] == ["1970-01-01", "2024"], "22대 당선은 2024년으로 만든다")
