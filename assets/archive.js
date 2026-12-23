@@ -496,7 +496,7 @@
     box.innerHTML = options.map(function (o, i) {
       var sel = String(o.v) === String(value);
       return '<button type="button" class="m-sheet-opt" data-i="' + i + '" aria-pressed="' + (sel ? 'true' : 'false') + '"><span>' + esc(o.n) + '</span>' +
-        (o.c != null ? '<small>' + o.c + '</small>' : '') +
+        (o.c != null ? '<small>' + Number(o.c).toLocaleString('ko-KR') + '건</small>' : '') +
         (sel ? '<svg class="m-sheet-chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>' : '') + '</button>';
     }).join('');
     box.onclick = function (e) {
@@ -539,7 +539,7 @@
         if (b.getAttribute('data-mf') === 'type') {
           openSheet('주체', TYPES.map(function (t) { return { v: t.k, n: t.k === 'all' ? '모든 주체' : t.n, c: c[t.k] || 0 }; }), STATE.type, b, function (v) { setType(v); });
         } else {
-          openSheet('쟁점', [{ v: '', n: '모든 쟁점' }].concat(keys.map(function (k) { return { v: k, n: k, c: ic[k] || 0 }; })), STATE.issue, b, function (v) { if ((v || '') !== STATE.issue) setIssue(v || ''); });
+          openSheet('쟁점', [{ v: '', n: '모든 쟁점', c: c.all }].concat(keys.map(function (k) { return { v: k, n: k, c: ic[k] || 0 }; })), STATE.issue, b, function (v) { if ((v || '') !== STATE.issue) setIssue(v || ''); });
         }
       });
     });
