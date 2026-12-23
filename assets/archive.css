@@ -322,3 +322,25 @@ html.nb-sheet-open,html.nb-sheet-open body{overflow:hidden}
 @media (max-width:360px){
   .ahead h1{flex-wrap:wrap;gap:2px 8px}
 }
+
+/* ── 2026-12-23 모바일: 말 바꾸기 타임라인을 왼쪽 끝으로, 날짜는 내용 위로 ───────── */
+@media (max-width:767px){
+  /* 제목 옆 '말 바꾸기 · 끝까지 추적 · 프레임 대조' 군더더기 제거 */
+  .ahead h1 small{display:none}
+  .mk{
+    grid-template-columns:14px minmax(0,1fr);
+    grid-template-areas:"rail date" "rail body" "rail src";
+    column-gap:6px;row-gap:0;
+  }
+  .mk-d{grid-area:date;padding:0 0 3px;font-size:12px;font-weight:600;color:var(--c-ink-4)}
+  .mk-rail{grid-area:rail}
+  .mk-body{grid-area:body}
+  .mk-src{grid-area:src;grid-column:auto;padding-top:6px}
+  .mk-rail::before{left:4px;top:7px;bottom:-13px}
+  .mk-dot{left:0;top:4px}
+  /* 기간 백드롭 시트: 오른쪽에 등록 건수 */
+  .lds-sheet .lds-opt{display:flex;align-items:center}
+  .lds-sheet .lds-opt .lds-opt__t{flex:1 1 auto;min-width:0}
+  .lds-sheet .lds-opt .nb-opt-n{margin-left:auto;padding:0 8px 0 10px;font-size:12px;font-weight:600;color:var(--c-ink-4);font-variant-numeric:tabular-nums;flex:none}
+  .lds-sheet .lds-opt[aria-selected="true"] .nb-opt-n{color:var(--c-ink-3)}
+}
