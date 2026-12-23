@@ -96,7 +96,7 @@ def test_todo는_이슈_라운드로빈에_flow_최신_우선이다():
 def _fake_sp(candidates, page_image):
     sp = types.SimpleNamespace()
     sp.KST = dt.timezone(dt.timedelta(hours=9))
-    sp.clean = lambda t: re.sub(r'<[^>]+>', '', t or '')
+    sp.CLEAN = lambda t: re.sub(r'<[^>]+>', '', t or '')
     sp.naver_search = lambda q, usage_path=None, n=10: [{'title': q}]
     sp.pick_results = lambda q, res: candidates
     sp.page_image = page_image
@@ -168,3 +168,15 @@ def test_main은_결정적_채움을_먼저_저장하고_통계를_남긴다(tmp
     merged = json.loads(out.read_text(encoding='utf-8'))
     assert merged['thumbnail_fill']['filled_total'] == 2
     assert merged['thumbnail_fill']['remaining_by_path'] == {'flow': 1, 'timeline': 0}
+
+
+def test_story_photos_names_used_by_net_fill_exist():
+    """2026-12-23: 실제 모듈에 없는 SP.clean 을 불러 네이버 보강이 하루 동안 0건이었다. 가짜 모듈 검사로는 못 잡는다."""
+    import importlib
+    base = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'scripts', 'v4')
+    src = open(os.path.join(base, 'fill_thumbs.py'), encoding='utf-8').read()
+    sys.path.insert(0, base)
+    sys.modules.pop('story_photos', None)
+    real = importlib.import_module('story_photos')
+    names = set(re.findall(r'\bSP\.([A-Za-z_]+)', src))
+    assert names and not [n for n in names if not hasattr(real, n)]

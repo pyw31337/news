@@ -248,7 +248,7 @@ def net_fill(d, data_dir, budget, progress=None):
                 st['failed'] += 1
                 break
             # 채택은 정규화 제목 정확 일치만 — 비슷한 제목의 다른 기사 사진은 붙이지 않는다.
-            exact = [c for c in SP.pick_results(q, res) if key(SP.clean(c.get('title'))) == k]
+            exact = [c for c in SP.pick_results(q, res) if key(SP.CLEAN(c.get('title'))) == k]
             img = None; hit = None
             for c in exact[:OG_TRIES]:
                 st['og_tries'] += 1
@@ -256,8 +256,9 @@ def net_fill(d, data_dir, budget, progress=None):
                 if img:
                     hit = c; break
             got = SP.store(img, SP.fetch_image, SP.to_webp, SP.default_put) if img else None
-        except Exception:
+        except Exception as e:
             got = None
+            st['last_error'] = repr(e)[:200]     # 코드 오류가 '못 찾음'으로만 세어져 묻히지 않게 남긴다
         if got:
             cache['ok'][k] = {'url': got[0], 'src': img, 'r2': got[2], 'link': hit['link'], 'at': str(today)}
             x['img'], x['img_via'] = got[0], 'net'; st['ok'] += 1
