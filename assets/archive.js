@@ -700,6 +700,43 @@
     next();
   }
 
+
+  /* ── 모바일 기간 백드롭 시트: 각 기간 오른쪽에 해당 기록 건수 ───────── */
+  function periodCount(p) {
+    if (!DATA) return null;
+    var saved = STATE.period, n = 0;
+    STATE.period = p;
+    ['flip', 'track', 'frame'].forEach(function (cat) {
+      if (STATE.tab === 'all' || STATE.tab === cat) n += filtered(cat).length;
+    });
+    STATE.period = saved;
+    return n;
+  }
+  var PERIOD_BY_LABEL = { '전체 기간': 'all', '최근 1개월': '1m', '최근 3개월': '3m', '최근 6개월': '6m', '최근 1년': '1y' };
+  function fillPeriodCounts() {
+    if (!window.matchMedia('(max-width:767px)').matches) return;
+    document.querySelectorAll('.lds-sheet .lds-opt').forEach(function (opt) {
+      var label = opt.querySelector('.lds-opt__n');
+      if (!label) return;
+      var p = PERIOD_BY_LABEL[label.textContent.trim()];
+      if (!p) return;
+      var n = periodCount(p);
+      if (n == null) return;
+      var el = opt.querySelector('.nb-opt-n');
+      if (!el) {
+        el = document.createElement('small');
+        el.className = 'nb-opt-n';
+        var ck = opt.querySelector('.lds-opt__ck');
+        if (ck) opt.insertBefore(el, ck); else opt.appendChild(el);
+      }
+      var txt = n.toLocaleString('ko-KR') + '건';
+      if (el.textContent !== txt) el.textContent = txt;
+    });
+  }
+  if (window.MutationObserver) {
+    new MutationObserver(function () { fillPeriodCounts(); }).observe(document.documentElement, { childList: true, subtree: true });
+  }
+
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
 })();
