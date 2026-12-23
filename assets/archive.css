@@ -382,3 +382,19 @@ html.nb-sheet-open,html.nb-sheet-open body{overflow:hidden}
 }
 .listbar .countline{gap:8px}
 .listbar .countline .chip{flex:none;height:28px;min-height:28px;padding:0 10px;font-size:12px}
+
+/* ── 2026-12-23 모바일: 검색창·검색 버튼을 '모든 주체/모든 쟁점' 필드와 같은 라운드박스(11px)·글자(13px/600)로 통일 ── */
+@media (max-width:767px){
+  .tools-in .search input#q{
+    border-radius:11px;
+    font-family:inherit;
+    font-size:13px;
+    font-weight:600;
+  }
+  .tools-in .search input#q::placeholder{
+    font-family:inherit;
+    font-size:13px;
+    font-weight:600;
+  }
+  .tools-in .search-go{border-radius:11px}
+}
