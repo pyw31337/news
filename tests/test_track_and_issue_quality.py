@@ -160,6 +160,9 @@ def test_이슈_페이지마다_제목과_사진이_다른_공유_카드를_만�
         {"id": "i1", "title": "전기료 \"최대\" 16.4원 인하", "summary": ["요약 문장 \\1 입니다."], "image": "https://img.example/a.jpg", "url": "https://x/1"},
         {"id": "i2", "title": "사진 없는 이슈", "summary": "둘째", "url": "https://x/2"}]}
     (site / "data" / "today.json").write_text(json.dumps(doc, ensure_ascii=False), encoding="utf-8")
+    # 배포 때처럼 법률 원장을 미리 둔다 — 없으면 빌드가 뉴스 검색을 부르며 기다리다 시간 초과로 실패한다(2026-12-23)
+    (tmp_path / "data").mkdir()
+    (tmp_path / "data" / "law_cases.json").write_text('{"laws": [], "cases": []}', encoding="utf-8")
     r = subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "build_pages.py"), str(site)], cwd=tmp_path, capture_output=True, text=True, timeout=120)
     page = site / "issue" / "i1" / "index.html"
     assert page.exists(), r.stderr[-1500:]

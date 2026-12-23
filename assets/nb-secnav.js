@@ -1,24 +1,15 @@
 /* 렛츠뉴스 섹션 페이지(아카이브·인물·취향·인물 상세·404) 모바일 공통 셸
-   ≤767px: 상단 헤더는 '렛츠뉴스 … 검색 마이페이지' 한 줄, 상단 메뉴(타임라인·마켓·인물·취향·아카이브)는
-   하단 고정 메뉴로 옮긴다. ≥768px 데스크톱은 건드리지 않는다. */
+   ≤767px: 상단 헤더는 '렛츠뉴스 … 검색 마이페이지' 한 줄, 상단 메뉴 대신
+   홈과 같은 하단 메뉴(오늘·분야별·추적·법률)를 둔다. ≥768px 데스크톱은 건드리지 않는다. */
 (function () {
   var ROOT = '/news/';
+  // 홈 하단 메뉴(assets/v6/shell.js 의 MENU·ICON)와 같은 항목·그림이다. 한쪽을 바꾸면 함께 바꾼다(tests/test_issue_detail_and_speed.py 가 대조한다)
   var ITEMS = [
-    ['timeline', '타임라인', ROOT + 'timeline/', '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.2V12l3.2 1.9"/>'],
-    ['market', '마켓', ROOT + 'market/', '<path d="M4 19V5"/><path d="M4 19h16"/><path d="m7 15 4-4 3 3 5-6"/>'],
-    ['persons', '인물', ROOT + 'persons/', '<circle cx="9" cy="8.5" r="3.3"/><path d="M3.2 19.5c1.2-3.2 3.3-4.8 5.8-4.8s4.6 1.6 5.8 4.8"/><path d="M15.5 5.6a3.2 3.2 0 0 1 0 5.9"/><path d="M17.6 14.9c1.6.6 2.7 2.1 3.4 4.6"/>'],
-    ['taste', '취향', ROOT + 'taste/', '<path d="M12 20s-7.2-4.4-7.2-9.4A4 4 0 0 1 12 8.2a4 4 0 0 1 7.2 2.4C19.2 15.6 12 20 12 20Z"/>'],
-    ['archive', '아카이브', ROOT + 'archive/', '<rect x="3.5" y="4" width="17" height="4.5" rx="1.2"/><path d="M5 8.5V19a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8.5"/><path d="M10 12.5h4"/>']
+    ['오늘', ROOT, '<path d="M4 5h12v15H6a2 2 0 0 1-2-2z"/><path d="M16 9h2a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2"/><path d="M7 9h6M7 12.5h6M7 16h4"/>'],
+    ['분야별', ROOT + '#/sections', '<circle cx="12" cy="12" r="2.4"/><path d="M7.8 7.8a6 6 0 0 0 0 8.4M16.2 7.8a6 6 0 0 1 0 8.4M4.9 4.9a10 10 0 0 0 0 14.2M19.1 4.9a10 10 0 0 1 0 14.2"/>'],
+    ['추적', ROOT + '#/track', '<path d="M7 3.5h10M7 20.5h10"/><path d="M8 3.5v2.2c0 2.6 4 3.8 4 6.3 0-2.5 4-3.7 4-6.3V3.5"/><path d="M8 20.5v-2.2c0-2.6 4-3.8 4-6.3 0 2.5 4 3.7 4 6.3v2.2"/>'],
+    ['법률', ROOT + 'lawcases/', '<path d="M12 3.5v17M7.5 20.5h9"/><path d="M5 8.5h14"/><path d="M5 8.5 2.6 15h4.8z"/><path d="M19 8.5 16.6 15h4.8z"/>']
   ];
-  function activeKey() {
-    var p = location.pathname.replace(/^\/news\/?/, '/');
-    if (/^\/archive(\/|$)/.test(p)) return 'archive';
-    if (/^\/taste(\.html|\/|$)/.test(p)) return 'taste';
-    if (/^\/(persons|person|e)(\/|$)/.test(p)) return 'persons';
-    if (/^\/timeline(\/|$)/.test(p)) return 'timeline';
-    if (/^\/market(\/|$)/.test(p)) return 'market';
-    return '';
-  }
   function init() {
     var header = document.querySelector('header.top');
     if (!header || document.querySelector('.nb-bnav')) return;
@@ -55,15 +46,12 @@
       (header.querySelector('.top-in') || header).appendChild(tools);
     }
 
-    var on = activeKey();
     var bar = document.createElement('nav');
     bar.className = 'nb-bnav';
     bar.setAttribute('aria-label', '하단 메뉴');
     bar.innerHTML = ITEMS.map(function (m) {
-      var cur = m[0] === on;
-      return '<a href="' + m[2] + '"' + (cur ? ' class="on" aria-current="page"' : '') + '>' +
-        '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + m[3] + '</svg>' +
-        '<span>' + m[1] + '</span></a>';
+      return '<a href="' + m[1] + '"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + m[2] + '</svg>' +
+        '<span>' + m[0] + '</span></a>';
     }).join('');
     document.body.appendChild(bar);
   }

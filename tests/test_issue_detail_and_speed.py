@@ -126,3 +126,9 @@ console.log(JSON.stringify([one,cap,!!(off&&off.n)]))})()"""
 def test_밀림_방지_자리를_지우지_않는다():
     css = open(os.path.join(ROOT, "assets", "v6", "news6.css"), encoding="utf-8").read()
     assert re.search(r"#gh\{min-height:65px\}", css) and "main{display:flow-root" in css
+
+
+def test_섹션_화면_하단_메뉴가_홈_메뉴와_같다():
+    rd = lambda *a: open(os.path.join(ROOT, "assets", *a), encoding="utf-8").read()  # noqa: E731
+    home = re.findall(r"\['\w+', '([^']+)', (ROOT[^,]*),", rd("v6", "shell.js"))
+    assert len(home) >= 4 and home == re.findall(r"^    \['([^']+)', (ROOT[^,]*),", rd("nb-secnav.js"), re.M)

@@ -3,9 +3,9 @@ name: story-tests
 on:
   push:
     branches: [main]
-    paths: ['scripts/**', 'tests/**', 'assets/v5/**', 'assets/v6/**', '.github/workflows/story-tests.yml']
+    paths: ['scripts/**', 'tests/**', 'assets/v5/**', 'assets/v6/**', 'assets/nb-secnav.js', '.github/workflows/story-tests.yml']
   pull_request:
-    paths: ['scripts/**', 'tests/**', 'assets/v5/**', 'assets/v6/**', '.github/workflows/story-tests.yml']
+    paths: ['scripts/**', 'tests/**', 'assets/v5/**', 'assets/v6/**', 'assets/nb-secnav.js', '.github/workflows/story-tests.yml']
 permissions:
   contents: read
 jobs:
