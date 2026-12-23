@@ -3,8 +3,10 @@
 오늘의 이슈 데이터 정합성 검증 및 소독(Sanitization) 스크립트.
 - 인물 중심 이슈에 엉뚱한 증시/코스피 기사 및 딜링룸 이미지가 섞여 들어가지 않도록 분리.
 - 네이버 기본 ogtag 등 기본 placeholder 이미지를 갤러리 및 기사 썸네일에서 제거.
-- 두 사건 이상에 공통으로 쓰인 범용 이미지(언론사 기본 이미지·목록/헤더 사진)와
+- 두 사건 이상에 공통으로 쓰인 범용 이미지(언론사 기본 이미지·로고/헤더 사진)와
   금지 목록(`scripts/v4/image_denylist.json`)의 이미지를 기사 사진에서 뺀다.
+  단, 같은 사건 중복처럼 공유 이미지를 쓰는 모든 이슈에 정확히 같은 제목의 행이
+  있으면 정확한 보도사진으로 보고 지우지 않는다.
 - 흔한 말·인물 이름만 겹치는 무관한 과거 보도(past)·오래된 흐름(flow) 항목을 뺀다.
 """
 import sys
@@ -49,47 +51,118 @@ def _issue_img_urls(iss):
     return out
 
 
-def clean_images(d, deny=None):
-    """2곳 이상 사건에 공통 등장한 이미지와 금지 이미지를 이슈 사진에서 제외한다.
+def _is_placeholder_img(u):
+    return isinstance(u, str) and ('ogtag/navernews' in u or 'noimage' in u.lower())
 
-    한동훈 폭행 기사에 국민일보 기본 사진(궁궐)이 붙거나, 같은 사이트 기본 이미지가
-    여러 사건 대표 사진으로 쓰이는 문제를 배포·수집 양쪽에서 막는다.
+
+def _issue_img_rows(iss):
+    """(이미지 URL, 그 행 제목) 목록. 제목 없는 행은 이슈 제목을 쓴다."""
+    ititle = str(iss.get('title') or '').strip()
+    rows = []
+    if isinstance(iss.get('image'), str) and iss.get('image'):
+        rows.append((iss['image'], ititle))
+    for key in ('gallery', 'sources', 'timeline'):
+        for x in iss.get(key) or []:
+            if isinstance(x, dict) and isinstance(x.get('img'), str) and x.get('img'):
+                rows.append((x['img'], str(x.get('title') or '').strip() or ititle))
+    for f in iss.get('flow') or []:
+        if not isinstance(f, dict):
+            continue
+        for x in f.get('items') or []:
+            if isinstance(x, dict) and isinstance(x.get('img'), str) and x.get('img'):
+                rows.append((x['img'], str(x.get('title') or '').strip() or ititle))
+    return rows
+
+
+def clean_images(d, deny=None):
+    """공유·금지·placeholder 이미지를 이슈 사진에서 제외하고 사유별 건수를 반환한다.
+
+    같은 사건이 1·2위 이슈로 중복될 때처럼, 공유 이미지를 쓰는 모든 이슈에
+    정확히 같은 제목의 행이 있으면 그 이미지는 정확한 보도사진으로 보고 지우지
+    않는다. 공통 제목이 없는 공유 이미지는 무관한 발행사 사진 재사용으로 보고
+    종전대로 전부 지운다. 반환값은 {'cleared', 'shared', 'denylist',
+    'placeholder', 'kept_shared_same_title_urls'} dict다.
     """
     deny = _deny_contains() if deny is None else deny
     issues = d.get('issues') or []
+    # url -> {이슈 id: {그 이슈에서 이 이미지를 쓰는 행 제목들}}
     use = {}
     for idx, iss in enumerate(issues):
         iid = str(iss.get('id') or idx)
-        for u in _issue_img_urls(iss):
-            use.setdefault(u, set()).add(iid)
-    shared = {u for u, ids in use.items() if len(ids) >= 2}
+        for u, title in _issue_img_rows(iss):
+            use.setdefault(u, {}).setdefault(iid, set()).add(title)
+    shared_bad = set()
+    kept_same_title = 0
+    for u, by_issue in use.items():
+        if len(by_issue) < 2:
+            continue
+        common = set.intersection(*by_issue.values()) - {''}
+        if common:
+            kept_same_title += 1
+        else:
+            shared_bad.add(u)
 
-    def bad(u):
+    def reason(u):
         if not isinstance(u, str) or not u:
-            return False
-        if u in shared:
-            return True
-        return any(tok and tok in u for tok in deny)
+            return None
+        if _is_placeholder_img(u):
+            return 'placeholder'
+        if any(tok and tok in u for tok in deny):
+            return 'denylist'
+        if u in shared_bad:
+            return 'shared'
+        return None
 
-    cleared = 0
+    stats = {'cleared': 0, 'shared': 0, 'denylist': 0, 'placeholder': 0,
+             'kept_shared_same_title_urls': kept_same_title}
+
+    def clear_row(x, key='img'):
+        r = reason(x.get(key))
+        if not r:
+            return False
+        x[key] = ''
+        x.pop('img_via', None)
+        stats[r] += 1
+        stats['cleared'] += 1
+        return True
+
     for iss in issues:
-        if bad(iss.get('image')):
-            iss['image'] = ''; cleared += 1
+        clear_row(iss, 'image')
         if isinstance(iss.get('gallery'), list):
-            keep = [g for g in iss['gallery'] if not (isinstance(g, dict) and bad(g.get('img')))]
-            cleared += len(iss['gallery']) - len(keep)
+            keep = []
+            for g in iss['gallery']:
+                r = reason(g.get('img')) if isinstance(g, dict) else None
+                if r:
+                    stats[r] += 1
+                    stats['cleared'] += 1
+                else:
+                    keep.append(g)
             iss['gallery'] = keep
         for key in ('sources', 'timeline'):
             for x in iss.get(key) or []:
-                if isinstance(x, dict) and bad(x.get('img')):
-                    x['img'] = ''; cleared += 1
+                if isinstance(x, dict):
+                    clear_row(x)
         for f in iss.get('flow') or []:
             if not isinstance(f, dict):
                 continue
             for x in f.get('items') or []:
-                if isinstance(x, dict) and bad(x.get('img')):
-                    x['img'] = ''; cleared += 1
-    return cleared
+                if isinstance(x, dict):
+                    clear_row(x)
+    return stats
+
+
+def _write_image_stats(path, stats):
+    """clean_images 사유별 건수를 today.json 옆 sanitize_images.json에 남긴다.
+
+    measure_thumbnail_coverage.py가 이를 읽어 thumbnail_coverage 기록에 합친다.
+    data 브랜치 흐름에서는 today.json과 같은 디렉터리라 함께 커밋된다.
+    """
+    try:
+        out = os.path.join(os.path.dirname(os.path.abspath(path)), 'sanitize_images.json')
+        with open(out, 'w', encoding='utf-8') as f:
+            json.dump(stats, f, ensure_ascii=False, indent=2)
+    except Exception:
+        pass
 
 
 def clean_past_flow(d):
@@ -157,13 +230,17 @@ def clean_file(path, log=True):
             d = json.load(f)
     except Exception:
         return 0
-    c = clean_images(d)
+    stats = clean_images(d)
+    _write_image_stats(path, stats)
+    c = stats['cleared']
     np, nf = clean_past_flow(d)
     if c or np or nf:
         with open(path, 'w', encoding='utf-8') as f:
             json.dump(d, f, ensure_ascii=False, separators=(',', ':'))
     if log and (c or np or nf):
-        print(f'Image/past cleanup: cleared={c} past={np} flow={nf}')
+        print(f"Image/past cleanup: cleared={c} shared={stats['shared']} "
+              f"denylist={stats['denylist']} placeholder={stats['placeholder']} "
+              f"kept_same_title={stats['kept_shared_same_title_urls']} past={np} flow={nf}")
     return c
 
 
@@ -176,6 +253,7 @@ def sanitize_today(path):
     issues = d.get('issues', [])
     iss_kospi = next((i for i in issues if '코스피' in i.get('title', '') or '증시' in i.get('title', '')), None)
 
+    placeholder_pre = 0
     for iss in issues:
         title = iss.get('title', '')
         # 1. 젠슨 황 등 인물 이슈에 코스피/증시 기사 및 차트 사진이 혼입된 경우 정합성 분리
@@ -199,11 +277,18 @@ def sanitize_today(path):
         for s in iss.get('sources', []):
             if 'ogtag/navernews' in s.get('img', ''):
                 s['img'] = ''
+                s.pop('img_via', None)
+                placeholder_pre += 1
         if iss.get('gallery'):
-            iss['gallery'] = [g for g in iss['gallery'] if 'ogtag/navernews' not in g.get('img', '')]
+            _keep = [g for g in iss['gallery'] if 'ogtag/navernews' not in g.get('img', '')]
+            placeholder_pre += len(iss['gallery']) - len(_keep)
+            iss['gallery'] = _keep
 
     # 2-b. 범용 공유 이미지·금지 이미지·무관 과거 보도 정리
-    clean_images(d)
+    _stats = clean_images(d)
+    _stats['placeholder'] += placeholder_pre
+    _stats['cleared'] += placeholder_pre
+    _write_image_stats(path, _stats)
     clean_past_flow(d)
 
     # 3. 엔티티 미디어 URL을 로컬 보존 WebP로 확정 매핑 (외부 위키미디어 hotlink 차단 방지)
