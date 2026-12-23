@@ -139,3 +139,12 @@ def test_measure_main_appends_history_and_sanitize_stats(tmp_path, monkeypatch):
     lines = hist.read_text(encoding='utf-8').strip().splitlines()
     assert len(lines) == 2
     assert json.loads(lines[-1])['articles'] == 8
+
+
+def test_thin_history_keeps_recent_and_one_per_old_day():
+    rows = [json.dumps({'measured_at': f'2026-12-{d:02d}T{h:02d}:00:00', 'n': h})
+            for d in (1, 2, 3) for h in range(24)]
+    out = [json.loads(x) for x in MTC.thin_history(rows, recent=24)]
+    assert [x['n'] for x in out[:2]] == [23, 23] and len(out) == 26
+    assert out[2]['measured_at'].startswith('2026-12-03T00')
+    assert MTC.thin_history(rows[:5]) == rows[:5]

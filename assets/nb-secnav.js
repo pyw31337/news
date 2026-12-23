@@ -50,7 +50,7 @@
       var tools = document.createElement('div');
       tools.className = 'nb-sec-tools';
       tools.innerHTML =
-        '<a class="nb-sec-ib" href="' + ROOT + '" aria-label="검색" title="검색"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.2-4.2"/></svg></a>' +
+        '<a class="nb-sec-ib" href="' + ROOT + '?q=" aria-label="검색" title="검색"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.2-4.2"/></svg></a>' +
         '<a class="nb-sec-ib" href="' + ROOT + 'me.html" aria-label="마이페이지" title="마이페이지"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12.7a4.7 4.7 0 1 0 0-9.4 4.7 4.7 0 0 0 0 9.4Z"/><path d="M3.2 20.6c1.9-4 5.1-6 8.8-6s6.9 2 8.8 6"/></svg></a>';
       (header.querySelector('.top-in') || header).appendChild(tools);
     }

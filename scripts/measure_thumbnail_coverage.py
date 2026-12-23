@@ -87,6 +87,21 @@ def measure(data):
     return d["articles"], d["with_thumbnail"]
 
 
+def thin_history(lines, recent=96):
+    """최근 측정 96건(이틀치)은 모두, 그 앞은 하루 마지막 1건만 남긴다.
+
+    30분마다 약 2KB씩 붙어 그대로 두면 1년에 35MB가 된다. 추이는 하루 1건이면 충분하다.
+    """
+    lines = [x for x in lines if x.strip()]
+    last_of_day = {}
+    for x in lines[:-recent]:
+        try:
+            last_of_day[str(json.loads(x)["measured_at"])[:10]] = x
+        except (ValueError, KeyError, TypeError):
+            continue  # 깨진 줄은 옮기지 않는다
+    return [last_of_day[d] for d in sorted(last_of_day)] + lines[-recent:]
+
+
 def _sanitize_stats(source):
     # sanitize_today.py가 today.json 옆에 남긴 사유별 제거 건수(shared/denylist/placeholder)
     if source.startswith(("http://", "https://")):
@@ -128,8 +143,9 @@ def main():
         hist = pathlib.Path(args.history) if args.history else \
             pathlib.Path(args.out).parent / "thumbnail_coverage_history.jsonl"
         hist.parent.mkdir(parents=True, exist_ok=True)
-        with hist.open("a", encoding="utf-8") as f:
-            f.write(json.dumps(out, ensure_ascii=False) + "\n")
+        old = hist.read_text(encoding="utf-8").splitlines() if hist.exists() else []
+        old.append(json.dumps(out, ensure_ascii=False))
+        hist.write_text("\n".join(thin_history(old)) + "\n", encoding="utf-8")
     print(out)
 
 

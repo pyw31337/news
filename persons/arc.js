@@ -12,7 +12,7 @@ const portraitFor=(photo,id)=>{
   const url=String(photo||'');
   if(!/^[A-Za-z0-9_-]+$/.test(raw))return'';
   const safeId=raw.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
-  return new RegExp(`^(?:data/pol/photos/|https://newsboard-sync\\.pyw213\\.workers\\.dev/m/pol/)${safeId}\\.webp$`).test(url)?url:'';
+  return new RegExp(`^(?:data/pol/photos/|https://newsboard-sync\\.pyw213\\.workers\\.dev/m/pol/)${safeId}\\.webp$`).test(url)?url.replace(/^data\//,'/news/data/'):'';
 };
 const ph=(photo,n,c,cls='',id='')=>{const u=portraitFor(photo,id);return`<div class="aph ${cls}" style="--pc:${c}">${u?`<img src="${esc(u)}" alt="" loading="lazy" onerror="this.remove()">`:''}<span>${esc((n||'?').slice(0,1))}</span></div>`};
 const TYP={birth:['출생','#8b6cf0','confetti'],edu:['학업','#2a9d8f','school'],military:['병역','#495057','shield'],career:['경력','#5b7fa6','building'],office:['공직','#3b5bdb','star-f'],election:['선거','#1f5bd8','circle-check'],party:['정당','#f08c00','repeat'],award:['수상','#e0a800','trophy'],family:['가족','#d6336c','heart-f'],assets:['재산','#2f9e44','currency-won'],allegation:['의혹·사건','#e03131','alert-triangle'],ruling:['판결','#862e9c','landmark'],news:['보도','#868e96','news']};
