@@ -24,7 +24,7 @@
     if (!header || document.querySelector('.nb-bnav')) return;
     var nav = header.querySelector('nav');
     if (!nav) return;
-    document.body.classList.add('nb-sec');
+    document.body.classList.add('nb-secshell');
 
     // 메뉴 안에 있던 안내 ⓘ 버튼은 헤더의 브랜드 바로 오른쪽으로 옮겨 메뉴와 함께 사라지지 않게 한다.
     // 데스크톱에서는 원래 자리(메뉴 안)를 그대로 두고, 모바일에서만 브랜드 오른쪽으로 옮긴다.
