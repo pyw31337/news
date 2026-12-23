@@ -7,11 +7,13 @@
 기존 필드(articles/with_thumbnail/coverage_pct)는 중복 포함 재귀 행 기준 그대로 두고,
 분해 계측을 함께 남긴다: 최상위 경로별(by_path) 행 수·보유 수, 고유 URL 기준
 (unique_url) 보유 수, img가 비었는데 img_via가 남은 행 수
-(empty_img_with_img_via), sanitize_today가 남긴 사유별 제거 건수(sanitize_images).
+(empty_img_with_img_via), sanitize_today가 남긴 사유별 제거 건수(sanitize_images),
+fill_thumbs가 남긴 채운 건수·경로별 잔여·실패 건수(thumbnail_fill).
 측정 결과는 출력 파일 옆 thumbnail_coverage_history.jsonl에도 한 줄씩 append한다
 (collect에서는 data/ 아래라 data 브랜치 커밋에 함께 들어간다). --no-history로 끌 수 있다.
 """
 import argparse, json, urllib.request, pathlib, datetime
+
 URL = "https://pyw31337.github.io/news/data/today.json"
 THUMB_KEYS = ("img", "thumbnail", "image", "image_url", "thumb")
 
@@ -102,15 +104,25 @@ def thin_history(lines, recent=96):
     return [last_of_day[d] for d in sorted(last_of_day)] + lines[-recent:]
 
 
-def _sanitize_stats(source):
-    # sanitize_today.py가 today.json 옆에 남긴 사유별 제거 건수(shared/denylist/placeholder)
+def _sidecar_stats(source, name):
+    # today.json 옆에 남긴 통계 파일(sanitize_images.json·thumbnail_fill.json)을 병합한다.
     if source.startswith(("http://", "https://")):
         return None
-    p = pathlib.Path(source).parent / "sanitize_images.json"
+    p = pathlib.Path(source).parent / name
     try:
         return json.loads(p.read_text(encoding="utf-8"))
     except Exception:
         return None
+
+
+def _sanitize_stats(source):
+    # sanitize_today.py가 today.json 옆에 남긴 사유별 제거 건수(shared/denylist/placeholder)
+    return _sidecar_stats(source, "sanitize_images.json")
+
+
+def _fill_stats(source):
+    # fill_thumbs.py가 today.json 옆에 남긴 채운 건수·경로별 잔여·실패 건수
+    return _sidecar_stats(source, "thumbnail_fill.json")
 
 
 def main():
@@ -134,6 +146,7 @@ def main():
            "unique_url": detail["unique_url"],
            "by_path": detail["by_path"],
            "sanitize_images": _sanitize_stats(args.source),
+           "thumbnail_fill": _fill_stats(args.source),
            "note": "today.json 실데이터 측정. 픽스처/쇼케이스/폴백 제외. "
                    "articles/with_thumbnail/coverage_pct는 중복 포함 재귀 행 기준, "
                    "분해는 by_path·unique_url 참조."}

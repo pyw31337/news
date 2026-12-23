@@ -419,6 +419,63 @@ def parse_history_line(line):
     }
 
 
+ASSEMBLY_SRC = "열린국회정보"
+ASSEMBLY_WIN = re.compile(r"제(\d+)대 국회의원 당선")
+# 제N대 국회의원 총선거가 치러진 해. 4년 간격이 아니어서 식으로 계산하면 틀린다(1948+4N-4 는 22대를 2032년으로 적었다).
+ELECTION_YEAR = {1: 1948, 2: 1950, 3: 1954, 4: 1958, 5: 1960, 6: 1963, 7: 1967, 8: 1971, 9: 1973, 10: 1978, 11: 1981,
+                 12: 1985, 13: 1988, 14: 1992, 15: 1996, 16: 2000, 17: 2004, 18: 2008, 19: 2012, 20: 2016, 21: 2020, 22: 2024}
+
+
+def general_election(age):
+    return str(ELECTION_YEAR.get(age, ""))
+
+
+def assembly_desc(age):
+    """재·보궐선거나 승계 여부는 국회 자료에 없어, 연도가 총선 기준임을 밝힌다."""
+    year = general_election(age)
+    return f"대한민국 제{age}대 국회의원 당선" + (f" ({year}년 총선 기준)" if year else "")
+
+
+def fix_assembly_events(result):
+    """국회 자료에서 온 사건의 연도를 바로잡는다. 증분 수집이 예전 파일을 이어 쓰므로 저장할 때마다 부른다(여러 번 불러도 같다).
+
+    1) '제N대 국회의원 당선'의 연도를 그 총선이 치러진 해로 맞춘다.
+    2) 국회 자료가 1800년대생을 100년 뒤로 적은 생일을 되돌린다(조소앙 1887 → 1987).
+       첫 당선 때 만 25세가 안 되고, 100년을 빼면 25~80세가 되는 경우만 고친다.
+    """
+    wins = births = 0
+    for info in result.values():
+        if not isinstance(info, dict):
+            continue
+        events = [e for e in info.get("events") or [] if str(e.get("src") or "").startswith(ASSEMBLY_SRC)]
+        terms = []
+        for event in events:
+            match = ASSEMBLY_WIN.match(event.get("title") or "")
+            if not match or int(match[1]) not in ELECTION_YEAR:
+                continue
+            terms.append(int(match[1]))
+            year = general_election(terms[-1])
+            if event.get("d") != year:
+                event.update(d=year, desc=assembly_desc(terms[-1]))
+                wins += 1
+        for event in events if terms else []:
+            wrong = str(event.get("d") or "")[:4]
+            if event.get("typ") != "birth" or not wrong.isdigit():
+                continue
+            first = ELECTION_YEAR[min(terms)]
+            right = str(int(wrong) - 100)
+            if first - int(wrong) >= 25 or not 25 <= first - int(right) <= 80:
+                continue
+            if str(info.get("birth_desc") or "").startswith(wrong):
+                info["birth_desc"] = right + info["birth_desc"][4:]
+            for field in ("d", "title", "desc"):
+                event[field] = str(event.get(field) or "").replace(wrong, right)
+            births += 1
+        if terms:
+            info["events"].sort(key=lambda x: (x.get("d") or "9999", x.get("stage") or ""))
+    return wins, births
+
+
 def load_politicians_archive(result):
     """국회의원 원장 전수 파싱.
 
@@ -495,11 +552,11 @@ def load_politicians_archive(result):
                 dist = t.get("district") or ""
                 kind = t.get("kind") or "지역구"
                 p_events.append({
-                    "d": str(1948 + (age * 4 - 4)) if age and age <= 22 else "",
+                    "d": general_election(age),
                     "typ": "election",
                     "stage": "정치 활동",
                     "title": f"제{age}대 국회의원 당선 · {party} · {dist} ({kind})",
-                    "desc": f"대한민국 제{age}대 국회의원 당선",
+                    "desc": assembly_desc(age),
                     "status": "fact",
                     "src": "열린국회정보(국회 공개 API)",
                     "url": "https://open.assembly.go.kr/"
@@ -1148,6 +1205,9 @@ def main():
     print(f"Removed name-copied biographies from {drop_name_copies(result):,} Wikidata entries.")
     for person_id, events in REVIEWED_EVENTS.items():
         result[person_id] = {"kind": "politician", "events": events}
+
+    wins, births = fix_assembly_events(result)
+    print(f"Fixed {wins:,} assembly election years and {births:,} birth years listed a century late.")
 
     # 직군별 통계 집계
     stats = Counter(p.get("kind", "unknown") for p in result.values() if isinstance(p, dict))
