@@ -4,7 +4,7 @@
 얻고 → ③ 그 기사 페이지의 og:image(공개 링크 미리보기 메타)를 읽는다. 페이지 읽기는 scripts/og_backfill.py의
 robots.txt 준수·같은 사이트 1.5초 간격 규칙을 그대로 쓴다. Google News 중계 주소를 풀어 쓰지 않는다.
 
-저장(CLAUDE.md RULE #74): 받은 사진은 EXIF 방향을 바로잡고 긴 변 2400px·WebP 품질 85로 줄여, 내용 SHA-256 이름
+저장(뉴스 썸네일 서빙본 예외, RULE #74 예외·2026-12-24 승인): 받은 사진은 EXIF 방향을 바로잡고 긴 변 720px·WebP 품질 82·200KB 상한으로 줄여, 내용 SHA-256 이름
 (img/story/<앞2자>/<sha256>.webp)으로 R2에 올린다(scripts/media_r2.put, GitHub Actions OIDC). 같은 사진은 같은 이름이라 중복되지 않는다.
 화면은 R2 주소(<워커>/m/<키>)를 쓰고, 올리지 못한 사진은 원본 주소로 임시 표시했다가 다음 회차에 다시 올린다.
 
@@ -24,7 +24,7 @@ import urllib.request
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.dirname(HERE))
-import story_groups as S  # noqa: E402
+import story_groups as S; from img_spec import MAX_SIDE as SPEC_MAX_SIDE, QUALITY as SPEC_QUALITY, encode_webp  # noqa: E402
 
 KST = dt.timezone(dt.timedelta(hours=9))
 BASE = "https://naverapihub.apigw.ntruss.com/search/v1/"
@@ -90,11 +90,11 @@ def page_image(link: str):
     return img
 
 
-MAX_SIDE, QUALITY, MAX_BYTES = 2400, 85, 8 * 1024 * 1024
+MAX_SIDE, QUALITY, MAX_BYTES = SPEC_MAX_SIDE, SPEC_QUALITY, 8 * 1024 * 1024  # MAX_BYTES는 원본 내려받기 상한
 
 
 def to_webp(blob: bytes):
-    """방향 보정 → 긴 변 2400px 이하 → WebP q85. 너무 작은 이미지(아이콘·로고)는 거부한다."""
+    """방향 보정 → 서빙본 규격(긴 변 720px·q82·200KB 상한, 초과 시 단계 하향). 너무 작은 이미지(아이콘·로고)는 거부한다."""
     import io
     from PIL import Image, ImageOps
     with Image.open(io.BytesIO(blob)) as im:
@@ -102,10 +102,10 @@ def to_webp(blob: bytes):
         im = ImageOps.exif_transpose(im).convert("RGB")
     if min(im.size) < 200:
         raise ValueError("small")
-    im.thumbnail((MAX_SIDE, MAX_SIDE), Image.Resampling.LANCZOS)
-    out = io.BytesIO()
-    im.save(out, "WEBP", quality=QUALITY, method=6)
-    return out.getvalue(), im.size
+    return encode_webp(im, method=6)
+    # (encode_webp가 긴 변·품질·용량 상한을 적용)
+    #
+    #
 
 
 def blob_key(webp_bytes: bytes) -> str:
@@ -152,9 +152,9 @@ def store(src_url: str, fetch=fetch_image, encode=to_webp, put=default_put):
             got, got_size = encode(raw)
         except Exception:
             continue
-        if not size or got_size[0] > size[0]:
+        if not size or max(got_size) > max(size):
             body, size = got, got_size
-        if size[0] >= 1600:
+        if max(size) >= MAX_SIDE:
             break
     if not body:
         return None
