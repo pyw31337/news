@@ -18,7 +18,8 @@ if len([n for n in os.listdir(PENDING) if n.endswith('.json')]) > BACKLOG_MAX:
 API = os.environ.get('ARCHIVE_API', 'https://newsboard-sync.pyw213.workers.dev'); KEY = os.environ.get('ARCHIVE_KEY', '')
 UA = 'NewsBoardArchive/1.0 (https://pyw31337.github.io/news/; contact via GitHub pyw31337)'
 TODAY = datetime.date.today(); ADULT = TODAY.year - 19
-AGE_YEAR = {1:1948,2:1950,3:1954,4:1958,5:1960,6:1963,7:1967,8:1971,9:1973,10:1978,11:1981,12:1985,13:1988,14:1992,15:1996,16:2000,17:2004,18:2008,19:2012,20:2016,21:2020,22:2024}
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from assembly_terms import ELECTION_YEAR as AGE_YEAR  # noqa: E402
 ASM = ('열린국회정보(국회 공개 API)', 'https://open.assembly.go.kr/')
 
 def get(url, data=None, hdr=None, tries=4):

@@ -212,4 +212,5 @@
 - **추적 구독**: 자동 사건은 합쳐지며 id가 바뀔 수 있어 `idsOf()`로 합쳐진 id를 모두 본다.
 - **검색엔진**: `scripts/seo_pages.py`가 이슈 정적 본문·구조화 데이터·`sitemap.xml`·`feed.xml`을 만든다. 렛츠뉴스는 기사 작성자가 아니므로 `NewsArticle`로 표시하지 않는다. 인물·기자 페이지는 사이트맵에 넣지 않는다. `/news/robots.txt`는 크롤러가 읽지 않는 위치라 사이트맵은 검색엔진 관리 도구에 직접 등록해야 한다.
 - 검사: `tests/test_search_alert_schedule.py`.
-- 국회의원 당선 연도는 `collect_bio.py::ELECTION_YEAR` 표만 쓴다(4년 간격 식은 22대를 2032년으로 적었다). 저장할 때마다 `fix_assembly_events`가 이어 쓴 옛 값과, 국회 자료가 100년 뒤로 적은 1800년대생 생일을 바로잡는다. 검사: `python3 -m pytest tests/test_bio_identity.py -q`.
+- 국회의원 당선 연도는 `scripts/assembly_terms.py::ELECTION_YEAR` 표만 쓴다(4년 간격 식은 22대를 2032년으로 적었다). 저장할 때마다 `fix_assembly_events`가 이어 쓴 옛 값과, 국회 자료가 100년 뒤로 적은 1800년대생 생일을 바로잡는다. 검사: `python3 -m pytest tests/test_bio_identity.py -q`.
+- 국회 자료를 새로 읽는 코드는 생일을 `assembly_terms.py::with_century`로 보정한다(안재홍 1891년생이 1991년생으로 공개됐다). 정본은 `collect_assembly.py`가 politicians 브랜치에 쓰는 값이다.
