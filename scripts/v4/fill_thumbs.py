@@ -22,6 +22,7 @@ thumbnail_fill.json 에 기록해 measure_thumbnail_coverage.py 가 thumbnail_co
 사용: python scripts/v4/fill_thumbs.py data/today.json [--archive data/archive] [--net data --budget 200]
 """
 import argparse, datetime as dt, hashlib, html, json, os, re, sys
+import time
 
 TAG = re.compile(r'^\s*(\[[^\]]*\]|【[^】]*】|\([^)]*\)|<[^>]*>)\s*')
 WORD = re.compile(r'[0-9A-Za-z가-힣]{2,}')
@@ -29,6 +30,8 @@ DEFAULT_BUDGET = 200          # 회차당 네이버 보강 시도 상한(대상 
 OG_TRIES = 3                  # 기사 1건당 og:image 시도 상한
 RETRY_DAYS = 1                # 실패한 기사 재시도 간격(일)
 STATS_NAME = 'thumbnail_fill.json'
+NET_SECONDS = 300             # 네이버 보강에 쓰는 시간 상한(초) — 워크플로 단계 제한 6분보다 먼저 스스로 멈춘다
+CACHE_V = 2                   # 올리면 '사진 없음' 기록만 비운다(찾아 둔 사진은 그대로)
 
 
 def key(t):
@@ -217,8 +220,11 @@ def net_fill(d, data_dir, budget, progress=None):
     except Exception:
         cache = {}
     cache.setdefault('ok', {}); cache.setdefault('skip', {})
-    today = dt.datetime.now(SP.KST).date()
-    st = {'tried': 0, 'ok': 0, 'skipped': 0, 'failed': 0, 'og_tries': 0, 'cache_hits': 0, 'stopped': ''}
+    if cache.get('v') != CACHE_V:                # 프로그램 오류로 잘못 쌓인 '사진 없음' 기록을 한 번 비운다
+        cache['skip'], cache['v'] = {}, CACHE_V
+    today = dt.datetime.now(SP.KST).date(); started = time.monotonic()
+    st = {'tried': 0, 'ok': 0, 'skipped': 0, 'failed': 0, 'og_tries': 0, 'cache_hits': 0, 'errors': 0, 'last_error': '',
+          'stopped': ''}
     for x in list(d.get('_thumb_todo') or []):
         k = key(x['title'])
         if im(x):
@@ -239,6 +245,8 @@ def net_fill(d, data_dir, budget, progress=None):
             continue
         if st['tried'] >= budget:
             st['stopped'] = 'budget'; break
+        if time.monotonic() - started > NET_SECONDS:
+            st['stopped'] = 'time'; break
         st['tried'] += 1
         try:
             q = re.sub(r'\s+', ' ', TAG.sub('', html.unescape(x['title']))).strip()
@@ -256,9 +264,11 @@ def net_fill(d, data_dir, budget, progress=None):
                 if img:
                     hit = c; break
             got = SP.store(img, SP.fetch_image, SP.to_webp, SP.default_put) if img else None
-        except Exception as e:
-            got = None
-            st['last_error'] = repr(e)[:200]     # 코드 오류가 '못 찾음'으로만 세어져 묻히지 않게 남긴다
+        except Exception as e:                   # 오류는 '사진 없음'이 아니다 — 세어 두고 다음 회차에 다시 시도한다
+            st['failed'] += 1; st['errors'] += 1; st['last_error'] = repr(e)[:200]
+            if progress:
+                progress(st)
+            continue
         if got:
             cache['ok'][k] = {'url': got[0], 'src': img, 'r2': got[2], 'link': hit['link'], 'at': str(today)}
             x['img'], x['img_via'] = got[0], 'net'; st['ok'] += 1
@@ -314,7 +324,7 @@ def main():
             stats['filled']['net'] = n['ok']
             stats['filled']['cache'] = n['cache_hits']
             stats['net'] = n
-            print(' · 네이버 검색 시도 %(tried)d 성공 %(ok)d 실패 %(failed)d 건너뜀 %(skipped)d %(stopped)s' % n, end='')
+            print(' · 네이버 검색 시도 %(tried)d 성공 %(ok)d 실패 %(failed)d 건너뜀 %(skipped)d 오류 %(errors)d %(last_error)s %(stopped)s' % n, end='')
         except Exception as e:                   # 실패를 통계 파일에 남기고 결정적 채움은 유지한다
             stats['error'] = repr(e)
             print(' · 네이버 보강 실패 %r' % (e,), end='', file=sys.stderr)

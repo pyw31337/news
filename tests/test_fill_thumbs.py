@@ -4,6 +4,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'scripts', 'v4'
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'scripts'))
 import fill_thumbs as F
 import measure_thumbnail_coverage as MTC
+import story_photos as REAL_SP
 
 
 def _doc():
@@ -94,21 +95,41 @@ def test_todo는_이슈_라운드로빈에_flow_최신_우선이다():
 
 
 def _fake_sp(candidates, page_image):
-    sp = types.SimpleNamespace()
-    sp.KST = dt.timezone(dt.timedelta(hours=9))
-    sp.CLEAN = lambda t: re.sub(r'<[^>]+>', '', t or '')
-    sp.naver_search = lambda q, usage_path=None, n=10: [{'title': q}]
-    sp.pick_results = lambda q, res: candidates
+    """실제 story_photos 에서 외부 호출만 바꾼다. 빈 가짜 모듈로 검사하면 없는 이름을 불러도 통과한다(#197 SP.clean)."""
+    sp = types.ModuleType('story_photos')
+    sp.__dict__.update({k: v for k, v in vars(REAL_SP).items() if not k.startswith('__')})
+    sp.naver_search = lambda q, usage_path=None, n=10: candidates
     sp.page_image = page_image
     sp.store = lambda img, *a: ('https://r2/net.webp', None, 'net.webp') if img else None
-    sp.fetch_image = sp.to_webp = sp.default_put = None
     return sp
+
+
+def test_net은_실제_모듈_이름으로_사진을_붙이고_오류를_사진없음으로_적지_않는다(tmp_path, monkeypatch):
+    title = '정부 새 대책 발표'
+    sp = _fake_sp([{'title': '<b>정부</b> 새 대책 발표', 'originallink': 'https://press.example/1'}],
+                  lambda link: 'https://img.example/x.jpg')
+    monkeypatch.setitem(sys.modules, 'story_photos', sp)
+    # 옛 판(v 없음)이 오류 때문에 쌓은 '사진 없음' 기록은 비우고 다시 찾는다
+    today = str(dt.datetime.now(sp.KST).date())
+    (tmp_path / 'thumb_cache.json').write_text(json.dumps({'ok': {}, 'skip': {F.key(title): today}}), encoding='utf-8')
+    x = {'title': title}
+    st = F.net_fill({'_thumb_todo': [x]}, str(tmp_path), 200)
+    assert x['img'] == 'https://r2/net.webp' and st['ok'] == 1 and st['errors'] == 0
+
+    def broken(link):
+        raise AttributeError('없는 이름')
+    sp.page_image = broken
+    y = {'title': title}
+    (tmp_path / 'thumb_cache.json').unlink()
+    st = F.net_fill({'_thumb_todo': [y]}, str(tmp_path), 200)
+    assert st['errors'] == 1 and '없는 이름' in st['last_error']
+    assert json.loads((tmp_path / 'thumb_cache.json').read_text(encoding='utf-8'))['skip'] == {}
 
 
 def test_net은_정확제목만_채택하고_og_시도를_제한한다(tmp_path, monkeypatch):
     tried_links = []
-    cands = [{'title': '정부 새 대책 발표 임박', 'link': 'https://sim.example/'}] + [
-        {'title': '<b>정부</b> 새 대책 발표', 'link': 'https://exact%d.example/' % i} for i in range(5)]
+    cands = [{'title': '정부 새 대책 발표 임박', 'originallink': 'https://sim.example/'}] + [
+        {'title': '<b>정부</b> 새 대책 발표', 'originallink': 'https://exact%d.example/' % i} for i in range(5)]
     def page_image(link):
         tried_links.append(link)
         return 'https://img.example/x.jpg' if 'sim' in link else None
@@ -126,14 +147,14 @@ def test_net은_정확제목만_채택하고_og_시도를_제한한다(tmp_path,
 
 
 def test_net_실패_재시도는_1일_뒤부터다(tmp_path, monkeypatch):
-    cands = [{'title': '정부 새 대책 발표', 'link': 'https://exact.example/'}]
+    cands = [{'title': '정부 새 대책 발표', 'originallink': 'https://exact.example/'}]
     monkeypatch.setitem(sys.modules, 'story_photos',
                         _fake_sp(cands, lambda link: 'https://img.example/x.jpg'))
     today = dt.datetime.now(dt.timezone(dt.timedelta(hours=9))).date()
     for skip_day, expect_tried in ((today, 0), (today - dt.timedelta(days=1), 1)):
         x = {'title': '정부 새 대책 발표'}
         (tmp_path / 'thumb_cache.json').write_text(
-            json.dumps({'ok': {}, 'skip': {F.key(x['title']): str(skip_day)}}), encoding='utf-8')
+            json.dumps({'v': F.CACHE_V, 'ok': {}, 'skip': {F.key(x['title']): str(skip_day)}}), encoding='utf-8')
         st = F.net_fill({'issues': [], '_thumb_todo': [x]}, str(tmp_path), 200)
         assert st['tried'] == expect_tried
         assert bool(x.get('img')) == bool(expect_tried)
@@ -170,13 +191,8 @@ def test_main은_결정적_채움을_먼저_저장하고_통계를_남긴다(tmp
     assert merged['thumbnail_fill']['remaining_by_path'] == {'flow': 1, 'timeline': 0}
 
 
-def test_story_photos_names_used_by_net_fill_exist():
-    """2026-12-23: 실제 모듈에 없는 SP.clean 을 불러 네이버 보강이 하루 동안 0건이었다. 가짜 모듈 검사로는 못 잡는다."""
-    import importlib
-    base = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'scripts', 'v4')
-    src = open(os.path.join(base, 'fill_thumbs.py'), encoding='utf-8').read()
-    sys.path.insert(0, base)
-    sys.modules.pop('story_photos', None)
-    real = importlib.import_module('story_photos')
+def test_net_fill이_부르는_이름은_실제_story_photos에_있다():
+    """실행되지 않는 갈래에서 없는 이름을 불러도 잡는다(#197 SP.clean)."""
+    src = open(F.__file__, encoding='utf-8').read()
     names = set(re.findall(r'\bSP\.([A-Za-z_]+)', src))
-    assert names and not [n for n in names if not hasattr(real, n)]
+    assert names and not [n for n in names if not hasattr(REAL_SP, n)]
