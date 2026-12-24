@@ -107,14 +107,14 @@ def test_page_candidates_prefers_large_meta_and_srcset():
     assert not any("logo" in c for c in cands)
 
 
-def test_og_webp_keeps_1600_not_480():
+def test_og_webp_caps_720_thumb_spec():
     import io
     import pytest
     Image = pytest.importorskip("PIL.Image")
     buf = io.BytesIO()
     Image.new("RGB", (2000, 1000), (10, 20, 30)).save(buf, "JPEG")
     _, size = og_backfill.webp(buf.getvalue())
-    assert size == (1600, 800)
+    assert size == (720, 360)  # 뉴스 썸네일 서빙본 예외: 긴 변 720
 
 
 def test_story_store_tries_hires_candidate_first():
