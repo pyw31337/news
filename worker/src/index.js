@@ -314,7 +314,7 @@ async function pubPut(env, req, url) {
   const k = url.searchParams.get('k') || '';
   if (!PUB_KEY(k) || !req.body) return J(env, req, { error: 'bad' }, 400);
   const ext = k.split('.').pop().toLowerCase();
-  const o = await env.BK.put('pub/' + k, req.body, { httpMetadata: { contentType: MIME[ext] || 'application/octet-stream' }, customMetadata: { sha256: req.headers.get('X-Sha256') || '' } });
+  const o = await env.BK.put('pub/' + k, req.body, { httpMetadata: { contentType: MIME[ext] || 'application/octet-stream' }, customMetadata: { sha256: req.headers.get('X-Sha256') || '', rc: req.headers.get('X-Rc') || '' } });  // rc=재압축 처리 표시(r2_recompress put 스탬프)
   return J(env, req, { ok: true, k, bytes: o.size, etag: o.etag });
 }
 // Authenticated inventory of the existing public article derivatives.
@@ -326,7 +326,7 @@ async function publicImageInventory(env, req, url) {
   for (let pageIndex = 0; pageIndex < 3; pageIndex++) {
     const page = await env.BK.list({ prefix: 'pub/img/', cursor, limit: 1000, include: ['customMetadata'] });
     for (const object of page.objects) {
-      objects.push([object.key.slice(4), object.size, object.customMetadata?.sha256 || '', object.etag]);
+      objects.push([object.key.slice(4), object.size, object.customMetadata?.sha256 || '', object.etag, object.customMetadata?.rc || '']);
     }
     cursor = page.truncated ? page.cursor : null;
     if (!cursor) break;
