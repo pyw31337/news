@@ -16,7 +16,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          sparse-checkout: scripts/r2_recompress.py
+          sparse-checkout: scripts  # r2_recompress.py + img_spec.py
+# (scripts 전체를 받아 헬퍼 임포트 보장)
           sparse-checkout-cone-mode: false
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
@@ -25,10 +26,10 @@ jobs:
         env:
           DRY: ${{ inputs.dry_run }}
         run: |
-          FLAG=""
+          export RC_SUNSET_START=2026-12-24  # 병합일 기준 20배치/3일 하드 선셋; FLAG=""
           if [ "$DRY" != "false" ]; then FLAG="--dry-run"; fi
           python scripts/r2_recompress.py \
             --max "${{ github.event.inputs.max || '15000' }}" \
             --quality "${{ github.event.inputs.quality || '82' }}" \
-            --sec 2700 $FLAG
+            --sec 2700 $FLAG | tee /tmp/rc.log; grep '^SUMMARY ' /tmp/rc.log >> "$GITHUB_STEP_SUMMARY" || true
 
