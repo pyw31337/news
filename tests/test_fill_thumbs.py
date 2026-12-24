@@ -189,3 +189,10 @@ def test_main은_결정적_채움을_먼저_저장하고_통계를_남긴다(tmp
     merged = json.loads(out.read_text(encoding='utf-8'))
     assert merged['thumbnail_fill']['filled_total'] == 2
     assert merged['thumbnail_fill']['remaining_by_path'] == {'flow': 1, 'timeline': 0}
+
+
+def test_net_fill이_부르는_이름은_실제_story_photos에_있다():
+    """실행되지 않는 갈래에서 없는 이름을 불러도 잡는다(#197 SP.clean)."""
+    src = open(F.__file__, encoding='utf-8').read()
+    names = set(re.findall(r'\bSP\.([A-Za-z_]+)', src))
+    assert names and not [n for n in names if not hasattr(REAL_SP, n)]
