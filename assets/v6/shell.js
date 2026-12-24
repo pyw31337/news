@@ -83,7 +83,7 @@
   ];
   function header(active) {
     return '<div class="gh-row wrap">' +
-      '<a class="brand" href="' + ROOT + '" aria-label="렛츠뉴스 홈"><img class="brand-sym" src="' + ROOT + 'icons/favicon-64.png" alt="" width="28" height="28" decoding="async"><span class="brand-t"><b>렛츠</b>뉴스</span></a>' +
+      '<a class="brand" href="' + ROOT + '" aria-label="Let\'s News 홈"><img class="brand-sym" src="' + ROOT + 'icons/favicon-64.png" alt="" width="28" height="28" decoding="async"><span class="brand-t"><b>Let\'s</b> News</span></a>' +
       '<nav class="gh-nav" aria-label="주요 메뉴">' + MENU.map(function (m) {
         return '<a href="' + m[2] + '" data-menu="' + m[0] + '"' + (m[0] === active ? ' aria-current="page"' : '') + '><span class="nav-i">' + ic(m[3]) + '</span>' + m[1] + '</a>';
       }).join('') + '</nav>' +
