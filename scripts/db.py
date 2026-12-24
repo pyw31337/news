@@ -2,13 +2,13 @@
 """NewsBoard 자체 DB 채우기 (collect·enrich·global_news 뒤에 실행)
 1) 기사 DB: data/db/articles/YYYY-MM-DD/HHMM.json.gz — 그날 처음 본 기사만 조각으로 한 번 기록(덮어쓰기 없음 → git 이력 비대화 방지)
 2) 엔티티 DB: data/db/entities/<해시>.json — 인물·기업·장소 타임라인 누적(최대 3000건) + 매 실행 몇 개씩 과거 백필(2·5·10년 전)
-3) 사진: media/ (별도 media 브랜치)에 가장 큰 원본을 찾아 WebP(가로 최대 2400·확대 없음, 품질 85, 원본 크기 기록, URL 해시 파일명, 내용 해시로 중복 제거) 저장 후
+3) 사진: media/ (별도 media 브랜치)에 가장 큰 원본을 찾아 WebP(뉴스 썸네일 서빙본 예외: 긴 변 최대 720·확대 없음, 품질 82·200KB 상한, 원본 크기 기록, URL 해시 파일명, 내용 해시로 중복 제거) 저장 후
    today/global JSON 이미지 주소를 자체 주소로 교체(원본은 *_src 보관). 용량 상한 넘으면 오래 안 쓴 것부터 삭제
 환경변수: BACKFILL_N(기본 6), MEDIA_MAX_MB(기본 900), MEDIA_NEW_MAX(실행당 새 이미지, 기본 100)"""
 import os, json, gzip, glob, hashlib, re, io, time, html, datetime as dt, urllib.request, urllib.parse
 from concurrent.futures import ThreadPoolExecutor
 from identity_conflict import identity_conflict
-from image_hires import article_image_candidates, upgrade_candidates as upgrade
+from image_hires import article_image_candidates, upgrade_candidates as upgrade; from img_spec import MAX_SIDE, encode_webp
 BASE = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 ROOT = os.path.join(BASE, 'data'); MEDIA = os.path.join(BASE, 'media')
 KST = dt.timezone(dt.timedelta(hours=9)); NOW = dt.datetime.now(KST); DAY = NOW.strftime('%Y-%m-%d')
@@ -113,11 +113,11 @@ with ThreadPoolExecutor(3) as ex:
         e = load(os.path.join(ED, IDX[name]['f'] + '.json'), {}) or {}
         merge_ent(name, e.get('type'), items); IDX[name]['backfill'] = IDX[name].get('backfill', 0) + 1
 save(IDX_P, IDX); REPORT['entities_db'] = len(IDX); REPORT['entity_items'] = sum(v.get('n', 0) for v in IDX.values()); REPORT['backfilled'] = queue
-# ---------- 3) 사진: 가장 큰 원본을 찾아 WebP(q85, 확대 없음)로 보존 + 원본 픽셀 크기 기록 ----------
+# ---------- 3) 사진: 썸네일 서빙본 규격(img_spec: 긴 변 720·q82·200KB)으로 저장 + 원본 픽셀 크기 기록 ----------
 # 뉴스 사진의 해상도는 신뢰도. 화면(assets/sharp.js)은 기록된/실제 크기와 칸 크기×화면 배율을 비교해 흐린 사진은 쓰지 않고 디자인 카드로 대체.
 try: from PIL import Image
 except Exception: Image = None
-MAP_P = os.path.join(MEDIA, 'map.json'); MAXW = 2400; MINW = 400; MV = 3  # v3: 고해상도 후보로 다시 수집
+MAP_P = os.path.join(MEDIA, 'map.json'); MAXW = MAX_SIDE; MINW = 400; MV = 3  # v3: 고해상도 후보로 다시 수집(서빙본은 img_spec 상한)
 # 썸네일 -> 원본·고해상도 후보는 image_hires.upgrade (원래 주소는 마지막 후보)
 import json as _json, urllib.request as _ur
 UA={'User-Agent':'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124 Safari/537.36'}
@@ -198,7 +198,7 @@ if Image and os.path.isdir(MEDIA):
             try: im = Image.open(io.BytesIO(b)); im.load()
             except Exception: continue
             if not top or im.width > top.width: top = im
-            if top.width >= 1600: break  # 고해상도를 얻으면 더 받지 않는다
+            if max(top.size) >= MAX_SIDE: break  # 서빙본 상한을 채우면 더 받지 않는다
         return top
     def fetch(u):
         if u.startswith('page:'):
@@ -212,7 +212,7 @@ if Image and os.path.isdir(MEDIA):
             if not im: return u, None, 0, 0
             return shrink(u, im)
         im = best(upgrade(u))
-        if (not im or im.width < 1600) and PAGE.get(u):  # 썸네일뿐이면 기사 페이지 원본 후보까지 본다
+        if (not im or max(im.size) < MAX_SIDE) and PAGE.get(u):  # 썸네일뿐이면 기사 페이지 원본 후보까지 본다
             alt = best([c for x in page_imgs(PAGE[u]) for c in upgrade(x)][:18])
             if alt and (not im or alt.width > im.width): im = alt
         if not im: return u, None, 0, 0
@@ -220,9 +220,9 @@ if Image and os.path.isdir(MEDIA):
     def shrink(u, im):
         w0, h0 = im.size
         if w0 < MINW or h0 < 200: return u, None, w0, h0   # 너무 작음 → 쓰지 않음(디자인 카드로 대체)
-        if im.mode not in ('RGB', 'L'): im = im.convert('RGB')
-        if im.width > MAXW: im = im.resize((MAXW, round(im.height * MAXW / im.width)), Image.LANCZOS)   # 축소만, 확대 없음
-        o = io.BytesIO(); im.save(o, 'WEBP', quality=85, method=5); return u, o.getvalue(), im.width, im.height
+        data, (w, h) = encode_webp(im, method=5)  # 긴 변 720·q82·200KB 상한(초과 시 q76→q70→640 단계 하향)
+        return u, data, w, h
+        # (위 encode_webp 결과가 서빙본)
     added = upd = small = 0
     with ThreadPoolExecutor(16) as ex:
         for u, w, W, H in ex.map(fetch, todo + ptodo):
