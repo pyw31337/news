@@ -1,4 +1,4 @@
-"""수집 기사 대표 이미지(og:image) 보강 → R2 img/og/<hh>/<해시>.webp(긴 변 1600px, 원본·고해상도 후보 우선), 추가 전용.
+"""수집 기사 대표 이미지(og:image) 보강 → R2 img/og/<hh>/<해시>.webp(뉴스 썸네일 서빙본 예외: 긴 변 720px·q82·200KB 상한, 원본·고해상도 후보 우선), 추가 전용.
   python scripts/og_backfill.py <data> [--upload] [--max N] [--sec S]
 대상 우선순위: 1계층 인물 기사 타임라인(db/people/t) → 기사 DB(db/articles). news.google.com(중계 주소)은 제외.
 robots.txt를 지키고, 같은 사이트는 1.5초에 한 번만, 회차당 --max 건·--sec 초 안에서만. 실패는 30일 뒤 다시.
@@ -9,7 +9,7 @@ from concurrent.futures import ThreadPoolExecutor
 from collections import defaultdict
 import threading
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from image_hires import article_image_candidates, upgrade_candidates
+from image_hires import article_image_candidates, upgrade_candidates; from img_spec import MAX_SIDE, RECOLLECT_BELOW, encode_webp
 
 UA = 'NewsBoardThumb/1.0 (+https://github.com/pyw31337/news)'
 NOW = dt.datetime.now(dt.timezone(dt.timedelta(hours=9)))
@@ -99,8 +99,8 @@ def webp(blob):
         s.load(); im = ImageOps.exif_transpose(s).convert('RGB')
     if min(im.size) < 160:
         raise ValueError('small')
-    im.thumbnail((1600, 1600), Image.Resampling.LANCZOS)  # 썸네일 축소본이 아니라 긴 변 1600px까지 보존
-    b = io.BytesIO(); im.save(b, 'WEBP', quality=85, method=6); return b.getvalue(), im.size
+    # 뉴스 썸네일 서빙본 예외(img_spec): 긴 변 720·q82·200KB 상한, 초과 시 q76→q70→640 단계 하향
+    return encode_webp(im, method=6)
 
 
 def targets(data):
@@ -125,7 +125,7 @@ def main():
     mp = os.path.join(a.data, 'db', 'og', 'map.json'); os.makedirs(os.path.dirname(mp), exist_ok=True)
     M = jl(mp, {}); M.setdefault('u', {}); M.setdefault('skip', {}); M.setdefault('m', {}); M.setdefault('hv', {})
     T = targets(a.data)
-    todo = [u for u in T if (u not in M['u'] or ((M['u'][u][1] if len(M['u'][u]) > 1 else 0) < 1200 and M['hv'].get(u) != 2)) and              (NOW.date() - dt.date.fromisoformat(M['skip'].get(u, '2000-01-01')[:10])).days >= 30][:a.max]
+    todo = [u for u in T if (u not in M['u'] or ((M['u'][u][1] if len(M['u'][u]) > 1 else 0) < RECOLLECT_BELOW and M['hv'].get(u) != 2)) and              (NOW.date() - dt.date.fromisoformat(M['skip'].get(u, '2000-01-01')[:10])).days >= 30][:a.max]
     print('대상', len(T), '완료', sum(1 for u in T if u in M['u']), '이번 회차', len(todo))
     put = None
     if a.upload:
@@ -147,9 +147,9 @@ def main():
                     got_b, got_sz = webp(blob)
                 except Exception:
                     continue
-                if not sz or got_sz[0] > sz[0]:
+                if not sz or max(got_sz) > max(sz):
                     b, sz = got_b, got_sz
-                if sz[0] >= 1600:
+                if max(sz) >= MAX_SIDE:
                     break
             if not b:
                 raise ValueError('no_hires_candidate')
