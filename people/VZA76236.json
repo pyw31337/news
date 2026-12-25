@@ -68,11 +68,11 @@
   "ages": [
    "22"
   ],
-  "lead_count": 32,
-  "co_count": 636,
+  "lead_count": 33,
+  "co_count": 637,
   "passed": 5,
   "by_result": {
-   "계류": 26,
+   "계류": 27,
    "대안반영폐기": 4,
    "수정가결": 1,
    "철회": 1
@@ -95,16 +95,28 @@
    "2026-09": 1,
    "2026-10": 1,
    "2026-11": 4,
-   "2026-12": 3
+   "2026-12": 4
   },
   "recent": [
+   {
+    "id": "PRC_0C650D37F57246D4AE21E8075DB1E9",
+    "no": "2224360",
+    "name": "경찰관 직무집행법 일부개정법률안",
+    "date": "2026-12-24",
+    "age": 22,
+    "committee": null,
+    "result": "계류",
+    "proc_date": null,
+    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_0C650D37F57246D4AE21E8075DB1E9&ageFrom=22&ageTo=22",
+    "proposer": "박선원의원 등 10인"
+   },
    {
     "id": "PRC_93B992608C1C4707AF378AEC749D15",
     "no": "2224287",
     "name": "방위사업법 일부개정법률안",
     "date": "2026-12-23",
     "age": 22,
-    "committee": null,
+    "committee": "국방위원회",
     "result": "계류",
     "proc_date": null,
     "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_93B992608C1C4707AF378AEC749D15&ageFrom=22&ageTo=22",
@@ -116,7 +128,7 @@
     "name": "경찰관 직무집행법 일부개정법률안",
     "date": "2026-12-23",
     "age": 22,
-    "committee": null,
+    "committee": "행정안전위원회",
     "result": "계류",
     "proc_date": null,
     "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_39595C76F01A4A0DB4C9A0A37A7004&ageFrom=22&ageTo=22",
@@ -445,18 +457,6 @@
     "proc_date": null,
     "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_E2D4E0C7C0B5X1X6V1W6V5V9T6B2C6&ageFrom=22&ageTo=22",
     "proposer": "박선원의원 등 12인"
-   },
-   {
-    "id": "PRC_T2F4E0D6J1J7H1Q1O0O6N0S8R9Q7P8",
-    "no": "2201559",
-    "name": "국가정보원법 일부개정법률안",
-    "date": "2024-07-10",
-    "age": 22,
-    "committee": "정보위원회",
-    "result": "계류",
-    "proc_date": null,
-    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_T2F4E0D6J1J7H1Q1O0O6N0S8R9Q7P8&ageFrom=22&ageTo=22",
-    "proposer": "박선원의원 등 10인"
    }
   ],
   "source": {
