@@ -80,7 +80,7 @@ jobs:
       - name: 만료 세션 정리 (기존 scheduled 동작 유지)
         working-directory: worker
         run: |
-          npx wrangler d1 execute newsboard-sync --remote --command "DELETE FROM sessions WHERE expires_at < CAST(strftime('%s','now') AS INTEGER)*1000; DELETE FROM oauth_state WHERE created_at < CAST(strftime('%s','now') AS INTEGER)*1000-600000;"
+          npx wrangler d1 execute newsboard-sync --remote --command "DELETE FROM sessions WHERE exp < CAST(strftime('%s','now') AS INTEGER)*1000; DELETE FROM oauth_state WHERE exp < CAST(strftime('%s','now') AS INTEGER)*1000;"
       - name: 30일 지난 백업만 정리 (d1/archive 날짜 파일 한정)
         working-directory: worker
         run: |
