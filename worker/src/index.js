@@ -652,5 +652,5 @@ export default {
       return J(env, req, { error: 'not_found' }, 404);
     } catch (e) { return J(env, req, { error: 'server' }, 500); }
   },
-  async scheduled(ev, env, ctx) { ctx.waitUntil(backup(env)); },
+    // 매일 04:10 KST D1 백업은 GitHub Actions d1-backup 워크플로로 이관됨(scheduled 핸들러 제거).
 };
