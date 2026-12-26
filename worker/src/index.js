@@ -121,7 +121,7 @@ async function login(env, provider, sub, keep = true, linkUid = '') {
   await env.DB.prepare('INSERT INTO sessions(th,uid,exp) VALUES(?,?,?)').bind(await sha(tok), uid, now() + (keep ? SESSION_DAYS * DAY : SHORT_HOURS * 36e5)).run();
   return tok;
 }
-const back = (env, q) => Response.redirect(env.SITE + 'login/#' + new URLSearchParams(q).toString(), 302);
+const back = (env, q) => new Response(null, { status: 302, headers: { Location: env.SITE + 'login/#' + new URLSearchParams(q).toString(), 'Cache-Control': 'private, no-store' } });
 const safeRet = r => (r && /^[A-Za-z0-9\-_\/.%#=&?~가-힣]{0,300}$/.test(r) && !r.startsWith('/') && !r.includes('//') && !r.includes('..')) ? r : '';
 const SHORT_HOURS = 24;
 async function oauthStart(env, url, p, opt = {}) {
@@ -469,7 +469,7 @@ async function archive(env, req, url, p) {
     try {
       const r = (await A.prepare("SELECT e.d,e.typ,e.title,e.src,e.url,e.pid,p.name FROM (SELECT d,typ,title,src,url,pid FROM events ORDER BY d DESC LIMIT 20000) e LEFT JOIN persons p ON p.id=e.pid WHERE e.title LIKE ? ESCAPE '\\' ORDER BY e.d DESC LIMIT ?").bind(like, lim).all()).results;
       return AJ(env, req, { q, scanned: 20000, items: r }, 200, 3600);
-    } catch (e) { return AJ(env, req, { q, items: [], error: 'busy' }, 200, 60); }
+    } catch (e) { return AJ(env, req, { q, items: [], error: 'busy' }, 200, 0); }
   }
   if (p === '/archive/done') return AJ(env, req, (await A.prepare('SELECT id,updated FROM persons').all()).results, 200, 0);
   if (p === '/archive/people') {
