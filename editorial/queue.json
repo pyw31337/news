@@ -1,0 +1,345 @@
+{
+  "schema": "newsboard.editorial-queue.v2",
+  "date": "2026-12-27",
+  "generated_at": "2026-12-27T08:49:48+09:00",
+  "handoff": {
+    "state": "brief_ready",
+    "owner": "unassigned",
+    "daily_minimum": "Select one highest-priority reviewed candidate for a bespoke visual asset. Other candidates may use the safe fallback.",
+    "daily_caps": {
+      "comics": 3,
+      "card_news": 3
+    },
+    "providers": [
+      "Claude",
+      "Gemini",
+      "Grok",
+      "local Apple model",
+      "human editor"
+    ],
+    "next_action": "Select one item, check every story beat against linked sources, create or reuse an asset that satisfies visual_contract, then register it in assets/editorial-art.json.",
+    "resume_commands": [
+      "python scripts/editorial_queue.py --validate",
+      "FUN_DATA=data FUN_AI_SEC=0 python scripts/fun.py",
+      "npm run validate"
+    ],
+    "completion_definition": "A comic/card item has four evidence-backed beats, a registered visual asset or safe fallback, and passes the no-filler validator."
+  },
+  "candidates": [
+    {
+      "issue_id": "i356b3026",
+      "title": "[속보] 20대 공무원, 울릉도 발령 한달 만에 숨진 채 발견",
+      "category": "경제",
+      "rank": 5,
+      "priority_score": 37,
+      "production_types": [
+        "comic",
+        "card_news"
+      ],
+      "status": "needs_fact_review",
+      "facts": [
+        "경북 울릉도에서 공직 생활을 시작한 20대 공무원이 발령 한 달여 만에 숨진 채 발견됐다.",
+        "[속보] 20대 공무원, 울릉도 발령 한달 만에 숨진 채 발견",
+        "울릉경찰서는 오늘(26일) 오전 7시 30분쯤 울릉읍 도로 인근에서 20대 공무원 A씨가 숨진 사건과 관련해 정확한 사망 경위를 조사하고 있습니다.",
+        "A씨는 지난달 초 울릉군에 발령받아 근무해 왔는데, 주민이 발견해...",
+        "[속보]발령 한달 울릉도 20대 공무원, 숨진채 발견"
+      ],
+      "sources": [
+        {
+          "press": "디지털타임스",
+          "title": "[속보] 20대 공무원, 울릉도 발령 한달 만에 숨진 채 발견",
+          "url": "https://n.news.naver.com/article/029/0003066277"
+        },
+        {
+          "press": "tbc.co.kr",
+          "title": "울릉서 20대 공무원 숨진 채 발견...경찰 조사",
+          "url": "https://www.tbc.co.kr/news/view?pno=20261226170803AE00750&id=215037"
+        },
+        {
+          "press": "문화일보",
+          "title": "[속보]발령 한달 울릉도 20대 공무원, 숨진채 발견",
+          "url": "https://n.news.naver.com/article/021/0002842651"
+        },
+        {
+          "press": "중앙일보",
+          "title": "이제 막 발령…울릉서 20대 신규 공무원 숨진 채 발견",
+          "url": "https://n.news.naver.com/article/025/0003575322"
+        }
+      ],
+      "story_beats": [
+        {
+          "panel": 1,
+          "purpose": "무슨 일이 있었나",
+          "evidence": "경북 울릉도에서 공직 생활을 시작한 20대 공무원이 발령 한 달여 만에 숨진 채 발견됐다."
+        },
+        {
+          "panel": 2,
+          "purpose": "왜 이 일이 생겼나",
+          "evidence": "A씨는 지난달 초 울릉군에 발령받아 근무해 온 신규 공무원인 것으로 파악됐다."
+        },
+        {
+          "panel": 3,
+          "purpose": "핵심 수치·근거",
+          "evidence": "[속보] 20대 공무원, 울릉도 발령 한달 만에 숨진 채 발견"
+        },
+        {
+          "panel": 4,
+          "purpose": "다음에 검증할 지표·조건",
+          "evidence": "다음 발표에서 원인이 된 조건과 핵심 수치의 변화를 확인"
+        }
+      ],
+      "visual_brief": {
+        "scene": "reportage",
+        "direction": "사건을 설명하는 실제 사물·공간을 쓰고 도시 배경·노을 반복을 피할 것",
+        "comic": "세로 4컷: 상단 가로 와이드 1컷 → 가운데 좌·우 분할 2컷 → 하단 가로 와이드 1컷. 같은 보리·누리 캐릭터의 의상·비율을 유지하되, 네 컷의 카메라·행동·실제 사물은 모두 달리한다. 이미지 안에는 읽을 한글, 말풍선, 회사 로고, 실존 인물 얼굴을 넣지 않는다. 말풍선과 대사는 웹 오버레이로 제공한다.",
+        "card_news": "표지 1장 + 사건·원인·근거·다음 신호를 독립 카드로. 각 카드에는 해당 사실을 설명하는 고유한 도표·물체·공간을 쓰며, 근거 없는 장식 문구와 같은 배경 재사용을 금지한다."
+      },
+      "visual_contract": {
+        "layout": "comic: 1-wide / 2-split / 1-wide, card: one visual idea per card",
+        "continuity": "Bori is warm orange; Nuri is navy. Keep silhouette and costume consistent across the four panels.",
+        "composition": "Leave clean upper-side negative space for two HTML speech bubbles. Do not place essential evidence behind bubble zones.",
+        "evidence": "Every panel must visibly support its assigned story beat; panel 2 is the cause, panel 3 is the named number or evidence, panel 4 is a concrete next signal.",
+        "forbid": [
+          "read-the-original CTA",
+          "generic city sunset",
+          "generic classroom chalkboard",
+          "copied panel composition",
+          "invented chart number",
+          "real-person likeness"
+        ],
+        "acceptance": [
+          "four distinct panel scenes",
+          "no rasterized text or speech bubbles",
+          "source beats checked",
+          "asset registered in assets/editorial-art.json"
+        ]
+      },
+      "asset": {
+        "existing": "",
+        "action": "generate_after_human_fact_check"
+      },
+      "quality_gate": {
+        "cause_grounded": true,
+        "numeric_or_specific_evidence": true,
+        "sources": 4,
+        "continuity_quality": 0.76,
+        "continuity_gaps": [
+          "발단·의혹",
+          "입장·공방",
+          "사법·처분"
+        ],
+        "no_generic_closing": true
+      }
+    },
+    {
+      "issue_id": "ia4faae7d",
+      "title": "로또 1256회 당첨번호 20억, '경기 연이어 쏟아지며 후끈'",
+      "category": "경제",
+      "rank": 6,
+      "priority_score": 37,
+      "production_types": [
+        "comic",
+        "card_news"
+      ],
+      "status": "needs_fact_review",
+      "facts": [
+        "로또 1256회 당첨번호 조회 결과 2등 6616만원씩 로또복권 판매점이 가장 많이 몰린 경기 지역에서 이번 회차 1등 자동 당첨이 사실상 쏟아졌다.",
+        "로또 1등 당첨번호 ‘9, 10, 15, 21, 23, 40’…보너스 ‘28’",
+        "제1256회 로또 1등 15명…당첨금 각 20.1억(종합)",
+        "[ 역대 로또 당첨번호 조회 ] 역대 로또 당첨번호 조회는 회차, 1등 당첨자 수, 로또 1등 당첨금, 로또 당첨번호 순이다.",
+        "1255회 로또 1등 14명 2,038,660,849원 4, 14, 16, 23, 31, 45 / 27 1254회 로또 1등 16명 1,465,062,394원"
+      ],
+      "sources": [
+        {
+          "press": "경향신문",
+          "title": "로또 1등 당첨번호 ‘9, 10, 15, 21, 23, 40’…보너스 ‘28’",
+          "url": "https://www.khan.co.kr/article/202612262045001/?utm_source=khan_rss&utm_medium=rss&utm_campaign=total_news"
+        },
+        {
+          "press": "이데일리",
+          "title": "제1256회 로또 1등 15명…당첨금 각 20.1억(종합)",
+          "url": "https://n.news.naver.com/article/018/0006431077"
+        },
+        {
+          "press": "bntnews.co.kr",
+          "title": "로또 당첨금 번호·지역 1256회",
+          "url": "https://www.bntnews.co.kr/article/view/bnt202612260139"
+        },
+        {
+          "press": "kbsm.net",
+          "title": "1256회 로또, 1등 15명 20억씩…대박 판매점은?",
+          "url": "https://www.kbsm.net/news/view.php?idx=547523"
+        }
+      ],
+      "story_beats": [
+        {
+          "panel": 1,
+          "purpose": "무슨 일이 있었나",
+          "evidence": "로또 1256회 당첨번호 조회 결과 2등 6616만원씩 로또복권 판매점이 가장 많이 몰린 경기 지역에서 이번 회차 1등 자동 당첨이 사실상 쏟아졌다."
+        },
+        {
+          "panel": 2,
+          "purpose": "왜 이 일이 생겼나",
+          "evidence": "구입비용 1000원을 뺀 금액을 기준으로 3억원까지 22%, 3억원을 넘는..."
+        },
+        {
+          "panel": 3,
+          "purpose": "핵심 수치·근거",
+          "evidence": "로또 1등 당첨번호 ‘9, 10, 15, 21, 23, 40’…보너스 ‘28’"
+        },
+        {
+          "panel": 4,
+          "purpose": "다음에 검증할 지표·조건",
+          "evidence": "다음 발표에서 원인이 된 조건과 핵심 수치의 변화를 확인"
+        }
+      ],
+      "visual_brief": {
+        "scene": "reportage",
+        "direction": "사건을 설명하는 실제 사물·공간을 쓰고 도시 배경·노을 반복을 피할 것",
+        "comic": "세로 4컷: 상단 가로 와이드 1컷 → 가운데 좌·우 분할 2컷 → 하단 가로 와이드 1컷. 같은 보리·누리 캐릭터의 의상·비율을 유지하되, 네 컷의 카메라·행동·실제 사물은 모두 달리한다. 이미지 안에는 읽을 한글, 말풍선, 회사 로고, 실존 인물 얼굴을 넣지 않는다. 말풍선과 대사는 웹 오버레이로 제공한다.",
+        "card_news": "표지 1장 + 사건·원인·근거·다음 신호를 독립 카드로. 각 카드에는 해당 사실을 설명하는 고유한 도표·물체·공간을 쓰며, 근거 없는 장식 문구와 같은 배경 재사용을 금지한다."
+      },
+      "visual_contract": {
+        "layout": "comic: 1-wide / 2-split / 1-wide, card: one visual idea per card",
+        "continuity": "Bori is warm orange; Nuri is navy. Keep silhouette and costume consistent across the four panels.",
+        "composition": "Leave clean upper-side negative space for two HTML speech bubbles. Do not place essential evidence behind bubble zones.",
+        "evidence": "Every panel must visibly support its assigned story beat; panel 2 is the cause, panel 3 is the named number or evidence, panel 4 is a concrete next signal.",
+        "forbid": [
+          "read-the-original CTA",
+          "generic city sunset",
+          "generic classroom chalkboard",
+          "copied panel composition",
+          "invented chart number",
+          "real-person likeness"
+        ],
+        "acceptance": [
+          "four distinct panel scenes",
+          "no rasterized text or speech bubbles",
+          "source beats checked",
+          "asset registered in assets/editorial-art.json"
+        ]
+      },
+      "asset": {
+        "existing": "",
+        "action": "generate_after_human_fact_check"
+      },
+      "quality_gate": {
+        "cause_grounded": true,
+        "numeric_or_specific_evidence": true,
+        "sources": 4,
+        "continuity_quality": 0.68,
+        "continuity_gaps": [
+          "발단·의혹",
+          "입장·공방",
+          "수사·대응"
+        ],
+        "no_generic_closing": true
+      }
+    },
+    {
+      "issue_id": "iaacc249a",
+      "title": "“‘대견하다’ ‘잘하고 있다’고 한 번 더 말해줄걸”…세남매 빈소에 눈물만",
+      "category": "사회",
+      "rank": 4,
+      "priority_score": 37,
+      "production_types": [
+        "comic",
+        "card_news"
+      ],
+      "status": "needs_fact_review",
+      "facts": [
+        "“자기도 아직 어린아이인데 동생들 챙기는 모습이 참 대견했어요.",
+        "아이들에게 줄 성탄절 선물을 사러 마트에 다녀오던 길이었습니다.",
+        "분향소에는 세 남매의 사진이 영정으로...",
+        "\"] 전남광주시와 장흥군은 화재 피해 지원금과 장례비를 지원하고, 지역 단체들과 함께 가족을 돕기 위한...",
+        "“아가, 엄마가 미안해”…장흥 삼남매 빈소 눈물바다"
+      ],
+      "sources": [
+        {
+          "press": "kbs.co.kr",
+          "title": "“삼 남매 선물 사러 간 사이”…‘슬픔’ 잠긴 마을",
+          "url": "https://n.news.naver.com/mnews/article/056/0012320743?sid=102"
+        },
+        {
+          "press": "채널A",
+          "title": "“아가, 엄마가 미안해”…장흥 삼남매 빈소 눈물바다",
+          "url": "https://n.news.naver.com/article/449/0000371985"
+        },
+        {
+          "press": "세계일보",
+          "title": "‘성탄절 비극’ 어린 세 남매 숨진 장흥 주택 화재…경찰·소방 현장 합동 감식",
+          "url": "https://n.news.naver.com/article/022/0004186001"
+        },
+        {
+          "press": "매일경제",
+          "title": "“‘잘하고 있다’고 한 번 더 말해줄걸”…세남매 빈소엔 서글픈 울음 소리만",
+          "url": "https://www.mk.co.kr/news/society/12243284"
+        }
+      ],
+      "story_beats": [
+        {
+          "panel": 1,
+          "purpose": "무슨 일이 있었나",
+          "evidence": "“자기도 아직 어린아이인데 동생들 챙기는 모습이 참 대견했어요."
+        },
+        {
+          "panel": 2,
+          "purpose": "왜 이 일이 생겼나",
+          "evidence": "\"] 전남광주시와 장흥군은 화재 피해 지원금과 장례비를 지원하고, 지역 단체들과 함께 가족을 돕기 위한..."
+        },
+        {
+          "panel": 3,
+          "purpose": "핵심 수치·근거",
+          "evidence": "성탄절에 발생한 주택 화재로 삼남매를 잃은 부모에게 장흥군이 최대 1000만원의 지원금을 지급한다."
+        },
+        {
+          "panel": 4,
+          "purpose": "다음에 검증할 지표·조건",
+          "evidence": "다음 발표에서 원인이 된 조건과 핵심 수치의 변화를 확인"
+        }
+      ],
+      "visual_brief": {
+        "scene": "reportage",
+        "direction": "사건을 설명하는 실제 사물·공간을 쓰고 도시 배경·노을 반복을 피할 것",
+        "comic": "세로 4컷: 상단 가로 와이드 1컷 → 가운데 좌·우 분할 2컷 → 하단 가로 와이드 1컷. 같은 보리·누리 캐릭터의 의상·비율을 유지하되, 네 컷의 카메라·행동·실제 사물은 모두 달리한다. 이미지 안에는 읽을 한글, 말풍선, 회사 로고, 실존 인물 얼굴을 넣지 않는다. 말풍선과 대사는 웹 오버레이로 제공한다.",
+        "card_news": "표지 1장 + 사건·원인·근거·다음 신호를 독립 카드로. 각 카드에는 해당 사실을 설명하는 고유한 도표·물체·공간을 쓰며, 근거 없는 장식 문구와 같은 배경 재사용을 금지한다."
+      },
+      "visual_contract": {
+        "layout": "comic: 1-wide / 2-split / 1-wide, card: one visual idea per card",
+        "continuity": "Bori is warm orange; Nuri is navy. Keep silhouette and costume consistent across the four panels.",
+        "composition": "Leave clean upper-side negative space for two HTML speech bubbles. Do not place essential evidence behind bubble zones.",
+        "evidence": "Every panel must visibly support its assigned story beat; panel 2 is the cause, panel 3 is the named number or evidence, panel 4 is a concrete next signal.",
+        "forbid": [
+          "read-the-original CTA",
+          "generic city sunset",
+          "generic classroom chalkboard",
+          "copied panel composition",
+          "invented chart number",
+          "real-person likeness"
+        ],
+        "acceptance": [
+          "four distinct panel scenes",
+          "no rasterized text or speech bubbles",
+          "source beats checked",
+          "asset registered in assets/editorial-art.json"
+        ]
+      },
+      "asset": {
+        "existing": "",
+        "action": "generate_after_human_fact_check"
+      },
+      "quality_gate": {
+        "cause_grounded": true,
+        "numeric_or_specific_evidence": true,
+        "sources": 4,
+        "continuity_quality": 0.74,
+        "continuity_gaps": [
+          "발단·의혹",
+          "사법·처분",
+          "파장·후속"
+        ],
+        "no_generic_closing": true
+      }
+    }
+  ]
+}

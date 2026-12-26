@@ -1,0 +1,264 @@
+{
+  "run_id": "52025843932",
+  "observed_at": "2026-12-26T23:50:25+00:00",
+  "observed_at_kst": "2026-12-27T08:50:25+09:00",
+  "source": "github_actions",
+  "workflow": "collect-news",
+  "commit": "2c7331c5329515691c0a51797e593d7ab65b1be2",
+  "host": "github-actions",
+  "stages": {
+    "collect": {
+      "status": "degraded",
+      "ok": 286,
+      "fail": 7,
+      "errors": 7,
+      "artifact": true
+    },
+    "analyze": {
+      "status": "degraded",
+      "ok": 419,
+      "fail": 3,
+      "errors": 3,
+      "artifact": true
+    },
+    "quality": {
+      "status": "success",
+      "quality_issue_count": 10,
+      "event_quality_present": true,
+      "detail": {
+        "low_score": 8,
+        "low_photo": 9,
+        "low_source": 6,
+        "missing_event_stages": 10
+      }
+    },
+    "publish": {
+      "status": "success",
+      "published_at": "2026-12-26T23:51:01+00:00",
+      "data_commit": "42395be42707f045f298bac9c60cd71988864203",
+      "note": "data 브랜치 커밋 이후 게시 확인"
+    }
+  },
+  "counts": {
+    "issues": 10,
+    "sources": 205,
+    "entities": 36,
+    "global_issues": 12,
+    "quality_issues": 10
+  },
+  "artifacts": {
+    "today": "0687452e4ca77bbf3ce5c7545594882e58e15944c60c366d82158b316d6cf005",
+    "global": "d22f36c91e010964f20ca891b2e0044ed4042d508aec515c221a69a5d67218dd",
+    "quality": "8fc5aaac4aa69f99a73160d99f4782e03c256dfc2e53a5cd9fe18cd68b27e5be",
+    "status": "23985651eae5bc08ee20fc7613422234ce5250963d3beeb300ba9cdd7c6811cb",
+    "event_quality": "64f5f4109595578871ab2a8655bc6c2ee3fee122d3dabf98e1f7e76033021e21"
+  },
+  "diagnostics": {
+    "collect": {
+      "by_kind": {
+        "other": 2,
+        "timeout": 5
+      },
+      "by_host": {
+        "www.hankyung.com": 2,
+        "n.news.naver.com": 5
+      },
+      "surface": {
+        "core": 2,
+        "auxiliary": 5
+      },
+      "expected_missing": {
+        "ko.wikipedia.org": 16
+      },
+      "examples": [
+        {
+          "t": "08:37:16",
+          "host": "www.hankyung.com",
+          "path": "/feed/economy",
+          "err": "HTTP Error 403: Forbidden"
+        },
+        {
+          "t": "08:37:16",
+          "host": "www.hankyung.com",
+          "path": "/feed/all-news",
+          "err": "HTTP Error 403: Forbidden"
+        },
+        {
+          "t": "08:38:19",
+          "host": "n.news.naver.com",
+          "path": "/article/082/0001413539",
+          "err": "reporter: The read operation timed out"
+        },
+        {
+          "t": "08:38:20",
+          "host": "n.news.naver.com",
+          "path": "/article/469/0000973716",
+          "err": "reporter: The read operation timed out"
+        },
+        {
+          "t": "08:38:47",
+          "host": "n.news.naver.com",
+          "path": "/article/030/0003500880",
+          "err": "reporter: The read operation timed out"
+        },
+        {
+          "t": "08:38:48",
+          "host": "n.news.naver.com",
+          "path": "/article/123/0002396958",
+          "err": "reporter: The read operation timed out"
+        },
+        {
+          "t": "08:38:48",
+          "host": "n.news.naver.com",
+          "path": "/article/658/0000164961",
+          "err": "reporter: The read operation timed out"
+        }
+      ]
+    },
+    "analyze": {
+      "by_kind": {
+        "rate_limit": 1,
+        "timeout": 2
+      },
+      "by_host": {
+        "n.news.naver.com": 3
+      },
+      "surface": {
+        "core": 3,
+        "auxiliary": 0
+      },
+      "expected_missing": {
+        "ko.wikipedia.org": 13
+      },
+      "examples": [
+        {
+          "t": "08:39:41",
+          "host": "n.news.naver.com",
+          "path": "/article/310/0000142995",
+          "err": "The read operation timed out"
+        },
+        {
+          "t": "08:40:17",
+          "host": "n.news.naver.com",
+          "path": "/article/654/0000219123",
+          "err": "The read operation timed out"
+        },
+        {
+          "t": "08:40:18",
+          "host": "n.news.naver.com",
+          "path": "/article/030/0003500880",
+          "err": "The read operation timed out"
+        }
+      ]
+    },
+    "global": {
+      "by_kind": {
+        "other": 11
+      },
+      "by_host": {
+        "ew.com": 1,
+        "www.medpagetoday.com": 1,
+        "www.news.com.au": 1,
+        "people.com": 1,
+        "www.newsnationnow.com": 1,
+        "translate.googleapis.com": 18,
+        "translate.google.com": 18,
+        "papago": 6
+      },
+      "surface": {
+        "core": 11,
+        "auxiliary": 0
+      },
+      "expected_missing": {},
+      "examples": [
+        {
+          "t": "08:41:11",
+          "host": "people.com",
+          "path": "/mitch-mcconnell-wife-elaine-chao-shares-solo-christmas-phot",
+          "err": "HTTP Error 403: Forbidden"
+        },
+        {
+          "t": "08:41:11",
+          "host": "www.newsnationnow.com",
+          "path": "/health/jan-1-glp-1-price-changes/",
+          "err": "HTTP Error 403: Forbidden"
+        },
+        {
+          "t": "08:41:26",
+          "host": "papago",
+          "path": "/nmt/v1/translation",
+          "err": "HTTP Error 401: Unauthorized"
+        },
+        {
+          "t": "08:41:40",
+          "host": "papago",
+          "path": "/nmt/v1/translation",
+          "err": "HTTP Error 401: Unauthorized"
+        },
+        {
+          "t": "08:41:54",
+          "host": "papago",
+          "path": "/nmt/v1/translation",
+          "err": "HTTP Error 401: Unauthorized"
+        },
+        {
+          "t": "08:42:08",
+          "host": "papago",
+          "path": "/nmt/v1/translation",
+          "err": "HTTP Error 401: Unauthorized"
+        },
+        {
+          "t": "08:42:22",
+          "host": "papago",
+          "path": "/nmt/v1/translation",
+          "err": "HTTP Error 401: Unauthorized"
+        },
+        {
+          "t": "08:42:36",
+          "host": "papago",
+          "path": "/nmt/v1/translation",
+          "err": "HTTP Error 401: Unauthorized"
+        }
+      ]
+    },
+    "other": {
+      "db": {
+        "by_kind": {},
+        "by_host": {},
+        "surface": {
+          "core": 0,
+          "auxiliary": 0
+        },
+        "expected_missing": {},
+        "examples": []
+      },
+      "official": {
+        "by_kind": {},
+        "by_host": {
+          "dart": 1
+        },
+        "surface": {
+          "core": 0,
+          "auxiliary": 0
+        },
+        "expected_missing": {},
+        "examples": []
+      },
+      "naver": {
+        "by_kind": {},
+        "by_host": {},
+        "surface": {
+          "core": 0,
+          "auxiliary": 0
+        },
+        "expected_missing": {},
+        "examples": []
+      }
+    }
+  },
+  "status_snapshot": {
+    "updated": "2026-12-27T08:49:48.601855+09:00",
+    "error_count": 21
+  },
+  "publish_verified_at": "2026-12-26T23:51:01+00:00"
+}

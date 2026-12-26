@@ -1,0 +1,140 @@
+{
+ "schema": 1,
+ "updated": "2026-12-27T08:44:57+09:00",
+ "policy": "Counts distinguish roster entries, structured profiles, source-URL-backed timelines, and verified portraits. Portraits require a stable Wikidata or official ID plus a recorded source and license.",
+ "goals": {
+  "tier_1_complete_profiles": 30000,
+  "tier_2_verified_profiles": 150000,
+  "politicians": 3296,
+  "journalists_and_anchors": 5000,
+  "public_culture": 10000,
+  "creators": 3000
+ },
+ "tiers": {
+  "total": 109982,
+  "tier_1": 6359,
+  "tier_2": 67567,
+  "tier_3": 36056
+ },
+ "registry": {
+  "people": 96180,
+  "unique_names": 70940
+ },
+ "by_kind": {
+  "경제": {
+   "roster": 760,
+   "structured_profile": 607,
+   "source_url_timeline": 607
+  },
+  "기타": {
+   "roster": 50494,
+   "structured_profile": 14363,
+   "source_url_timeline": 14150
+  },
+  "문화": {
+   "roster": 2242,
+   "structured_profile": 1316,
+   "source_url_timeline": 1314
+  },
+  "법조": {
+   "roster": 312,
+   "structured_profile": 242,
+   "source_url_timeline": 242
+  },
+  "스포츠": {
+   "roster": 16085,
+   "structured_profile": 305,
+   "source_url_timeline": 251
+  },
+  "언론": {
+   "roster": 360,
+   "structured_profile": 283,
+   "source_url_timeline": 283
+  },
+  "연예": {
+   "roster": 11639,
+   "structured_profile": 241,
+   "source_url_timeline": 210
+  },
+  "인플루언서": {
+   "roster": 91,
+   "structured_profile": 21,
+   "source_url_timeline": 19
+  },
+  "정치": {
+   "roster": 10508,
+   "structured_profile": 8838,
+   "source_url_timeline": 8836
+  },
+  "학계": {
+   "roster": 3689,
+   "structured_profile": 2881,
+   "source_url_timeline": 2881
+  }
+ },
+ "role_matches": {
+  "presidents": {
+   "roster": 278,
+   "structured_profile": 252,
+   "source_url_timeline": 252
+  },
+  "reporters": {
+   "roster": 360,
+   "structured_profile": 243,
+   "source_url_timeline": 243
+  },
+  "anchors": {
+   "roster": 8,
+   "structured_profile": 0,
+   "source_url_timeline": 0
+  },
+  "broadcasters": {
+   "roster": 333,
+   "structured_profile": 15,
+   "source_url_timeline": 14
+  },
+  "producers_pd": {
+   "roster": 275,
+   "structured_profile": 10,
+   "source_url_timeline": 9
+  },
+  "directors_fd": {
+   "roster": 87,
+   "structured_profile": 11,
+   "source_url_timeline": 11
+  },
+  "writers": {
+   "roster": 1999,
+   "structured_profile": 1110,
+   "source_url_timeline": 1109
+  },
+  "youtubers": {
+   "roster": 109,
+   "structured_profile": 20,
+   "source_url_timeline": 18
+  }
+ },
+ "politicians": {
+  "data_available": true,
+  "roster": 3296,
+  "official_photo_paths": 3263,
+  "photo_gap": 33
+ },
+ "journalists": {
+  "today_profiles": 20,
+  "today_verified_profile_photos": 15,
+  "cumulative_affiliation_records": 1148
+ },
+ "portraits": {
+  "verified_wikimedia_or_official": 2002,
+  "pending_or_not_available": 457
+ },
+ "wikidata_facts": {
+  "source_linked_profiles": 2223,
+  "pending_or_not_available": 0
+ },
+ "next_queue": {
+  "count": 0,
+  "policy": "Tier-1, non-minor, stable Wikidata ID only"
+ }
+}

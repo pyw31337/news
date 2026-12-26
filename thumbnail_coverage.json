@@ -1,0 +1,133 @@
+{
+  "source": "data/today.json",
+  "data_updated": "2026-12-27T08:37:08.238527+09:00",
+  "data_date": "2026-12-27",
+  "measured_at": "2026-12-26T23:49:48.373954+00:00",
+  "articles": 13440,
+  "with_thumbnail": 1836,
+  "coverage_pct": 13.66,
+  "empty_img_with_img_via": 0,
+  "unique_url": {
+    "articles": 12590,
+    "with_thumbnail": 1396,
+    "coverage_pct": 11.09
+  },
+  "by_path": {
+    "entities.timeline": {
+      "articles": 11431,
+      "with_thumbnail": 498,
+      "empty_img_with_img_via": 0,
+      "coverage_pct": 4.36
+    },
+    "entities.wiki": {
+      "articles": 35,
+      "with_thumbnail": 15,
+      "empty_img_with_img_via": 0,
+      "coverage_pct": 42.86
+    },
+    "issues": {
+      "articles": 10,
+      "with_thumbnail": 8,
+      "empty_img_with_img_via": 0,
+      "coverage_pct": 80.0
+    },
+    "issues.continuity": {
+      "articles": 72,
+      "with_thumbnail": 63,
+      "empty_img_with_img_via": 0,
+      "coverage_pct": 87.5
+    },
+    "issues.flow": {
+      "articles": 175,
+      "with_thumbnail": 139,
+      "empty_img_with_img_via": 0,
+      "coverage_pct": 79.43
+    },
+    "issues.past": {
+      "articles": 22,
+      "with_thumbnail": 20,
+      "empty_img_with_img_via": 0,
+      "coverage_pct": 90.91
+    },
+    "issues.sources": {
+      "articles": 205,
+      "with_thumbnail": 159,
+      "empty_img_with_img_via": 0,
+      "coverage_pct": 77.56
+    },
+    "issues.timeline": {
+      "articles": 400,
+      "with_thumbnail": 288,
+      "empty_img_with_img_via": 0,
+      "coverage_pct": 72.0
+    },
+    "more": {
+      "articles": 120,
+      "with_thumbnail": 110,
+      "empty_img_with_img_via": 0,
+      "coverage_pct": 91.67
+    },
+    "reporters": {
+      "articles": 400,
+      "with_thumbnail": 400,
+      "empty_img_with_img_via": 0,
+      "coverage_pct": 100.0
+    },
+    "sections": {
+      "articles": 132,
+      "with_thumbnail": 117,
+      "empty_img_with_img_via": 0,
+      "coverage_pct": 88.64
+    },
+    "trends": {
+      "articles": 399,
+      "with_thumbnail": 13,
+      "empty_img_with_img_via": 0,
+      "coverage_pct": 3.26
+    },
+    "words": {
+      "articles": 39,
+      "with_thumbnail": 6,
+      "empty_img_with_img_via": 0,
+      "coverage_pct": 15.38
+    }
+  },
+  "sanitize_images": {
+    "cleared": 0,
+    "shared": 0,
+    "denylist": 0,
+    "placeholder": 0,
+    "kept_shared_same_title_urls": 1
+  },
+  "thumbnail_fill": {
+    "stage": "done",
+    "budget": 200,
+    "todo_before_net": 206,
+    "filled": {
+      "title": 208,
+      "near": 49,
+      "net": 38,
+      "cache": 20
+    },
+    "net": {
+      "tried": 70,
+      "ok": 38,
+      "skipped": 116,
+      "failed": 32,
+      "og_tries": 46,
+      "cache_hits": 20,
+      "errors": 0,
+      "last_error": "",
+      "stopped": ""
+    },
+    "error": "",
+    "remaining_by_path": {
+      "flow": 36,
+      "timeline": 112
+    },
+    "remaining_total": 148,
+    "filled_total": 315,
+    "updated_at": "2026-12-26T23:49:45.268209+00:00"
+  },
+  "note": "today.json 실데이터 측정. 픽스처/쇼케이스/폴백 제외. articles/with_thumbnail/coverage_pct는 중복 포함 재귀 행 기준, 분해는 by_path·unique_url 참조."
+}
