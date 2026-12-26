@@ -15,7 +15,7 @@ function cors(env, req) {
   return { 'Access-Control-Allow-Origin': ok ? o : 'https://pyw31337.github.io', 'Access-Control-Allow-Methods': 'GET,PUT,POST,DELETE,OPTIONS',
     'Access-Control-Allow-Headers': 'Authorization,Content-Type', 'Access-Control-Max-Age': '86400', Vary: 'Origin' };
 }
-const J = (env, req, o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', ...cors(env, req) } });
+const J = (env, req, o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'private, no-store', ...cors(env, req) } });
 const providers = env => ({ google: !!(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET), kakao: !!env.KAKAO_REST_KEY, naver: !!(env.NAVER_CLIENT_ID && env.NAVER_CLIENT_SECRET) });
 // 처음 쓸 때 필요한 표를 만듦(schema.sql과 같음, 이미 있으면 아무 일 없음). 격리 실행 단위당 한 번
 let schemaOK = false;
@@ -136,7 +136,7 @@ async function oauthStart(env, url, p, opt = {}) {
   else if (p === 'kakao') u = 'https://kauth.kakao.com/oauth/authorize?' + new URLSearchParams({ client_id: env.KAKAO_REST_KEY, redirect_uri: cb, response_type: 'code', state: st });
   else if (p === 'naver') u = 'https://nid.naver.com/oauth2.0/authorize?' + new URLSearchParams({ client_id: env.NAVER_CLIENT_ID, redirect_uri: cb, response_type: 'code', state: st });
   else return back(env, { nbe: 'unavailable' });
-  return Response.redirect(u, 302);
+  return new Response(null, { status: 302, headers: { Location: u.toString(), 'Cache-Control': 'private, no-store' } });
 }
 function readState(st) {
   const part = String(st || '').split('.'); const keep = part[1] || '1'; let tail = part.pop() || '', linkUid = '';
@@ -273,7 +273,7 @@ async function ledgerGet(env, req, url) {
   if (!/^ledger\/(raw|ana|manifest)\/[A-Za-z0-9._\/-]{1,200}$/.test(k) || k.includes('..')) return J(env, req, { error: 'bad' }, 400);
   const o = await env.BK.get(k);
   if (!o) return J(env, req, { error: 'not_found' }, 404);
-  return new Response(o.body, { headers: { 'Content-Type': 'application/gzip', 'Content-Length': String(o.size), 'Cache-Control': 'no-store' } });
+  return new Response(o.body, { headers: { 'Content-Type': 'application/gzip', 'Content-Length': String(o.size), 'Cache-Control': 'private, no-store' } });
 }
 
 async function pruneBranchBackups(env, req) {
@@ -295,12 +295,12 @@ async function pruneBranchBackups(env, req) {
 const PUB_KEY = k => typeof k === 'string' && k.length <= 300 && /^(img|ent|pol|people|data)\/[^\\]+$/.test(k) && !k.includes('..') && !k.includes('//');
 const MIME = { webp: 'image/webp', jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', json: 'application/json; charset=utf-8', gz: 'application/gzip' };
 async function pubGet(env, req, ctx, k) {
-  if (!PUB_KEY(k)) return new Response('bad', { status: 400 });
+  if (!PUB_KEY(k)) return new Response('bad', { status: 400, headers: { 'Cache-Control': 'private, no-store' } });
   const cache = caches.default, ck = new Request(new URL(req.url).origin + '/m/' + encodeURI(k), { method: 'GET' });
   let res = await cache.match(ck);
   if (!res) {
     const o = await env.BK.get('pub/' + k);
-    if (!o) return new Response('not found', { status: 404, headers: { 'Cache-Control': 'public, max-age=300', ...cors(env, req) } });
+    if (!o) return new Response('not found', { status: 404, headers: { 'Cache-Control': 'private, no-store', ...cors(env, req) } });
     const ext = k.split('.').pop().toLowerCase(), age = k.startsWith('data/') ? 3600 : 31536000;
     res = new Response(o.body, { headers: { 'Content-Type': o.httpMetadata?.contentType || MIME[ext] || 'application/octet-stream', ETag: o.httpEtag,
       'Cache-Control': 'public, max-age=' + age + (age > 3600 ? ', immutable' : ''), 'Access-Control-Allow-Origin': '*', 'X-Content-Type-Options': 'nosniff' } });
@@ -567,13 +567,13 @@ async function evInit(env) {
 const kday = (d = 0) => new Date(now() + 9 * 36e5 - d * DAY).toISOString().slice(0, 10);
 const cut = (v, n) => typeof v === 'string' ? v.replace(/[\u0000-\u001f]/g, ' ').slice(0, n) : null;
 async function events(env, req, url) {
-  try { await evInit(env); } catch (e) { return req.method === 'GET' ? J(env, req, { wait: true }) : new Response(null, { status: 204, headers: cors(env, req) }); }
+  try { await evInit(env); } catch (e) { return req.method === 'GET' ? J(env, req, { wait: true }) : new Response(null, { status: 204, headers: { ...cors(env, req), 'Cache-Control': 'private, no-store' } }); }
   if (req.method === 'POST') {
     let L = []; try { L = JSON.parse((await req.text()).slice(0, 20000)).e || []; } catch (e) {}
     L = L.filter(x => x && EVK.has(x.k) && typeof x.id === 'string' && /^[\w:./\-가-힣%]{1,120}$/.test(x.id)).slice(0, 30);
-    if (!L.length) return new Response(null, { status: 204, headers: cors(env, req) });
+    if (!L.length) return new Response(null, { status: 204, headers: { ...cors(env, req), 'Cache-Control': 'private, no-store' } });
     const day = kday(), used = (await env.DB.prepare('SELECT rows FROM evb WHERE day=?').bind(day).first())?.rows || 0;
-    if (used > EV_CAP) return new Response(null, { status: 204, headers: cors(env, req) });
+    if (used > EV_CAP) return new Response(null, { status: 204, headers: { ...cors(env, req), 'Cache-Control': 'private, no-store' } });
     const st = [];
     for (const x of L) {
       const v = x.v === -1 && (x.k === 'like' || x.k === 'scrap') ? -1 : 1;
@@ -582,7 +582,7 @@ async function events(env, req, url) {
     }
     st.push(env.DB.prepare('INSERT INTO evb(day,rows) VALUES(?,?) ON CONFLICT(day) DO UPDATE SET rows=rows+excluded.rows').bind(day, st.length + 1));
     try { await env.DB.batch(st); } catch (e) {}
-    return new Response(null, { status: 204, headers: cors(env, req) });
+    return new Response(null, { status: 204, headers: { ...cors(env, req), 'Cache-Control': 'private, no-store' } });
   }
   // GET /ev/stats: 날짜별 합계(30일) + 종류별 많이 반응한 항목(오늘·7일·30일)
   const q = (sql, ...a) => env.DB.prepare(sql).bind(...a);
@@ -596,10 +596,10 @@ async function events(env, req, url) {
   return new Response(JSON.stringify({ day: kday(), daily: r[0], budget: r[1], top, by_type: r[i], cap: EV_CAP }),
     { headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'public, max-age=120', ...cors(env, req) } });
 }
-export default {
-  async fetch(req, env, ctx) {
+/* Workers Cache([cache] enabled = true)는 워커 앞단에서 캐시하므로 공개 허용 목록(/m/*·공개 /archive/* 읽기·/ev/stats)만 남기고, 그 밖의 모든 응답(/auth/* 리다이렉트·/me·/sync·/usage·/ledger/*·오류·OPTIONS 포함)은 private, no-store로 강제한다. Authorization 자동 우회에만 의존하지 않기 위함이다. */ function cacheGuard(req, res) { const p = new URL(req.url).pathname, cc = res.headers.get('Cache-Control') || ''; const pub = (req.method === 'GET' || req.method === 'HEAD') && (res.status === 200 || res.status === 304) && !req.headers.has('Authorization') && !req.headers.has('Cookie') && (p.startsWith('/m/') || p === '/ev/stats' || (p.startsWith('/archive/') && p !== '/archive/budget' && !ARCHIVE_NOCACHE.has(p))) && cc.includes('public') && /max-age=[1-9]/.test(cc); if (pub) return res; const h = new Headers(res.headers); h.set('Cache-Control', 'private, no-store'); return new Response(res.status === 204 || res.status === 304 ? null : res.body, { status: res.status, statusText: res.statusText, headers: h }); } async function handle(req, env, ctx) {
+
     const url = new URL(req.url), p = url.pathname;
-    if (req.method === 'OPTIONS') return new Response(null, { headers: cors(env, req) });
+    if (req.method === 'OPTIONS') return new Response(null, { headers: { ...cors(env, req), 'Cache-Control': 'private, no-store' } });
     try {
       if (p === '/' || p === '/health') return J(env, req, { ok: true, login: providers(env), keys: { id_salt: env.ID_SALT ? 'secret' : 'auto', archive: env.ARCHIVE_KEY ? 'key+github' : 'github' }, media: true, ledger: true });   // 값은 절대 내보내지 않음
       if (p === '/backup/put' && req.method === 'PUT') return branchBackup(env, req, url);
@@ -650,7 +650,7 @@ export default {
         return J(env, req, { ok: true });
       }
       return J(env, req, { error: 'not_found' }, 404);
-    } catch (e) { return J(env, req, { error: 'server' }, 500); }
+    } catch (e) { return J(env, req, { error: 'server' }, 500); } } export default { async fetch(req, env, ctx) { try { return cacheGuard(req, await handle(req, env, ctx)); } catch (e) { return J(env, req, { error: 'server' }, 500); }
   },
     // 매일 04:10 KST D1 백업은 GitHub Actions d1-backup 워크플로로 이관됨(scheduled 핸들러 제거).
 };
