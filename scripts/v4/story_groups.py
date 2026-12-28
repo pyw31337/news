@@ -246,6 +246,78 @@ def _match(T: set, core: set, ents: set) -> bool:
     return (len(inter) >= 3 and sim >= 0.4) or sim >= 0.5
 
 
+def _item_key(x):
+    return x.get('url') or nkey(x.get('title', ''))
+
+
+def _same_event(a, b):
+    # 수집기가 같은 사건을 이슈 2개로 만들면 씨앗 묶음도 2개가 되는데, 기존 코드는
+    # 씨앗끼리 비교하지 않아 TOP 1·2위에 같은 사건이 나란히 떴다. 공유 기사(같은
+    # URL·제목)나 핵심어 겹침으로 이를 잡는다.
+    ka = {_item_key(x) for x in a.items if not x.get('photo_only')}
+    kb = {_item_key(x) for x in b.items if not x.get('photo_only')}
+    shared = ka & kb
+    if shared and (len(shared) >= 2 or len(shared) / max(1, min(len(ka), len(kb))) >= 0.34):
+        return True
+    inter = a.core & b.core
+    ents = a.ents | b.ents
+    if sum(1 for t in inter if strong(t, ents)) < 3:
+        return False
+    if len(inter) / max(1, min(len(a.core), len(b.core))) < 0.4:
+        return False
+    ta = [x['t'] for x in a.items if x.get('t')]
+    tb = [x['t'] for x in b.items if x.get('t')]
+    if ta and tb and min(abs((x - y).total_seconds()) for x in ta for y in tb) > WINDOW_HOURS * 3600:
+        return False
+    return True
+
+
+def _absorb(dst, src):
+    seen, items = {}, []
+    for x in dst.items + src.items:
+        k = ('photo', x.get('img'), x.get('url')) if x.get('photo_only') else _item_key(x)
+        if k in seen:
+            for f in ('t', 'img'):
+                if not seen[k].get(f) and x.get(f):
+                    seen[k][f] = x[f]
+            continue
+        seen[k] = x
+        items.append(x)
+    dst.items = items
+    dst.ents = dst.ents | src.ents
+    if src.seed and not dst.seed:
+        dst.seed = dict(src.seed)
+    elif src.seed:
+        big, small = sorted((dst.seed, src.seed), key=lambda s: (s.get('mentions') or 0, s.get('presses') or 0), reverse=True)
+        seed = dict(big)
+        for f in ('entities', 'keywords'):
+            seed[f] = list(dict.fromkeys(list(big.get(f) or []) + list(small.get(f) or [])))
+        # 같은 사건의 중복 집계라 합산하지 않는다. 실제 기사·언론사 수는 합집합으로 다시 센다.
+        seed['mentions'] = max(big.get('mentions') or 0, small.get('mentions') or 0)
+        seed['presses'] = max(big.get('presses') or 0, small.get('presses') or 0)
+        dst.seed = seed
+    dst.core = _core_of(dst)
+
+
+def _merge_duplicate_groups(groups):
+    # 같은 사건 묶음을 하나로 합친다(씨앗·일반 모두). 합친 뒤 핵심어가 바뀌어
+    # 또 합쳐질 수 있으므로 더 이상 합칠 게 없을 때까지 반복한다.
+    groups = list(groups)
+    changed = True
+    while changed:
+        changed = False
+        for i in range(len(groups)):
+            for j in range(i + 1, len(groups)):
+                if _same_event(groups[i], groups[j]):
+                    _absorb(groups[i], groups[j])
+                    del groups[j]
+                    changed = True
+                    break
+            if changed:
+                break
+    return groups
+
+
 def group_items(items: list, issues: list) -> list:
     groups, by_issue = [], {}
     for i in issues:
