@@ -369,7 +369,7 @@ def group_items(items: list, issues: list) -> list:
             g.add(it)
             g.core = {t for t in T}
             groups.append(g)
-    return [g for g in groups if any(not x.get("photo_only") for x in g.items)]
+    return _merge_duplicate_groups([g for g in groups if any(not x.get("photo_only") for x in g.items)])
 
 
 # ── 3~4. 접기·보도자료 ───────────────────────────────────────
