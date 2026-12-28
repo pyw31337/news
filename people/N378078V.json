@@ -46,23 +46,23 @@
   {
    "name": "열린국회정보 국회의원 정보통합 API(ALLNAMEMBER)",
    "url": "https://open.assembly.go.kr/portal/data/service/selectAPIServicePage.do/OOWY4R001216HX11439",
-   "fetched": "2026-12-28"
+   "fetched": "2026-12-29"
   },
   {
    "name": "열린국회정보 국회의원 인적사항(nwvrqwxyaytdsfvhu)",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-28"
+   "fetched": "2026-12-29"
   }
  ],
  "bills": {
   "ages": [
    "22"
   ],
-  "lead_count": 75,
-  "co_count": 736,
+  "lead_count": 79,
+  "co_count": 742,
   "passed": 9,
   "by_result": {
-   "계류": 65,
+   "계류": 69,
    "철회": 1,
    "수정가결": 1,
    "대안반영폐기": 8
@@ -84,16 +84,64 @@
    "2026-09": 5,
    "2026-10": 2,
    "2026-11": 10,
-   "2026-12": 12
+   "2026-12": 16
   },
   "recent": [
+   {
+    "id": "PRC_22651B9F8E024D2B99AA81F90A734A",
+    "no": "2224464",
+    "name": "특정건축물 정리에 관한 특별조치법 일부개정법률안",
+    "date": "2026-12-28",
+    "age": 22,
+    "committee": null,
+    "result": "계류",
+    "proc_date": null,
+    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_22651B9F8E024D2B99AA81F90A734A&ageFrom=22&ageTo=22",
+    "proposer": "김종양의원 등 10인"
+   },
+   {
+    "id": "PRC_B5B0E0AC705F49AB9A844533160CFB",
+    "no": "2224463",
+    "name": "국세징수법 일부개정법률안",
+    "date": "2026-12-28",
+    "age": 22,
+    "committee": null,
+    "result": "계류",
+    "proc_date": null,
+    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_B5B0E0AC705F49AB9A844533160CFB&ageFrom=22&ageTo=22",
+    "proposer": "김종양의원 등 10인"
+   },
+   {
+    "id": "PRC_7F8FEF549DBF4CAF9610E7850B5ACC",
+    "no": "2224425",
+    "name": "상가건물 임대차보호법 일부개정법률안",
+    "date": "2026-12-28",
+    "age": 22,
+    "committee": null,
+    "result": "계류",
+    "proc_date": null,
+    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_7F8FEF549DBF4CAF9610E7850B5ACC&ageFrom=22&ageTo=22",
+    "proposer": "김종양의원 등 10인"
+   },
+   {
+    "id": "PRC_577971E13E5D4B22B8BCE2623959C2",
+    "no": "2224421",
+    "name": "공인중개사법 일부개정법률안",
+    "date": "2026-12-28",
+    "age": 22,
+    "committee": null,
+    "result": "계류",
+    "proc_date": null,
+    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_577971E13E5D4B22B8BCE2623959C2&ageFrom=22&ageTo=22",
+    "proposer": "김종양의원 등 10인"
+   },
    {
     "id": "PRC_735CF6603434455A8AD8F1A3A4D43E",
     "no": "2224413",
     "name": "지방세징수법 일부개정법률안",
     "date": "2026-12-24",
     "age": 22,
-    "committee": null,
+    "committee": "행정안전위원회",
     "result": "계류",
     "proc_date": null,
     "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_735CF6603434455A8AD8F1A3A4D43E&ageFrom=22&ageTo=22",
@@ -105,7 +153,7 @@
     "name": "공인중개사법 일부개정법률안",
     "date": "2026-12-24",
     "age": 22,
-    "committee": null,
+    "committee": "국토교통위원회",
     "result": "계류",
     "proc_date": null,
     "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_AF7CBED4D09F4BA6BA13FF334F8DDF&ageFrom=22&ageTo=22",
@@ -117,7 +165,7 @@
     "name": "출입국관리법 일부개정법률안",
     "date": "2026-12-24",
     "age": 22,
-    "committee": null,
+    "committee": "법제사법위원회",
     "result": "계류",
     "proc_date": null,
     "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_E1E396F352E84CC88BEAA446A4E2AF&ageFrom=22&ageTo=22",
@@ -129,7 +177,7 @@
     "name": "주택임대차보호법 일부개정법률안",
     "date": "2026-12-24",
     "age": 22,
-    "committee": null,
+    "committee": "법제사법위원회",
     "result": "계류",
     "proc_date": null,
     "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_875DED667135411297DFC13C818CB4&ageFrom=22&ageTo=22",
@@ -141,7 +189,7 @@
     "name": "주민등록법 일부개정법률안",
     "date": "2026-12-24",
     "age": 22,
-    "committee": null,
+    "committee": "행정안전위원회",
     "result": "계류",
     "proc_date": null,
     "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_695A089778D34D669139CFB0B0473B&ageFrom=22&ageTo=22",
@@ -398,60 +446,12 @@
     "proc_date": null,
     "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_R2P6Q0O9P0X4V1W4U3U2T5U1P8Q7O5&ageFrom=22&ageTo=22",
     "proposer": "염태영의원ㆍ김종양의원 등 19인"
-   },
-   {
-    "id": "PRC_D2D6L0M8K3L1J1J4I4I1E2C7D0B1C6",
-    "no": "2221146",
-    "name": "항공사업법 일부개정법률안",
-    "date": "2026-09-08",
-    "age": 22,
-    "committee": "국토교통위원회",
-    "result": "계류",
-    "proc_date": null,
-    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_D2D6L0M8K3L1J1J4I4I1E2C7D0B1C6&ageFrom=22&ageTo=22",
-    "proposer": "김종양의원 등 10인"
-   },
-   {
-    "id": "PRC_L2H6H0G9G0F2F0E9L2M0K5L3J0K6I5",
-    "no": "2221143",
-    "name": "도시 및 주거환경정비법 일부개정법률안",
-    "date": "2026-09-08",
-    "age": 22,
-    "committee": "국토교통위원회",
-    "result": "계류",
-    "proc_date": null,
-    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_L2H6H0G9G0F2F0E9L2M0K5L3J0K6I5&ageFrom=22&ageTo=22",
-    "proposer": "김종양의원 등 10인"
-   },
-   {
-    "id": "PRC_G2E6F0N8L3M1K1L4J4K3F3G9E7F6D7",
-    "no": "2221122",
-    "name": "물환경보전법 일부개정법률안",
-    "date": "2026-09-07",
-    "age": 22,
-    "committee": "기후에너지환경노동위원회",
-    "result": "계류",
-    "proc_date": null,
-    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_G2E6F0N8L3M1K1L4J4K3F3G9E7F6D7&ageFrom=22&ageTo=22",
-    "proposer": "김종양의원 등 12인"
-   },
-   {
-    "id": "PRC_A2Z6H0H8G2G5F0F9D0E2M0K0L1K1K2",
-    "no": "2220933",
-    "name": "온천법 일부개정법률안",
-    "date": "2026-08-31",
-    "age": 22,
-    "committee": "행정안전위원회",
-    "result": "계류",
-    "proc_date": null,
-    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_A2Z6H0H8G2G5F0F9D0E2M0K0L1K1K2&ageFrom=22&ageTo=22",
-    "proposer": "김종양의원 등 11인"
    }
   ],
   "source": {
    "name": "열린국회정보 국회의원 발의법률안 API",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-28"
+   "fetched": "2026-12-29"
   }
  },
  "news": [

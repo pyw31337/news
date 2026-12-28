@@ -54,23 +54,23 @@
   {
    "name": "열린국회정보 국회의원 정보통합 API(ALLNAMEMBER)",
    "url": "https://open.assembly.go.kr/portal/data/service/selectAPIServicePage.do/OOWY4R001216HX11439",
-   "fetched": "2026-12-28"
+   "fetched": "2026-12-29"
   },
   {
    "name": "열린국회정보 국회의원 인적사항(nwvrqwxyaytdsfvhu)",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-28"
+   "fetched": "2026-12-29"
   }
  ],
  "bills": {
   "ages": [
    "22"
   ],
-  "lead_count": 61,
+  "lead_count": 63,
   "co_count": 419,
   "passed": 15,
   "by_result": {
-   "계류": 46,
+   "계류": 48,
    "수정가결": 3,
    "대안반영폐기": 12
   },
@@ -86,9 +86,34 @@
    "2026-05": 4,
    "2026-06": 11,
    "2026-07": 1,
-   "2026-09": 8
+   "2026-09": 8,
+   "2026-12": 2
   },
   "recent": [
+   {
+    "id": "PRC_FB748688B26E493F9CE65AAE0EE763",
+    "no": "2224451",
+    "name": "위성관측정보 활용 촉진법안",
+    "date": "2026-12-28",
+    "age": 22,
+    "committee": null,
+    "result": "계류",
+    "proc_date": null,
+    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_FB748688B26E493F9CE65AAE0EE763&ageFrom=22&ageTo=22",
+    "proposer": "이정헌의원 등 16인"
+   },
+   {
+    "id": "PRC_3D3095A170FC46249D5F5120EC65F7",
+    "no": "2224440",
+    "name": "정보통신망 이용촉진 및 정보보호 등에 관한 법률 일부개정법률안",
+    "date": "2026-12-28",
+    "age": 22,
+    "committee": null,
+    "result": "계류",
+    "proc_date": null,
+    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_3D3095A170FC46249D5F5120EC65F7&ageFrom=22&ageTo=22",
+    "proposer": "이정헌의원 등 10인"
+   },
    {
     "id": "PRC_G2F6D0L6M2L9K1I1Q4P2Q2O2N0V2W6",
     "no": "2221568",
@@ -424,36 +449,12 @@
     "proc_date": null,
     "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_V2U5U1C0D2B8Z1A0Y1Z3H2H3G5G0E9&ageFrom=22&ageTo=22",
     "proposer": "이정헌의원 등 11인"
-   },
-   {
-    "id": "PRC_W2W5V1D0D2B8C1A0B0Z9A2V7U4V2T6",
-    "no": "2213867",
-    "name": "문화산업진흥 기본법 일부개정법률안",
-    "date": "2025-11-03",
-    "age": 22,
-    "committee": "문화체육관광위원회",
-    "result": "계류",
-    "proc_date": null,
-    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_W2W5V1D0D2B8C1A0B0Z9A2V7U4V2T6&ageFrom=22&ageTo=22",
-    "proposer": "이정헌의원 등 12인"
-   },
-   {
-    "id": "PRC_G2E5F1D0D2C8C1Y0Z2X3Y5W0U7V7D6",
-    "no": "2213865",
-    "name": "일제하 일본군위안부 피해자에 대한 보호ㆍ지원 및 기념사업 등에 관한 법률 일부개정법률안",
-    "date": "2025-11-03",
-    "age": 22,
-    "committee": "성평등가족위원회",
-    "result": "대안반영폐기",
-    "proc_date": "2026-02-12",
-    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_G2E5F1D0D2C8C1Y0Z2X3Y5W0U7V7D6&ageFrom=22&ageTo=22",
-    "proposer": "이정헌의원 등 12인"
    }
   ],
   "source": {
    "name": "열린국회정보 국회의원 발의법률안 API",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-28"
+   "fetched": "2026-12-29"
   }
  },
  "news": [

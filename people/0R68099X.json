@@ -67,23 +67,23 @@
   {
    "name": "열린국회정보 국회의원 정보통합 API(ALLNAMEMBER)",
    "url": "https://open.assembly.go.kr/portal/data/service/selectAPIServicePage.do/OOWY4R001216HX11439",
-   "fetched": "2026-12-28"
+   "fetched": "2026-12-29"
   },
   {
    "name": "열린국회정보 국회의원 인적사항(nwvrqwxyaytdsfvhu)",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-28"
+   "fetched": "2026-12-29"
   }
  ],
  "bills": {
   "ages": [
    "22"
   ],
-  "lead_count": 254,
-  "co_count": 1947,
+  "lead_count": 255,
+  "co_count": 1952,
   "passed": 80,
   "by_result": {
-   "계류": 174,
+   "계류": 175,
    "수정가결": 10,
    "원안가결": 3,
    "대안반영폐기": 67
@@ -119,16 +119,28 @@
    "2026-09": 8,
    "2026-10": 13,
    "2026-11": 1,
-   "2026-12": 7
+   "2026-12": 8
   },
   "recent": [
+   {
+    "id": "PRC_C3A45FEDC1DD4CF4A6BDDCFCC3DDA8",
+    "no": "2224437",
+    "name": "의료급여법 일부개정법률안",
+    "date": "2026-12-28",
+    "age": 22,
+    "committee": null,
+    "result": "계류",
+    "proc_date": null,
+    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_C3A45FEDC1DD4CF4A6BDDCFCC3DDA8&ageFrom=22&ageTo=22",
+    "proposer": "이수진의원 등 14인"
+   },
    {
     "id": "PRC_7109E60CE445423E976C57A83DE3DC",
     "no": "2224381",
     "name": "전남광주통합특별시 설치에 따른 지방행정체제 개편 반영을 위한 성평등가족부 소관 21개 법률의 일부개정에 관한 법률안",
     "date": "2026-12-24",
     "age": 22,
-    "committee": null,
+    "committee": "성평등가족위원회",
     "result": "계류",
     "proc_date": null,
     "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_7109E60CE445423E976C57A83DE3DC&ageFrom=22&ageTo=22",
@@ -469,27 +481,24 @@
     "proc_date": null,
     "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_R2Z6X0Y8W3X1V1W3S3Q2Q0P3P8O3O6&ageFrom=22&ageTo=22",
     "proposer": "이수진의원 등 10인"
-   },
-   {
-    "id": "PRC_X2W6U0U8T2U8P1O1O0N8O5M1M6U0T1",
-    "no": "2220915",
-    "name": "첨단재생의료 및 첨단바이오의약품 안전 및 지원에 관한 법률 일부개정법률안",
-    "date": "2026-08-28",
-    "age": 22,
-    "committee": "보건복지위원회",
-    "result": "계류",
-    "proc_date": null,
-    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_X2W6U0U8T2U8P1O1O0N8O5M1M6U0T1&ageFrom=22&ageTo=22",
-    "proposer": "이수진의원 등 11인"
    }
   ],
   "source": {
    "name": "열린국회정보 국회의원 발의법률안 API",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-28"
+   "fetched": "2026-12-29"
   }
  },
  "news": [
+  {
+   "date": "2026-05-21",
+   "title": "추미애-김병욱 후보 지지호소하는 이수진 더불어민주당 의원 [TF사진관]",
+   "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE0tRkNUeHUwQWhfa3BWOHhOYlB6LS1taWtEQUYtRnpycGFySGQ5R1RQbnFSb2QzYk1ZeVZFOXVRUnNicUhvekppT1JwSnMxcGxvdmtuV3pWTnJVRUJ1THfSAVhBVV95cUxNR1VLSWdMRWgyLU93OEJLcks1SXNvWkZIS3BLUkJoTlktc3haNV9hQUd2eThOVWRFR3U2TVM0N0dSTFIzbkxFV3FjdWhWTVJqV3BINzMwREp0?oc=5",
+   "press": "더팩트",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2026-12-29"
+  },
   {
    "date": "2026-04-15",
    "title": "이수진 의원, 김병욱 민주 성남시장 후보에 \"원팀으로 함께 뛰겠다\"",
@@ -806,6 +815,15 @@
    "linked": "2026-12-27"
   },
   {
+   "date": "2024-02-22",
+   "title": "민주, 노웅래·이수진·김민철 등 '컷오프'…전략지역구 지정",
+   "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5CU2cwMDBWRDhmSWRGZlJJRTdSQXRKcmtlOTRtdWpYazYtalVSSUFXWENSM0drNXFvT1djYjNndVU1anNMODJKQktXVm8yQ1ZUdE1adEN2bDhXMW_SAWBBVV95cUxOcHJIT0VCQUFiZWs1Wk5LVWRPRG4tUWlmUGw5UkpLekJnWU52VGVaT19kNzhwWmkyWmtIaWg4N3VBUXdaWUdCOElmWmRQVjJmRHJSRzB0c0tTZHJZMm03ZmE?oc=5",
+   "press": "연합뉴스",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2026-12-29"
+  },
+  {
    "date": "2024-02-19",
    "title": "[단독] 민주, 동작을 여론조사서 현역 이수진 배제…추미애·전현희·이재석 설문",
    "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9yalZkZFRUTk5hZjFGS0NIbjgxLVp4ekltOU9sZ2JGSDJZX2NZSks1TXhQczVtYTN4TG9kQ1ZUeVozTFhocXRLMzBQSU03VEw2NVAxd0ViMk9LZ9IBWEFVX3lxTE9jMkFUcmVzMjUyMm9YOUZpU3UyQXB3MXQyYUxKelJ1dDlOdm9vS2tSRE91TUNILTI1bmMxZy1sRzBhUVFIZUNJMzJrRk00SEFkWkdtQWxyY0g?oc=5",
@@ -1105,7 +1123,7 @@
  ],
  "incidents": {
   "method": "자동 분류(기사 제목 키워드) — 사실 확인 전 단계 포함, 유무죄를 뜻하지 않음",
-  "updated": "2026-12-27",
+  "updated": "2026-12-29",
   "items": [
    {
     "date": "2025-10-10",
@@ -1160,15 +1178,15 @@
  },
  "media": {
   "method": "통계(연결된 기사 헤드라인 단어 빈도)",
-  "updated": "2026-12-27",
+  "updated": "2026-12-29",
   "top_words": [
    [
     "민주",
-    34
+    35
    ],
    [
     "컷오프",
-    10
+    11
    ],
    [
     "탈당",
@@ -1176,7 +1194,7 @@
    ],
    [
     "노웅래",
-    7
+    8
    ],
    [
     "성남",
@@ -1231,6 +1249,10 @@
     4
    ],
    [
+    "김민철",
+    4
+   ],
+   [
     "중원",
     4
    ],
@@ -1241,6 +1263,10 @@
    [
     "비례",
     4
+   ],
+   [
+    "더불어민주당",
+    3
    ],
    [
     "발의",
@@ -1267,20 +1293,12 @@
     3
    ],
    [
-    "김민철",
-    3
-   ],
-   [
     "친명계",
     3
    ],
    [
     "서대문갑",
     3
-   ],
-   [
-    "법안",
-    2
    ]
   ],
   "quotes": [
@@ -1424,7 +1442,7 @@
    "2023-11": 1,
    "2023-12": 1,
    "2024-01": 11,
-   "2024-02": 19,
+   "2024-02": 20,
    "2024-03": 2,
    "2024-06": 1,
    "2024-07": 1,
@@ -1435,7 +1453,8 @@
    "2025-10": 1,
    "2025-11": 1,
    "2026-02": 2,
-   "2026-04": 1
+   "2026-04": 1,
+   "2026-05": 1
   },
   "presses": [
    [
@@ -1443,11 +1462,11 @@
     6
    ],
    [
-    "연합뉴스TV",
-    4
+    "연합뉴스",
+    5
    ],
    [
-    "연합뉴스",
+    "연합뉴스TV",
     4
    ],
    [

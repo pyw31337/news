@@ -92,23 +92,23 @@
   {
    "name": "열린국회정보 국회의원 정보통합 API(ALLNAMEMBER)",
    "url": "https://open.assembly.go.kr/portal/data/service/selectAPIServicePage.do/OOWY4R001216HX11439",
-   "fetched": "2026-12-28"
+   "fetched": "2026-12-29"
   },
   {
    "name": "열린국회정보 국회의원 인적사항(nwvrqwxyaytdsfvhu)",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-28"
+   "fetched": "2026-12-29"
   }
  ],
  "bills": {
   "ages": [
    "22"
   ],
-  "lead_count": 139,
-  "co_count": 1729,
+  "lead_count": 143,
+  "co_count": 1738,
   "passed": 37,
   "by_result": {
-   "계류": 101,
+   "계류": 105,
    "대안반영폐기": 36,
    "철회": 1,
    "수정가결": 1
@@ -144,9 +144,57 @@
    "2026-09": 8,
    "2026-10": 11,
    "2026-11": 13,
-   "2026-12": 12
+   "2026-12": 16
   },
   "recent": [
+   {
+    "id": "PRC_8B2D5958790B4E18B7B923A062A5E0",
+    "no": "2224438",
+    "name": "아동학대범죄의 처벌 등에 관한 특례법 일부개정법률안",
+    "date": "2026-12-28",
+    "age": 22,
+    "committee": null,
+    "result": "계류",
+    "proc_date": null,
+    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_8B2D5958790B4E18B7B923A062A5E0&ageFrom=22&ageTo=22",
+    "proposer": "김상훈의원 등 10인"
+   },
+   {
+    "id": "PRC_7F77966EC1F84C8887CFEA063355AB",
+    "no": "2224436",
+    "name": "아동복지법 일부개정법률안",
+    "date": "2026-12-28",
+    "age": 22,
+    "committee": null,
+    "result": "계류",
+    "proc_date": null,
+    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_7F77966EC1F84C8887CFEA063355AB&ageFrom=22&ageTo=22",
+    "proposer": "김상훈의원 등 10인"
+   },
+   {
+    "id": "PRC_AD0052FE09B447899D7F04EF809CA1",
+    "no": "2224431",
+    "name": "초·중등교육법 일부개정법률안",
+    "date": "2026-12-28",
+    "age": 22,
+    "committee": null,
+    "result": "계류",
+    "proc_date": null,
+    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_AD0052FE09B447899D7F04EF809CA1&ageFrom=22&ageTo=22",
+    "proposer": "김상훈의원 등 10인"
+   },
+   {
+    "id": "PRC_D87052AFE6674374B25ECA87326AFD",
+    "no": "2224430",
+    "name": "교원의 지위 향상 및 교육활동 보호를 위한 특별법 일부개정법률안",
+    "date": "2026-12-28",
+    "age": 22,
+    "committee": null,
+    "result": "계류",
+    "proc_date": null,
+    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_D87052AFE6674374B25ECA87326AFD&ageFrom=22&ageTo=22",
+    "proposer": "김상훈의원 등 10인"
+   },
    {
     "id": "PRC_FFB7244CFEAD4D758BE8C2C5E5C8EE",
     "no": "2224274",
@@ -458,60 +506,12 @@
     "proc_date": null,
     "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_725B741E70B242FA91EF67AEE402DD&ageFrom=22&ageTo=22",
     "proposer": "김상훈의원 등 12인"
-   },
-   {
-    "id": "PRC_BDBB5211924D4842BE058AE4B661D8",
-    "no": "2222079",
-    "name": "아동·청소년의 성보호에 관한 법률 일부개정법률안",
-    "date": "2026-10-26",
-    "age": 22,
-    "committee": "성평등가족위원회",
-    "result": "계류",
-    "proc_date": null,
-    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_BDBB5211924D4842BE058AE4B661D8&ageFrom=22&ageTo=22",
-    "proposer": "김상훈의원 등 10인"
-   },
-   {
-    "id": "PRC_3BE7326B85344B52BC0CF24833F630",
-    "no": "2222078",
-    "name": "성폭력방지 및 피해자보호 등에 관한 법률 일부개정법률안",
-    "date": "2026-10-26",
-    "age": 22,
-    "committee": "성평등가족위원회",
-    "result": "계류",
-    "proc_date": null,
-    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_3BE7326B85344B52BC0CF24833F630&ageFrom=22&ageTo=22",
-    "proposer": "김상훈의원 등 10인"
-   },
-   {
-    "id": "PRC_7B0BD33D527E4A2CBA72E84CDDA3A2",
-    "no": "2222077",
-    "name": "성폭력범죄의 처벌 등에 관한 특례법 일부개정법률안",
-    "date": "2026-10-26",
-    "age": 22,
-    "committee": "법제사법위원회",
-    "result": "계류",
-    "proc_date": null,
-    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_7B0BD33D527E4A2CBA72E84CDDA3A2&ageFrom=22&ageTo=22",
-    "proposer": "김상훈의원 등 10인"
-   },
-   {
-    "id": "PRC_EC2358F25F8F470FBC59639230ED44",
-    "no": "2222076",
-    "name": "양육비 이행확보 및 지원에 관한 법률 일부개정법률안",
-    "date": "2026-10-26",
-    "age": 22,
-    "committee": "성평등가족위원회",
-    "result": "계류",
-    "proc_date": null,
-    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_EC2358F25F8F470FBC59639230ED44&ageFrom=22&ageTo=22",
-    "proposer": "김상훈의원 등 10인"
    }
   ],
   "source": {
    "name": "열린국회정보 국회의원 발의법률안 API",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-28"
+   "fetched": "2026-12-29"
   }
  },
  "news": [

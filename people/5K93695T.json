@@ -80,23 +80,23 @@
   {
    "name": "열린국회정보 국회의원 정보통합 API(ALLNAMEMBER)",
    "url": "https://open.assembly.go.kr/portal/data/service/selectAPIServicePage.do/OOWY4R001216HX11439",
-   "fetched": "2026-12-28"
+   "fetched": "2026-12-29"
   },
   {
    "name": "열린국회정보 국회의원 인적사항(nwvrqwxyaytdsfvhu)",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-28"
+   "fetched": "2026-12-29"
   }
  ],
  "bills": {
   "ages": [
    "22"
   ],
-  "lead_count": 83,
+  "lead_count": 84,
   "co_count": 1137,
   "passed": 30,
   "by_result": {
-   "계류": 53,
+   "계류": 54,
    "대안반영폐기": 25,
    "수정가결": 3,
    "원안가결": 2
@@ -126,9 +126,21 @@
    "2026-09": 1,
    "2026-10": 1,
    "2026-11": 4,
-   "2026-12": 2
+   "2026-12": 3
   },
   "recent": [
+   {
+    "id": "PRC_BF9D37458A3B4D528F5BF27E1CDC4E",
+    "no": "2224481",
+    "name": "어촌·어항법 일부개정법률안",
+    "date": "2026-12-28",
+    "age": 22,
+    "committee": null,
+    "result": "계류",
+    "proc_date": null,
+    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_BF9D37458A3B4D528F5BF27E1CDC4E&ageFrom=22&ageTo=22",
+    "proposer": "김승수의원 등 10인"
+   },
    {
     "id": "PRC_E1FBB5EC6C3942CF94C889891FADC7",
     "no": "2224104",
@@ -476,24 +488,12 @@
     "proc_date": null,
     "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_U2T5P0O9M1L7M1S4A5B8Z0Y2X1F5E7&ageFrom=22&ageTo=22",
     "proposer": "김승수의원 등 10인"
-   },
-   {
-    "id": "PRC_H2I5G1H0D0B2B1A4A5Z6Z3H2G6G0E0",
-    "no": "2213606",
-    "name": "조세특례제한법 일부개정법률안",
-    "date": "2025-10-15",
-    "age": 22,
-    "committee": "기획재정위원회",
-    "result": "대안반영폐기",
-    "proc_date": "2025-12-02",
-    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_H2I5G1H0D0B2B1A4A5Z6Z3H2G6G0E0&ageFrom=22&ageTo=22",
-    "proposer": "조승래의원ㆍ김승수의원 등 11인"
    }
   ],
   "source": {
    "name": "열린국회정보 국회의원 발의법률안 API",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-28"
+   "fetched": "2026-12-29"
   }
  },
  "news": [

@@ -43,23 +43,23 @@
   {
    "name": "열린국회정보 국회의원 정보통합 API(ALLNAMEMBER)",
    "url": "https://open.assembly.go.kr/portal/data/service/selectAPIServicePage.do/OOWY4R001216HX11439",
-   "fetched": "2026-12-28"
+   "fetched": "2026-12-29"
   },
   {
    "name": "열린국회정보 국회의원 인적사항(nwvrqwxyaytdsfvhu)",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-28"
+   "fetched": "2026-12-29"
   }
  ],
  "bills": {
   "ages": [
    "22"
   ],
-  "lead_count": 71,
-  "co_count": 951,
+  "lead_count": 72,
+  "co_count": 954,
   "passed": 6,
   "by_result": {
-   "계류": 63,
+   "계류": 64,
    "철회": 2,
    "대안반영폐기": 6
   },
@@ -87,9 +87,21 @@
    "2026-08": 3,
    "2026-09": 2,
    "2026-11": 2,
-   "2026-12": 12
+   "2026-12": 13
   },
   "recent": [
+   {
+    "id": "PRC_B07B0E5157574E24A8AEE5242EBE1B",
+    "no": "2224423",
+    "name": "도심항공교통 활용 촉진 및 지원에 관한 법률 일부개정법률안",
+    "date": "2026-12-28",
+    "age": 22,
+    "committee": null,
+    "result": "계류",
+    "proc_date": null,
+    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_B07B0E5157574E24A8AEE5242EBE1B&ageFrom=22&ageTo=22",
+    "proposer": "안태준의원 등 10인"
+   },
    {
     "id": "PRC_39855368AD6B4298A6C8B7493C7CC2",
     "no": "2224272",
@@ -437,24 +449,12 @@
     "proc_date": null,
     "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_G2G6O0P2N0O2M1N1L0L9T5S8S0R9R0&ageFrom=22&ageTo=22",
     "proposer": "안태준의원 등 10인"
-   },
-   {
-    "id": "PRC_B2A6A0I2J0H2F1G1E0F9A1B5Z8A8Y5",
-    "no": "2216690",
-    "name": "조세특례제한법 일부개정법률안",
-    "date": "2026-02-10",
-    "age": 22,
-    "committee": "재정경제기획위원회",
-    "result": "계류",
-    "proc_date": null,
-    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_B2A6A0I2J0H2F1G1E0F9A1B5Z8A8Y5&ageFrom=22&ageTo=22",
-    "proposer": "안태준의원 등 10인"
    }
   ],
   "source": {
    "name": "열린국회정보 국회의원 발의법률안 API",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-28"
+   "fetched": "2026-12-29"
   }
  },
  "news": [
@@ -601,6 +601,15 @@
    "img": "",
    "via": "구글 뉴스 검색",
    "linked": "2026-11-23"
+  },
+  {
+   "date": "2026-10-12",
+   "title": "LH, 명지 폐토사 처리 능력 미달 업체 558억 계약…안태준 “단순 실수 아냐”",
+   "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPNk1XbEg4OUlhbU9xdUp1N09yZWdmQXB4czFDaDAzRXVoUXpkcGtWb0dodUdjWDNHOFJfNDhVX0lCenFnYUhnRzJqcTczVjNBX0p0clRldUx3MEt0LWN3R3lUeDhmbVNZNS1xRGJ5cG5kY0V2Zy1Zd3RjUXU4NWVnV0dtemZ6cGJDWUYzZjlB?oc=5",
+   "press": "국제신문",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2026-12-29"
   },
   {
    "date": "2026-10-07",
@@ -965,12 +974,12 @@
  ],
  "incidents": {
   "method": "자동 분류(기사 제목 키워드) — 사실 확인 전 단계 포함, 유무죄를 뜻하지 않음",
-  "updated": "2026-12-27",
+  "updated": "2026-12-29",
   "items": []
  },
  "media": {
   "method": "통계(연결된 기사 헤드라인 단어 빈도)",
-  "updated": "2026-12-27",
+  "updated": "2026-12-29",
   "top_words": [
    [
     "문진석",
@@ -1057,6 +1066,10 @@
     3
    ],
    [
+    "능력",
+    3
+   ],
+   [
     "당직",
     3
    ],
@@ -1073,6 +1086,10 @@
     2
    ],
    [
+    "계약",
+    2
+   ],
+   [
     "공공주택",
     2
    ],
@@ -1082,14 +1099,6 @@
    ],
    [
     "지도부",
-    2
-   ],
-   [
-    "혁신TF단장",
-    2
-   ],
-   [
-    "김민석호",
     2
    ]
   ],
@@ -1123,6 +1132,12 @@
     "quote": "패륜3남매 김태규·이진숙·주진우 사퇴하라",
     "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE5wYzByT3ZPbE5hZUY2ZUVrMnpqcGVCVi0zaXhUdTA5WEozVjFJOXNqQXRzd2NLR0k2S3N4eXZvbUJjOUt2THRwbEY0ZUpodG0yN1pLQmdlMEczNFRtUDVySnln?oc=5",
     "press": "팩트저널"
+   },
+   {
+    "date": "2026-10-12",
+    "quote": "단순 실수 아냐",
+    "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPNk1XbEg4OUlhbU9xdUp1N09yZWdmQXB4czFDaDAzRXVoUXpkcGtWb0dodUdjWDNHOFJfNDhVX0lCenFnYUhnRzJqcTczVjNBX0p0clRldUx3MEt0LWN3R3lUeDhmbVNZNS1xRGJ5cG5kY0V2Zy1Zd3RjUXU4NWVnV0dtemZ6cGJDWUYzZjlB?oc=5",
+    "press": "국제신문"
    },
    {
     "date": "2026-08-19",
@@ -1199,7 +1214,7 @@
    "2026-02": 1,
    "2026-07": 2,
    "2026-08": 24,
-   "2026-10": 6,
+   "2026-10": 7,
    "2026-11": 4,
    "2026-12": 7
   },

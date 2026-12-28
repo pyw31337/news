@@ -41,23 +41,23 @@
   {
    "name": "열린국회정보 국회의원 정보통합 API(ALLNAMEMBER)",
    "url": "https://open.assembly.go.kr/portal/data/service/selectAPIServicePage.do/OOWY4R001216HX11439",
-   "fetched": "2026-12-28"
+   "fetched": "2026-12-29"
   },
   {
    "name": "열린국회정보 국회의원 인적사항(nwvrqwxyaytdsfvhu)",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-28"
+   "fetched": "2026-12-29"
   }
  ],
  "bills": {
   "ages": [
    "22"
   ],
-  "lead_count": 154,
-  "co_count": 902,
+  "lead_count": 155,
+  "co_count": 908,
   "passed": 25,
   "by_result": {
-   "계류": 128,
+   "계류": 129,
    "대안반영폐기": 20,
    "수정가결": 4,
    "원안가결": 1,
@@ -91,16 +91,28 @@
    "2026-08": 1,
    "2026-10": 4,
    "2026-11": 21,
-   "2026-12": 8
+   "2026-12": 9
   },
   "recent": [
+   {
+    "id": "PRC_A65B761D11F046D486B8F1CD608D77",
+    "no": "2224434",
+    "name": "기후위기 대응을 위한 탄소중립ㆍ녹색성장 기본법 일부개정법률안",
+    "date": "2026-12-28",
+    "age": 22,
+    "committee": null,
+    "result": "계류",
+    "proc_date": null,
+    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_A65B761D11F046D486B8F1CD608D77&ageFrom=22&ageTo=22",
+    "proposer": "김위상의원 등 10인"
+   },
    {
     "id": "PRC_70CF641A9ED34A1B91B6ED08B405D0",
     "no": "2224386",
     "name": "생활화학제품 및 살생물제의 안전관리에 관한 법률 일부개정법률안",
     "date": "2026-12-24",
     "age": 22,
-    "committee": null,
+    "committee": "기후에너지환경노동위원회",
     "result": "계류",
     "proc_date": null,
     "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_70CF641A9ED34A1B91B6ED08B405D0&ageFrom=22&ageTo=22",
@@ -441,24 +453,12 @@
     "proc_date": null,
     "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_5FCEE27F91F94EEC953EC437F496E5&ageFrom=22&ageTo=22",
     "proposer": "김위상의원 등 12인"
-   },
-   {
-    "id": "PRC_9AC9355E38C141C98F1E656D1AD942",
-    "no": "2222031",
-    "name": "노동감독관 직무집행법 일부개정법률안",
-    "date": "2026-10-22",
-    "age": 22,
-    "committee": "기후에너지환경노동위원회",
-    "result": "계류",
-    "proc_date": null,
-    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_9AC9355E38C141C98F1E656D1AD942&ageFrom=22&ageTo=22",
-    "proposer": "김위상의원 등 12인"
    }
   ],
   "source": {
    "name": "열린국회정보 국회의원 발의법률안 API",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-28"
+   "fetched": "2026-12-29"
   }
  },
  "news": [

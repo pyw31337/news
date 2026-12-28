@@ -63,12 +63,12 @@
   {
    "name": "열린국회정보 국회의원 정보통합 API(ALLNAMEMBER)",
    "url": "https://open.assembly.go.kr/portal/data/service/selectAPIServicePage.do/OOWY4R001216HX11439",
-   "fetched": "2026-12-28"
+   "fetched": "2026-12-29"
   },
   {
    "name": "열린국회정보 국회의원 인적사항(nwvrqwxyaytdsfvhu)",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-28"
+   "fetched": "2026-12-29"
   }
  ],
  "bills": {
@@ -76,7 +76,7 @@
    "22"
   ],
   "lead_count": 373,
-  "co_count": 2230,
+  "co_count": 2234,
   "passed": 117,
   "by_result": {
    "계류": 252,
@@ -128,7 +128,7 @@
     "name": "목재의 지속가능한 이용에 관한 법률 일부개정법률안",
     "date": "2026-12-24",
     "age": 22,
-    "committee": null,
+    "committee": "농림축산식품해양수산위원회",
     "result": "계류",
     "proc_date": null,
     "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_2D22964EEF224F0CB6E4691A032A9F&ageFrom=22&ageTo=22",
@@ -486,10 +486,19 @@
   "source": {
    "name": "열린국회정보 국회의원 발의법률안 API",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-28"
+   "fetched": "2026-12-29"
   }
  },
  "news": [
+  {
+   "date": "2026-12-27",
+   "title": "與 윤준병, 대학생들에 “6가지 소추사유 각각 입장 밝혀라”",
+   "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFB6ZzFXZVJzNmVtUEUycWkwLU9Ja2J5UGd0ZEhVTDRfNkpUNXlBZjc1eGtXRGR3M0lqZVBOZ0UwT0ZtR29XcFVBeDZzQVkyeWxnZG40RmhmTGRucjM1QUxOQjZDUE1FZGdqVm9v?oc=5",
+   "press": "주간조선",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2026-12-29"
+  },
   {
    "date": "2026-12-23",
    "title": "윤준병 “조희대 비판 않는 대학생 이해 안 돼”",
@@ -651,6 +660,15 @@
    "img": "",
    "via": "구글 뉴스 검색",
    "linked": "2026-12-27"
+  },
+  {
+   "date": "2026-12-22",
+   "title": "與윤준병 \"조희대 비판 않는 대학생들 이해 안 돼\"…김민석 '입단속' 머쓱",
+   "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5XVTAzaEN5ajVIQ1NnWlZ2MzdlZlRtOTlPM2JsX3djUHpkYXhha3dwOHd5NGdkaEY2aWpOb3otdnlpT21YakhhUUdScDV3RXgydFlicjNsTEY2cE4xelZFWmZneXpMNldQOC00?oc=5",
+   "press": "프레시안",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2026-12-29"
   },
   {
    "date": "2026-11-10",
@@ -1321,7 +1339,7 @@
  ],
  "incidents": {
   "method": "자동 분류(기사 제목 키워드) — 사실 확인 전 단계 포함, 유무죄를 뜻하지 않음",
-  "updated": "2026-12-27",
+  "updated": "2026-12-29",
   "items": [
    {
     "date": "2020-08-03",
@@ -1334,11 +1352,11 @@
  },
  "media": {
   "method": "통계(연결된 기사 헤드라인 단어 빈도)",
-  "updated": "2026-12-27",
+  "updated": "2026-12-29",
   "top_words": [
    [
     "이해",
-    16
+    17
    ],
    [
     "민주",
@@ -1350,23 +1368,23 @@
    ],
    [
     "비판",
-    12
+    13
    ],
    [
     "조희대",
-    11
+    12
+   ],
+   [
+    "않는",
+    10
    ],
    [
     "대학생",
     10
    ],
    [
-    "않는",
-    9
-   ],
-   [
     "대학생들",
-    7
+    8
    ],
    [
     "민주당",
@@ -1389,6 +1407,10 @@
     5
    ],
    [
+    "김민석",
+    4
+   ],
+   [
     "전북",
     4
    ],
@@ -1398,10 +1420,6 @@
    ],
    [
     "비판하지",
-    3
-   ],
-   [
-    "김민석",
     3
    ],
    [
@@ -1458,6 +1476,12 @@
    ]
   ],
   "quotes": [
+   {
+    "date": "2026-12-27",
+    "quote": "6가지 소추사유 각각 입장 밝혀라",
+    "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFB6ZzFXZVJzNmVtUEUycWkwLU9Ja2J5UGd0ZEhVTDRfNkpUNXlBZjc1eGtXRGR3M0lqZVBOZ0UwT0ZtR29XcFVBeDZzQVkyeWxnZG40RmhmTGRucjM1QUxOQjZDUE1FZGdqVm9v?oc=5",
+    "press": "주간조선"
+   },
    {
     "date": "2026-12-23",
     "quote": "조희대 비판 않는 대학생 이해 안 돼",
@@ -1559,6 +1583,12 @@
     "quote": "조희대 비판 않는 대학생 이해 안돼",
     "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9LZmRtMEhDMkhBQmYyeW5VYktaZDR5OTEyeG5VdVljV0ZOaGxMM0Q5NEdtUW5INzNIVkk2Y0JpaXh4TXRTdTY1QTkwb1lUdlZZOEphdHJGR1ptdw?oc=5",
     "press": "뉴스1"
+   },
+   {
+    "date": "2026-12-22",
+    "quote": "조희대 비판 않는 대학생들 이해 안 돼",
+    "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5XVTAzaEN5ajVIQ1NnWlZ2MzdlZlRtOTlPM2JsX3djUHpkYXhha3dwOHd5NGdkaEY2aWpOb3otdnlpT21YakhhUUdScDV3RXgydFlicjNsTEY2cE4xelZFWmZneXpMNldQOC00?oc=5",
+    "press": "프레시안"
    },
    {
     "date": "2026-10-15",
@@ -1719,7 +1749,7 @@
    "2026-09": 4,
    "2026-10": 6,
    "2026-11": 3,
-   "2026-12": 18
+   "2026-12": 20
   },
   "presses": [
    [
@@ -1727,11 +1757,11 @@
     13
    ],
    [
-    "전라일보",
-    4
+    "프레시안",
+    5
    ],
    [
-    "프레시안",
+    "전라일보",
     4
    ],
    [
@@ -1759,7 +1789,7 @@
     3
    ],
    [
-    "재경일보",
+    "주간조선",
     2
    ]
   ]

@@ -60,23 +60,23 @@
   {
    "name": "열린국회정보 국회의원 정보통합 API(ALLNAMEMBER)",
    "url": "https://open.assembly.go.kr/portal/data/service/selectAPIServicePage.do/OOWY4R001216HX11439",
-   "fetched": "2026-12-28"
+   "fetched": "2026-12-29"
   },
   {
    "name": "열린국회정보 국회의원 인적사항(nwvrqwxyaytdsfvhu)",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-28"
+   "fetched": "2026-12-29"
   }
  ],
  "bills": {
   "ages": [
    "22"
   ],
-  "lead_count": 96,
-  "co_count": 1067,
+  "lead_count": 97,
+  "co_count": 1070,
   "passed": 31,
   "by_result": {
-   "계류": 63,
+   "계류": 64,
    "철회": 2,
    "대안반영폐기": 27,
    "수정가결": 3,
@@ -111,16 +111,28 @@
    "2026-09": 3,
    "2026-10": 1,
    "2026-11": 5,
-   "2026-12": 1
+   "2026-12": 2
   },
   "recent": [
+   {
+    "id": "PRC_728FC5BF83DB4A03929F10C9D394C7",
+    "no": "2224454",
+    "name": "부가가치세법 일부개정법률안",
+    "date": "2026-12-28",
+    "age": 22,
+    "committee": null,
+    "result": "계류",
+    "proc_date": null,
+    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_728FC5BF83DB4A03929F10C9D394C7&ageFrom=22&ageTo=22",
+    "proposer": "오세희의원 등 12인"
+   },
    {
     "id": "PRC_BEDCE0861B494C20A7606E96BAE435",
     "no": "2224372",
     "name": "화훼산업 발전 및 화훼문화 진흥에 관한 법률 일부개정법률안",
     "date": "2026-12-24",
     "age": 22,
-    "committee": null,
+    "committee": "농림축산식품해양수산위원회",
     "result": "계류",
     "proc_date": null,
     "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_BEDCE0861B494C20A7606E96BAE435&ageFrom=22&ageTo=22",
@@ -461,24 +473,12 @@
     "proc_date": null,
     "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_Y2Y6W0X2V1U0U1C2D0B5C4A9B1Z6Z2&ageFrom=22&ageTo=22",
     "proposer": "오세희의원 등 10인"
-   },
-   {
-    "id": "PRC_P2P6O0P2N1N0J1K2I0G6H5F9G9N4O5",
-    "no": "2216948",
-    "name": "상표법 일부개정법률안",
-    "date": "2026-02-23",
-    "age": 22,
-    "committee": "산업통상자원중소벤처기업위원회",
-    "result": "계류",
-    "proc_date": null,
-    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_P2P6O0P2N1N0J1K2I0G6H5F9G9N4O5&ageFrom=22&ageTo=22",
-    "proposer": "오세희의원 등 12인"
    }
   ],
   "source": {
    "name": "열린국회정보 국회의원 발의법률안 API",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-28"
+   "fetched": "2026-12-29"
   }
  },
  "news": [
@@ -899,12 +899,12 @@
  ],
  "incidents": {
   "method": "자동 분류(기사 제목 키워드) — 사실 확인 전 단계 포함, 유무죄를 뜻하지 않음",
-  "updated": "2026-12-27",
+  "updated": "2026-12-29",
   "items": []
  },
  "media": {
   "method": "통계(연결된 기사 헤드라인 단어 빈도)",
-  "updated": "2026-12-27",
+  "updated": "2026-12-29",
   "top_words": [
    [
     "소상공인",

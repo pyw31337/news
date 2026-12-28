@@ -67,23 +67,23 @@
   {
    "name": "열린국회정보 국회의원 정보통합 API(ALLNAMEMBER)",
    "url": "https://open.assembly.go.kr/portal/data/service/selectAPIServicePage.do/OOWY4R001216HX11439",
-   "fetched": "2026-12-28"
+   "fetched": "2026-12-29"
   },
   {
    "name": "열린국회정보 국회의원 인적사항(nwvrqwxyaytdsfvhu)",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-28"
+   "fetched": "2026-12-29"
   }
  ],
  "bills": {
   "ages": [
    "22"
   ],
-  "lead_count": 102,
-  "co_count": 1073,
+  "lead_count": 103,
+  "co_count": 1074,
   "passed": 19,
   "by_result": {
-   "계류": 80,
+   "계류": 81,
    "대안반영폐기": 14,
    "수정가결": 5,
    "철회": 3
@@ -113,9 +113,21 @@
    "2026-09": 3,
    "2026-10": 4,
    "2026-11": 3,
-   "2026-12": 8
+   "2026-12": 9
   },
   "recent": [
+   {
+    "id": "PRC_47B68925C9624266A9B85CB1531BBA",
+    "no": "2224452",
+    "name": "보건의료인력지원법 일부개정법률안",
+    "date": "2026-12-28",
+    "age": 22,
+    "committee": null,
+    "result": "계류",
+    "proc_date": null,
+    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_47B68925C9624266A9B85CB1531BBA&ageFrom=22&ageTo=22",
+    "proposer": "소병훈의원 등 13인"
+   },
    {
     "id": "PRC_R2Q6Q0Y8Z1X3W1W4U3V9R0R4Q5O6P7",
     "no": "2224275",
@@ -463,24 +475,12 @@
     "proc_date": null,
     "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_I2G6P0Q6O1N1L1M4U1S6R3S4Q6Y6X7&ageFrom=22&ageTo=22",
     "proposer": "소병훈의원 등 13인"
-   },
-   {
-    "id": "PRC_C2B6C0A4A3I0J1H5I3G0E1F6N1O1M7",
-    "no": "2219467",
-    "name": "스토킹범죄의 처벌 등에 관한 법률 일부개정법률안",
-    "date": "2026-06-24",
-    "age": 22,
-    "committee": "법제사법위원회",
-    "result": "계류",
-    "proc_date": null,
-    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_C2B6C0A4A3I0J1H5I3G0E1F6N1O1M7&ageFrom=22&ageTo=22",
-    "proposer": "소병훈의원 등 13인"
    }
   ],
   "source": {
    "name": "열린국회정보 국회의원 발의법률안 API",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-28"
+   "fetched": "2026-12-29"
   }
  },
  "news": [

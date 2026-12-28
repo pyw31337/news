@@ -132,23 +132,23 @@
   {
    "name": "열린국회정보 국회의원 정보통합 API(ALLNAMEMBER)",
    "url": "https://open.assembly.go.kr/portal/data/service/selectAPIServicePage.do/OOWY4R001216HX11439",
-   "fetched": "2026-12-28"
+   "fetched": "2026-12-29"
   },
   {
    "name": "열린국회정보 국회의원 인적사항(nwvrqwxyaytdsfvhu)",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-28"
+   "fetched": "2026-12-29"
   }
  ],
  "bills": {
   "ages": [
    "22"
   ],
-  "lead_count": 151,
-  "co_count": 635,
+  "lead_count": 152,
+  "co_count": 639,
   "passed": 34,
   "by_result": {
-   "계류": 116,
+   "계류": 117,
    "철회": 1,
    "대안반영폐기": 25,
    "수정가결": 7,
@@ -178,9 +178,21 @@
    "2026-07": 5,
    "2026-09": 2,
    "2026-10": 2,
-   "2026-12": 30
+   "2026-12": 31
   },
   "recent": [
+   {
+    "id": "PRC_4AC3187C604541A599C4EF884A7E28",
+    "no": "2224469",
+    "name": "중소기업제품 구매촉진 및 판로지원에 관한 법률 전부개정법률안",
+    "date": "2026-12-28",
+    "age": 22,
+    "committee": null,
+    "result": "계류",
+    "proc_date": null,
+    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_4AC3187C604541A599C4EF884A7E28&ageFrom=22&ageTo=22",
+    "proposer": "김도읍의원 등 10인"
+   },
    {
     "id": "PRC_5438FA2204294C278EFF3991539E88",
     "no": "2224316",
@@ -528,24 +540,12 @@
     "proc_date": null,
     "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_E2C6D0B9J2K1I1J0H4I1G3O5P5N7O8&ageFrom=22&ageTo=22",
     "proposer": "김도읍의원 등 10인"
-   },
-   {
-    "id": "PRC_F2G6N0M9N2L1L1J0L4G0H4F8D7E8C0",
-    "no": "2223488",
-    "name": "연구실 안전환경 조성에 관한 법률 일부개정법률안",
-    "date": "2026-12-02",
-    "age": 22,
-    "committee": "과학기술정보방송통신위원회",
-    "result": "철회",
-    "proc_date": "2026-12-15",
-    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_F2G6N0M9N2L1L1J0L4G0H4F8D7E8C0&ageFrom=22&ageTo=22",
-    "proposer": "김도읍의원 등 10인"
    }
   ],
   "source": {
    "name": "열린국회정보 국회의원 발의법률안 API",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-28"
+   "fetched": "2026-12-29"
   }
  },
  "news": [

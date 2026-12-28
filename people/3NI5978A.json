@@ -68,23 +68,23 @@
   {
    "name": "열린국회정보 국회의원 정보통합 API(ALLNAMEMBER)",
    "url": "https://open.assembly.go.kr/portal/data/service/selectAPIServicePage.do/OOWY4R001216HX11439",
-   "fetched": "2026-12-28"
+   "fetched": "2026-12-29"
   },
   {
    "name": "열린국회정보 국회의원 인적사항(nwvrqwxyaytdsfvhu)",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-28"
+   "fetched": "2026-12-29"
   }
  ],
  "bills": {
   "ages": [
    "22"
   ],
-  "lead_count": 82,
+  "lead_count": 83,
   "co_count": 1046,
   "passed": 33,
   "by_result": {
-   "계류": 49,
+   "계류": 50,
    "대안반영폐기": 30,
    "원안가결": 1,
    "수정가결": 1,
@@ -120,9 +120,22 @@
    "2026-08": 4,
    "2026-09": 1,
    "2026-10": 1,
-   "2026-11": 5
+   "2026-11": 5,
+   "2026-12": 1
   },
   "recent": [
+   {
+    "id": "PRC_FE9F81BD5F5E430DB83352C7EB3156",
+    "no": "2224459",
+    "name": "지능형 로봇 개발 및 보급 촉진법 일부개정법률안",
+    "date": "2026-12-28",
+    "age": 22,
+    "committee": null,
+    "result": "계류",
+    "proc_date": null,
+    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_FE9F81BD5F5E430DB83352C7EB3156&ageFrom=22&ageTo=22",
+    "proposer": "조지연의원 등 10인"
+   },
    {
     "id": "PRC_C76468649F8E41C3ADC58E56CC4E44",
     "no": "2222550",
@@ -470,24 +483,12 @@
     "proc_date": null,
     "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_B2A6A0Z1Z0X5Y1U4V5T6T2R3Q2R8Y7&ageFrom=22&ageTo=22",
     "proposer": "조지연의원 등 12인"
-   },
-   {
-    "id": "PRC_S2Q5R1P2O2P4W1X1V1W5U4V6T9T4C4",
-    "no": "2215849",
-    "name": "직업안정법 일부개정법률안",
-    "date": "2026-01-05",
-    "age": 22,
-    "committee": "기후에너지환경노동위원회",
-    "result": "대안반영폐기",
-    "proc_date": "2026-05-07",
-    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_S2Q5R1P2O2P4W1X1V1W5U4V6T9T4C4&ageFrom=22&ageTo=22",
-    "proposer": "조지연의원 등 12인"
    }
   ],
   "source": {
    "name": "열린국회정보 국회의원 발의법률안 API",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-28"
+   "fetched": "2026-12-29"
   }
  },
  "news": [

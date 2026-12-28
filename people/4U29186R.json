@@ -63,23 +63,23 @@
   {
    "name": "열린국회정보 국회의원 정보통합 API(ALLNAMEMBER)",
    "url": "https://open.assembly.go.kr/portal/data/service/selectAPIServicePage.do/OOWY4R001216HX11439",
-   "fetched": "2026-12-28"
+   "fetched": "2026-12-29"
   },
   {
    "name": "열린국회정보 국회의원 인적사항(nwvrqwxyaytdsfvhu)",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-28"
+   "fetched": "2026-12-29"
   }
  ],
  "bills": {
   "ages": [
    "22"
   ],
-  "lead_count": 178,
-  "co_count": 1558,
+  "lead_count": 180,
+  "co_count": 1560,
   "passed": 40,
   "by_result": {
-   "계류": 137,
+   "계류": 139,
    "대안반영폐기": 37,
    "철회": 1,
    "원안가결": 1,
@@ -115,9 +115,33 @@
    "2026-08": 14,
    "2026-09": 12,
    "2026-10": 14,
-   "2026-12": 2
+   "2026-12": 4
   },
   "recent": [
+   {
+    "id": "PRC_B58D143DB344419DB575924F74C939",
+    "no": "2224420",
+    "name": "야생생물 보호 및 관리에 관한 법률 일부개정법률안",
+    "date": "2026-12-28",
+    "age": 22,
+    "committee": null,
+    "result": "계류",
+    "proc_date": null,
+    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_B58D143DB344419DB575924F74C939&ageFrom=22&ageTo=22",
+    "proposer": "문진석의원 등 11인"
+   },
+   {
+    "id": "PRC_50EE4ECDB1C54AFD80AF5C310543D7",
+    "no": "2224419",
+    "name": "관세법 일부개정법률안",
+    "date": "2026-12-28",
+    "age": 22,
+    "committee": null,
+    "result": "계류",
+    "proc_date": null,
+    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_50EE4ECDB1C54AFD80AF5C310543D7&ageFrom=22&ageTo=22",
+    "proposer": "문진석의원 등 11인"
+   },
    {
     "id": "PRC_D61E9CABFE9B45FEB5C851527D3741",
     "no": "2224265",
@@ -453,36 +477,12 @@
     "proc_date": "2026-12-02",
     "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_L2M6K0L8J0J4I1X8X2W5X4V4V0U4C3&ageFrom=22&ageTo=22",
     "proposer": "문진석의원 등 10인"
-   },
-   {
-    "id": "PRC_N2L6L0J8K0G4E1F8D2E6C1D8K0J5K5",
-    "no": "2220675",
-    "name": "조세특례제한법 일부개정법률안",
-    "date": "2026-08-21",
-    "age": 22,
-    "committee": "재정경제기획위원회",
-    "result": "대안반영폐기",
-    "proc_date": "2026-12-02",
-    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_N2L6L0J8K0G4E1F8D2E6C1D8K0J5K5&ageFrom=22&ageTo=22",
-    "proposer": "문진석의원 등 12인"
-   },
-   {
-    "id": "PRC_S2T6R0R8Q0Q4Y1X8X2V4W4V4V6D0C4",
-    "no": "2220665",
-    "name": "소득세법 일부개정법률안",
-    "date": "2026-08-20",
-    "age": 22,
-    "committee": "재정경제기획위원회",
-    "result": "계류",
-    "proc_date": null,
-    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_S2T6R0R8Q0Q4Y1X8X2V4W4V4V6D0C4&ageFrom=22&ageTo=22",
-    "proposer": "문진석의원 등 11인"
    }
   ],
   "source": {
    "name": "열린국회정보 국회의원 발의법률안 API",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-28"
+   "fetched": "2026-12-29"
   }
  },
  "news": [

@@ -59,23 +59,23 @@
   {
    "name": "열린국회정보 국회의원 정보통합 API(ALLNAMEMBER)",
    "url": "https://open.assembly.go.kr/portal/data/service/selectAPIServicePage.do/OOWY4R001216HX11439",
-   "fetched": "2026-12-28"
+   "fetched": "2026-12-29"
   },
   {
    "name": "열린국회정보 국회의원 인적사항(nwvrqwxyaytdsfvhu)",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-28"
+   "fetched": "2026-12-29"
   }
  ],
  "bills": {
   "ages": [
    "22"
   ],
-  "lead_count": 146,
-  "co_count": 900,
+  "lead_count": 147,
+  "co_count": 903,
   "passed": 33,
   "by_result": {
-   "계류": 111,
+   "계류": 112,
    "대안반영폐기": 25,
    "수정가결": 8,
    "철회": 2
@@ -106,9 +106,22 @@
    "2026-08": 4,
    "2026-09": 5,
    "2026-10": 2,
-   "2026-11": 10
+   "2026-11": 10,
+   "2026-12": 1
   },
   "recent": [
+   {
+    "id": "PRC_459DF8191C044001B8D542B9D21A08",
+    "no": "2224428",
+    "name": "국내입양에 관한 특별법 일부개정법률안",
+    "date": "2026-12-28",
+    "age": 22,
+    "committee": null,
+    "result": "계류",
+    "proc_date": null,
+    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_459DF8191C044001B8D542B9D21A08&ageFrom=22&ageTo=22",
+    "proposer": "김미애의원 등 11인"
+   },
    {
     "id": "PRC_35453E82E4E74E9B9DC645FD183F4C",
     "no": "2223406",
@@ -456,24 +469,12 @@
     "proc_date": null,
     "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_Y2W6W0E5F0D7C1C0B3B2X1Y5W4W0V1&ageFrom=22&ageTo=22",
     "proposer": "김미애의원 등 11인"
-   },
-   {
-    "id": "PRC_U2U6S0R5S0Z6A0Z8Z5X2Y1X2S4T5R8",
-    "no": "2218815",
-    "name": "부정경쟁방지 및 영업비밀보호에 관한 법률 일부개정법률안",
-    "date": "2026-05-06",
-    "age": 22,
-    "committee": "산업통상자원중소벤처기업위원회",
-    "result": "계류",
-    "proc_date": null,
-    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_U2U6S0R5S0Z6A0Z8Z5X2Y1X2S4T5R8&ageFrom=22&ageTo=22",
-    "proposer": "김미애의원 등 10인"
    }
   ],
   "source": {
    "name": "열린국회정보 국회의원 발의법률안 API",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-28"
+   "fetched": "2026-12-29"
   }
  },
  "news": [
@@ -2605,7 +2606,7 @@
  ],
  "incidents": {
   "method": "자동 분류(기사 제목 키워드) — 사실 확인 전 단계 포함, 유무죄를 뜻하지 않음",
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "items": [
    {
     "date": "2026-12-19",
@@ -2625,7 +2626,7 @@
  },
  "media": {
   "method": "통계(연결된 기사 헤드라인 단어 빈도)",
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "top_words": [
    [
     "국민의힘",

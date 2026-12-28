@@ -45,23 +45,23 @@
   {
    "name": "열린국회정보 국회의원 정보통합 API(ALLNAMEMBER)",
    "url": "https://open.assembly.go.kr/portal/data/service/selectAPIServicePage.do/OOWY4R001216HX11439",
-   "fetched": "2026-12-28"
+   "fetched": "2026-12-29"
   },
   {
    "name": "열린국회정보 국회의원 인적사항(nwvrqwxyaytdsfvhu)",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-28"
+   "fetched": "2026-12-29"
   }
  ],
  "bills": {
   "ages": [
    "22"
   ],
-  "lead_count": 101,
-  "co_count": 1014,
+  "lead_count": 103,
+  "co_count": 1017,
   "passed": 15,
   "by_result": {
-   "계류": 84,
+   "계류": 86,
    "철회": 2,
    "대안반영폐기": 9,
    "수정가결": 5,
@@ -94,9 +94,34 @@
    "2026-08": 3,
    "2026-09": 4,
    "2026-10": 2,
-   "2026-11": 3
+   "2026-11": 3,
+   "2026-12": 2
   },
   "recent": [
+   {
+    "id": "PRC_A988651BA83E4B54BF1857AB34D419",
+    "no": "2224470",
+    "name": "초·중등교육법 일부개정법률안",
+    "date": "2026-12-28",
+    "age": 22,
+    "committee": null,
+    "result": "계류",
+    "proc_date": null,
+    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_A988651BA83E4B54BF1857AB34D419&ageFrom=22&ageTo=22",
+    "proposer": "강경숙의원 등 11인"
+   },
+   {
+    "id": "PRC_4A2784E959C14E8D933949D8290DFE",
+    "no": "2224432",
+    "name": "농업협동조합법 일부개정법률안",
+    "date": "2026-12-28",
+    "age": 22,
+    "committee": null,
+    "result": "계류",
+    "proc_date": null,
+    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_4A2784E959C14E8D933949D8290DFE&ageFrom=22&ageTo=22",
+    "proposer": "강경숙의원 등 13인"
+   },
    {
     "id": "PRC_A28C1DE2A0D84F249A64C6928097E5",
     "no": "2223410",
@@ -432,36 +457,12 @@
     "proc_date": null,
     "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_M2M6U0U2T1U2S1S3Q5R8N4L7M9K3L6&ageFrom=22&ageTo=22",
     "proposer": "강경숙의원 등 11인"
-   },
-   {
-    "id": "PRC_T2T6S0S2A1A2Z1X3Y4W8X1S0T1R8S3",
-    "no": "2216976",
-    "name": "영유아보육법 일부개정법률안",
-    "date": "2026-02-24",
-    "age": 22,
-    "committee": "교육위원회",
-    "result": "계류",
-    "proc_date": null,
-    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_T2T6S0S2A1A2Z1X3Y4W8X1S0T1R8S3&ageFrom=22&ageTo=22",
-    "proposer": "강경숙의원 등 12인"
-   },
-   {
-    "id": "PRC_G2E6F0M2N1L2M1K3L5J7J5S8Q5Q1P9",
-    "no": "2216884",
-    "name": "특수외국어 교육 진흥에 관한 법률 일부개정법률안",
-    "date": "2026-02-19",
-    "age": 22,
-    "committee": "교육위원회",
-    "result": "계류",
-    "proc_date": null,
-    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_G2E6F0M2N1L2M1K3L5J7J5S8Q5Q1P9&ageFrom=22&ageTo=22",
-    "proposer": "강경숙의원 등 10인"
    }
   ],
   "source": {
    "name": "열린국회정보 국회의원 발의법률안 API",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-28"
+   "fetched": "2026-12-29"
   }
  },
  "news": [

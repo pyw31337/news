@@ -46,23 +46,23 @@
   {
    "name": "열린국회정보 국회의원 정보통합 API(ALLNAMEMBER)",
    "url": "https://open.assembly.go.kr/portal/data/service/selectAPIServicePage.do/OOWY4R001216HX11439",
-   "fetched": "2026-12-28"
+   "fetched": "2026-12-29"
   },
   {
    "name": "열린국회정보 국회의원 인적사항(nwvrqwxyaytdsfvhu)",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-28"
+   "fetched": "2026-12-29"
   }
  ],
  "bills": {
   "ages": [
    "22"
   ],
-  "lead_count": 69,
-  "co_count": 1815,
+  "lead_count": 71,
+  "co_count": 1823,
   "passed": 26,
   "by_result": {
-   "계류": 43,
+   "계류": 45,
    "대안반영폐기": 21,
    "수정가결": 4,
    "원안가결": 1
@@ -90,16 +90,40 @@
    "2026-07": 1,
    "2026-09": 2,
    "2026-11": 1,
-   "2026-12": 7
+   "2026-12": 9
   },
   "recent": [
+   {
+    "id": "PRC_EA228547941B47E4AEEFB800692B54",
+    "no": "2224480",
+    "name": "청소년지도자의 처우 및 지위 향상을 위한 법률 일부개정법률안",
+    "date": "2026-12-28",
+    "age": 22,
+    "committee": null,
+    "result": "계류",
+    "proc_date": null,
+    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_EA228547941B47E4AEEFB800692B54&ageFrom=22&ageTo=22",
+    "proposer": "박충권의원 등 10인"
+   },
+   {
+    "id": "PRC_073D2E1C286B48B0AD11AB9FA2278E",
+    "no": "2224477",
+    "name": "표시·광고의 공정화에 관한 법률 일부개정법률안",
+    "date": "2026-12-28",
+    "age": 22,
+    "committee": null,
+    "result": "계류",
+    "proc_date": null,
+    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_073D2E1C286B48B0AD11AB9FA2278E&ageFrom=22&ageTo=22",
+    "proposer": "박충권의원 등 11인"
+   },
    {
     "id": "PRC_A160FEB3B1804B33B784CC75EB687D",
     "no": "2224351",
     "name": "환경친화적 자동차의 개발 및 보급 촉진에 관한 법률 일부개정법률안",
     "date": "2026-12-24",
     "age": 22,
-    "committee": null,
+    "committee": "산업통상자원중소벤처기업위원회",
     "result": "계류",
     "proc_date": null,
     "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_A160FEB3B1804B33B784CC75EB687D&ageFrom=22&ageTo=22",
@@ -111,7 +135,7 @@
     "name": "자동차관리법 일부개정법률안",
     "date": "2026-12-24",
     "age": 22,
-    "committee": null,
+    "committee": "국토교통위원회",
     "result": "계류",
     "proc_date": null,
     "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_8F5B4DA7C9BF48D8A986A8155CCE1B&ageFrom=22&ageTo=22",
@@ -428,36 +452,12 @@
     "proc_date": null,
     "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_N2L5M0U6S1T2R1R6Q3R8Y5Z5X0Y1W9&ageFrom=22&ageTo=22",
     "proposer": "박충권의원 등 13인"
-   },
-   {
-    "id": "PRC_H2G5G0E6F0N4L1M7K0L6J3K4R9Q0R4",
-    "no": "2210866",
-    "name": "통일교육 지원법 일부개정법률안",
-    "date": "2025-06-16",
-    "age": 22,
-    "committee": "외교통일위원회",
-    "result": "계류",
-    "proc_date": null,
-    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_H2G5G0E6F0N4L1M7K0L6J3K4R9Q0R4&ageFrom=22&ageTo=22",
-    "proposer": "박충권의원 등 11인"
-   },
-   {
-    "id": "PRC_H2I5Q0O6P0N4L1M7V0T5U2S0R0N6N0",
-    "no": "2210865",
-    "name": "북한이탈주민의 보호 및 정착지원에 관한 법률 일부개정법률안",
-    "date": "2025-06-16",
-    "age": 22,
-    "committee": "외교통일위원회",
-    "result": "대안반영폐기",
-    "proc_date": "2026-02-12",
-    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_H2I5Q0O6P0N4L1M7V0T5U2S0R0N6N0&ageFrom=22&ageTo=22",
-    "proposer": "박충권의원 등 11인"
    }
   ],
   "source": {
    "name": "열린국회정보 국회의원 발의법률안 API",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-28"
+   "fetched": "2026-12-29"
   }
  },
  "news": [

@@ -91,23 +91,23 @@
   {
    "name": "열린국회정보 국회의원 정보통합 API(ALLNAMEMBER)",
    "url": "https://open.assembly.go.kr/portal/data/service/selectAPIServicePage.do/OOWY4R001216HX11439",
-   "fetched": "2026-12-28"
+   "fetched": "2026-12-29"
   },
   {
    "name": "열린국회정보 국회의원 인적사항(nwvrqwxyaytdsfvhu)",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-28"
+   "fetched": "2026-12-29"
   }
  ],
  "bills": {
   "ages": [
    "22"
   ],
-  "lead_count": 141,
-  "co_count": 1325,
+  "lead_count": 143,
+  "co_count": 1331,
   "passed": 48,
   "by_result": {
-   "계류": 92,
+   "계류": 94,
    "대안반영폐기": 41,
    "철회": 1,
    "수정안반영폐기": 7
@@ -142,9 +142,33 @@
    "2026-09": 8,
    "2026-10": 6,
    "2026-11": 3,
-   "2026-12": 3
+   "2026-12": 5
   },
   "recent": [
+   {
+    "id": "PRC_D9B25224170348C59871FCE970E032",
+    "no": "2224466",
+    "name": "내수면어업법 일부개정법률안",
+    "date": "2026-12-28",
+    "age": 22,
+    "committee": null,
+    "result": "계류",
+    "proc_date": null,
+    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_D9B25224170348C59871FCE970E032&ageFrom=22&ageTo=22",
+    "proposer": "엄태영의원 등 10인"
+   },
+   {
+    "id": "PRC_D87A048341044B9B9C145021EA9975",
+    "no": "2224462",
+    "name": "낚시 관리 및 육성법 일부개정법률안",
+    "date": "2026-12-28",
+    "age": 22,
+    "committee": null,
+    "result": "계류",
+    "proc_date": null,
+    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_D87A048341044B9B9C145021EA9975&ageFrom=22&ageTo=22",
+    "proposer": "엄태영의원 등 10인"
+   },
    {
     "id": "PRC_888BC62685C3412EBD81B000DC83FE",
     "no": "2224195",
@@ -480,39 +504,42 @@
     "proc_date": "2026-12-02",
     "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_H2I6G0H6F1N6N1M0N1L9J0K1S3S4R7&ageFrom=22&ageTo=22",
     "proposer": "엄태영의원 등 10인"
-   },
-   {
-    "id": "PRC_L2I6F0E6M1L6L1R0Q1N7M5L6U7T7Q4",
-    "no": "2219890",
-    "name": "지방세특례제한법 일부개정법률안",
-    "date": "2026-07-10",
-    "age": 22,
-    "committee": "행정안전위원회",
-    "result": "계류",
-    "proc_date": null,
-    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_L2I6F0E6M1L6L1R0Q1N7M5L6U7T7Q4&ageFrom=22&ageTo=22",
-    "proposer": "엄태영의원 등 10인"
-   },
-   {
-    "id": "PRC_K2L6J0K6S1Q6Q1P0Q1O9W3X1V0V9T3",
-    "no": "2219881",
-    "name": "조세특례제한법 일부개정법률안",
-    "date": "2026-07-10",
-    "age": 22,
-    "committee": "재정경제기획위원회",
-    "result": "계류",
-    "proc_date": null,
-    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_K2L6J0K6S1Q6Q1P0Q1O9W3X1V0V9T3&ageFrom=22&ageTo=22",
-    "proposer": "엄태영의원 등 10인"
    }
   ],
   "source": {
    "name": "열린국회정보 국회의원 발의법률안 API",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-28"
+   "fetched": "2026-12-29"
   }
  },
  "news": [
+  {
+   "date": "2026-12-28",
+   "title": "박덕흠·이종배·엄태영 의원, 공공기관 지방이전 전면 재검토 촉구",
+   "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFA0d0RYNWVtQkpVUkhRMl9nWWVhX0hQNkV6RkdSRGdwZVhoSlg3UmVkWlpoR0ZtZkF5ZXp6UGxLektfMTVVSWVmRHJDbjloS3dmODItTGFkSFhILVkxZGtZYl81OEQtUk9lRTFB?oc=5",
+   "press": "일간투데이",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2026-12-29"
+  },
+  {
+   "date": "2026-12-28",
+   "title": "박덕흠·이종배·엄태영 국회의원, 충북내 공공기관 재배치·충북지사 공약이행 요구",
+   "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9qenVMN3NZcW0zOUhyUTQwQWozRzV2anFoTXdTdFBLRUpDNENCRm8yc05lMUFhSDhmTHdBVWdrNmRYMEg1YWlhWGhfNlR0TjBZZFZfbDc5djRiYTAyVjE1ZUR2TWZlNXFSM0tJ0gFvQVVfeXFMT0hKX3FMRWxGQXR5V1FTYnpaRWpnY3hEVmUtSEFKeDVyVHM5VzZEOUh2RloyX25FSTlxd1FDdllreVhCcXZpdk5MdmFvZlQ4aDdKcUl0N2dRYURfMW5TQnBON1BZbzh0TWs5NXJQWG1V?oc=5",
+   "press": "충북메이커스",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2026-12-29"
+  },
+  {
+   "date": "2026-12-28",
+   "title": "박덕흠·이종배·엄태영 의원, 공공기관 지방이전 계획 규탄···“충북 동남·북부권 추가 배정해야”",
+   "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1GNEU4alBkZ2R3RjJ3aTliTlo5bnhjRnVtRi1Wa2FuM1N3TXRGWmhRSWFmNlZQbHJBOWNPVlAxWTlzb0hHRkdMWEFZS3cwQkVvWk1CakdB?oc=5",
+   "press": "선데이타임즈",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2026-12-29"
+  },
   {
    "date": "2026-12-24",
    "title": "엄태영 의원, 의료취약지 지원 강화 추진…제천·단양 필수의료 공백 해소",
@@ -629,6 +656,15 @@
    "img": "",
    "via": "구글 뉴스 검색",
    "linked": "2026-12-27"
+  },
+  {
+   "date": "2026-12-22",
+   "title": "엄태영 의원, 의료취약지 우선 지원 의무화 법안 대표발의",
+   "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE90NU9FbURBUVllSkpvVTZZQ0RwLW1TcHVBbTd4V1liaVFianE5aDdGLVllSDFLVHQwNXlxanNvTWpRMU5KUnVBUDBDTGVreTJHdG5pdG5zOGJwV25DWFFJQU4xMGRjTkRxYTlJ?oc=5",
+   "press": "더퍼블릭",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2026-12-29"
   },
   {
    "date": "2026-12-20",
@@ -2604,7 +2640,7 @@
  ],
  "incidents": {
   "method": "자동 분류(기사 제목 키워드) — 사실 확인 전 단계 포함, 유무죄를 뜻하지 않음",
-  "updated": "2026-12-27",
+  "updated": "2026-12-29",
   "items": [
    {
     "date": "2026-10-23",
@@ -2638,7 +2674,7 @@
  },
  "media": {
   "method": "통계(연결된 기사 헤드라인 단어 빈도)",
-  "updated": "2026-12-27",
+  "updated": "2026-12-29",
   "top_words": [
    [
     "제천",
@@ -2646,7 +2682,7 @@
    ],
    [
     "대표발의",
-    51
+    52
    ],
    [
     "단양",
@@ -2662,7 +2698,7 @@
    ],
    [
     "지원",
-    31
+    32
    ],
    [
     "국민의힘",
@@ -2674,7 +2710,7 @@
    ],
    [
     "법안",
-    20
+    21
    ],
    [
     "확대",
@@ -2693,19 +2729,23 @@
     14
    ],
    [
-    "추진",
+    "국회의원",
     13
    ],
    [
     "의료취약지",
+    13
+   ],
+   [
+    "추진",
+    13
+   ],
+   [
+    "충북",
     12
    ],
    [
     "강화",
-    12
-   ],
-   [
-    "국회의원",
     12
    ],
    [
@@ -2717,8 +2757,8 @@
     12
    ],
    [
-    "충북",
-    11
+    "공공기관",
+    10
    ],
    [
     "지원강화법",
@@ -2741,11 +2781,11 @@
     8
    ],
    [
-    "현안",
+    "박덕흠",
     7
    ],
    [
-    "공공기관",
+    "현안",
     7
    ],
    [
@@ -2755,13 +2795,15 @@
    [
     "예방",
     7
-   ],
-   [
-    "국가",
-    7
    ]
   ],
   "quotes": [
+   {
+    "date": "2026-12-28",
+    "quote": "충북 동남·북부권 추가 배정해야",
+    "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1GNEU4alBkZ2R3RjJ3aTliTlo5bnhjRnVtRi1Wa2FuM1N3TXRGWmhRSWFmNlZQbHJBOWNPVlAxWTlzb0hHRkdMWEFZS3cwQkVvWk1CakdB?oc=5",
+    "press": "선데이타임즈"
+   },
    {
     "date": "2026-12-22",
     "quote": "제천·단양 필수의료 기반 강화할 것",
@@ -3071,7 +3113,7 @@
    "2026-09": 24,
    "2026-10": 42,
    "2026-11": 24,
-   "2026-12": 63
+   "2026-12": 67
   },
   "presses": [
    [
@@ -3099,12 +3141,12 @@
     11
    ],
    [
-    "연합뉴스",
+    "선데이타임즈",
     8
    ],
    [
-    "선데이타임즈",
-    7
+    "연합뉴스",
+    8
    ],
    [
     "동양일보",

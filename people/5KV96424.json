@@ -56,23 +56,23 @@
   {
    "name": "열린국회정보 국회의원 정보통합 API(ALLNAMEMBER)",
    "url": "https://open.assembly.go.kr/portal/data/service/selectAPIServicePage.do/OOWY4R001216HX11439",
-   "fetched": "2026-12-28"
+   "fetched": "2026-12-29"
   },
   {
    "name": "열린국회정보 국회의원 인적사항(nwvrqwxyaytdsfvhu)",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-28"
+   "fetched": "2026-12-29"
   }
  ],
  "bills": {
   "ages": [
    "22"
   ],
-  "lead_count": 79,
+  "lead_count": 80,
   "co_count": 1987,
   "passed": 25,
   "by_result": {
-   "계류": 54,
+   "계류": 55,
    "수정가결": 5,
    "대안반영폐기": 18,
    "원안가결": 2
@@ -100,9 +100,21 @@
    "2026-09": 10,
    "2026-10": 1,
    "2026-11": 2,
-   "2026-12": 4
+   "2026-12": 5
   },
   "recent": [
+   {
+    "id": "PRC_507D39B7A3414A2AAD26144945A503",
+    "no": "2224465",
+    "name": "금융소비자 보호에 관한 법률 일부개정법률안",
+    "date": "2026-12-28",
+    "age": 22,
+    "committee": null,
+    "result": "계류",
+    "proc_date": null,
+    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_507D39B7A3414A2AAD26144945A503&ageFrom=22&ageTo=22",
+    "proposer": "강준현의원 등 16인"
+   },
    {
     "id": "PRC_AFA4A1D5922E4EBB8EF75B000EE658",
     "no": "2224346",
@@ -450,24 +462,12 @@
     "proc_date": "2026-01-15",
     "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_R2Q5X1Y1W0X7V1W1U1Q9R0P1P5O1O7&ageFrom=22&ageTo=22",
     "proposer": "강준현의원 등 13인"
-   },
-   {
-    "id": "PRC_E2E5D1D0C2C0Y1Y0X5V5W0U4V0C7D6",
-    "no": "2213855",
-    "name": "할부거래에 관한 법률 일부개정법률안",
-    "date": "2025-11-03",
-    "age": 22,
-    "committee": "정무위원회",
-    "result": "대안반영폐기",
-    "proc_date": "2026-08-20",
-    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_E2E5D1D0C2C0Y1Y0X5V5W0U4V0C7D6&ageFrom=22&ageTo=22",
-    "proposer": "강준현의원 등 12인"
    }
   ],
   "source": {
    "name": "열린국회정보 국회의원 발의법률안 API",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-28"
+   "fetched": "2026-12-29"
   }
  },
  "news": [

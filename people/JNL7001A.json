@@ -60,23 +60,23 @@
   {
    "name": "열린국회정보 국회의원 정보통합 API(ALLNAMEMBER)",
    "url": "https://open.assembly.go.kr/portal/data/service/selectAPIServicePage.do/OOWY4R001216HX11439",
-   "fetched": "2026-12-28"
+   "fetched": "2026-12-29"
   },
   {
    "name": "열린국회정보 국회의원 인적사항(nwvrqwxyaytdsfvhu)",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-28"
+   "fetched": "2026-12-29"
   }
  ],
  "bills": {
   "ages": [
    "22"
   ],
-  "lead_count": 221,
-  "co_count": 1771,
+  "lead_count": 223,
+  "co_count": 1777,
   "passed": 71,
   "by_result": {
-   "계류": 150,
+   "계류": 152,
    "대안반영폐기": 57,
    "수정가결": 11,
    "원안가결": 3
@@ -111,16 +111,40 @@
    "2026-09": 5,
    "2026-10": 6,
    "2026-11": 24,
-   "2026-12": 22
+   "2026-12": 24
   },
   "recent": [
+   {
+    "id": "PRC_71AB57B4803643CD89CB448D6CDEF6",
+    "no": "2224472",
+    "name": "성별영향평가법 일부개정법률안",
+    "date": "2026-12-28",
+    "age": 22,
+    "committee": null,
+    "result": "계류",
+    "proc_date": null,
+    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_71AB57B4803643CD89CB448D6CDEF6&ageFrom=22&ageTo=22",
+    "proposer": "김선교의원 등 10인"
+   },
+   {
+    "id": "PRC_1A966B0F40874228A1825B25F1CF97",
+    "no": "2224468",
+    "name": "지방세특례제한법 일부개정법률안",
+    "date": "2026-12-28",
+    "age": 22,
+    "committee": null,
+    "result": "계류",
+    "proc_date": null,
+    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_1A966B0F40874228A1825B25F1CF97&ageFrom=22&ageTo=22",
+    "proposer": "김선교의원 등 10인"
+   },
    {
     "id": "PRC_74509E2B83E1472AA20FFF55E771EB",
     "no": "2224375",
     "name": "학교안전사고 예방 및 보상에 관한 법률 일부개정법률안",
     "date": "2026-12-24",
     "age": 22,
-    "committee": null,
+    "committee": "교육위원회",
     "result": "계류",
     "proc_date": null,
     "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_74509E2B83E1472AA20FFF55E771EB&ageFrom=22&ageTo=22",
@@ -132,7 +156,7 @@
     "name": "인구감소지역 지원 특별법 일부개정법률안",
     "date": "2026-12-24",
     "age": 22,
-    "committee": null,
+    "committee": "행정안전위원회",
     "result": "계류",
     "proc_date": null,
     "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_8466BA8BB76C457AA722D1550BA9CF&ageFrom=22&ageTo=22",
@@ -449,36 +473,12 @@
     "proc_date": null,
     "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_1A24A3E7E10A442B9BD02DAF92FEA7&ageFrom=22&ageTo=22",
     "proposer": "김선교의원 등 10인"
-   },
-   {
-    "id": "PRC_FF5EE0A348B048F888647D7EA86458",
-    "no": "2223331",
-    "name": "의료·요양 등 지역 돌봄의 통합지원에 관한 법률 일부개정법률안",
-    "date": "2026-11-27",
-    "age": 22,
-    "committee": "보건복지위원회",
-    "result": "계류",
-    "proc_date": null,
-    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_FF5EE0A348B048F888647D7EA86458&ageFrom=22&ageTo=22",
-    "proposer": "김선교의원 등 10인"
-   },
-   {
-    "id": "PRC_25BFDE0F3A4D498D9C07C8C84B76EB",
-    "no": "2223135",
-    "name": "공연법 일부개정법률안",
-    "date": "2026-11-23",
-    "age": 22,
-    "committee": "문화체육관광위원회",
-    "result": "계류",
-    "proc_date": null,
-    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_25BFDE0F3A4D498D9C07C8C84B76EB&ageFrom=22&ageTo=22",
-    "proposer": "김선교의원 등 10인"
    }
   ],
   "source": {
    "name": "열린국회정보 국회의원 발의법률안 API",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-28"
+   "fetched": "2026-12-29"
   }
  },
  "news": [

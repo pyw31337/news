@@ -35,23 +35,23 @@
   {
    "name": "열린국회정보 국회의원 정보통합 API(ALLNAMEMBER)",
    "url": "https://open.assembly.go.kr/portal/data/service/selectAPIServicePage.do/OOWY4R001216HX11439",
-   "fetched": "2026-12-28"
+   "fetched": "2026-12-29"
   },
   {
    "name": "열린국회정보 국회의원 인적사항(nwvrqwxyaytdsfvhu)",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-28"
+   "fetched": "2026-12-29"
   }
  ],
  "bills": {
   "ages": [
    "22"
   ],
-  "lead_count": 83,
-  "co_count": 661,
+  "lead_count": 85,
+  "co_count": 665,
   "passed": 17,
   "by_result": {
-   "계류": 66,
+   "계류": 68,
    "대안반영폐기": 15,
    "원안가결": 1,
    "수정가결": 1
@@ -75,9 +75,33 @@
    "2026-04": 4,
    "2026-06": 1,
    "2026-09": 9,
-   "2026-12": 9
+   "2026-12": 11
   },
   "recent": [
+   {
+    "id": "PRC_3CF89400004A4E54ADEDDFFC84F56B",
+    "no": "2224427",
+    "name": "고용상 연령차별금지 및 고령자고용촉진에 관한 법률 일부개정법률안",
+    "date": "2026-12-28",
+    "age": 22,
+    "committee": null,
+    "result": "계류",
+    "proc_date": null,
+    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_3CF89400004A4E54ADEDDFFC84F56B&ageFrom=22&ageTo=22",
+    "proposer": "정혜경의원 등 10인"
+   },
+   {
+    "id": "PRC_922B4C04641E4EADBAE94B90DFBC39",
+    "no": "2224424",
+    "name": "청년고용촉진 특별법 일부개정법률안",
+    "date": "2026-12-28",
+    "age": 22,
+    "committee": null,
+    "result": "계류",
+    "proc_date": null,
+    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_922B4C04641E4EADBAE94B90DFBC39&ageFrom=22&ageTo=22",
+    "proposer": "정혜경의원 등 11인"
+   },
    {
     "id": "PRC_E2F6E0Z7A0Y6Z1X6Y5W5E0F7D5D7C0",
     "no": "2223873",
@@ -413,36 +437,12 @@
     "proc_date": "2026-04-18",
     "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_I2J6H0H2P1O0O0N9N5L2M3U3V5T4U5&ageFrom=22&ageTo=22",
     "proposer": "정혜경의원 등 13인"
-   },
-   {
-    "id": "PRC_A2B5Z1A2H2I4H1H1F0G6F1A1B7Z1Z0",
-    "no": "2216649",
-    "name": "산업안전보건법 일부개정법률안",
-    "date": "2026-02-06",
-    "age": 22,
-    "committee": "기후에너지환경노동위원회",
-    "result": "계류",
-    "proc_date": null,
-    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_A2B5Z1A2H2I4H1H1F0G6F1A1B7Z1Z0&ageFrom=22&ageTo=22",
-    "proposer": "정혜경의원 등 10인"
-   },
-   {
-    "id": "PRC_V2T5U1S2T2R4R1O1M0M4L1L8J6K6S1",
-    "no": "2216526",
-    "name": "근로기준법 일부개정법률안",
-    "date": "2026-02-03",
-    "age": 22,
-    "committee": "기후에너지환경노동위원회",
-    "result": "계류",
-    "proc_date": null,
-    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_V2T5U1S2T2R4R1O1M0M4L1L8J6K6S1&ageFrom=22&ageTo=22",
-    "proposer": "정혜경의원 등 10인"
    }
   ],
   "source": {
    "name": "열린국회정보 국회의원 발의법률안 API",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-28"
+   "fetched": "2026-12-29"
   }
  },
  "news": [

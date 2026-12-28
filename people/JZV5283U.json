@@ -53,12 +53,12 @@
   {
    "name": "열린국회정보 국회의원 정보통합 API(ALLNAMEMBER)",
    "url": "https://open.assembly.go.kr/portal/data/service/selectAPIServicePage.do/OOWY4R001216HX11439",
-   "fetched": "2026-12-28"
+   "fetched": "2026-12-29"
   },
   {
    "name": "열린국회정보 국회의원 인적사항(nwvrqwxyaytdsfvhu)",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-28"
+   "fetched": "2026-12-29"
   }
  ],
  "bills": {
@@ -307,10 +307,46 @@
   "source": {
    "name": "열린국회정보 국회의원 발의법률안 API",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-28"
+   "fetched": "2026-12-29"
   }
  },
  "news": [
+  {
+   "date": "2026-12-28",
+   "title": "유영하 \"뱀은 이슬 먹고 독 만들어…김무성은 통합 말하면 안 돼\"",
+   "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFB0V2twcmkyTFdLQzJVck9EdEptOTRyemwzR1VPTVMyRkNMdUlKR2xBRnAxOElad2p5NG1GT1I0dVROWFhTS2l3NU44R1JiZmdiOUNYUWltbUh6Zw?oc=5",
+   "press": "뉴스1",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2026-12-29"
+  },
+  {
+   "date": "2026-12-28",
+   "title": "유영하, 김무성 작심 비판..“고마 해라, 마 묵었다”",
+   "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE40dW5wWjl1OG9ZMWFyMko0WG10WnByN2ZUU3RvbERsRVpIYnlKMjdDN0xtb2RCWl9zSFUwdTl3U3IzV1d2emFudDNVZlc3WXEyRjE3cEVSWDByMDg1NG9JWWF1YmN4TU0?oc=5",
+   "press": "파이낸스투데이",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2026-12-29"
+  },
+  {
+   "date": "2026-12-28",
+   "title": "유영하, 헌재 준비기일 하루 앞두고 눈 속 3주째 1인 시위…“대법원장 보복탄핵 즉시 기각”",
+   "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9EM3ZBak1GSWVSX2xwWmJJXzBDdkVzNGgteDVLaTRCTk9ySV84ODdVZkc5b09zd3RNYUpndjNsMXBCOHg5TWxCRzlQaDJYWC13a2xNUnBvbEVmckJLcFpIQmRJUmZuQ1hh?oc=5",
+   "press": "공감신문",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2026-12-29"
+  },
+  {
+   "date": "2026-12-25",
+   "title": "유영하 \"영화 암살자, 역사적 사실 교묘히 왜곡\" 비판",
+   "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5ucDdBX1JkUXQ0cXhkLTdkT1lxV2gyTnhPN0lhbFFZUzZyRzRvTzVWaDh3MTFEMVZkMkZ3TW1LbFpObmxnZTA5OTFRRzBObUFZd1RkQ0dGcDBWYmFWNmhxZHFqeVltZ29RbVJHcXBtSC0?oc=5",
+   "press": "시사연합신문",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2026-12-29"
+  },
   {
    "date": "2026-12-23",
    "title": "유영하 \"정치는 진정성이 있어야 한다\"…용산네거리서 2주째 1인 시위",
@@ -2069,12 +2105,12 @@
  ],
  "incidents": {
   "method": "자동 분류(기사 제목 키워드) — 사실 확인 전 단계 포함, 유무죄를 뜻하지 않음",
-  "updated": "2026-12-27",
+  "updated": "2026-12-29",
   "items": []
  },
  "media": {
   "method": "통계(연결된 기사 헤드라인 단어 빈도)",
-  "updated": "2026-12-27",
+  "updated": "2026-12-29",
   "top_words": [
    [
     "박근혜",
@@ -2082,7 +2118,7 @@
    ],
    [
     "암살자",
-    20
+    21
    ],
    [
     "박정희",
@@ -2105,6 +2141,10 @@
     14
    ],
    [
+    "시위",
+    12
+   ],
+   [
     "국감",
     12
    ],
@@ -2113,8 +2153,8 @@
     12
    ],
    [
-    "시위",
-    11
+    "영화",
+    10
    ],
    [
     "군의관",
@@ -2130,10 +2170,6 @@
    ],
    [
     "대구",
-    9
-   ],
-   [
-    "영화",
     9
    ],
    [
@@ -2169,6 +2205,14 @@
     7
    ],
    [
+    "비판",
+    6
+   ],
+   [
+    "대법원장",
+    6
+   ],
+   [
     "조희대",
     6
    ],
@@ -2187,17 +2231,33 @@
    [
     "복심",
     6
-   ],
-   [
-    "역할",
-    6
-   ],
-   [
-    "대법원장",
-    5
    ]
   ],
   "quotes": [
+   {
+    "date": "2026-12-28",
+    "quote": "뱀은 이슬 먹고 독 만들어…김무성은 통합 말하면 안 돼",
+    "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFB0V2twcmkyTFdLQzJVck9EdEptOTRyemwzR1VPTVMyRkNMdUlKR2xBRnAxOElad2p5NG1GT1I0dVROWFhTS2l3NU44R1JiZmdiOUNYUWltbUh6Zw?oc=5",
+    "press": "뉴스1"
+   },
+   {
+    "date": "2026-12-28",
+    "quote": "고마 해라, 마 묵었다",
+    "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE40dW5wWjl1OG9ZMWFyMko0WG10WnByN2ZUU3RvbERsRVpIYnlKMjdDN0xtb2RCWl9zSFUwdTl3U3IzV1d2emFudDNVZlc3WXEyRjE3cEVSWDByMDg1NG9JWWF1YmN4TU0?oc=5",
+    "press": "파이낸스투데이"
+   },
+   {
+    "date": "2026-12-28",
+    "quote": "대법원장 보복탄핵 즉시 기각",
+    "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9EM3ZBak1GSWVSX2xwWmJJXzBDdkVzNGgteDVLaTRCTk9ySV84ODdVZkc5b09zd3RNYUpndjNsMXBCOHg5TWxCRzlQaDJYWC13a2xNUnBvbEVmckJLcFpIQmRJUmZuQ1hh?oc=5",
+    "press": "공감신문"
+   },
+   {
+    "date": "2026-12-25",
+    "quote": "영화 암살자, 역사적 사실 교묘히 왜곡",
+    "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5ucDdBX1JkUXQ0cXhkLTdkT1lxV2gyTnhPN0lhbFFZUzZyRzRvTzVWaDh3MTFEMVZkMkZ3TW1LbFpObmxnZTA5OTFRRzBObUFZd1RkQ0dGcDBWYmFWNmhxZHFqeVltZ29RbVJHcXBtSC0?oc=5",
+    "press": "시사연합신문"
+   },
    {
     "date": "2026-12-23",
     "quote": "정치는 진정성이 있어야 한다",
@@ -2533,30 +2593,6 @@
     "quote": "박근혜, ‘어른 역할’ 생각 많이 갖고 있어…그렇게 하실 것",
     "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE00Y1Z5cXB1bzdyckhZbFhYNjFNOWFQaFJBbUpGNThrc290UFQtU3B3UHotcXc1RDkyY2lQYnprd3l3VWR5cTNGdUpteVYzVjB4RDVRYkNmVkd6T0M0Z2ZBZkRPdU1KZUZDa2NicWI1eFkxUEUt?oc=5",
     "press": "한겨레"
-   },
-   {
-    "date": "2026-08-04",
-    "quote": "어른 역할 해달란 생각",
-    "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1fY2NvYThlT1lYNnhmYV95WFdJSko5UTRKYWNCV2dadVhia0hDeml6d21BVGhsWmppeEpoRnJqZXRndkJyaWQ4aTJsdlhVZnNaQXptdkRR?oc=5",
-    "press": "중앙일보"
-   },
-   {
-    "date": "2026-08-04",
-    "quote": "박근혜, 증오감 느껴질 정도로 갈라진 당 모습 걱정",
-    "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE91bUdyU0RfMk5MUV9Nang5MUp4a09OVlVwTHJKQU5kNWtET0VaSkZ4RWY0aTFnVXFRc04yMkJ4el9BRGcyVTYxeG16UndyYk56X2dHcjJtU0hmdw?oc=5",
-    "press": "한국경제"
-   },
-   {
-    "date": "2026-07-14",
-    "quote": "법사위원장보다 민생이 우선‥의미없는 투쟁 멈춰야",
-    "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE9DYTBoTXR1amdPeXktRjlDUTk0UXpPcGk5Wnl0SDh1a05pOEpCM3YtM3FQVGdzRkF4N3NvM29vOXJjZlBId0tpeHA0MGJlWkhUcTNNbEVJcURwR296WFhiLThQbDJVZGpmOEJJa3ZJZ0Jvay15ZHNiN9IBeEFVX3lxTE1FVG5vVmkxY0pxbHpvSkpKdk9MbHNteDlYcHZTdU9Vczl6ME1SdmdqNWVoNGpLWTFUcUxEREhkeDdscHRIb1ZrdV9DS0t1ZW5wYjFuS2RLWk10V1R3VVBvMmZqT0dkc3pjdW1vVXBaNnN1ZGdNTGY4Sg?oc=5",
-    "press": "MBC 뉴스"
-   },
-   {
-    "date": "2026-06-01",
-    "quote": "박근혜, 단종처럼 거짓·모함 멍에 벗고 복위될 것",
-    "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9FaTI2ZEE0NGpQNnVtZGZIaUNCQmlPQUtmLWpsMV96ZEt4OVhvNTVuVmMwNUV4QVZRbExlVzBPazJmSjl6RExaNjJER04yUDJtSkxIOERHeTZpZ9IBX0FVX3lxTFAzSjN2NXg3ZWZtV0h1RWhjcHo3TGJSV2ZHbkNFYUs0NUJxT0w1QlVIajJ4M1BhaDFfREx1dkc2RktVT3RtQmlwTlNDOVlQQkdXTlpkVTZJMEpBWnNveW1z?oc=5",
-    "press": "경향신문"
    }
   ],
   "by_month": {
@@ -2579,7 +2615,7 @@
    "2026-09": 35,
    "2026-10": 45,
    "2026-11": 18,
-   "2026-12": 18
+   "2026-12": 22
   },
   "presses": [
    [
@@ -2595,12 +2631,12 @@
     12
    ],
    [
-    "MEDI:GATE NEWS",
+    "뉴스1",
     9
    ],
    [
-    "뉴스1",
-    8
+    "MEDI:GATE NEWS",
+    9
    ],
    [
     "KBS 뉴스",

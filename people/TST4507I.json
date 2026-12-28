@@ -140,12 +140,12 @@
   {
    "name": "열린국회정보 국회의원 정보통합 API(ALLNAMEMBER)",
    "url": "https://open.assembly.go.kr/portal/data/service/selectAPIServicePage.do/OOWY4R001216HX11439",
-   "fetched": "2026-12-28"
+   "fetched": "2026-12-29"
   },
   {
    "name": "열린국회정보 국회의원 인적사항(nwvrqwxyaytdsfvhu)",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-28"
+   "fetched": "2026-12-29"
   }
  ],
  "bills": {
@@ -153,7 +153,7 @@
    "22"
   ],
   "lead_count": 29,
-  "co_count": 269,
+  "co_count": 272,
   "passed": 7,
   "by_result": {
    "계류": 21,
@@ -526,7 +526,7 @@
   "source": {
    "name": "열린국회정보 국회의원 발의법률안 API",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-28"
+   "fetched": "2026-12-29"
   }
  },
  "news": [
@@ -1098,6 +1098,15 @@
    "linked": "2026-12-14"
   },
   {
+   "date": "2020-03-10",
+   "title": "안규백 의원, “21대 총선,‘안심교육 동대문’교육・보육 공약” 발표",
+   "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1XMHBSejI5WFl6aVNGMmpsSG9LbndHZHh6UTZrVkJjbDNFSi1yQ0FPZ0VOT1RMU3otNVVuS0hMc3ItbUpqdFQtenZZaFduakZaX0JSX0JpNjhya290YjlFbGxkQnIzN2VOVjE4ZUlqVnHSAXRBVV95cUxOaXN6dm0yUzI3c2pEWjk2MWdvRDhYQmZnODJsRkNHOHotSkI3aDBtZVNQbGFkSXdzdWJLZERvdWlFdEVmM1ViYkVwOTR0bG1Db2lxV1UzVzg2QWdJTWk0NllwVlJUUlg1ZnFYVDhuVl9Iemg0VQ?oc=5",
+   "press": "시사연합신문",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2026-12-29"
+  },
+  {
    "date": "2018-07-17",
    "title": "[후반기 상임위장 프로필] ‘국방통’ 안규백 국방위원장",
    "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1OSWhodUVsR2RlZEJ5b1JZejFWalFRS05tTG5aMi12cllXenVyMkJ0M0tBUTljT3dRa291UmV2eDlZQkcwLVJxdjBqcEs1YldiZV84SldSR0lhQdIBWEFVX3lxTFBpRHUtLWtQSUVXMWY1c1VGNFk0ZklJM3F6X3hiOVJWdkhpSTRjYlhuSWZHM3VjdDZIemRLbWxrYXRnYzhFTzdyUDBfaXJDZkVVZG9sdXZFbHQ?oc=5",
@@ -1172,7 +1181,7 @@
  ],
  "incidents": {
   "method": "자동 분류(기사 제목 키워드) — 사실 확인 전 단계 포함, 유무죄를 뜻하지 않음",
-  "updated": "2026-12-27",
+  "updated": "2026-12-29",
   "items": [
    {
     "date": "2025-07-09",
@@ -1185,7 +1194,7 @@
  },
  "media": {
   "method": "통계(연결된 기사 헤드라인 단어 빈도)",
-  "updated": "2026-12-27",
+  "updated": "2026-12-29",
   "top_words": [
    [
     "출신",
@@ -1406,6 +1415,12 @@
     "press": "서울신문"
    },
    {
+    "date": "2020-03-10",
+    "quote": "21대 총선,‘안심교육 동대문’교육・보육 공약",
+    "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1XMHBSejI5WFl6aVNGMmpsSG9LbndHZHh6UTZrVkJjbDNFSi1yQ0FPZ0VOT1RMU3otNVVuS0hMc3ItbUpqdFQtenZZaFduakZaX0JSX0JpNjhya290YjlFbGxkQnIzN2VOVjE4ZUlqVnHSAXRBVV95cUxOaXN6dm0yUzI3c2pEWjk2MWdvRDhYQmZnODJsRkNHOHotSkI3aDBtZVNQbGFkSXdzdWJLZERvdWlFdEVmM1ViYkVwOTR0bG1Db2lxV1UzVzg2QWdJTWk0NllwVlJUUlg1ZnFYVDhuVl9Iemg0VQ?oc=5",
+    "press": "시사연합신문"
+   },
+   {
     "date": "2018-02-19",
     "quote": "안철수가 라이벌? 민주당과 용호상박 안돼",
     "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5QVllKUTlGTzJCdWRfQTZ5TmlzNHdWZVlsRnQwSmNUZGxGbTdRMU9VR1Nsc09vSW01d3BKaWUwV2d1RlBqQ21zckJNTWdHMFBITEd6TUI0aklHbzVPSXFtSg?oc=5",
@@ -1430,6 +1445,7 @@
    "2016-08": 4,
    "2018-02": 1,
    "2018-07": 1,
+   "2020-03": 1,
    "2020-10": 1,
    "2021-02": 1,
    "2021-04": 1,

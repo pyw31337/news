@@ -40,12 +40,12 @@
   {
    "name": "열린국회정보 국회의원 정보통합 API(ALLNAMEMBER)",
    "url": "https://open.assembly.go.kr/portal/data/service/selectAPIServicePage.do/OOWY4R001216HX11439",
-   "fetched": "2026-12-28"
+   "fetched": "2026-12-29"
   },
   {
    "name": "열린국회정보 국회의원 인적사항(nwvrqwxyaytdsfvhu)",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-28"
+   "fetched": "2026-12-29"
   }
  ],
  "bills": {
@@ -451,7 +451,7 @@
   "source": {
    "name": "열린국회정보 국회의원 발의법률안 API",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-28"
+   "fetched": "2026-12-29"
   }
  },
  "news": [
@@ -508,6 +508,15 @@
    "img": "",
    "via": "구글 뉴스 검색",
    "linked": "2026-11-04"
+  },
+  {
+   "date": "2026-10-19",
+   "title": "염태영, 경기도 국감서 반도체 클러스터 유치·방류수 관리 대책 점검",
+   "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTFBBR0NFMVlQWHhJNnhkcGxSbU9lTno1T1BpN3YwcVhLeXdCNko4WUpJMkliRnVScDZyQ0tvUHB0QnlBNTJQX0F5am5oSQ?oc=5",
+   "press": "아이뉴스24",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2026-12-29"
   },
   {
    "date": "2026-10-16",
@@ -1259,7 +1268,7 @@
  ],
  "incidents": {
   "method": "자동 분류(기사 제목 키워드) — 사실 확인 전 단계 포함, 유무죄를 뜻하지 않음",
-  "updated": "2026-12-27",
+  "updated": "2026-12-29",
   "items": [
    {
     "date": "2026-09-13",
@@ -1279,7 +1288,7 @@
  },
  "media": {
   "method": "통계(연결된 기사 헤드라인 단어 빈도)",
-  "updated": "2026-12-27",
+  "updated": "2026-12-29",
   "top_words": [
    [
     "민주",
@@ -1338,6 +1347,10 @@
     5
    ],
    [
+    "경기도",
+    4
+   ],
+   [
     "대표발의",
     4
    ],
@@ -1368,10 +1381,6 @@
    [
     "수원무",
     4
-   ],
-   [
-    "경기도",
-    3
    ],
    [
     "위한",
@@ -1617,7 +1626,7 @@
    "2026-07": 12,
    "2026-08": 5,
    "2026-09": 9,
-   "2026-10": 4,
+   "2026-10": 5,
    "2026-11": 3,
    "2026-12": 2
   },

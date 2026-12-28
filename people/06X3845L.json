@@ -33,7 +33,7 @@
   {
    "name": "열린국회정보 국회의원 정보통합 API(ALLNAMEMBER)",
    "url": "https://open.assembly.go.kr/portal/data/service/selectAPIServicePage.do/OOWY4R001216HX11439",
-   "fetched": "2026-12-28"
+   "fetched": "2026-12-29"
   }
  ],
  "bills": {
@@ -588,5 +588,61 @@
    "note": "공보 PDF 원문에서 항목 소계·총계를 기계적으로 읽은 값. 부동산은 공시가격 등 신고가액 기준이며 시가와 다를 수 있음."
   }
  },
- "photo_local": "data/pol/photos/06X3845L.webp"
+ "photo_local": "data/pol/photos/06X3845L.webp",
+ "news": [
+  {
+   "date": "2026-12-29",
+   "title": "[김종석의 왜]민주당 “김민석 징계 기각”",
+   "url": "https://n.news.naver.com/article/449/0000372190",
+   "press": "채널A",
+   "img": "https://imgnews.pstatic.net/image/449/2026/12/28/0000372190_001_20261228220519832.jpeg?type=w800",
+   "via": "렛츠뉴스 수집",
+   "issue": "i568630f5",
+   "linked": "2026-12-29"
+  }
+ ],
+ "incidents": {
+  "method": "자동 분류(기사 제목 키워드) — 사실 확인 전 단계 포함, 유무죄를 뜻하지 않음",
+  "updated": "2026-12-29",
+  "items": []
+ },
+ "media": {
+  "method": "통계(연결된 기사 헤드라인 단어 빈도)",
+  "updated": "2026-12-29",
+  "top_words": [
+   [
+    "민주당",
+    1
+   ],
+   [
+    "김민석",
+    1
+   ],
+   [
+    "징계",
+    1
+   ],
+   [
+    "기각",
+    1
+   ]
+  ],
+  "quotes": [
+   {
+    "date": "2026-12-29",
+    "quote": "김민석 징계 기각",
+    "url": "https://n.news.naver.com/article/449/0000372190",
+    "press": "채널A"
+   }
+  ],
+  "by_month": {
+   "2026-12": 1
+  },
+  "presses": [
+   [
+    "채널A",
+    1
+   ]
+  ]
+ }
 }

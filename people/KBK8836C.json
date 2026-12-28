@@ -38,12 +38,12 @@
   {
    "name": "열린국회정보 국회의원 정보통합 API(ALLNAMEMBER)",
    "url": "https://open.assembly.go.kr/portal/data/service/selectAPIServicePage.do/OOWY4R001216HX11439",
-   "fetched": "2026-12-28"
+   "fetched": "2026-12-29"
   },
   {
    "name": "열린국회정보 국회의원 인적사항(nwvrqwxyaytdsfvhu)",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-28"
+   "fetched": "2026-12-29"
   }
  ],
  "bills": {
@@ -51,7 +51,7 @@
    "22"
   ],
   "lead_count": 58,
-  "co_count": 900,
+  "co_count": 901,
   "passed": 9,
   "by_result": {
    "계류": 49,
@@ -446,10 +446,28 @@
   "source": {
    "name": "열린국회정보 국회의원 발의법률안 API",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-28"
+   "fetched": "2026-12-29"
   }
  },
  "news": [
+  {
+   "date": "2026-12-28",
+   "title": "유용원 “핵잠 특별법 1월 본회의 통과 목표”",
+   "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9hdUJvblVsNkxsN2k3c0lpeFdKYS1RenozS3psd3lMbDVmVmVLOXNMYzROQnlWTVVLaXhUR2RrbjZDMHViNy1uMWpFOGEyUEcxNk02TFJn?oc=5",
+   "press": "헤럴드경제",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2026-12-29"
+  },
+  {
+   "date": "2026-12-27",
+   "title": "유용원 “핵잠 특별법 1월 특별법 본회의 통과 목표”[여의도1열]",
+   "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBNeGhmWTQzSlFTMHdDV0U3d0FoRjRIUW1PRng4SGZWOFZTV2NZbUJDaURrSnpsSXBaUkkwMnBteGVBd2FCZmZsTXR2SDd3aWQ0VlVqQTR3?oc=5",
+   "press": "헤럴드경제",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2026-12-29"
+  },
   {
    "date": "2026-12-24",
    "title": "유용원 의원, “군사시설 불법촬영 잇따라…군사보안 강화 시급”",
@@ -2532,7 +2550,7 @@
  ],
  "incidents": {
   "method": "자동 분류(기사 제목 키워드) — 사실 확인 전 단계 포함, 유무죄를 뜻하지 않음",
-  "updated": "2026-12-27",
+  "updated": "2026-12-29",
   "items": [
    {
     "date": "2026-11-25",
@@ -2552,7 +2570,7 @@
  },
  "media": {
   "method": "통계(연결된 기사 헤드라인 단어 빈도)",
-  "updated": "2026-12-27",
+  "updated": "2026-12-29",
   "top_words": [
    [
     "국민의힘",
@@ -2676,6 +2694,18 @@
    ]
   ],
   "quotes": [
+   {
+    "date": "2026-12-28",
+    "quote": "핵잠 특별법 1월 본회의 통과 목표",
+    "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9hdUJvblVsNkxsN2k3c0lpeFdKYS1RenozS3psd3lMbDVmVmVLOXNMYzROQnlWTVVLaXhUR2RrbjZDMHViNy1uMWpFOGEyUEcxNk02TFJn?oc=5",
+    "press": "헤럴드경제"
+   },
+   {
+    "date": "2026-12-27",
+    "quote": "핵잠 특별법 1월 특별법 본회의 통과 목표",
+    "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBNeGhmWTQzSlFTMHdDV0U3d0FoRjRIUW1PRng4SGZWOFZTV2NZbUJDaURrSnpsSXBaUkkwMnBteGVBd2FCZmZsTXR2SDd3aWQ0VlVqQTR3?oc=5",
+    "press": "헤럴드경제"
+   },
    {
     "date": "2026-12-24",
     "quote": "군사시설 불법촬영 잇따라…군사보안 강화 시급",
@@ -3023,18 +3053,6 @@
     "quote": "北포로 2명 며칠 전 韓도착…정부 대응 아쉬워",
     "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5RTkJDNm1wcFRvVF93UWU0Ym1MVnV2a2ZlcmZFSV82bXpoUUJodDZOM0VKbkpHS3dUMjlDZ3lfTmFpRVBTTElVREJGUkV3ZjdYc1VVaS1DN29NRThYUjdGbS1kVzV6UWM?oc=5",
     "press": "연합뉴스TV"
-   },
-   {
-    "date": "2026-09-24",
-    "quote": "북한군 포로, 며칠 전 입국 확인…정부 대응 아쉬워",
-    "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE50VHdQWjRVRnJWVERZRVR2UkxpeDV4WDNZN1lKcUlTWFRDT0lUdHNDdE5iSEZPWGFJdzVxMjN5U2FxclprMlZna1lHa21pWEQzZGgwQ0E0Qk5ISDlzUHRxNnQ4c09RZWxUUTl4NNIBckFVX3lxTE53cUkwMXBkVkw3RnhnU0ZteHl0bmVBZU84MEhRNlppOXItakQ4WjhXYkpNZk5CaHl6TlBEaW9qZ3phcXlBeDRaM0lVQXBjTmJwdTU4ZTlvdXBFcmgwWGdmek1fT2szVGtjWlA5MUk2RGVsZw?oc=5",
-    "press": "머니투데이"
-   },
-   {
-    "date": "2026-09-24",
-    "quote": "북한군 포로, 며칠 전 도착‥정착 도와야",
-    "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTFBLNXQwYUVlT2JnaUxZQk1Xdk1JWmctbzQtODVqYUJjX2h5TW56bGtXTXpDTzNOTFNCb0Rja3RhOVE4LXpoTVhXYUZIVHlBdUs4ZVN1RVBGNXJIWGNGalRqSWw1OWliQjZjZXpGNzZCb0N3ME9QZm5jTdIBeEFVX3lxTE01djgtZGRTVW9sLWZfTlJmZjZ6eXIxZkYzOWt3dVRHTnlzaDhWVDEycWI4N3U5ZzEzc0djSkN1OExhRjRYY0Q3cGRJM0daUmtfZHBjS3lHZWNDSEF2MHFzNlFkWjM0a1hKWDJmVFFWeHkyN3JIQmswUw?oc=5",
-    "press": "MBC 뉴스"
    }
   ],
   "by_month": {
@@ -3058,7 +3076,7 @@
    "2026-09": 33,
    "2026-10": 67,
    "2026-11": 58,
-   "2026-12": 31
+   "2026-12": 33
   },
   "presses": [
    [

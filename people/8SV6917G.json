@@ -143,23 +143,23 @@
   {
    "name": "열린국회정보 국회의원 정보통합 API(ALLNAMEMBER)",
    "url": "https://open.assembly.go.kr/portal/data/service/selectAPIServicePage.do/OOWY4R001216HX11439",
-   "fetched": "2026-12-28"
+   "fetched": "2026-12-29"
   },
   {
    "name": "열린국회정보 국회의원 인적사항(nwvrqwxyaytdsfvhu)",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-28"
+   "fetched": "2026-12-29"
   }
  ],
  "bills": {
   "ages": [
    "22"
   ],
-  "lead_count": 65,
-  "co_count": 658,
+  "lead_count": 68,
+  "co_count": 660,
   "passed": 21,
   "by_result": {
-   "계류": 44,
+   "계류": 47,
    "대안반영폐기": 18,
    "수정가결": 3
   },
@@ -185,9 +185,45 @@
    "2026-08": 3,
    "2026-10": 1,
    "2026-11": 1,
-   "2026-12": 6
+   "2026-12": 9
   },
   "recent": [
+   {
+    "id": "PRC_EF9CC07BCED14AC7935BB3F7F1F791",
+    "no": "2224478",
+    "name": "공공기관의 갈등관리에 관한 법률안",
+    "date": "2026-12-28",
+    "age": 22,
+    "committee": null,
+    "result": "계류",
+    "proc_date": null,
+    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_EF9CC07BCED14AC7935BB3F7F1F791&ageFrom=22&ageTo=22",
+    "proposer": "주호영의원 등 10인"
+   },
+   {
+    "id": "PRC_L2K4J0V7S1R8Q0W8V4U9T3C9Z9Y5X8",
+    "no": "2224474",
+    "name": "형법 일부개정법률안",
+    "date": "2026-12-28",
+    "age": 22,
+    "committee": null,
+    "result": "계류",
+    "proc_date": null,
+    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_L2K4J0V7S1R8Q0W8V4U9T3C9Z9Y5X8&ageFrom=22&ageTo=22",
+    "proposer": "주호영의원 등 10인"
+   },
+   {
+    "id": "PRC_W2X5W0W6U0V5D1B7C2A6B0Z5A1V7U3",
+    "no": "2224450",
+    "name": "공직선거법 일부개정법률안",
+    "date": "2026-12-28",
+    "age": 22,
+    "committee": null,
+    "result": "계류",
+    "proc_date": null,
+    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_W2X5W0W6U0V5D1B7C2A6B0Z5A1V7U3&ageFrom=22&ageTo=22",
+    "proposer": "주호영의원 등 10인"
+   },
    {
     "id": "PRC_T2S5Q0Q4M2N9L1K1K3I4J5R7S8Q2Q1",
     "no": "2224059",
@@ -511,48 +547,12 @@
     "proc_date": null,
     "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_T2S4T0O8P2N8O0M9N3L9L1U3S0S7Q4&ageFrom=22&ageTo=22",
     "proposer": "주호영의원 등 10인"
-   },
-   {
-    "id": "PRC_L2J4S0S8Q2R8Q0Q9O3W8X2V7W9U1V8",
-    "no": "2208663",
-    "name": "상호저축은행법 일부개정법률안",
-    "date": "2025-03-05",
-    "age": 22,
-    "committee": "정무위원회",
-    "result": "계류",
-    "proc_date": null,
-    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_L2J4S0S8Q2R8Q0Q9O3W8X2V7W9U1V8&ageFrom=22&ageTo=22",
-    "proposer": "주호영의원 등 10인"
-   },
-   {
-    "id": "PRC_B2Z4A0V8W2V8V0T9U4S0A0B0Z4A9Y3",
-    "no": "2208661",
-    "name": "신용협동조합법 일부개정법률안",
-    "date": "2025-03-05",
-    "age": 22,
-    "committee": "정무위원회",
-    "result": "계류",
-    "proc_date": null,
-    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_B2Z4A0V8W2V8V0T9U4S0A0B0Z4A9Y3&ageFrom=22&ageTo=22",
-    "proposer": "주호영의원 등 10인"
-   },
-   {
-    "id": "PRC_S2T4R0R8Q2R8P0P9X3Y7W4V8V3T2U2",
-    "no": "2208659",
-    "name": "은행법 일부개정법률안",
-    "date": "2025-03-05",
-    "age": 22,
-    "committee": "정무위원회",
-    "result": "계류",
-    "proc_date": null,
-    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_S2T4R0R8Q2R8P0P9X3Y7W4V8V3T2U2&ageFrom=22&ageTo=22",
-    "proposer": "주호영의원 등 10인"
    }
   ],
   "source": {
    "name": "열린국회정보 국회의원 발의법률안 API",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-28"
+   "fetched": "2026-12-29"
   }
  },
  "news": [

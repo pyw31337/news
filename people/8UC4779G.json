@@ -40,12 +40,12 @@
   {
    "name": "열린국회정보 국회의원 정보통합 API(ALLNAMEMBER)",
    "url": "https://open.assembly.go.kr/portal/data/service/selectAPIServicePage.do/OOWY4R001216HX11439",
-   "fetched": "2026-12-28"
+   "fetched": "2026-12-29"
   },
   {
    "name": "열린국회정보 국회의원 인적사항(nwvrqwxyaytdsfvhu)",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-28"
+   "fetched": "2026-12-29"
   }
  ],
  "bills": {
@@ -445,7 +445,7 @@
   "source": {
    "name": "열린국회정보 국회의원 발의법률안 API",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-28"
+   "fetched": "2026-12-29"
   }
  },
  "news": [
@@ -1232,6 +1232,15 @@
    "img": "",
    "via": "구글 뉴스 검색",
    "linked": "2026-12-17"
+  },
+  {
+   "date": "2026-11-23",
+   "title": "AI글라스 시연하는 우재준 국민의힘 의원",
+   "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE56OFNEOThDNlBiVThQWGhGSXY4aTZGNlBmUmRoM1pRYjZMa1BpQWVCMVFpLXBoNDc4UU81R19qRzBOWHM4blhuVVVSN2JWZlQ5bWpYWWdWMWd0VFZWQk5vVA?oc=5",
+   "press": "뉴시스",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2026-12-29"
   },
   {
    "date": "2026-11-22",
@@ -2559,7 +2568,7 @@
  ],
  "incidents": {
   "method": "자동 분류(기사 제목 키워드) — 사실 확인 전 단계 포함, 유무죄를 뜻하지 않음",
-  "updated": "2026-12-27",
+  "updated": "2026-12-29",
   "items": [
    {
     "date": "2026-11-30",
@@ -2600,11 +2609,11 @@
  },
  "media": {
   "method": "통계(연결된 기사 헤드라인 단어 빈도)",
-  "updated": "2026-12-27",
+  "updated": "2026-12-29",
   "top_words": [
    [
     "국민의힘",
-    50
+    51
    ],
    [
     "장동혁",
@@ -2675,6 +2684,10 @@
     9
    ],
    [
+    "AI글라스",
+    9
+   ],
+   [
     "인사말하는",
     8
    ],
@@ -2684,10 +2697,6 @@
    ],
    [
     "수능",
-    8
-   ],
-   [
-    "AI글라스",
     8
    ],
    [
@@ -3108,13 +3117,13 @@
    "2026-08": 2,
    "2026-09": 15,
    "2026-10": 34,
-   "2026-11": 78,
+   "2026-11": 79,
    "2026-12": 30
   },
   "presses": [
    [
     "뉴시스",
-    30
+    31
    ],
    [
     "뉴스1",

@@ -91,12 +91,12 @@
   {
    "name": "열린국회정보 국회의원 정보통합 API(ALLNAMEMBER)",
    "url": "https://open.assembly.go.kr/portal/data/service/selectAPIServicePage.do/OOWY4R001216HX11439",
-   "fetched": "2026-12-28"
+   "fetched": "2026-12-29"
   },
   {
    "name": "열린국회정보 국회의원 인적사항(nwvrqwxyaytdsfvhu)",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-28"
+   "fetched": "2026-12-29"
   }
  ],
  "bills": {
@@ -142,7 +142,7 @@
     "name": "한국은행법 일부개정법률안",
     "date": "2026-12-24",
     "age": 22,
-    "committee": null,
+    "committee": "재정경제기획위원회",
     "result": "계류",
     "proc_date": null,
     "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_7715F89C6B864B58AAF25FCF7A4E1E&ageFrom=22&ageTo=22",
@@ -500,7 +500,7 @@
   "source": {
    "name": "열린국회정보 국회의원 발의법률안 API",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-28"
+   "fetched": "2026-12-29"
   }
  },
  "news": [
@@ -676,6 +676,15 @@
    "linked": "2026-12-27"
   },
   {
+   "date": "2026-12-24",
+   "title": "국힘 송언석, '한국은행 지방 이전 방지법' 발의",
+   "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE11ZUZUWktmem9oODd0b2xXbTF4MHBsc2ZvOVh6WGFyQlNJZzRhTlJGcmEyQVZjenlKaHpudEI3NG41bW8zUW1sYTl6dTB4VUowYUdjSjd2VVNqOHPSAWBBVV95cUxNbDljVXNZc0JIbFpmVzZVMlRId1JmbEp0eER2NG5EWGQzdGFydlZUYVFucVFrSmRxbGFkd1Z3aHpqSjFMb0NqaHV4R1BLUEpGSjI3cnM2VWkwM3NhWWRrbG8?oc=5",
+   "press": "연합뉴스",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2026-12-29"
+  },
+  {
    "date": "2026-12-23",
    "title": "송언석, '정부 2차공공기관 이전 호남 몰아주기, 경북 차별\"..재검토 촉구",
    "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNMXBMemx6X1JaMkJQOXRMTTdDMVMzM2taSGtNcmFOekllYUlzck5vWm14MFZxVmZ2VzdIV1pmbDI3VklTVzZuOEU2MjFCOUQ0dVhRcDBNSWQ1NktFVGVac21TeDh5S01sR3JjejMxMWZTWTlpTFVLZVR4bnJuOWVpRFRTWHg2QQ?oc=5",
@@ -791,6 +800,15 @@
    "img": "",
    "via": "구글 뉴스 검색",
    "linked": "2026-12-23"
+  },
+  {
+   "date": "2026-12-21",
+   "title": "송언석 의원, 김천시민과 탄핵 규탄 도보행진",
+   "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE9JenA0b3VlUFN1UTRUQ1VSM1NfZ2lxUm5fWF9UYjBuYm1fMFhwdUFzakFfX3BWM3Z3QUlwSS11cjVheldISjAxSVEwTHdSUVNBZG5COFBqVmgxN3ZUMW5TY21DZExjODFxb1JyRnlVT2pCbFZq?oc=5",
+   "press": "글로벌뉴스통신GNA",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2026-12-29"
   },
   {
    "date": "2026-12-20",
@@ -1178,6 +1196,15 @@
    "img": "",
    "via": "구글 뉴스 검색",
    "linked": "2026-12-14"
+  },
+  {
+   "date": "2026-12-04",
+   "title": "송언석 의원, 김천서 2개 공항과 전주 연결하는 철도 노선, 제5차 국가철도망 구축계획안에 신규 반영",
+   "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5XMWhlU0tsNmxvUkdxalVISl93QzVrUVpyZWN2N0tLS0p1T0xEVlBLdFJsbnl4ZVZ2NmNtUnZuUjI1NE85YU54bWwwS1VzWDE2dEsxOTNOVTRNREEz?oc=5",
+   "press": "누리일보",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2026-12-29"
   },
   {
    "date": "2026-12-02",
@@ -3099,7 +3126,7 @@
  ],
  "incidents": {
   "method": "자동 분류(기사 제목 키워드) — 사실 확인 전 단계 포함, 유무죄를 뜻하지 않음",
-  "updated": "2026-12-27",
+  "updated": "2026-12-29",
   "items": [
    {
     "date": "2026-12-20",
@@ -3168,7 +3195,7 @@
  },
  "media": {
   "method": "통계(연결된 기사 헤드라인 단어 빈도)",
-  "updated": "2026-12-27",
+  "updated": "2026-12-29",
   "top_words": [
    [
     "국민의힘",
@@ -3180,11 +3207,11 @@
    ],
    [
     "발의",
-    28
+    29
    ],
    [
     "국힘",
-    26
+    27
    ],
    [
     "김천",
@@ -3192,14 +3219,18 @@
    ],
    [
     "이전",
-    24
+    25
+   ],
+   [
+    "방지법",
+    15
    ],
    [
     "제주",
     15
    ],
    [
-    "방지법",
+    "한국은행",
     14
    ],
    [
@@ -3207,19 +3238,19 @@
     14
    ],
    [
-    "억원",
+    "탄핵",
     14
    ],
    [
-    "한국은행",
-    13
+    "억원",
+    14
    ],
    [
     "대표발의",
     13
    ],
    [
-    "탄핵",
+    "규탄",
     13
    ],
    [
@@ -3233,10 +3264,6 @@
    [
     "사퇴",
     13
-   ],
-   [
-    "규탄",
-    12
    ],
    [
     "입국",
@@ -3255,20 +3282,20 @@
     11
    ],
    [
-    "지방이전",
+    "김천서",
+    11
+   ],
+   [
+    "지방",
     10
    ],
    [
-    "김천서",
+    "지방이전",
     10
    ],
    [
     "폐지법",
     10
-   ],
-   [
-    "지방",
-    9
    ],
    [
     "법안",
@@ -3680,12 +3707,12 @@
    "2026-09": 21,
    "2026-10": 33,
    "2026-11": 43,
-   "2026-12": 80
+   "2026-12": 83
   },
   "presses": [
    [
     "연합뉴스",
-    16
+    17
    ],
    [
     "한겨레",
@@ -3698,6 +3725,10 @@
    [
     "뉴시스",
     8
+   ],
+   [
+    "글로벌뉴스통신GNA",
+    7
    ],
    [
     "아시아경제",
@@ -3718,10 +3749,6 @@
    [
     "YTN",
     7
-   ],
-   [
-    "글로벌뉴스통신GNA",
-    6
    ]
   ]
  },

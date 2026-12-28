@@ -64,12 +64,12 @@
   {
    "name": "열린국회정보 국회의원 정보통합 API(ALLNAMEMBER)",
    "url": "https://open.assembly.go.kr/portal/data/service/selectAPIServicePage.do/OOWY4R001216HX11439",
-   "fetched": "2026-12-28"
+   "fetched": "2026-12-29"
   },
   {
    "name": "열린국회정보 국회의원 인적사항(nwvrqwxyaytdsfvhu)",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-28"
+   "fetched": "2026-12-29"
   }
  ],
  "bills": {
@@ -471,7 +471,7 @@
   "source": {
    "name": "열린국회정보 국회의원 발의법률안 API",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-28"
+   "fetched": "2026-12-29"
   }
  },
  "news": [
@@ -564,6 +564,15 @@
    "img": "",
    "via": "구글 뉴스 검색",
    "linked": "2026-12-23"
+  },
+  {
+   "date": "2026-08-25",
+   "title": "유동수 의원, ‘소비자 권익 보호 강화’ 소비자기본법 개정안 대표발의",
+   "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5LMXIwX19HZE1IcldXYjlJTHlENHNlYlpmZEhnanZPNnI5aUJXWTRMT1JvSnZVemNEaFc3d1RHaHRmQUdWT2M3bWc0d0Q2NVhBb3N0Q0g0S2t5Z05ZazZVTVhkckJGWlFHQ2F6dEpHd1I?oc=5",
+   "press": "인천투데이",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2026-12-29"
   },
   {
    "date": "2026-07-26",
@@ -1144,7 +1153,7 @@
  ],
  "incidents": {
   "method": "자동 분류(기사 제목 키워드) — 사실 확인 전 단계 포함, 유무죄를 뜻하지 않음",
-  "updated": "2026-12-27",
+  "updated": "2026-12-29",
   "items": [
    {
     "date": "2018-11-19",
@@ -1164,7 +1173,7 @@
  },
  "media": {
   "method": "통계(연결된 기사 헤드라인 단어 빈도)",
-  "updated": "2026-12-27",
+  "updated": "2026-12-29",
   "top_words": [
    [
     "민주",
@@ -1215,6 +1224,10 @@
     4
    ],
    [
+    "개정안",
+    4
+   ],
+   [
     "수상",
     4
    ],
@@ -1243,6 +1256,18 @@
     3
    ],
    [
+    "대표발의",
+    3
+   ],
+   [
+    "보호",
+    3
+   ],
+   [
+    "강화",
+    3
+   ],
+   [
     "연속",
     3
    ],
@@ -1259,10 +1284,6 @@
     3
    ],
    [
-    "개정안",
-    3
-   ],
-   [
     "최원식",
     3
    ],
@@ -1272,18 +1293,6 @@
    ],
    [
     "개최",
-    2
-   ],
-   [
-    "계양",
-    2
-   ],
-   [
-    "대한민국",
-    2
-   ],
-   [
-    "이용자",
     2
    ]
   ],
@@ -1417,7 +1426,7 @@
    "2026-05": 1,
    "2026-06": 11,
    "2026-07": 5,
-   "2026-08": 1,
+   "2026-08": 2,
    "2026-10": 3,
    "2026-11": 3,
    "2026-12": 3
@@ -1425,7 +1434,7 @@
   "presses": [
    [
     "인천투데이",
-    12
+    13
    ],
    [
     "기호일보",
