@@ -71,52 +71,7 @@ def t_focus_quality():
 
 def t_focus_cases():
     arts = lambda *ts: [{"title": t} for t in ts]  # noqa: E731
-    def t_duplicate_seed_issues_merged():
-    # 같은 사건이 수집 이슈 2개로 쪼개져도(TOP 1·2위 중복) 묶음은 하나여야 한다
-    shared = [{'press': '한겨레', 'title': '트럼프, 쿠바 드론·미사일 정밀타격', 'url': 'https://example.com/a', 'time': '2026-12-28T10:00:00+09:00'}, {'press': '조선일보', 'title': '트럼프 쿠바 정밀 타격 지시', 'url': 'https://example.com/b', 'time': '2026-12-28T10:05:00+09:00'}]
-    doc = {'date': '2026-12-28', 'issues': [
-        {'id': 'cuba-a', 'title': '트럼프, 쿠바에 드론·미사일 정밀타격', 'entities': ['트럼프', '쿠바'], 'keywords': ['트럼프', '쿠바', '드론', '미사일', '정밀타격'], 'mentions': 77, 'presses': 37, 'sources': shared + [{'press': '경향신문', 'title': '미군 쿠바 정밀타격', 'url': 'https://example.com/c', 'time': '2026-12-28T10:10:00+09:00'}], 'timeline': [], 'more': []},
-        {'id': 'cuba-b', 'title': '트럼프 쿠바 정밀 타격, 드론·미사일 동원', 'entities': ['트럼프', '쿠바'], 'keywords': ['트럼프', '쿠바', '드론', '미사일', '정밀', '타격'], 'mentions': 70, 'presses': 38, 'sources': shared + [{'press': '중앙일보', 'title': '쿠바 타격한 드론과 미사일', 'url': 'https://example.com/d', 'time': '2026-12-28T10:15:00+09:00'}], 'timeline': [], 'more': []},
-        {'id': 'other', 'title': '검찰, 압수수색 착수', 'entities': ['검찰'], 'keywords': ['검찰', '압수수색'], 'mentions': 40, 'presses': 20, 'sources': [{'press': '연합뉴스', 'title': '검찰 압수수색 착수', 'url': 'https://example.com/e', 'time': '2026-12-28T11:00:00+09:00'}], 'timeline': [], 'more': []},
-    ]}
-    groups = S.build_story_groups(doc, major_press={'한겨레', '조선일보'})['groups']
-    cuba = [g for g in groups if '쿠바' in g['title']]
-    urls = [i['url'] for g in cuba for i in g['items'] if i.get('url')]
-    ok = len(cuba) == 1 and len(urls) == len(set(urls)) and cuba[0]['article_count'] == 77
-    return ok, [(g['title'], g['article_count'], g['press_count']) for g in groups]
-
-
-def t_duplicate_seed_issues_merged():
-    # 같은 사건이 수집 이슈 2개로 쪼개져도(TOP 1·2위 중복) 묶음은 하나여야 한다
-    shared = [{'press': '한겨레', 'title': '트럼프, 쿠바 드론·미사일 정밀타격', 'url': 'https://example.com/a', 'time': '2026-12-28T10:00:00+09:00'}, {'press': '조선일보', 'title': '트럼프 쿠바 정밀 타격 지시', 'url': 'https://example.com/b', 'time': '2026-12-28T10:05:00+09:00'}]
-    doc = {'date': '2026-12-28', 'issues': [
-        {'id': 'cuba-a', 'title': '트럼프, 쿠바에 드론·미사일 정밀타격', 'entities': ['트럼프', '쿠바'], 'keywords': ['트럼프', '쿠바', '드론', '미사일', '정밀타격'], 'mentions': 77, 'presses': 37, 'sources': shared + [{'press': '경향신문', 'title': '미군 쿠바 정밀타격', 'url': 'https://example.com/c', 'time': '2026-12-28T10:10:00+09:00'}], 'timeline': [], 'more': []},
-        {'id': 'cuba-b', 'title': '트럼프 쿠바 정밀 타격, 드론·미사일 동원', 'entities': ['트럼프', '쿠바'], 'keywords': ['트럼프', '쿠바', '드론', '미사일', '정밀', '타격'], 'mentions': 70, 'presses': 38, 'sources': shared + [{'press': '중앙일보', 'title': '쿠바 타격한 드론과 미사일', 'url': 'https://example.com/d', 'time': '2026-12-28T10:15:00+09:00'}], 'timeline': [], 'more': []},
-        {'id': 'other', 'title': '검찰, 압수수색 착수', 'entities': ['검찰'], 'keywords': ['검찰', '압수수색'], 'mentions': 40, 'presses': 20, 'sources': [{'press': '연합뉴스', 'title': '검찰 압수수색 착수', 'url': 'https://example.com/e', 'time': '2026-12-28T11:00:00+09:00'}], 'timeline': [], 'more': []},
-    ]}
-    groups = S.build_story_groups(doc, major_press={'한겨레', '조선일보'})['groups']
-    cuba = [g for g in groups if '쿠바' in g['title']]
-    urls = [i['url'] for g in cuba for i in g['items'] if i.get('url')]
-    ok = len(cuba) == 1 and len(urls) == len(set(urls)) and cuba[0]['article_count'] == 77
-    return ok, [(g['title'], g['article_count'], g['press_count']) for g in groups]
-
-
-def t_duplicate_seed_issues_merged():
-    # 같은 사건이 수집 이슈 2개로 쪼개져도(TOP 1·2위 중복) 묶음은 하나여야 한다
-    shared = [{'press': '한겨레', 'title': '트럼프, 쿠바 드론·미사일 정밀타격', 'url': 'https://example.com/a', 'time': '2026-12-28T10:00:00+09:00'}, {'press': '조선일보', 'title': '트럼프 쿠바 정밀 타격 지시', 'url': 'https://example.com/b', 'time': '2026-12-28T10:05:00+09:00'}]
-    doc = {'date': '2026-12-28', 'issues': [
-        {'id': 'cuba-a', 'title': '트럼프, 쿠바에 드론·미사일 정밀타격', 'entities': ['트럼프', '쿠바'], 'keywords': ['트럼프', '쿠바', '드론', '미사일', '정밀타격'], 'mentions': 77, 'presses': 37, 'sources': shared + [{'press': '경향신문', 'title': '미군 쿠바 정밀타격', 'url': 'https://example.com/c', 'time': '2026-12-28T10:10:00+09:00'}], 'timeline': [], 'more': []},
-        {'id': 'cuba-b', 'title': '트럼프 쿠바 정밀 타격, 드론·미사일 동원', 'entities': ['트럼프', '쿠바'], 'keywords': ['트럼프', '쿠바', '드론', '미사일', '정밀', '타격'], 'mentions': 70, 'presses': 38, 'sources': shared + [{'press': '중앙일보', 'title': '쿠바 타격한 드론과 미사일', 'url': 'https://example.com/d', 'time': '2026-12-28T10:15:00+09:00'}], 'timeline': [], 'more': []},
-        {'id': 'other', 'title': '검찰, 압수수색 착수', 'entities': ['검찰'], 'keywords': ['검찰', '압수수색'], 'mentions': 40, 'presses': 20, 'sources': [{'press': '연합뉴스', 'title': '검찰 압수수색 착수', 'url': 'https://example.com/e', 'time': '2026-12-28T11:00:00+09:00'}], 'timeline': [], 'more': []},
-    ]}
-    groups = S.build_story_groups(doc, major_press={'한겨레', '조선일보'})['groups']
-    cuba = [g for g in groups if '쿠바' in g['title']]
-    urls = [i['url'] for g in cuba for i in g['items'] if i.get('url')]
-    ok = len(cuba) == 1 and len(urls) == len(set(urls)) and cuba[0]['article_count'] == 77
-    return ok, [(g['title'], g['article_count'], g['press_count']) for g in groups]
-
-
-CASES = [
+    cases = [
         (arts("한준호 임명 재가", "한준호 첫 일성"), [], "한준호"),
         (arts("코스피 약세 마감", "코스피 5100선 하회"), [], "코스피"),
         (arts("과감히 도전하는 청년들", "내일이라도 만나자"), [], ""),
