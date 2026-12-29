@@ -1,43 +1,43 @@
 {
   "schema": 1,
-  "updated": "2026-12-29T06:16+09:00",
+  "updated": "2026-12-29T13:31+09:00",
   "purpose": "개인 학습·검토용 법률정보 아카이브",
   "categories": {
     "court_precedent": {
       "label": "법원 판례",
-      "current": 26180,
+      "current": 109238,
       "official_catalog": 90000,
       "status": "collecting",
-      "coverage_pct": 29.09,
-      "remaining": 63820
+      "coverage_pct": 121.38,
+      "remaining": 0
     },
     "constitutional": {
       "label": "헌재 결정례",
-      "current": 38728,
+      "current": 38795,
       "official_catalog": 34000,
       "status": "collecting",
-      "coverage_pct": 113.91,
+      "coverage_pct": 114.1,
       "remaining": 0
     },
     "interpretation": {
       "label": "법령해석례",
-      "current": 9027,
+      "current": 9030,
       "official_catalog": 8300,
       "status": "collecting",
-      "coverage_pct": 108.76,
+      "coverage_pct": 108.8,
       "remaining": 0
     },
     "administrative_appeal": {
       "label": "행정심판례",
-      "current": 7930,
+      "current": 35449,
       "official_catalog": 550000,
       "status": "new_target",
-      "coverage_pct": 1.44,
-      "remaining": 542070
+      "coverage_pct": 6.45,
+      "remaining": 514551
     },
     "news_cases": {
       "label": "판결 보도 구조화",
-      "current": 5834,
+      "current": 5866,
       "official_catalog": null,
       "status": "supplemental",
       "coverage_pct": null,
@@ -45,7 +45,7 @@
     },
     "judges_from_news": {
       "label": "판사·재판관 색인",
-      "current": 489,
+      "current": 490,
       "official_catalog": null,
       "status": "supplemental",
       "coverage_pct": null,
@@ -55,13 +55,13 @@
   "official_source": {
     "owner": "pyw31337/law",
     "branch": "legal",
-    "revision": "4f5aa8bf5de70f4ad8888c5e55b872883ad7c714",
-    "updated": "2026-12-21T04:37:00+09:00",
+    "revision": "466f55620920e00e0220970174371708a6b732d0",
+    "updated": "2026-12-29T08:14:00+09:00",
     "counts": {
-      "prec": 26180,
-      "detc": 38728,
-      "expc": 9027,
-      "decc": 7930
+      "prec": 109238,
+      "detc": 38795,
+      "expc": 9030,
+      "decc": 35449
     }
   },
   "planned_sources": [
@@ -104,7 +104,7 @@
   ],
   "local_counts": {
     "lawgo_files": 62788,
-    "news_case_files": 5834,
+    "news_case_files": 5866,
     "press_items": 68
   },
   "quality_rules": [
