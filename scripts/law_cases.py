@@ -28,10 +28,15 @@ UA = 'NewsBoardLawCases/1.0 (+https://github.com/pyw31337/news)'
 
 LAW_KEYWORDS_URL = 'https://pyw31337.github.io/law/data/law_case_keywords.json'
 LAW_ALERTS_URL = 'https://pyw31337.github.io/law/data/new_laws_alerts.json'
+LAW_STATUTES_URL = 'https://pyw31337.github.io/law/data/archive/statutes.json'
 LAW_SITE = 'https://pyw31337.github.io/law/'
+LAW_GO_KR_SEARCH = 'https://www.law.go.kr/LSW/lsSc.do?query='   # 렛츠로 조문 목록에 없는 법(폐지·구법 등)의 원문 검색
 PUBLISHED_LEDGER = 'https://pyw31337.github.io/news/data/law_cases.json'   # data 브랜치 사본이 지워져도 이어 쓰는 공개 원장
 
 SCHEMA = 'letsnews.law_cases.v1'
+
+# 법 이름(정규화) → 렛츠로 법령 id(6자리). main()에서 렛츠로 공개 법령 목록으로 채운다.
+STATUTE_BY_NAME = {}
 MAX_CASES_PER_LAW = 20          # 한 법에 보관하는 최근 사례 상한(화면은 접어서 보여준다)
 REQUERY_DAYS = 7                # 같은 법을 다시 검색하기까지
 DROP_AFTER_DAYS = 400           # 오래된 사례는 원장에서 덜어 낸다(화면은 최근 것 위주)
@@ -497,12 +502,61 @@ def load_ledger(path):
     return dict(schema=SCHEMA, generated_at='', laws=[])
 
 
+def load_statute_ids(data_dir):
+    """렛츠로 법령 목록(data/archive/statutes.json, 5,632건)에서 법 이름 → 6자리 id 표를 만든다.
+    렛츠로 statutes.html?law=<id>는 이 목록의 법령마다 현행 조문을 보여 준다.
+    못 받으면 지난 회차 캐시를 쓰고, 그것도 없으면 빈 표로 두어 법령 링크를 원문 검색으로 보낸다."""
+    cache_path = os.path.join(data_dir, 'db', 'law', 'statutes.json')
+    rows, src = None, 'none'
+    text = http_get(LAW_STATUTES_URL, timeout=25)
+    if text and text.lstrip().startswith('['):
+        try:
+            rows = json.loads(text)
+            old = None
+            try:
+                with open(cache_path, encoding='utf-8') as f:
+                    old = json.load(f)
+            except Exception:
+                old = None
+            if old != rows:   # 같으면 다시 쓰지 않는다(data 브랜치 쓸데없는 변경 방지)
+                os.makedirs(os.path.dirname(cache_path), exist_ok=True)
+                with open(cache_path, 'w', encoding='utf-8') as f:
+                    json.dump(rows, f, ensure_ascii=False, separators=(',', ':'))
+            src = 'live'
+        except Exception as e:
+            log('  law statutes parse failed', e)
+            rows = None
+    if rows is None:
+        try:
+            with open(cache_path, encoding='utf-8') as f:
+                rows = json.load(f)
+            src = 'cache:' + os.path.basename(cache_path)
+        except Exception:
+            rows = []
+    STATUTE_BY_NAME.clear()
+    for r in rows if isinstance(rows, list) else []:
+        if not (isinstance(r, (list, tuple)) and len(r) >= 2):
+            continue
+        k, sid = norm(str(r[1])), str(r[0] or '')
+        if not k or not sid:
+            continue
+        prev = STATUTE_BY_NAME.get(k)
+        if prev and prev != sid:   # 같은 이름이 둘이면 어느 쪽인지 고르지 않는다
+            STATUTE_BY_NAME[k] = ''
+        elif k not in STATUTE_BY_NAME:
+            STATUTE_BY_NAME[k] = sid
+    return rows, src
+
+
 def law_links(law):
     q = urllib.parse.quote(law)
+    sid = STATUTE_BY_NAME.get(norm(law))
     return {
         'bills': LAW_SITE + 'bills.html?q=' + q,
         'cases': LAW_SITE + 'cases.html?t=prec&q=' + q,
-        'statutes': LAW_SITE + 'statutes.html?q=' + q,
+        # statutes.html은 ?law=<id>만 읽는다(?q=는 무시하고 첫 법령이 열림).
+        # 조문이 있는 법은 정식 id로 보내고, 목록에 없는 법은 국가법령정보센터 검색으로 보낸다.
+        'statutes': (LAW_SITE + 'statutes.html?law=' + sid) if sid else (LAW_GO_KR_SEARCH + q),
     }
 
 
@@ -645,7 +699,7 @@ def merge_cases(ledger, new_cases, laws_meta, alerts_by_law, today, alias=None, 
     ledger['generated_at'] = NOW.isoformat(timespec='seconds')
     ledger['note'] = ('렛츠로 law_case_keywords.json의 법 이름으로 실제 처벌·판결·수사·단속 기사를 묶은 원장. '
                       '렛츠뉴스·렛츠로·렛츠에셋이 https://pyw31337.github.io/news/data/law_cases.json 으로 읽는다.')
-    ledger['source'] = {'keywords': LAW_KEYWORDS_URL, 'alerts': LAW_ALERTS_URL}
+    ledger['source'] = {'keywords': LAW_KEYWORDS_URL, 'alerts': LAW_ALERTS_URL, 'statutes': LAW_STATUTES_URL}
     ledger['counts'] = {'laws': len(out), 'cases': sum(len(r['cases']) for r in out)}
     return added
 
@@ -668,6 +722,8 @@ def main():
     diag_path = os.path.join(data, 'diag_law_cases.json')
 
     kw, kw_src = load_source(LAW_KEYWORDS_URL, os.path.join(data, 'db', 'law', 'law_case_keywords.json'), data)
+    st_rows, st_src = load_statute_ids(data)
+    log(f'렛츠로 법령 목록 {len(STATUTE_BY_NAME)}건 {st_src}')
     alerts, al_src = ({}, 'none')
     try:
         alerts, al_src = load_source(LAW_ALERTS_URL, os.path.join(data, 'db', 'law', 'new_laws_alerts.json'), data)
