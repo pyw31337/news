@@ -68,12 +68,12 @@
   {
    "name": "열린국회정보 국회의원 정보통합 API(ALLNAMEMBER)",
    "url": "https://open.assembly.go.kr/portal/data/service/selectAPIServicePage.do/OOWY4R001216HX11439",
-   "fetched": "2026-12-29"
+   "fetched": "2026-12-30"
   },
   {
    "name": "열린국회정보 국회의원 인적사항(nwvrqwxyaytdsfvhu)",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-29"
+   "fetched": "2026-12-30"
   }
  ],
  "bills": {
@@ -477,7 +477,7 @@
   "source": {
    "name": "열린국회정보 국회의원 발의법률안 API",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-29"
+   "fetched": "2026-12-30"
   }
  },
  "news": [
@@ -489,6 +489,15 @@
    "img": "",
    "via": "구글 뉴스 검색",
    "linked": "2026-12-22"
+  },
+  {
+   "date": "2026-12-21",
+   "title": "[지면용] [인터뷰] 초선부터 3선까지…화성 숙원 풀어낸 권칠승의 10년",
+   "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFB1RzQ2TjhsU1VZdzE4V3RNYm93TmdWRFRBa1ZQb1prTjJ0dlhQcTc2VTZuV0p2OW1TbzE2dGJBVzlsdnZpUzNpb2g1NjQtaDRrRlpwanFnMlE5UmdLTXNoSkNn?oc=5",
+   "press": "경기신문",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2026-12-30"
   },
   {
    "date": "2026-12-20",
@@ -1294,12 +1303,12 @@
  ],
  "incidents": {
   "method": "자동 분류(기사 제목 키워드) — 사실 확인 전 단계 포함, 유무죄를 뜻하지 않음",
-  "updated": "2026-12-27",
+  "updated": "2026-12-30",
   "items": []
  },
  "media": {
   "method": "통계(연결된 기사 헤드라인 단어 빈도)",
-  "updated": "2026-12-27",
+  "updated": "2026-12-30",
   "top_words": [
    [
     "한정애",
@@ -1390,6 +1399,10 @@
     4
    ],
    [
+    "화성",
+    3
+   ],
+   [
     "연속",
     3
    ],
@@ -1415,10 +1428,6 @@
    ],
    [
     "신임",
-    3
-   ],
-   [
-    "정책위의장에",
     3
    ]
   ],
@@ -1575,7 +1584,7 @@
    "2026-09": 1,
    "2026-10": 4,
    "2026-11": 2,
-   "2026-12": 7
+   "2026-12": 8
   },
   "presses": [
    [
@@ -1603,12 +1612,12 @@
     4
    ],
    [
-    "머니투데이",
+    "경기신문",
     3
    ],
    [
-    "경기신문",
-    2
+    "머니투데이",
+    3
    ],
    [
     "경기종합뉴스",

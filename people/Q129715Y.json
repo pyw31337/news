@@ -38,7 +38,7 @@
   {
    "name": "열린국회정보 국회의원 정보통합 API(ALLNAMEMBER)",
    "url": "https://open.assembly.go.kr/portal/data/service/selectAPIServicePage.do/OOWY4R001216HX11439",
-   "fetched": "2026-12-29"
+   "fetched": "2026-12-30"
   }
  ],
  "bills": {
@@ -429,10 +429,30 @@
   "source": {
    "name": "열린국회정보 국회의원 발의법률안 API",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-29"
+   "fetched": "2026-12-30"
   }
  },
  "news": [
+  {
+   "date": "2026-12-30",
+   "title": "문체부 ‘한중 문화로 가까이’ TF 출범…강유정 장관 “섬세하게 접근해야” [현장영상]",
+   "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9YRzdlYWlQalJHbWEybFp6NWttbmYzSVY2Mmk3dG5wemR1cTRiUUM5VEhFRGxUb3o5emdDOC1uUkxscWNocWZGY3oyeGdCTndQYkV4dWRSbW5Bb2Jpb3fSAWNBVV95cUxOSlpPVjg1RFYwN3FtcThBYkhNczZYRGdGSWJpUmJ1V3Uwdi1DdXFGMHVhMzktSU0xQkJEMHNjYnJKbmhXRmFuaFczdkRlNWpjVm9MR0l4Z192YVN1blpEMmxxMHc?oc=5",
+   "press": "채널A",
+   "img": "",
+   "via": "렛츠뉴스 수집",
+   "issue": "i206f4cad",
+   "linked": "2026-12-30"
+  },
+  {
+   "date": "2026-12-30",
+   "title": "강유정 장관 \"한중 문화교류, 섬세하되 속도감 있게 추진\"",
+   "url": "https://view.asiae.co.kr/article/2026122919202947464",
+   "press": "아시아경제",
+   "img": "https://cphoto.asiae.co.kr/listimglink/6/2026122919184261987_1798539522.jpg",
+   "via": "렛츠뉴스 수집",
+   "issue": "i206f4cad",
+   "linked": "2026-12-30"
+  },
   {
    "date": "2026-12-28",
    "title": "이 대통령, 한준호·강유정 등 9명에 임명장 수여… 임명 14일만",
@@ -736,7 +756,7 @@
  ],
  "incidents": {
   "method": "자동 분류(기사 제목 키워드) — 사실 확인 전 단계 포함, 유무죄를 뜻하지 않음",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "items": [
    {
     "date": "2026-12-07",
@@ -756,11 +776,11 @@
  },
  "media": {
   "method": "통계(연결된 기사 헤드라인 단어 빈도)",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "top_words": [
    [
     "장관",
-    23
+    25
    ],
    [
     "후보자",
@@ -768,7 +788,7 @@
    ],
    [
     "문체부",
-    15
+    16
    ],
    [
     "대통령",
@@ -777,6 +797,14 @@
    [
     "한준호",
     8
+   ],
+   [
+    "한중",
+    6
+   ],
+   [
+    "문화교류",
+    6
    ],
    [
     "임명",
@@ -791,15 +819,7 @@
     6
    ],
    [
-    "문화교류",
-    5
-   ],
-   [
     "대책",
-    4
-   ],
-   [
-    "한중",
     4
    ],
    [
@@ -880,6 +900,18 @@
    ]
   ],
   "quotes": [
+   {
+    "date": "2026-12-30",
+    "quote": "섬세하게 접근해야",
+    "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9YRzdlYWlQalJHbWEybFp6NWttbmYzSVY2Mmk3dG5wemR1cTRiUUM5VEhFRGxUb3o5emdDOC1uUkxscWNocWZGY3oyeGdCTndQYkV4dWRSbW5Bb2Jpb3fSAWNBVV95cUxOSlpPVjg1RFYwN3FtcThBYkhNczZYRGdGSWJpUmJ1V3Uwdi1DdXFGMHVhMzktSU0xQkJEMHNjYnJKbmhXRmFuaFczdkRlNWpjVm9MR0l4Z192YVN1blpEMmxxMHc?oc=5",
+    "press": "채널A"
+   },
+   {
+    "date": "2026-12-30",
+    "quote": "한중 문화교류, 섬세하되 속도감 있게 추진",
+    "url": "https://view.asiae.co.kr/article/2026122919202947464",
+    "press": "아시아경제"
+   },
    {
     "date": "2026-12-18",
     "quote": "청년문화패스, 문화예술 경험의 마중물 되길",
@@ -979,9 +1011,13 @@
   ],
   "by_month": {
    "2026-11": 20,
-   "2026-12": 10
+   "2026-12": 12
   },
   "presses": [
+   [
+    "아시아경제",
+    2
+   ],
    [
     "경향신문",
     2
@@ -995,11 +1031,11 @@
     2
    ],
    [
-    "부산일보",
+    "채널A",
     1
    ],
    [
-    "아시아경제",
+    "부산일보",
     1
    ],
    [
@@ -1016,10 +1052,6 @@
    ],
    [
     "SBS Biz",
-    1
-   ],
-   [
-    "국제신문",
     1
    ]
   ]

@@ -63,12 +63,12 @@
   {
    "name": "열린국회정보 국회의원 정보통합 API(ALLNAMEMBER)",
    "url": "https://open.assembly.go.kr/portal/data/service/selectAPIServicePage.do/OOWY4R001216HX11439",
-   "fetched": "2026-12-29"
+   "fetched": "2026-12-30"
   },
   {
    "name": "열린국회정보 국회의원 인적사항(nwvrqwxyaytdsfvhu)",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-29"
+   "fetched": "2026-12-30"
   }
  ],
  "bills": {
@@ -472,10 +472,19 @@
   "source": {
    "name": "열린국회정보 국회의원 발의법률안 API",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-29"
+   "fetched": "2026-12-30"
   }
  },
  "news": [
+  {
+   "date": "2026-12-29",
+   "title": "최형두 \"개인정보 줄줄이 유출…정부는 해킹 위기 외면\"",
+   "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5YbTlDdzFtUWNVdkJrTWVReUhXZlV3QnEyX1ViWWVQWUI3d0w0bjlSdG81a3E1X1ZDZkxvdEZuY25UN1NIc0tvTTg2aTlWeXRzWHdDc0tmYkNNMlluZkNpcFVaM3JPbmEyd0ZjV0JB?oc=5",
+   "press": "국제뉴스",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2026-12-30"
+  },
   {
    "date": "2026-12-22",
    "title": "최형두 의원 \"보안 투자 확대해 AI 산업 뒷받침해야\"",
@@ -529,6 +538,15 @@
    "img": "",
    "via": "구글 뉴스 검색",
    "linked": "2026-12-24"
+  },
+  {
+   "date": "2026-12-21",
+   "title": "축사하는 최형두 의원",
+   "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBjTHBkdXEyRTVuQmVzMGFsaXg0Z0l1RFMwcG9sNW4wemNSZWdZUXpZMS1EaWY5OHdIQzhjc1VidXR0bnpEbkhaRGN6QUNQb2NNdGxqUzNNNmE2LTDSAWBBVV95cUxQdDdCNDRiMThudEtyb3dCOHRKVV9PckhSeXdpejRZTWZNb2l6N0VyalBtZTRNN0lnTWVCME9heHh4QWJYTDAza3FYZGFoNDdGd2VLc1c1WXpDNHc5R0ktN3I?oc=5",
+   "press": "연합뉴스",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2026-12-30"
   },
   {
    "date": "2026-12-10",
@@ -2234,7 +2252,7 @@
  ],
  "incidents": {
   "method": "자동 분류(기사 제목 키워드) — 사실 확인 전 단계 포함, 유무죄를 뜻하지 않음",
-  "updated": "2026-12-27",
+  "updated": "2026-12-30",
   "items": [
    {
     "date": "2026-12-03",
@@ -2275,7 +2293,7 @@
  },
  "media": {
   "method": "통계(연결된 기사 헤드라인 단어 빈도)",
-  "updated": "2026-12-27",
+  "updated": "2026-12-30",
   "top_words": [
    [
     "국민의힘",
@@ -2399,6 +2417,12 @@
    ]
   ],
   "quotes": [
+   {
+    "date": "2026-12-29",
+    "quote": "개인정보 줄줄이 유출…정부는 해킹 위기 외면",
+    "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5YbTlDdzFtUWNVdkJrTWVReUhXZlV3QnEyX1ViWWVQWUI3d0w0bjlSdG81a3E1X1ZDZkxvdEZuY25UN1NIc0tvTTg2aTlWeXRzWHdDc0tmYkNNMlluZkNpcFVaM3JPbmEyd0ZjV0JB?oc=5",
+    "press": "국제뉴스"
+   },
    {
     "date": "2026-12-22",
     "quote": "보안 투자 확대해 AI 산업 뒷받침해야",
@@ -2752,12 +2776,6 @@
     "quote": "일 좀 하자",
     "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBYZXNrd19UUU9raG80V3dzR203VVE1dEFyR1FMVHdxdzVJZWlmRUxvY3VObW9PNzFHaVBqVmJITkpJWXJmYUs3aDRGWkd0T0RoRWNfQ1c0X250MlB4SVA1aUNvS01kRzQ1Vnc?oc=5",
     "press": "경남도민일보"
-   },
-   {
-    "date": "2026-09-04",
-    "quote": "AX 시대, 유독 언론계 뒤쳐져 있어",
-    "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5JUVV6YXZtaXE2Y1Jxd1ZISW1BakFlVmZNY3p2SlREVDRzREc2bDhndm91V3ktOWV5VVlQbnB1RmVhdWcyUVk3UVRSOHNlMk5sMFNiOXJYM0pvMzUzeWZXU2dkNTVPZUV0VFE?oc=5",
-    "press": "SBS 뉴스"
    }
   ],
   "by_month": {
@@ -2794,7 +2812,7 @@
    "2026-09": 12,
    "2026-10": 41,
    "2026-11": 22,
-   "2026-12": 29
+   "2026-12": 31
   },
   "presses": [
    [
@@ -2823,14 +2841,14 @@
    ],
    [
     "연합뉴스",
-    7
-   ],
-   [
-    "스트레이트뉴스",
-    4
+    8
    ],
    [
     "국제뉴스",
+    5
+   ],
+   [
+    "스트레이트뉴스",
     4
    ],
    [
