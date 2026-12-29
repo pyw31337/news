@@ -87,6 +87,15 @@ check('중복 병합', ledger['counts']['cases'] if ledger.get('counts') else le
 check('법안 수 반영', ledger['laws'][0]['bills'], 555)
 check('링크', ledger['laws'][0]['links']['bills'].endswith('bills.html?q=%EC%A3%BC%ED%83%9D%EB%B2%95'), True)
 
+# ── 법령 링크: 렛츠로 조문이 있는 법은 법령 id로, 없으면 국가법령정보센터 검색으로
+L.STATUTE_BY_NAME.clear()
+L.STATUTE_BY_NAME[L.norm('주택법')] = '001809'
+check('법령 링크 id', L.law_links('주택법')['statutes'], 'https://pyw31337.github.io/law/statutes.html?law=001809')
+check('법령 링크 띄어쓰기', L.law_links('주택 법')['statutes'], 'https://pyw31337.github.io/law/statutes.html?law=001809')
+ok('법령 링크 폴백', L.law_links('폐지된법')['statutes'].startswith('https://www.law.go.kr/LSW/lsSc.do?query='))
+ok('법령 링크 q 없음', 'statutes.html?q=' not in L.law_links('폐지된법')['statutes'])
+L.STATUTE_BY_NAME.clear()
+
 if fails:
     print('FAIL')
     for f in fails:
