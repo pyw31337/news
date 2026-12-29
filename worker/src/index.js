@@ -11,9 +11,9 @@ async function hmac(key, s) {
 const now = () => Date.now();
 const DAY = 864e5, SESSION_DAYS = 180, MAX_DOC = 900_000;
 function cors(env, req) {
-  const o = req.headers.get('Origin') || '', ok = (env.ORIGINS || '').split(',').includes(o);
-  return { 'Access-Control-Allow-Origin': ok ? o : 'https://pyw31337.github.io', 'Access-Control-Allow-Methods': 'GET,PUT,POST,DELETE,OPTIONS',
-    'Access-Control-Allow-Headers': 'Authorization,Content-Type', 'Access-Control-Max-Age': '86400', Vary: 'Origin' };
+  // ACAO:* 통일+Vary:Origin 제거로 엣지 캐시 Origin 분할 방지(인증은 Bearer, 쿠키 미사용)
+  return { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Methods': 'GET,PUT,POST,DELETE,OPTIONS',
+    'Access-Control-Allow-Headers': 'Authorization,Content-Type', 'Access-Control-Max-Age': '86400' };
 }
 const J = (env, req, o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'private, no-store', ...cors(env, req) } });
 const providers = env => ({ google: !!(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET), kakao: !!env.KAKAO_REST_KEY, naver: !!(env.NAVER_CLIENT_ID && env.NAVER_CLIENT_SECRET) });
@@ -180,45 +180,6 @@ async function oauthCallback(env, url, p) {
   try { return back(env, { nbt: await login(env, p, sub, state.keep !== '0', state.linkUid), nbp: p, nbl: state.linkUid ? p : '', keep: state.keep, ret: state.ret }); }
   catch (e) { return back(env, { nbe: 'busy' }); }
 }
-async function backup(env) {
-  await ensureSchema(env);   // 스키마가 덜 만들어진 DB에서도 백업이 죽지 않도록(2026-11-22: identities·config 누락으로 24일간 export 0건)
-  const out = {};
-  for (const t of ['users', 'identities', 'docs', 'push_subs']) out[t] = (await env.DB.prepare('SELECT * FROM ' + t).all()).results;
-  const d = new Date(now() + 9 * 36e5).toISOString().slice(0, 10);
-  const body = new Blob([JSON.stringify({ at: new Date().toISOString(), ...out })]).stream().pipeThrough(new CompressionStream('gzip')); const buf = await new Response(body).arrayBuffer();
-  await env.BK.put('d1/' + d + '.json.gz', buf, { httpMetadata: { contentType: 'application/gzip' } });
-  const old = await env.BK.list({ prefix: 'd1/' });
-  const cut = new Date(now() - 30 * DAY + 9 * 36e5).toISOString().slice(0, 10);
-  for (const o of old.objects) if (o.key.slice(3, 13) < cut) await env.BK.delete(o.key);
-  await env.DB.prepare('DELETE FROM sessions WHERE exp<?').bind(now()).run();
-  await env.DB.prepare('DELETE FROM oauth_state WHERE exp<?').bind(now()).run();
-  if (env.AR) await backupArchive(env, d);
-  return d;
-}
-// 인물 아카이브도 30일 보관: 표마다 3000줄씩 나눠 저장(무료 한도 안에서)
-// D1은 OFFSET으로 건너뛴 줄도 읽은 줄로 센다(4만 줄 표 = 하루 약 36만 줄). rowid 기준으로 이어 읽어 표 크기만큼만 읽는다.
-async function backupArchive(env, d) {
-  for (const t of ['persons', 'events', 'edges', 'nodes', 'runs']) {
-    for (let last = -1, i = 0; ; i++) {
-      const rows = (await env.AR.prepare('SELECT rowid AS _rowid_, * FROM ' + t + ' WHERE rowid > ? ORDER BY rowid LIMIT 3000').bind(last).all()).results;
-      if (!rows.length) break;
-      last = rows[rows.length - 1]._rowid_;
-      const r = rows.map(({ _rowid_, ...row }) => row);
-      const body = new Blob([JSON.stringify(r)]).stream().pipeThrough(new CompressionStream('gzip')); const buf = await new Response(body).arrayBuffer();
-      await env.BK.put('archive/' + d + '/' + t + '-' + i + '.json.gz', buf, { httpMetadata: { contentType: 'application/gzip' } });
-      if (r.length < 3000) break;
-    }
-  }
-  const cut = new Date(now() - 30 * DAY + 9 * 36e5).toISOString().slice(0, 10);
-  let cur;
-  do {
-    const l = await env.BK.list({ prefix: 'archive/', cursor: cur });
-    const del = l.objects.filter(o => o.key.slice(8, 18) < cut).map(o => o.key);
-    if (del.length) await env.BK.delete(del);
-    cur = l.truncated ? l.cursor : null;
-  } while (cur);
-}
-
 // ── 데이터 브랜치 통째 백업(GitHub Actions만, R2): latest/는 매주 덮어쓰고, 매달 1번은 YYYY-MM/에 따로 남김 ──
 async function branchBackup(env, req, url) {
   if (!await ghActions((req.headers.get('Authorization') || '').replace(/^Bearer\s+/i, ''))) return J(env, req, { error: 'auth' }, 401);
@@ -291,31 +252,31 @@ async function pruneBranchBackups(env, req) {
   return J(env, req, { ok: true, deleted });
 }
 // ── R2 공개 파일(사진·큰 데이터): GET /m/<경로> = R2 pub/<경로>. 쓰기는 GitHub Actions(OIDC)만 PUT /pub/put?k=<경로> ──
-// 사진(img/·ent/·pol/)은 이름에 내용 해시가 있어 1년 캐시(immutable), data/는 1시간. Cloudflare CDN 캐시(caches.default)를 먼저 봄.
+// 사진(img/·ent/·pol/)은 이름에 내용 해시가 있어 1년 캐시(immutable), data/는 1시간. 엣지 캐시는 Workers Cache(워커 앞단)가 담당(caches.default 미사용).
 const PUB_KEY = k => typeof k === 'string' && k.length <= 300 && /^(img|ent|pol|people|data)\/[^\\]+$/.test(k) && !k.includes('..') && !k.includes('//');
 const MIME = { webp: 'image/webp', jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', json: 'application/json; charset=utf-8', gz: 'application/gzip' };
 async function pubGet(env, req, ctx, k) {
   if (!PUB_KEY(k)) return new Response('bad', { status: 400, headers: { 'Cache-Control': 'private, no-store' } });
-  const cache = caches.default, ck = new Request(new URL(req.url).origin + '/m/' + encodeURI(k), { method: 'GET' });
-  let res = await cache.match(ck);
-  if (!res) {
+  let res;
+  
+  {
     const o = await env.BK.get('pub/' + k);
     if (!o) return new Response('not found', { status: 404, headers: { 'Cache-Control': 'private, no-store', ...cors(env, req) } });
     const ext = k.split('.').pop().toLowerCase(), age = k.startsWith('data/') ? 3600 : 31536000;
     res = new Response(o.body, { headers: { 'Content-Type': o.httpMetadata?.contentType || MIME[ext] || 'application/octet-stream', ETag: o.httpEtag,
-      'Cache-Control': 'public, max-age=' + age + (age > 3600 ? ', immutable' : ''), 'Access-Control-Allow-Origin': '*', 'X-Content-Type-Options': 'nosniff' } });
-    ctx && ctx.waitUntil(cache.put(ck, res.clone()));
+      'Cache-Control': 'public, max-age=' + age + ', s-maxage=' + age + (age > 3600 ? ', immutable' : ''), 'Cache-Tag': k.startsWith('data/') ? 'pub-data' : 'pub-media', 'Access-Control-Allow-Origin': '*', 'X-Content-Type-Options': 'nosniff' } });
+    
   }
   if (req.headers.get('If-None-Match') && req.headers.get('If-None-Match') === res.headers.get('ETag')) return new Response(null, { status: 304, headers: res.headers });
   return res;
 }
-async function pubPut(env, req, url) {
+async function pubPut(env, req, url, ctx) {
   if (!await ghActions((req.headers.get('Authorization') || '').replace(/^Bearer\s+/i, ''))) return J(env, req, { error: 'auth' }, 401);
   const k = url.searchParams.get('k') || '';
   if (!PUB_KEY(k) || !req.body) return J(env, req, { error: 'bad' }, 400);
   const ext = k.split('.').pop().toLowerCase();
   const o = await env.BK.put('pub/' + k, req.body, { httpMetadata: { contentType: MIME[ext] || 'application/octet-stream' }, customMetadata: { sha256: req.headers.get('X-Sha256') || '', rc: req.headers.get('X-Rc') || '' } });  // rc=재압축 처리 표시(r2_recompress put 스탬프)
-  return J(env, req, { ok: true, k, bytes: o.size, etag: o.etag });
+  purgeTags(env, ctx, [k.startsWith('data/') ? 'pub-data' : 'pub-media']); return J(env, req, { ok: true, k, bytes: o.size, etag: o.etag });
 }
 // Authenticated inventory of the existing public article derivatives.
 async function publicImageInventory(env, req, url) {
@@ -400,20 +361,11 @@ async function r2Footprint(bucket, cursor) {
   return { bytes, objects, by_prefix: Object.fromEntries(prefixesBytes), next_cursor: cursor };
 }
 // ── 인물 아카이브(공개 읽기, 수집기만 쓰기) ──
-const AJ = (env, req, o, s = 200, age = 600) => new Response(JSON.stringify(o), { status: s, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'public, max-age=' + age, ...cors(env, req) } });
-// 공개 아카이브 읽기는 엣지 캐시에 담는다(AJ의 max-age만큼, 기본 10분). 같은 인물을 여러 사람이 봐도
+const AJ = (env, req, o, s = 200, age = 600) => new Response(JSON.stringify(o), { status: s, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': age > 0 ? 'public, max-age=' + age + ', s-maxage=21600, stale-while-revalidate=86400' : 'public, max-age=0', ...(age > 0 ? { 'Cache-Tag': 'archive' } : {}), ...cors(env, req) } });
+// 공개 아카이브 읽기는 Workers Cache(워커 앞단)가 엣지에 6시간(s-maxage=21600)+SWR로 담는다. 브라우저 max-age는 기존 600초 유지.
 // D1은 한 번만 읽는다. 수집기가 쓰는 /archive/ingest·/archive/done은 캐시하지 않는다.
 const ARCHIVE_NOCACHE = new Set(['/archive/ingest', '/archive/done']);
-async function cachedArchive(env, req, url, p, ctx) {
-  if (req.method !== 'GET' || ARCHIVE_NOCACHE.has(p) || typeof caches === 'undefined') return archive(env, req, url, p);
-  const key = new URL(url); key.searchParams.set('__o', req.headers.get('Origin') || '');   // CORS 헤더가 Origin마다 다르다
-  const cache = caches.default, hit = await cache.match(key.toString());
-  if (hit) return hit;
-  const res = await archive(env, req, url, p);
-  if (res.status === 200 && /max-age=[1-9]/.test(res.headers.get('Cache-Control') || '')) ctx.waitUntil(cache.put(key.toString(), res.clone()));
-  return res;
-}
-async function archive(env, req, url, p) {
+async function cachedArchive(env, req, url, p, ctx) { return archive(env, req, url, p, ctx); } async function archive(env, req, url, p, ctx) {
   const A = env.AR;
   if (p === '/archive/ingest' && req.method === 'POST') {
     const bt = (req.headers.get('Authorization') || '').replace(/^Bearer\s+/i, '');
@@ -445,7 +397,7 @@ async function archive(env, req, url, p) {
     const res = await A.batch(st);   // 하나의 트랜잭션
     const written = res.reduce((s, r) => s + (r.meta?.rows_written || 0), 0);
     await A.prepare('INSERT INTO budget(day,rows) VALUES(?,?) ON CONFLICT(day) DO UPDATE SET rows=rows+excluded.rows').bind(day, written + 1).run();
-    return J(env, req, { ok: true, n: st.length, written, used: used + written + 1, cap: CAP });
+    purgeTags(env, ctx, ['archive']); return J(env, req, { ok: true, n: st.length, written, used: used + written + 1, cap: CAP });
     } catch (e) {
       // Never turn an ingest failure into an opaque Cloudflare 1101 response.
       // The collector can then retry/defer while the actual D1 error is visible
@@ -605,7 +557,7 @@ async function events(env, req, url) {
       if (p === '/backup/put' && req.method === 'PUT') return branchBackup(env, req, url);
       if (p === '/backup/prune' && req.method === 'POST') return pruneBranchBackups(env, req);
       if (p.startsWith('/m/') && (req.method === 'GET' || req.method === 'HEAD')) return await pubGet(env, req, ctx, decodeURIComponent(p.slice(3)));
-      if (p === '/pub/put' && req.method === 'PUT') return await pubPut(env, req, url);
+      if (p === '/pub/put' && req.method === 'PUT') return await pubPut(env, req, url, ctx);
       if (p === '/pub/image-inventory' && req.method === 'GET') return publicImageInventory(env, req, url);
       if (p === '/ledger/put' && req.method === 'PUT') return await ledgerPut(env, req, url);
       if (p === '/ledger/list' && req.method === 'GET') return await ledgerList(env, req, url);
@@ -650,7 +602,7 @@ async function events(env, req, url) {
         return J(env, req, { ok: true });
       }
       return J(env, req, { error: 'not_found' }, 404);
-    } catch (e) { return J(env, req, { error: 'server' }, 500); } } export default { async fetch(req, env, ctx) { try { return cacheGuard(req, await handle(req, env, ctx)); } catch (e) { return J(env, req, { error: 'server' }, 500); }
+    } catch (e) { return J(env, req, { error: 'server' }, 500); } } let hourBucket = 0, hourCount = 0, hourWarned = false; function noteInvocation() { const h = Math.floor(now() / 36e5); if (h !== hourBucket) { hourBucket = h; hourCount = 0; hourWarned = false; } if (++hourCount > 2000 && !hourWarned) { hourWarned = true; console.warn(JSON.stringify({ event: 'hourly_invocations_over_2000', threshold: 2000, count: hourCount, hour: new Date(h * 36e5).toISOString() })); } } async function purgeTags(env, ctx, tags) { if (!env.CF_ZONE_ID || !env.CF_API_TOKEN) return; const run = fetch('https://api.cloudflare.com/client/v4/zones/' + env.CF_ZONE_ID + '/purge_cache', { method: 'POST', headers: { Authorization: 'Bearer ' + env.CF_API_TOKEN, 'Content-Type': 'application/json' }, body: JSON.stringify({ tags }) }).catch(() => {}); if (ctx) ctx.waitUntil(run); else await run; } export default { async fetch(req, env, ctx) { noteInvocation(); if (env.RATE_LIMITER) { try { const { success } = await env.RATE_LIMITER.limit({ key: req.headers.get('CF-Connecting-IP') || 'unknown' }); if (!success) return cacheGuard(req, new Response(JSON.stringify({ error: 'rate_limited' }), { status: 429, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Retry-After': '60', ...cors(env, req) } })); } catch (e) {} } try { return cacheGuard(req, await handle(req, env, ctx)); } catch (e) { return J(env, req, { error: 'server' }, 500); }
   },
     // 매일 04:10 KST D1 백업은 GitHub Actions d1-backup 워크플로로 이관됨(scheduled 핸들러 제거).
 };
