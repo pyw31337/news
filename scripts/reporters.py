@@ -119,10 +119,11 @@ def collect(issues, root, now, fetch, limit=8):
     def article_page(seed):
         issue_id, source = seed
         # GitHub 러너에서 n.news 호스트가 자주 시간 초과(10.30~) → 모바일 호스트로 한 번 더.
+        # 6초는 짧았다: 26회 수집에서 기사 페이지 읽기 시간 초과가 236건(회차당 약 9건) 났다.
         page = None
         for url in (source['url'], source['url'].replace('://n.news.naver.com/', '://m.news.naver.com/')):
             try:
-                page = fetch(url, 'utf-8', 6)
+                page = fetch(url, 'utf-8', 10)
             except Exception:
                 page = None
             if page:
@@ -155,7 +156,7 @@ def collect(issues, root, now, fetch, limit=8):
     reporters = sorted(grouped.values(), key=lambda r: (-r.get('today', 1), -len(set(r.get('issues', [])))))[:limit]
     def profile_page(reporter):
         try:
-            page = fetch(reporter['profile'], 'utf-8', 5)
+            page = fetch(reporter['profile'], 'utf-8', 8)
             if page:
                 _profile(page, reporter)
         except Exception:

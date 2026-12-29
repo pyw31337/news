@@ -31,8 +31,8 @@ def _dsave():
     except Exception as e: print('diag', e)
 _ax.register(_dsave)
 
-def get(url, enc=None, timeout=20):
-    for i in range(3):
+def get(url, enc=None, timeout=20, tries=3):
+    for i in range(tries):
         try:
             r = urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=timeout)
             b = r.read()
@@ -170,7 +170,9 @@ def daum_section(path, label):
     url = 'https://news.daum.net%s' % path
     t = ''
     for _try in range(3):   # 러너에서 간헐적으로 빈 응답이 와 한 회차가 통째로 0건이 되던 문제 — 빈 응답은 쉬었다 다시 받는다
-        t = get(url, 'utf-8', 15)
+        # 재시도는 이 바깥 3회 루프가 맡는다. get()의 기본 재시도(3회)까지 겹치면 9번×15초를 기다려
+        # 사이트가 통째로 막힌 회차에 약 2분 30초를 쓴다(26회 중 4회).
+        t = get(url, 'utf-8', 15, tries=1)
         if t and 'v.daum.net/v/' in t: break
         time.sleep(2 * (_try + 1))
     if not t: return []
@@ -268,14 +270,18 @@ with ThreadPoolExecutor(12) as ex:
     fr_nv = [ex.submit(naver_ranking, 'popularDay'), ex.submit(naver_ranking, 'popularMemo')]
     fr_tr = ex.submit(trends)
     fr_gn = [ex.submit(gnews, section_url(p), k) for k, p in SECTIONS.items()]
-    fr_dm = [ex.submit(daum_section, p, k) for p, k in DAUM_SECTIONS]
+    # 다음은 26회 중 4회꼴로 사이트 전체가 시간 초과다 — 그 회차엔 8개 섹션이 모두 0건이다.
+    # 주요 페이지 하나를 먼저 보고, 그 응답이 비면 이번 회차의 다른 섹션은 부르지 않는다
+    # (실패 기록 24건·대기 150여 초 → 3건·약 50초).
+    dm = daum_section(*DAUM_SECTIONS[0])
+    fr_dm = [ex.submit(daum_section, p, k) for p, k in DAUM_SECTIONS[1:]] if dm else []
     fr_rss = [ex.submit(media_rss, name, u, k) for name, u, k in MEDIA_RSS]
     fr_nvs = [ex.submit(naver_section, sid, k) for sid, k in NAVER_SECTIONS]
 
     nv_pop, nv_memo = fr_nv[0].result(), fr_nv[1].result()
     tr = fr_tr.result()
     gn = [a for f in fr_gn for a in f.result()]
-    dm = [a for f in fr_dm for a in f.result()]
+    dm += [a for f in fr_dm for a in f.result()]
     _mr_seen, mr = set(), []
     for f in fr_rss:   # 분야 피드끼리 겹치는 같은 기사(같은 링크)는 한 번만 센다
         for a in f.result():
