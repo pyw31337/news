@@ -2,7 +2,7 @@ name: Deploy current site
 
 on:
   push:
-    branches: [main]
+    {branches: [main], paths-ignore: ["**.md", "reports/**", "tests/**"]}
   workflow_dispatch:
 
 permissions:
@@ -13,7 +13,7 @@ permissions:
 
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   deploy:
