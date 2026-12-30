@@ -41,12 +41,12 @@
   {
    "name": "열린국회정보 국회의원 정보통합 API(ALLNAMEMBER)",
    "url": "https://open.assembly.go.kr/portal/data/service/selectAPIServicePage.do/OOWY4R001216HX11439",
-   "fetched": "2026-12-30"
+   "fetched": "2026-12-31"
   },
   {
    "name": "열린국회정보 국회의원 인적사항(nwvrqwxyaytdsfvhu)",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-30"
+   "fetched": "2026-12-31"
   }
  ],
  "bills": {
@@ -452,7 +452,7 @@
   "source": {
    "name": "열린국회정보 국회의원 발의법률안 API",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-30"
+   "fetched": "2026-12-31"
   }
  },
  "news": [
@@ -1195,6 +1195,15 @@
    "linked": "2026-12-26"
   },
   {
+   "date": "2024-02-22",
+   "title": "민주당 제주시갑 문대림 예비후보, 송재호 현역의원 꺾고 본선행",
+   "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTFB6a25Dek1FTVhMOFc1ZWJwbXZ2cHBFYWZqbzNibUdfRTF1cjlUVGNwendNOXhpenV0NWstVkNmb1hEa3hJeGtMWHBXQUNlSlZNVHd3eVJ4ZnNKM1pDN0hXXzlDcU14MnBLZ0FwVEtkREloeXRpZUMyVg?oc=5",
+   "press": "서울신문",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2026-12-31"
+  },
+  {
    "date": "2024-02-06",
    "title": "제주시갑 민주 문대림·송재호 '2파전'",
    "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFA3Q2RWNkxZZ000dVhWMzZtSlJreUhnY0ZEcm8yY0FzYnliVFpubGJNRTAxRm5oMkVNVUh3RHE4aE50am5vNndWQld1R01WVHBWX2tiUlhBMTZRT3lHWTFKSFRYRXJtcTQ?oc=5",
@@ -1202,6 +1211,15 @@
    "img": "",
    "via": "구글 뉴스 검색",
    "linked": "2026-11-25"
+  },
+  {
+   "date": "2024-01-22",
+   "title": "송재호, 문대림 향해 '법적대응' 경고...국민의힘 \"점입가경\" 비판",
+   "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1uUjRyZVc4ODczVTJJZHN4R21sdUpJR2p2NzBjcW45RWNaLWVLS29mSnlFTE9mV0pVSFRZZC1kMldwdk9LanJ5cVQyM1NkZWhRME83dVhBZS10eTd1VUpFT3BvbC0yXzRPMk1Tb0tB?oc=5",
+   "press": "제주투데이",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2026-12-31"
   },
   {
    "date": "2023-09-25",
@@ -1278,7 +1296,7 @@
  ],
  "incidents": {
   "method": "자동 분류(기사 제목 키워드) — 사실 확인 전 단계 포함, 유무죄를 뜻하지 않음",
-  "updated": "2026-12-28",
+  "updated": "2026-12-31",
   "items": [
    {
     "date": "2026-12-03",
@@ -1312,7 +1330,7 @@
  },
  "media": {
   "method": "통계(연결된 기사 헤드라인 단어 빈도)",
-  "updated": "2026-12-28",
+  "updated": "2026-12-31",
   "top_words": [
    [
     "위성곤",
@@ -1336,18 +1354,18 @@
    ],
    [
     "민주당",
-    14
+    15
    ],
    [
     "제주",
     13
    ],
    [
-    "후보",
-    10
+    "송재호",
+    12
    ],
    [
-    "송재호",
+    "후보",
     10
    ],
    [
@@ -1384,6 +1402,10 @@
    ],
    [
     "결선",
+    4
+   ],
+   [
+    "제주시갑",
     4
    ],
    [
@@ -1428,10 +1450,6 @@
    ],
    [
     "승리",
-    3
-   ],
-   [
-    "재대결",
     3
    ]
   ],
@@ -1552,7 +1570,8 @@
    "2020-12": 1,
    "2022-04": 1,
    "2023-09": 2,
-   "2024-02": 3,
+   "2024-01": 1,
+   "2024-02": 4,
    "2024-03": 2,
    "2024-04": 4,
    "2024-06": 2,

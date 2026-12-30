@@ -39,12 +39,12 @@
   {
    "name": "열린국회정보 국회의원 정보통합 API(ALLNAMEMBER)",
    "url": "https://open.assembly.go.kr/portal/data/service/selectAPIServicePage.do/OOWY4R001216HX11439",
-   "fetched": "2026-12-30"
+   "fetched": "2026-12-31"
   },
   {
    "name": "열린국회정보 국회의원 인적사항(nwvrqwxyaytdsfvhu)",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-30"
+   "fetched": "2026-12-31"
   }
  ],
  "bills": {
@@ -445,10 +445,28 @@
   "source": {
    "name": "열린국회정보 국회의원 발의법률안 API",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-30"
+   "fetched": "2026-12-31"
   }
  },
  "news": [
+  {
+   "date": "2026-12-29",
+   "title": "정희용·서명옥·이달희·이진숙 ‘경북대 출신’ 의원들 “후배들 자랑스럽다” 응원",
+   "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFB1Z1ZjN2FaMzBnNk5qb2M2d2o0OTBrWXJRc3FrTXZPZzUwbW5Pblg2NzAwVjZIYTBacXl4ckc0S2swUmprZERxNVVGM2dNczcwdklZUW1sOS1VUQ?oc=5",
+   "press": "경북매일",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2026-12-31"
+  },
+  {
+   "date": "2026-12-29",
+   "title": "이달희·서명옥·이진숙·정희용 '경북대 후배들 자랑스럽다'…당론과 모교 후배들 뜻 엇갈린 이재정",
+   "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE9hOGhZR2NjdlZCUkZUSUtYT3h5X2w2YVJBcFBrMjhESEM2d1Fvekg0SENIRlZIYWZiTXI5LVVVMGdMbkthd2UzbU96Um5TWm9FbDZ2R3c5ZDNBNFdSejR4bFhB?oc=5",
+   "press": "매일신문",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2026-12-31"
+  },
   {
    "date": "2026-12-15",
    "title": "서명옥 의원, 대법원장 탄핵 반대 출근길 1인 시위",
@@ -1006,6 +1024,15 @@
    "img": "",
    "via": "구글 뉴스 검색",
    "linked": "2026-11-20"
+  },
+  {
+   "date": "2026-09-03",
+   "title": "의사 출신 서명옥 국회의원, 국립소방병원 방문",
+   "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFB4cTg0T0tiY1JaV2lITU5SRWNtcERlV2ZCNXlBOUFqLU5qcFdCbU9qOFYyTnRPR3h5aVo2YTd6dldCR0kyYkZoYUlPc2QwZXFHMFJVeFlDMFVMZzZLZVlaN2VsaVI?oc=5",
+   "press": "데일리메디",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2026-12-31"
   },
   {
    "date": "2026-08-26",
@@ -1649,7 +1676,7 @@
  ],
  "incidents": {
   "method": "자동 분류(기사 제목 키워드) — 사실 확인 전 단계 포함, 유무죄를 뜻하지 않음",
-  "updated": "2026-12-26",
+  "updated": "2026-12-31",
   "items": [
    {
     "date": "2026-12-15",
@@ -1690,7 +1717,7 @@
  },
  "media": {
   "method": "통계(연결된 기사 헤드라인 단어 빈도)",
-  "updated": "2026-12-26",
+  "updated": "2026-12-31",
   "top_words": [
    [
     "국민의힘",
@@ -1705,12 +1732,12 @@
     15
    ],
    [
-    "이해민",
+    "국회의원",
     9
    ],
    [
-    "국회의원",
-    8
+    "이해민",
+    9
    ],
    [
     "조국혁신당",
@@ -1729,19 +1756,19 @@
     8
    ],
    [
+    "출신",
+    7
+   ],
+   [
     "한준호",
     7
    ],
    [
     "의사",
-    6
+    7
    ],
    [
     "학력",
-    5
-   ],
-   [
-    "출신",
     5
    ],
    [
@@ -1805,15 +1832,21 @@
     4
    ],
    [
-    "고의",
+    "후배들",
     3
    ],
    [
-    "누락",
+    "고의",
     3
    ]
   ],
   "quotes": [
+   {
+    "date": "2026-12-29",
+    "quote": "후배들 자랑스럽다",
+    "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFB1Z1ZjN2FaMzBnNk5qb2M2d2o0OTBrWXJRc3FrTXZPZzUwbW5Pblg2NzAwVjZIYTBacXl4ckc0S2swUmprZERxNVVGM2dNczcwdklZUW1sOS1VUQ?oc=5",
+    "press": "경북매일"
+   },
    {
     "date": "2026-12-10",
     "quote": "반복된 고의 누락 사기라고 해",
@@ -2079,10 +2112,10 @@
    "2026-04": 2,
    "2026-05": 1,
    "2026-08": 8,
-   "2026-09": 7,
+   "2026-09": 8,
    "2026-10": 36,
    "2026-11": 8,
-   "2026-12": 11
+   "2026-12": 13
   },
   "presses": [
    [
@@ -2118,11 +2151,11 @@
     4
    ],
    [
-    "의협신문",
+    "데일리메디",
     4
    ],
    [
-    "헬스경향",
+    "의협신문",
     4
    ]
   ]

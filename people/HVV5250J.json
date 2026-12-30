@@ -44,12 +44,12 @@
   {
    "name": "열린국회정보 국회의원 정보통합 API(ALLNAMEMBER)",
    "url": "https://open.assembly.go.kr/portal/data/service/selectAPIServicePage.do/OOWY4R001216HX11439",
-   "fetched": "2026-12-30"
+   "fetched": "2026-12-31"
   },
   {
    "name": "열린국회정보 국회의원 인적사항(nwvrqwxyaytdsfvhu)",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-30"
+   "fetched": "2026-12-31"
   }
  ],
  "bills": {
@@ -457,10 +457,19 @@
   "source": {
    "name": "열린국회정보 국회의원 발의법률안 API",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-30"
+   "fetched": "2026-12-31"
   }
  },
  "news": [
+  {
+   "date": "2026-12-18",
+   "title": "박정현 의원 민주당 국감 우수의원 3년 연속 선정",
+   "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1TVDBETUYxQlVEOWRqZEJMb05ZZE9VQm9oRGNmV0NwMDNDUUlqYU9Td29uQ1R2MDFCdERuSGdzZm1fT0FVcjZZcUkydkJEWDdHRzZ6UVA4RU1yQVd3alpNdg?oc=5",
+   "press": "뉴스1",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2026-12-31"
+  },
   {
    "date": "2026-12-08",
    "title": "박정현 의원 “2027년 대전 대덕구 관련 14개 사업 국비 2,758억 5,700만 원 확보”",
@@ -568,6 +577,15 @@
    "img": "",
    "via": "구글 뉴스 검색",
    "linked": "2026-10-29"
+  },
+  {
+   "date": "2026-09-08",
+   "title": "박정현 의원, ‘탄소중립기본법의 녹색산업 육성체계와 AI 기후테크 인재정책 과제’ 국회 토론회 개최",
+   "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE10Qk1mZGJDanNHQUtXYXAyT2JVRXVVb1lwUmg3QkZtNTl5SmRkQkFhZEdubndpaGdqMU52TExQOHNJbmZEcXNrN0xKYVEtZWo2eEJoaEZiWEJpZnBWZTlfbEhac3JxZE03OHdv?oc=5",
+   "press": "뉴스데일리",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2026-12-31"
   },
   {
    "date": "2026-09-07",
@@ -1029,6 +1047,15 @@
    "linked": "2026-11-13"
   },
   {
+   "date": "2024-04-01",
+   "title": "[여론조사 꽃 총선/대전 대덕구] 민주당 박정현, 국민의힘 박경호에 오차범위 밖 우세",
+   "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE9yNVg0QkdtLTNTNFJFYjNkckFzcEYtRVBEWGg0YWlDM1gxekpLa2VpcnZJakVTRFlmcFB6bjBseXRUQkpHMDJkWVpsbV80dDdxSTk2TXBQTTJOTDlkU1dDWjZZOXF3WWJKa0lMNkZLazEtQQ?oc=5",
+   "press": "굿모닝충청",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2026-12-31"
+  },
+  {
    "date": "2024-03-25",
    "title": "민주 박정현, ‘삼삼한(3·3·1) 공약’ 발표",
    "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBVc3FUTkhGM3kzNzdjTWJ0XzhFb28zRGtPb2JDWmpFMEZSREVGZ1d6WmJuR1B0MW5wRFVGTDIyN1ZpdXlpdjlBMU9KaGxoSGx6dHFYNndqVWtmaVd0UFpMUmNQQzIxdnliRmR3eg?oc=5",
@@ -1121,12 +1148,12 @@
  ],
  "incidents": {
   "method": "자동 분류(기사 제목 키워드) — 사실 확인 전 단계 포함, 유무죄를 뜻하지 않음",
-  "updated": "2026-12-26",
+  "updated": "2026-12-31",
   "items": []
  },
  "media": {
   "method": "통계(연결된 기사 헤드라인 단어 빈도)",
-  "updated": "2026-12-26",
+  "updated": "2026-12-31",
   "top_words": [
    [
     "민주",
@@ -1142,10 +1169,22 @@
    ],
    [
     "민주당",
-    6
+    8
    ],
    [
     "박경호",
+    5
+   ],
+   [
+    "기후테크",
+    5
+   ],
+   [
+    "토론회",
+    5
+   ],
+   [
+    "개최",
     5
    ],
    [
@@ -1161,15 +1200,19 @@
     4
    ],
    [
-    "기후테크",
+    "녹색산업",
     4
    ],
    [
-    "토론회",
+    "육성체계와",
     4
    ],
    [
-    "개최",
+    "AI",
+    4
+   ],
+   [
+    "인재정책",
     4
    ],
    [
@@ -1189,19 +1232,11 @@
     3
    ],
    [
-    "녹색산업",
+    "탄소중립기본법의",
     3
    ],
    [
-    "육성체계와",
-    3
-   ],
-   [
-    "AI",
-    3
-   ],
-   [
-    "인재정책",
+    "과제",
     3
    ],
    [
@@ -1229,23 +1264,15 @@
     3
    ],
    [
+    "국감",
+    2
+   ],
+   [
     "정보공개",
     2
    ],
    [
     "파행",
-    2
-   ],
-   [
-    "노력",
-    2
-   ],
-   [
-    "탄소중립기본법의",
-    2
-   ],
-   [
-    "과제",
     2
    ]
   ],
@@ -1402,7 +1429,7 @@
    "2023-10": 2,
    "2024-02": 2,
    "2024-03": 3,
-   "2024-04": 2,
+   "2024-04": 3,
    "2024-05": 1,
    "2024-06": 1,
    "2024-07": 7,
@@ -1423,10 +1450,10 @@
    "2026-02": 3,
    "2026-03": 2,
    "2026-06": 2,
-   "2026-09": 7,
+   "2026-09": 8,
    "2026-10": 7,
    "2026-11": 1,
-   "2026-12": 1
+   "2026-12": 2
   },
   "presses": [
    [
@@ -1435,7 +1462,7 @@
    ],
    [
     "굿모닝충청",
-    15
+    16
    ],
    [
     "OhmyNews",
@@ -1443,7 +1470,7 @@
    ],
    [
     "뉴스데일리",
-    2
+    3
    ],
    [
     "비알뉴스",

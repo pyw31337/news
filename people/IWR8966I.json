@@ -62,12 +62,12 @@
   {
    "name": "열린국회정보 국회의원 정보통합 API(ALLNAMEMBER)",
    "url": "https://open.assembly.go.kr/portal/data/service/selectAPIServicePage.do/OOWY4R001216HX11439",
-   "fetched": "2026-12-30"
+   "fetched": "2026-12-31"
   },
   {
    "name": "열린국회정보 국회의원 인적사항(nwvrqwxyaytdsfvhu)",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-30"
+   "fetched": "2026-12-31"
   }
  ],
  "bills": {
@@ -478,7 +478,7 @@
   "source": {
    "name": "열린국회정보 국회의원 발의법률안 API",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-30"
+   "fetched": "2026-12-31"
   }
  },
  "news": [
@@ -1090,6 +1090,15 @@
    "linked": "2026-12-19"
   },
   {
+   "date": "2025-04-01",
+   "title": "박균택 \"한덕수 같은 공직자 존재해선 안 돼…탄핵 추진해야\"",
+   "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE9pMHNtLTdvdFZ3cUhQcnFveUdjbFNkRWFySGVpZWVoSkNvMWN2QzhYS1ZuN2FIRUVkcTZRMlFabnRSczBKQ3ROMkR0eF8wd1hJRFphalJwa0YzTlpseTNyT0lvb0hnN0JIM2czcGZHRXlPS1VZ0gFzQVVfeXFMUEJsX1lRendtajVlLW1mUDhPNV9icGJ0NjZOc2Nxa2hfMkc4ZHZhUE93Zy14YWM2SlpYbVJDUGtqenB6R3JmWEluM1BnYi1fOHRRMGZkMUpwUV9mLW91dkJZdlpfa3NnTGpzZzEyLXZXQ3BYaw?oc=5",
+   "press": "더팩트",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2026-12-31"
+  },
+  {
    "date": "2025-03-31",
    "title": "野박균택 \"尹 파면시 '헌재 폐지'도 국민 선택으로 가능\" 압박",
    "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE14VUpxd2RVMWNKNWhpTUpxczdVRjNDUVhteUZsRXEtM2xSaEpIQjhFY3dTeDJlc1RUa0RJZ2cySnhHMUxqTXB1U0RpR0R2UkRsVjd6VEVqNTVpZw?oc=5",
@@ -1182,7 +1191,7 @@
  ],
  "incidents": {
   "method": "자동 분류(기사 제목 키워드) — 사실 확인 전 단계 포함, 유무죄를 뜻하지 않음",
-  "updated": "2026-12-30",
+  "updated": "2026-12-31",
   "items": [
    {
     "date": "2026-10-23",
@@ -1216,7 +1225,7 @@
  },
  "media": {
   "method": "통계(연결된 기사 헤드라인 단어 빈도)",
-  "updated": "2026-12-30",
+  "updated": "2026-12-31",
   "top_words": [
    [
     "민주",
@@ -1263,6 +1272,10 @@
     6
    ],
    [
+    "공직자",
+    6
+   ],
+   [
     "고심",
     5
    ],
@@ -1275,11 +1288,11 @@
     5
    ],
    [
-    "폐지",
+    "탄핵",
     5
    ],
    [
-    "공직자",
+    "폐지",
     5
    ],
    [
@@ -1316,10 +1329,6 @@
    ],
    [
     "혁신당",
-    4
-   ],
-   [
-    "탄핵",
     4
    ],
    [
@@ -1575,6 +1584,12 @@
     "press": "더팩트"
    },
    {
+    "date": "2025-04-01",
+    "quote": "한덕수 같은 공직자 존재해선 안 돼…탄핵 추진해야",
+    "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE9pMHNtLTdvdFZ3cUhQcnFveUdjbFNkRWFySGVpZWVoSkNvMWN2QzhYS1ZuN2FIRUVkcTZRMlFabnRSczBKQ3ROMkR0eF8wd1hJRFphalJwa0YzTlpseTNyT0lvb0hnN0JIM2czcGZHRXlPS1VZ0gFzQVVfeXFMUEJsX1lRendtajVlLW1mUDhPNV9icGJ0NjZOc2Nxa2hfMkc4ZHZhUE93Zy14YWM2SlpYbVJDUGtqenB6R3JmWEluM1BnYi1fOHRRMGZkMUpwUV9mLW91dkJZdlpfa3NnTGpzZzEyLXZXQ3BYaw?oc=5",
+    "press": "더팩트"
+   },
+   {
     "date": "2025-03-31",
     "quote": "尹 파면시 '헌재 폐지'도 국민 선택으로 가능",
     "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE14VUpxd2RVMWNKNWhpTUpxczdVRjNDUVhteUZsRXEtM2xSaEpIQjhFY3dTeDJlc1RUa0RJZ2cySnhHMUxqTXB1U0RpR0R2UkRsVjd6VEVqNTVpZw?oc=5",
@@ -1599,7 +1614,7 @@
    "2024-12": 3,
    "2025-02": 2,
    "2025-03": 3,
-   "2025-04": 2,
+   "2025-04": 3,
    "2025-05": 2,
    "2025-06": 7,
    "2025-08": 1,

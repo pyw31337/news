@@ -42,12 +42,12 @@
   {
    "name": "열린국회정보 국회의원 정보통합 API(ALLNAMEMBER)",
    "url": "https://open.assembly.go.kr/portal/data/service/selectAPIServicePage.do/OOWY4R001216HX11439",
-   "fetched": "2026-12-30"
+   "fetched": "2026-12-31"
   },
   {
    "name": "열린국회정보 국회의원 인적사항(nwvrqwxyaytdsfvhu)",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-30"
+   "fetched": "2026-12-31"
   }
  ],
  "bills": {
@@ -458,7 +458,7 @@
   "source": {
    "name": "열린국회정보 국회의원 발의법률안 API",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-30"
+   "fetched": "2026-12-31"
   }
  },
  "news": [
@@ -542,6 +542,24 @@
    "img": "",
    "via": "구글 뉴스 검색",
    "linked": "2026-12-21"
+  },
+  {
+   "date": "2026-12-13",
+   "title": "문금주 의원, 고흥·보성·장흥·강진에 하반기 특교세 70억 확보",
+   "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBjQUlYcC12NHNCdm9jV2c2TTh3Wk5vVlUxLUNYWHdrOWg3bFU3SG1vU1Mwemdyb3F3eWJYOVI1ZDUtWXRDQjdhcHZBVzdndlo1NzhKNmxobDlMNVJDZjdj?oc=5",
+   "press": "뉴스1",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2026-12-31"
+  },
+  {
+   "date": "2026-12-13",
+   "title": "문금주 의원, 2026 년 하반기 행안부 특교세 70 억 원 확보… 올해 총 130 억 원 쾌거 !!",
+   "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5hcU5CYXNxMzREV0tYNmg1QmctMHVPQTdjTVRvY3Aza0lQM25lMjUzTnh4RmQ5cGlOOFR5WmZ3UzJpMklvOGI1X0ZpeDUzQ1ZNUDdpNkkzU0RvaTlfR1BuaQ?oc=5",
+   "press": "NGTV",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2026-12-31"
   },
   {
    "date": "2026-12-06",
@@ -1084,6 +1102,15 @@
    "linked": "2026-11-25"
   },
   {
+   "date": "2024-04-10",
+   "title": "민주 문금주 90.90%, 총선 첫 당선…민주 15 국힘 12 확정",
+   "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTFB2cE1QNC1aSUxza1V2WXNsVVJNMGdvRzFUSnpvWGNad0poOFVvRkxQOGp6WGdxNmt0S3ltNkxvUmpGUmJBbmpBY092dWlwSVpYUlpnNjU2eWlhWXhBVEFkZVRzN2xlTjVHSTdvTlZIYXpoWnZUaTNhMA?oc=5",
+   "press": "서울신문",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2026-12-31"
+  },
+  {
    "date": "2024-04-08",
    "title": "문금주 “한국항공우주연구원 분원 유치 추진”",
    "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9RbUVsblJ0RmJLWk91R2F2eDhReXVINWl2NUI3LTJqRkpkeVhXZTJuVUlUZFpjMnQya1J4UlFXYUt3OEgtWmRIM1A2aW5RYVh2RW1KOFVKNFI2Y09JSUNlaEhZV0xoeUp0V3pIZg?oc=5",
@@ -1113,12 +1140,12 @@
  ],
  "incidents": {
   "method": "자동 분류(기사 제목 키워드) — 사실 확인 전 단계 포함, 유무죄를 뜻하지 않음",
-  "updated": "2026-12-28",
+  "updated": "2026-12-31",
   "items": []
  },
  "media": {
   "method": "통계(연결된 기사 헤드라인 단어 빈도)",
-  "updated": "2026-12-28",
+  "updated": "2026-12-31",
   "top_words": [
    [
     "국회의원",
@@ -1133,11 +1160,15 @@
     8
    ],
    [
+    "고흥",
+    7
+   ],
+   [
     "더불어민주당",
     6
    ],
    [
-    "고흥",
+    "보성",
     6
    ],
    [
@@ -1145,11 +1176,19 @@
     6
    ],
    [
+    "특교세",
+    6
+   ],
+   [
+    "확보",
+    6
+   ],
+   [
     "우수의원",
     5
    ],
    [
-    "보성",
+    "장흥",
     5
    ],
    [
@@ -1165,19 +1204,19 @@
     5
    ],
    [
-    "장흥",
-    4
-   ],
-   [
     "강진",
     4
    ],
    [
-    "특교세",
+    "올해",
     4
    ],
    [
-    "확보",
+    "하반기",
+    4
+   ],
+   [
+    "행안부",
     4
    ],
    [
@@ -1205,11 +1244,7 @@
     3
    ],
    [
-    "올해",
-    3
-   ],
-   [
-    "행안부",
+    "쾌거",
     3
    ],
    [
@@ -1230,14 +1265,6 @@
    ],
    [
     "농촌",
-    3
-   ],
-   [
-    "사이버공격",
-    3
-   ],
-   [
-    "명뿐",
     3
    ]
   ],
@@ -1413,7 +1440,7 @@
   ],
   "by_month": {
    "2024-03": 2,
-   "2024-04": 4,
+   "2024-04": 5,
    "2024-08": 1,
    "2024-11": 1,
    "2024-12": 1,
@@ -1431,7 +1458,7 @@
    "2026-09": 7,
    "2026-10": 15,
    "2026-11": 8,
-   "2026-12": 14
+   "2026-12": 16
   },
   "presses": [
    [
@@ -1439,11 +1466,15 @@
     8
    ],
    [
+    "NGTV",
+    5
+   ],
+   [
     "KBC광주방송",
     5
    ],
    [
-    "NGTV",
+    "뉴스1",
     4
    ],
    [
@@ -1456,10 +1487,6 @@
    ],
    [
     "매일일보",
-    3
-   ],
-   [
-    "뉴스1",
     3
    ],
    [

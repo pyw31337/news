@@ -86,12 +86,12 @@
   {
    "name": "열린국회정보 국회의원 정보통합 API(ALLNAMEMBER)",
    "url": "https://open.assembly.go.kr/portal/data/service/selectAPIServicePage.do/OOWY4R001216HX11439",
-   "fetched": "2026-12-30"
+   "fetched": "2026-12-31"
   },
   {
    "name": "열린국회정보 국회의원 인적사항(nwvrqwxyaytdsfvhu)",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-30"
+   "fetched": "2026-12-31"
   }
  ],
  "bills": {
@@ -494,7 +494,7 @@
   "source": {
    "name": "열린국회정보 국회의원 발의법률안 API",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-30"
+   "fetched": "2026-12-31"
   }
  },
  "news": [
@@ -506,6 +506,15 @@
    "img": "",
    "via": "구글 뉴스 검색",
    "linked": "2026-12-26"
+  },
+  {
+   "date": "2026-12-26",
+   "title": "與 박주민 \"사법부는 국민이 선출 안했다 … 조희대 탄핵, 기각될 일 없을 것\"",
+   "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFB6TENkZWRhLWR5dnpLZDlsT1ZxdEdjdFZtNEVvVVBzZk1fNTNRRGFKMWtwNnIyMVBDeGNoRFhMM1JKOXEyMHA1cUt4bm9QYVNhZlR6OE0xaUl3Q3BPa0M3WTdON1JKYzJwRlFKdg?oc=5",
+   "press": "인터넷타임즈",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2026-12-31"
   },
   {
    "date": "2026-12-15",
@@ -1302,7 +1311,7 @@
  ],
  "incidents": {
   "method": "자동 분류(기사 제목 키워드) — 사실 확인 전 단계 포함, 유무죄를 뜻하지 않음",
-  "updated": "2026-12-26",
+  "updated": "2026-12-31",
   "items": [
    {
     "date": "2025-12-19",
@@ -1336,7 +1345,7 @@
  },
  "media": {
   "method": "통계(연결된 기사 헤드라인 단어 빈도)",
-  "updated": "2026-12-26",
+  "updated": "2026-12-31",
   "top_words": [
    [
     "민주",
@@ -1369,6 +1378,14 @@
    [
     "세월호",
     4
+   ],
+   [
+    "선출",
+    3
+   ],
+   [
+    "조희대",
+    3
    ],
    [
     "발의",
@@ -1411,11 +1428,27 @@
     3
    ],
    [
-    "선출",
+    "사법부는",
     2
    ],
    [
-    "조희대",
+    "국민이",
+    2
+   ],
+   [
+    "안했다",
+    2
+   ],
+   [
+    "탄핵",
+    2
+   ],
+   [
+    "기각될",
+    2
+   ],
+   [
+    "없을",
     2
    ],
    [
@@ -1433,30 +1466,6 @@
    [
     "국힘",
     2
-   ],
-   [
-    "목소리",
-    2
-   ],
-   [
-    "후보",
-    2
-   ],
-   [
-    "선언",
-    2
-   ],
-   [
-    "전현희",
-    2
-   ],
-   [
-    "파전",
-    2
-   ],
-   [
-    "사실적시",
-    2
    ]
   ],
   "quotes": [
@@ -1464,6 +1473,12 @@
     "date": "2026-12-26",
     "quote": "사법부는 국민이 선출 안했다 … 조희대 탄핵, 기각될 일 없을 것",
     "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9yYUhsLTFnN1Vibnh1Uk8zMV90WGQxaVNTcnVubldneDRDZWlEOWZjMUQyTWQ4SkN1SGRYM1BDdlZQcDJpWXlVUmZWOVJEcVZwTUl5bUVzVS1RTDZFOWhQSk14U1BaVUlkT3l1Nw?oc=5",
+    "press": "인터넷타임즈"
+   },
+   {
+    "date": "2026-12-26",
+    "quote": "사법부는 국민이 선출 안했다 … 조희대 탄핵, 기각될 일 없을 것",
+    "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFB6TENkZWRhLWR5dnpLZDlsT1ZxdEdjdFZtNEVvVVBzZk1fNTNRRGFKMWtwNnIyMVBDeGNoRFhMM1JKOXEyMHA1cUt4bm9QYVNhZlR6OE0xaUl3Q3BPa0M3WTdON1JKYzJwRlFKdg?oc=5",
     "press": "인터넷타임즈"
    },
    {
@@ -1686,7 +1701,7 @@
    "2026-09": 1,
    "2026-10": 1,
    "2026-11": 1,
-   "2026-12": 3
+   "2026-12": 4
   },
   "presses": [
    [

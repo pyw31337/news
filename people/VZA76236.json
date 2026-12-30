@@ -56,12 +56,12 @@
   {
    "name": "열린국회정보 국회의원 정보통합 API(ALLNAMEMBER)",
    "url": "https://open.assembly.go.kr/portal/data/service/selectAPIServicePage.do/OOWY4R001216HX11439",
-   "fetched": "2026-12-30"
+   "fetched": "2026-12-31"
   },
   {
    "name": "열린국회정보 국회의원 인적사항(nwvrqwxyaytdsfvhu)",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-30"
+   "fetched": "2026-12-31"
   }
  ],
  "bills": {
@@ -462,7 +462,7 @@
   "source": {
    "name": "열린국회정보 국회의원 발의법률안 API",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-30"
+   "fetched": "2026-12-31"
   }
  },
  "news": [
@@ -972,6 +972,15 @@
    "linked": "2026-12-17"
   },
   {
+   "date": "2025-02-03",
+   "title": "민주 박선원, 美 트럼프 노벨평화상 후보 추천…\"한반도 평화 노력해달라\"",
+   "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE9ia01weGNEYzdXMm9EZmVOTGc4eFJBLWlqVWtxNEowMUhUbDZLcWw3cDE0WUhiZHlwRzI5Sl9iMTdyMmN4WmFqbTY2a3BuQ05CbVpLNVFXbmltSFRkZTNlMmxB?oc=5",
+   "press": "매일신문",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2026-12-31"
+  },
+  {
    "date": "2025-01-22",
    "title": "민주당 박선원 의원이 매일 방검복을 입는 이유",
    "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5NTnd3RHlOSExoRmxyYVF0cWpyeGF1Y21mc0ltaGxjakdXVmRGSVkzYm9QSWhieU53MHZ4b2MxSmlFZldyUHhBZkxOS3k1VmpROGdUX3hCQWtINmcyMWV4MjRRNnRDZEY1TmtnQy1jYUk?oc=5",
@@ -1217,7 +1226,7 @@
  ],
  "incidents": {
   "method": "자동 분류(기사 제목 키워드) — 사실 확인 전 단계 포함, 유무죄를 뜻하지 않음",
-  "updated": "2026-12-28",
+  "updated": "2026-12-31",
   "items": [
    {
     "date": "2026-12-08",
@@ -1279,27 +1288,27 @@
  },
  "media": {
   "method": "통계(연결된 기사 헤드라인 단어 빈도)",
-  "updated": "2026-12-28",
+  "updated": "2026-12-31",
   "top_words": [
    [
     "민주",
-    55
+    56
+   ],
+   [
+    "트럼프",
+    14
    ],
    [
     "최고위원",
     13
    ],
    [
-    "트럼프",
-    13
-   ],
-   [
     "추천",
-    11
+    12
    ],
    [
     "노벨평화상",
-    10
+    11
    ],
    [
     "서미화",
@@ -1326,6 +1335,10 @@
     6
    ],
    [
+    "후보",
+    6
+   ],
+   [
     "국힘",
     5
    ],
@@ -1342,7 +1355,11 @@
     5
    ],
    [
-    "후보",
+    "한반도",
+    5
+   ],
+   [
+    "평화",
     5
    ],
    [
@@ -1383,14 +1400,6 @@
    ],
    [
     "내란",
-    4
-   ],
-   [
-    "한반도",
-    4
-   ],
-   [
-    "평화",
     4
    ],
    [
@@ -1614,6 +1623,12 @@
     "press": "동아일보"
    },
    {
+    "date": "2025-02-03",
+    "quote": "한반도 평화 노력해달라",
+    "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE9ia01weGNEYzdXMm9EZmVOTGc4eFJBLWlqVWtxNEowMUhUbDZLcWw3cDE0WUhiZHlwRzI5Sl9iMTdyMmN4WmFqbTY2a3BuQ05CbVpLNVFXbmltSFRkZTNlMmxB?oc=5",
+    "press": "매일신문"
+   },
+   {
     "date": "2024-12-19",
     "quote": "'한동훈 사살설 허구' 보고서, 평가 바뀌어",
     "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFBrbTQ1cTg4U01PX0FkU29SbGc2ZmNCODRJaERjR1BCbnBVR3BzejFSNC1yZjFCTW5hT1hhMHJXbGZyOFRfT2Y4VGZZcHRJVjdmSmxJYkk0Z2VKWEpGbHc?oc=5",
@@ -1711,7 +1726,7 @@
    "2024-07": 2,
    "2024-12": 15,
    "2025-01": 3,
-   "2025-02": 15,
+   "2025-02": 16,
    "2025-03": 1,
    "2025-04": 2,
    "2025-07": 1,
@@ -1765,7 +1780,7 @@
     3
    ],
    [
-    "매일경제",
+    "매일신문",
     2
    ]
   ]
