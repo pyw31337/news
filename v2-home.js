@@ -20,10 +20,13 @@
   };
   const color = c => catColor[c] || '#6c717b';
   const imgStyle = u => u ? ` style="background-image:url('${esc(u)}')"` : '';
-  const day = s => {
+  const day = s => { /* LDS §27 · docs/DATE_FORMAT.md — 2026.12.30 (수) */
     if (!s) return '';
-    const d = new Date(s);
-    return Number.isNaN(d.getTime()) ? String(s).slice(0, 10).replaceAll('-', '.') : d.toLocaleDateString('ko-KR', { year: 'numeric', month: '2-digit', day: '2-digit' }).replaceAll(' ', '');
+    const raw = String(s).trim();
+    const t = new Date(raw.length <= 10 ? raw + 'T00:00:00+09:00' : raw);
+    if (Number.isNaN(t.getTime())) return raw.slice(0, 10).replaceAll('-', '.');
+    const k = new Date(t.getTime() + 9 * 3600000), p = n => (n < 10 ? '0' : '') + n;
+    return `${k.getUTCFullYear()}.${p(k.getUTCMonth() + 1)}.${p(k.getUTCDate())} (${'일월화수목금토'[k.getUTCDay()]})`;
   };
   const short = (s, n = 100) => { const t = String(s || ''); return t.length > n ? `${t.slice(0, n - 1)}…` : t; };
   const uniq = a => [...new Set((a || []).filter(Boolean))];
