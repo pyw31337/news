@@ -89,7 +89,7 @@ document.querySelectorAll('.main-nav').forEach(nav=>{if(nav.querySelectorAll('a'
     });
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && pinned) hideNow(pinned); });
   })();
-  const day = s => { if(!s)return ''; const d=new Date(s); return Number.isNaN(d.getTime())?String(s).slice(0,10).replaceAll('-','.'):d.toLocaleDateString('ko-KR',{year:'numeric',month:'2-digit',day:'2-digit'}).replaceAll(' ',''); };
+  const day = s => { /* LDS §27 · docs/DATE_FORMAT.md — 2026.12.30 (수) */ if(!s)return ''; const raw=String(s).trim(); const t=new Date(raw.length<=10?raw+'T00:00:00+09:00':raw); if(Number.isNaN(t.getTime()))return raw.slice(0,10).replaceAll('-','.'); const k=new Date(t.getTime()+9*3600000), p=n=>(n<10?'0':'')+n; return k.getUTCFullYear()+'.'+p(k.getUTCMonth()+1)+'.'+p(k.getUTCDate())+' ('+'일월화수목금토'[k.getUTCDay()]+')'; };
   const root='../../', dataRoot=location.protocol==='file:'?'https://pyw31337.github.io/news/data/':'../../data/';
   let DATA=null, MODE='';
   const img = (u, section, press) => { if (u) return ` style="background-image:url('${esc(u)}')"`; const label = String(section || 'NEWS').slice(0,8); const source = String(press || '렛츠뉴스').slice(0,10); const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200"><rect width="320" height="200" fill="#e9edf7"/><path d="M0 160L92 92l54 42 54-66 120 92v40H0z" fill="#c8d4f2"/><circle cx="244" cy="54" r="24" fill="#fff" opacity=".75"/><text x="20" y="34" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#2450e0">${label}</text><text x="20" y="181" font-family="Arial,sans-serif" font-size="11" fill="#3d424c">${source}</text></svg>`; return ` style="background-image:url('data:image/svg+xml,${encodeURIComponent(svg)}')"`; };
