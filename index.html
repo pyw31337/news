@@ -2,6 +2,18 @@
 <html lang="ko" data-lets-app="news" data-lets-nobell data-lets-noaccount>
 <head>
 <script>window.LETS_SEARCH={};</script>
+<script>
+/* 첫 화면 데이터(today_lite.json 약 400KB gzip · v4_home.json 52KB gzip)는 news.js(53KB)와
+   공용 CSS·글꼴을 다 받은 뒤에야 요청됐다. 여기서 먼저 받아 두면 같은 시간에 내려와 첫 화면이 빨라진다.
+   news.js 의 load() 가 이 응답(window.__newsPre)을 그대로 쓴다. 주소의 ts 도 여기서 정해 맞춘다. */
+(function () {
+  var ts = Math.floor(Date.now() / 60000);
+  function pre(u) { return fetch(u, { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }); }
+  var p = { ts: ts, lite: pre('./data/today_lite.json?ts=' + ts), home: pre('./data/v4_home.json?ts=' + ts) };
+  p.lite.catch(function () {}); p.home.catch(function () {});
+  window.__newsPre = p;
+})();
+</script>
 <script defer src="https://pyw31337.github.io/lets/sdk/lets-auth.js?v=20261220a"></script>
 <link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-common.css?v=20261220a">
 <script defer src="https://pyw31337.github.io/lets/sdk/lds-motion.js?v=5.9.0"></script>

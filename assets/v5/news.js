@@ -1877,9 +1877,15 @@ function taFilter() {
     if (rb && window.LDSMotion) window.LDSMotion.setButtonLoading(rb, true);
     $main.innerHTML = '<div class="wrap"><div class="lds-skeleton-group" aria-busy="true" aria-label="불러오는 중"><span class="lds-skeleton lds-skeleton--title"></span><span class="lds-skeleton lds-skeleton--text"></span><span class="lds-skeleton lds-skeleton--text"></span><span class="lds-skeleton lds-skeleton--block"></span></div></div>';
     var bust = '?ts=' + Math.floor(Date.now() / 60000);
+    /* index.html 이 <head> 에서 미리 시작해 둔 요청(today_lite·v4_home)이 있으면 그 응답을 쓴다.
+       같은 ts 주소로 요청해 중복 다운로드가 없다. 그 요청이 실패하면 아래 기존 경로(today.json 등)로 받는다. */
+    var pre = window.__newsPre; window.__newsPre = null;
+    if (pre && pre.ts) bust = '?ts=' + pre.ts;
+    var liteP = (pre && pre.lite) ? pre.lite : getJSON('data/today_lite.json' + bust, { cache: 'no-store' });
+    var homeP = (pre && pre.home) ? pre.home : getJSON('data/v4_home.json' + bust, { cache: 'no-store' });
     Promise.all([
-      getJSON('data/today_lite.json' + bust, { cache: 'no-store' }).catch(function () { return getJSON('data/today.json' + bust, { cache: 'no-store' }).catch(function () { return null; }); }),
-      getJSON('data/v4_home.json' + bust, { cache: 'no-store' }).catch(function () { return null; }), getJSON('assets/press/index.json?v=2').catch(function () { return {}; }),
+      liteP.catch(function () { return getJSON('data/today.json' + bust, { cache: 'no-store' }).catch(function () { return null; }); }),
+      homeP.catch(function () { return null; }), getJSON('assets/press/index.json?v=2').catch(function () { return {}; }),
       getJSON('data/entity_lite.json?ts=' + Math.floor(Date.now() / 86400000)).catch(function () { return {}; })
     ]).then(function (r) {
       D = r[0]; V = r[1]; PRESS = r[2] || {}; ENT = r[3] || {}; render();

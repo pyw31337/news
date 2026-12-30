@@ -20,8 +20,11 @@ out = os.path.join(SITE, 'data', 'today_lite.json')
 lite = dict(D)
 lite['trends'] = [dict(t, past=(t.get('past') or [])[:20]) for t in D.get('trends', [])]
 lite['issues'] = [dict(i, timeline=(i.get('timeline') or [])[-20:]) for i in D.get('issues', [])]
-for k in ('market', 'stocks', 'trends_foreign'):
+for k in ('market', 'stocks', 'trends_foreign', 'reporters', 'trends', 'llm'):
+    # news.js(오늘 화면·이슈 상세)가 읽지 않는 필드 — reporters 349KB, trends 112KB(JSON 원본)가 lite에 실려 있었다.
     lite.pop(k, None)
+for i in lite['issues']:
+    i.pop('leads', None)   # 화면에서 쓰지 않음
 json.dump(lite, open(out, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 print('today_lite: %dKB → %dKB' % (os.path.getsize(P) // 1024, os.path.getsize(out) // 1024))
 
