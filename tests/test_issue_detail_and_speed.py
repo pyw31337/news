@@ -33,7 +33,8 @@ def _block(a, b):
 
 
 def _run(expr):
-    src = "\n".join([re.search(r"var ESC = .*?;\n", JS, re.S).group(0), _fn("arr"), _fn("esc"), _fn("url"), _fn("coreToks"), _fn("fitSrc"),
+    pure = JS[JS.rindex("/*", 0, JS.index("data-format-pure:start")):JS.index("*/", JS.index("data-format-pure:end")) + 2]
+    src = "\n".join([re.search(r"var ESC = .*?;\n", JS, re.S).group(0), pure, _fn("arr"), _fn("esc"), _fn("url"), _fn("coreToks"), _fn("fitSrc"),
                      _block("  var STORY_GENERIC", "  function factsHTML("), _fn("pressDiff"), _fn("markWords")])
     out = subprocess.run(["node", "-e", src + ";console.log(JSON.stringify(%s))" % expr], capture_output=True, text=True)
     assert out.returncode == 0, out.stderr
