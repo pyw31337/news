@@ -57,11 +57,11 @@
    "22"
   ],
   "lead_count": 160,
-  "co_count": 1024,
-  "passed": 45,
+  "co_count": 1026,
+  "passed": 50,
   "by_result": {
-   "계류": 115,
-   "대안반영폐기": 37,
+   "계류": 110,
+   "대안반영폐기": 42,
    "원안가결": 2,
    "수정가결": 6
   },
@@ -220,8 +220,8 @@
     "date": "2026-08-28",
     "age": 22,
     "committee": "행정안전위원회",
-    "result": "계류",
-    "proc_date": null,
+    "result": "대안반영폐기",
+    "proc_date": "2026-12-29",
     "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_M2M6L0T8T2R5S1Q7R5P5X1Y7W8X3V6&ageFrom=22&ageTo=22",
     "proposer": "김태선의원 등 11인"
    },
@@ -232,8 +232,8 @@
     "date": "2026-08-27",
     "age": 22,
     "committee": "행정안전위원회",
-    "result": "계류",
-    "proc_date": null,
+    "result": "대안반영폐기",
+    "proc_date": "2026-12-29",
     "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_U2U6S0T8R2Z5A1Y7Z5X4Y4W6E7E5D3&ageFrom=22&ageTo=22",
     "proposer": "김태선의원 등 11인"
    },
@@ -256,8 +256,8 @@
     "date": "2026-08-26",
     "age": 22,
     "committee": "행정안전위원회",
-    "result": "계류",
-    "proc_date": null,
+    "result": "대안반영폐기",
+    "proc_date": "2026-12-29",
     "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_O2P6N0O8M2N5L1T7T5S4T1R1R4Q7M0&ageFrom=22&ageTo=22",
     "proposer": "김태선의원 등 11인"
    },
@@ -461,6 +461,15 @@
   }
  },
  "news": [
+  {
+   "date": "2026-12-30",
+   "title": "김태선 의원, \"지방세특례제한법 5건 국회 본회의 통과\"",
+   "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBoTUEzczJNN0l6N1NGV1dOci1DWmlMYUFEU1VKWW1RcGlabnN1SkhuMWVpVGlOTFpEeEIzQnRFc1JHZnA5YUNSQmxlMTJWcWVNa2tfcXB2Y3Nndw?oc=5",
+   "press": "한국경제",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2026-12-30"
+  },
   {
    "date": "2026-12-16",
    "title": "김태선 의원, 3년 연속 더불어민주당 국정감사 우수의원 선정",
@@ -948,6 +957,15 @@
    "linked": "2026-10-29"
   },
   {
+   "date": "2024-06-10",
+   "title": "김태선 의원, '노란봉투법' 1호 법안으로 발의",
+   "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5vcXE2WHZUZVBmVUtUOXVtWmp1Yno1RUJYTGcwRXlnRElnSzh2WkExOS05cm5QNFBReDBzengzYzRhOVpCblo5LXBHU3hPR3RkT0llSEdZaTY1aEHSAWBBVV95cUxPWXA4VWkyakIwWmFpbXZVR21MeFBGOUNWekg2b0t1SlM3M1ZWUWc3ZzFHYUM2bUNZbGliOC1pV1JYNWVyN21vSGVlaVpOWjhpdDVHdFFDUlZZNEMxVEZjX1Y?oc=5",
+   "press": "연합뉴스",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2026-12-30"
+  },
+  {
    "date": "2024-05-18",
    "title": "[당선인 인터뷰] '울산 동구 첫 민주 깃발' 김태선 \"당 취약 지역 지원하겠다\"",
    "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1NeVJxc2JEb2c0WDNBeXRjVHR3ZHUwY3hGWXlPLW5IVUY3bHpwZXZKRDR4Nnk3MEJqdmhQZTZkd1NLaTFzZ2V1YzhtWlg0NHdZeVFJbVI1TXhUcmR5?oc=5",
@@ -1049,7 +1067,7 @@
  ],
  "incidents": {
   "method": "자동 분류(기사 제목 키워드) — 사실 확인 전 단계 포함, 유무죄를 뜻하지 않음",
-  "updated": "2026-12-28",
+  "updated": "2026-12-30",
   "items": [
    {
     "date": "2026-07-30",
@@ -1062,7 +1080,7 @@
  },
  "media": {
   "method": "통계(연결된 기사 헤드라인 단어 빈도)",
-  "updated": "2026-12-28",
+  "updated": "2026-12-30",
   "top_words": [
    [
     "민주당",
@@ -1125,6 +1143,10 @@
     4
    ],
    [
+    "노란봉투법",
+    4
+   ],
+   [
     "국정감사",
     3
    ],
@@ -1150,10 +1172,6 @@
    ],
    [
     "환영",
-    3
-   ],
-   [
-    "노란봉투법",
     3
    ],
    [
@@ -1186,6 +1204,12 @@
    ]
   ],
   "quotes": [
+   {
+    "date": "2026-12-30",
+    "quote": "지방세특례제한법 5건 국회 본회의 통과",
+    "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBoTUEzczJNN0l6N1NGV1dOci1DWmlMYUFEU1VKWW1RcGlabnN1SkhuMWVpVGlOTFpEeEIzQnRFc1JHZnA5YUNSQmxlMTJWcWVNa2tfcXB2Y3Nndw?oc=5",
+    "press": "한국경제"
+   },
    {
     "date": "2026-12-09",
     "quote": "산업 경쟁력과 도시 경쟁력 함께 높여야",
@@ -1324,6 +1348,7 @@
    "2024-03": 4,
    "2024-04": 5,
    "2024-05": 1,
+   "2024-06": 1,
    "2024-08": 1,
    "2024-11": 1,
    "2025-01": 2,
@@ -1341,7 +1366,7 @@
    "2026-09": 4,
    "2026-10": 2,
    "2026-11": 3,
-   "2026-12": 4
+   "2026-12": 5
   },
   "presses": [
    [
@@ -1353,12 +1378,12 @@
     6
    ],
    [
-    "OhmyNews",
+    "한국경제",
     5
    ],
    [
-    "한국경제",
-    4
+    "OhmyNews",
+    5
    ],
    [
     "뉴시스",
