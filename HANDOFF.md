@@ -337,3 +337,20 @@
   npm run validate
   ```
   `scripts/validate_project.py`가 `nb-vNN`과 `nb-<hash>` 형식 모두를 검사하여 안전성을 보증합니다.
+
+
+## 13. 기자·공공데이터 로컬 수집 아이맥 이관 (2026-12-31 11:40 KST)
+
+회사 맥미니 반납(2026-12-30)으로 멈춘 로컬 수집을 집 아이맥으로 옮겼습니다. 설치·첫 실행은 비공개 저장소 `macmini-workflow-handoff`의 mac-worker 큐(아이맥 `com.pyw31337.mac-worker`)로 진행했습니다.
+
+| 수집 | 아이맥 LaunchAgent | 주기 | 실행 파일 | 발행 위치 | 로그 |
+|---|---|---|---|---|---|
+| 기자(바이라인) | `com.pyw31337.newsboard-journalists` | 매시 :50 | `~/Developer/newsboard-imac-local/journalists/journalists.py` (Python 3.11 framework) | `data` 브랜치 `reporters_local.json` | `~/Library/Logs/newsboard-journalists.log` |
+| 공공데이터(data.go.kr) | `com.pyw31337.newsboard-gov` (새로 설치) | 매시 :20 | `~/Developer/newsboard-local/gov/run_gov.sh` | `data` 브랜치 `gov/`, `briefs.json`, `global_weather.json` | `~/Developer/newsboard-local/gov/logs/gov-YYYYMMDD.log` |
+
+- 체크포인트: 외장 볼트 `/Volumes/LETS-Developer/LETS_DATA_VAULT/services/newsboard-local/journalists-data-imac-20261130/reporters_local.json`은 2026-12-01 08:50 판(58명)이고, `~/vault-safe-copy-20261222`에는 기자·공공데이터 체크포인트가 없어 최신 발행본(2026-12-28 17:20, 맥미니, 55명)에서 새로 시작했습니다.
+- 발행자 단일화: 기자 스크립트의 `source`를 `mac-imac`에서 `imac`으로, 공공데이터 커밋 작성자를 `newsboard-macmini`에서 `newsboard-imac`으로 바꿨습니다. 아이맥 기자 에이전트는 12-01부터 꺼져 있던 것을 다시 켰고, 같은 원장을 쓰는 다른 작업은 아이맥에 없습니다. 맥미니는 오프라인이며 mac-worker 큐에 남은 맥미니 작업은 모두 만료됐습니다.
+- 첫 발행: 기자 `ba3bd4bf` (2026-12-31 11:36:51 KST, source `imac`, 51명). 공공데이터 `04b1265e` (11:37:51 KST)는 키 없이 가능한 날씨만 갱신했습니다.
+- **남은 문제:** 아이맥에 `~/Developer/newsboard-local/.env.datagokr`(`DATA_GO_KR_KEY`)가 없고 볼트·안전 사본에서도 파일명으로는 찾지 못했습니다. 그래서 `gov/alerts.json`·`gov/apt.json`·`briefs.json`은 아직 2026-12-28 17:20에 멈춰 있습니다. 키 파일을 아이맥의 그 경로에 두면 다음 :20 회차부터 채워집니다. 키 값은 채팅·커밋·로그에 남기지 않습니다.
+- 변경 전 파일 백업: `~/Developer/newsboard-imac-local/backup-new3-20261231/`.
+- 되돌리기: `launchctl bootout gui/$(id -u)/com.pyw31337.newsboard-gov`, 기자 에이전트는 `launchctl bootout gui/$(id -u)/com.pyw31337.newsboard-journalists && launchctl disable gui/$(id -u)/com.pyw31337.newsboard-journalists`.
