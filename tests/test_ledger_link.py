@@ -204,7 +204,7 @@ class TestLedgerLink(unittest.TestCase):
         self.assertEqual(len(mq["items"]), 1)
 
     def test_committed_missing_queue_schema(self):
-        qpath = os.path.join(ROOT, "data", "missing-queue.json")
+        qpath = L.SEED_QUEUE
         self.assertTrue(os.path.exists(qpath))
         with open(qpath, encoding="utf-8") as f:
             doc = json.load(f)
@@ -218,6 +218,17 @@ class TestLedgerLink(unittest.TestCase):
             if it["status"] == "ambiguous" or it["reason"] == "ambiguous":
                 self.assertIsInstance(it.get("candidates"), list)
 
+
+    def test_main_branch_does_not_track_data_directory(self):
+        import subprocess
+        tracked = subprocess.check_output(["git", "ls-files", "--", "data"], cwd=ROOT, text=True)
+        self.assertEqual(tracked.strip(), "", "main의 data/는 data 브랜치 체크아웃 경로이므로 추적 파일을 두지 않는다")
+        for wf in ("pages.yml", "collect.yml"):
+            with open(os.path.join(ROOT, ".github", "workflows", wf), encoding="utf-8") as f:
+                content = f.read()
+            self.assertIn("--restore-published", content)
+            self.assertIn("cp scripts/ledger_missing_queue_seed.json _site/data/missing-queue.json", content)
+            self.assertNotIn("cp data/missing-queue.json", content)
 
 if __name__ == "__main__":
     unittest.main()

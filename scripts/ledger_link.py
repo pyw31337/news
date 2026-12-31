@@ -714,6 +714,18 @@ def run_link(
     return missing_queue, ledger_links, stats
 
 
+SEED_QUEUE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "ledger_missing_queue_seed.json")
+
+
+def fetch_published_json(name: str, fetcher) -> dict | None:
+    status, doc = fetcher(NEWS_HOME + "data/" + name)
+    if status == 200 and isinstance(doc, dict):
+        return doc
+    if status != 404:
+        print(f"::warning::[ledger_link] previous published {name} unavailable (HTTP {status})")
+    return None
+
+
 def main():
     ap = argparse.ArgumentParser(description="렛츠뉴스 원장 정적 샤드 연결 및 누락 큐 생성")
     ap.add_argument("--today", required=True, help="today.json 경로")
@@ -721,15 +733,24 @@ def main():
     ap.add_argument("--law-cases", default="", help="law_cases.json 경로")
     ap.add_argument("--queue-out", default="data/missing-queue.json", help="missing-queue.json 출력 경로")
     ap.add_argument("--links-out", default="data/ledger_links.json", help="ledger_links.json 출력 경로")
+    ap.add_argument("--restore-published", action="store_true", help="이전 발행본의 연결·누락 큐를 이어받는다")
     args = ap.parse_args()
 
     today_doc = load_json_safe(args.today, {}) or {}
     v4_home = load_json_safe(args.v4_home) if args.v4_home else None
     law_cases = load_json_safe(args.law_cases) if args.law_cases else None
+    client = StaticLedgerClient()
     prev_queue = load_json_safe(args.queue_out)
     prev_links = load_json_safe(args.links_out)
-
-    client = StaticLedgerClient()
+    if args.restore_published:
+        q = fetch_published_json("missing-queue.json", client._http_get_json)
+        if q and q.get("schema") == "lets.missing_queue.v1" and isinstance(q.get("items"), list):
+            prev_queue = q
+        elif prev_queue is None:
+            prev_queue = load_json_safe(SEED_QUEUE)
+        links = fetch_published_json("ledger_links.json", client._http_get_json)
+        if links and links.get("schema") == "lets.news_ledger_links.v1" and isinstance(links.get("kinds"), dict):
+            prev_links = links
     mq, ll, stats = run_link(today_doc, v4_home, law_cases, prev_queue, prev_links, client)
 
     for path, payload in ((args.queue_out, mq), (args.links_out, ll)):
