@@ -410,6 +410,7 @@ def detect_flip_stories(items, today, limit=2):
         out.append({
             "id": "auto-" + re.sub(r"\W", "", ent),
             "kind": "pair", "auto": True,
+            "subject_type": "person", "subject": ent,
             "heading": f"{ent} · 제목에 드러난 말 바꾸기",
             "entity": ent,
             "old": {"date": old[0]["date"].isoformat(), "src_icon": "news", "src": old[0]["press"] or "보도",
@@ -1190,11 +1191,44 @@ def main():
                 built_pairs.append(build_pair(auto, today))
         except Exception as ex:
             print(f"[v4] 언론사·단체 후보 추출 실패: {ex}", file=sys.stderr)
-    # 인물 자동 후보(기존 규칙) — 편집 앵커가 적을 때만 보충한다.
+    # 인물 자동 후보(기존 규칙) — 전체 건수가 아니라 '인물' 스토리라인이 부족할 때 보충한다.
+    # (언론사·기관 자동 카드가 많아져도 인물 스토리라인이 0건으로 떨어지지 않게 한다.)
     need = 3 - have
-    if need > 0:
-        for auto in detect_flip_stories(items, today, limit=need):
-            built_pairs.append(build_pair(auto, today))
+    def _person_count():
+        g = 1 if (stories["gantt"] and (stories["gantt"].get("subject_type") or "person") == "person") else 0
+        return g + sum(1 for p in built_pairs if (p.get("subject_type") or "person") == "person")
+
+    need_person = max(0, 3 - _person_count())
+    if need_person > 0:
+        known_ids = {p.get("id") for p in built_pairs}
+        for auto in detect_flip_stories(items, today, limit=need_person):
+            if auto.get("id") not in known_ids:
+                built_pairs.append(build_pair(auto, today))
+                known_ids.add(auto.get("id"))
+    # 자동 추출로도 인물 스토리라인이 비면, 오늘 기사에 여전히 등장하거나 최근 편집 앵커인 인물 카드로 보충한다.
+    need_person = max(0, 3 - _person_count())
+    if need_person > 0:
+        known_ids = {p.get("id") for p in built_pairs}
+        today_blob = " ".join(
+            [str(it.get("title") or "") + " " + " ".join(it.get("entities") or []) for it in (today_doc.get("issues") or [])]
+            + [str(e.get("name") or "") for e in (today_doc.get("entities") or []) if isinstance(e, dict)]
+        )
+        expired_people = [
+            st for st in ed.get("storylines", [])
+            if (st.get("subject_type") or "person") == "person"
+            and st.get("kind") == "pair"
+            and st.get("id") not in known_ids
+        ]
+        expired_people.sort(
+            key=lambda st: (
+                1 if (st.get("subject") and str(st.get("subject")) in today_blob) else 0,
+                str((st.get("new") or {}).get("date") or ""),
+            ),
+            reverse=True,
+        )
+        for st in expired_people[:need_person]:
+            built_pairs.append(build_pair(st, today))
+            known_ids.add(st.get("id"))
     built_pairs = built_pairs[:MAX_STORY]
     # 홈에는 주체 유형별로 골고루 싣고, 나머지는 아카이브로 넘긴다.
     # 같은 유형 안에서는 '자동 본문 대조'를 먼저 한 장 보이고 편집 앵커를 번갈아 채운다
