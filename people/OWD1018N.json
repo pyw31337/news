@@ -61,11 +61,11 @@
   "ages": [
    "22"
   ],
-  "lead_count": 30,
+  "lead_count": 31,
   "co_count": 443,
   "passed": 5,
   "by_result": {
-   "계류": 25,
+   "계류": 26,
    "대안반영폐기": 5
   },
   "by_month": {
@@ -81,9 +81,21 @@
    "2026-01": 4,
    "2026-03": 1,
    "2026-07": 2,
-   "2026-12": 1
+   "2026-12": 2
   },
   "recent": [
+   {
+    "id": "PRC_A6614416C6504F72827B9D21D3A01D",
+    "no": "2224617",
+    "name": "국회법 일부개정법률안",
+    "date": "2026-12-30",
+    "age": 22,
+    "committee": null,
+    "result": "계류",
+    "proc_date": null,
+    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_A6614416C6504F72827B9D21D3A01D&ageFrom=22&ageTo=22",
+    "proposer": "신동욱의원 등 11인"
+   },
    {
     "id": "PRC_99AFA2EEE51842AE9F1E7447917675",
     "no": "2223792",
@@ -431,18 +443,6 @@
     "proc_date": null,
     "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_T2B4Y0X6U1T7Q1Y5X0F4F0Z9Y5I3F6&ageFrom=22&ageTo=22",
     "proposer": "신동욱의원 등 17인"
-   },
-   {
-    "id": "PRC_L2K4J0K6J1F7R1P5L0K5I0H5I7Q2P3",
-    "no": "2200596",
-    "name": "국회법 일부개정법률안",
-    "date": "2024-06-18",
-    "age": 22,
-    "committee": "국회운영위원회",
-    "result": "계류",
-    "proc_date": null,
-    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_L2K4J0K6J1F7R1P5L0K5I0H5I7Q2P3&ageFrom=22&ageTo=22",
-    "proposer": "신동욱의원 등 15인"
    }
   ],
   "source": {
@@ -452,6 +452,51 @@
   }
  },
  "news": [
+  {
+   "date": "2026-12-30",
+   "title": "신동욱, '탄핵남발 방지법' 발의…\"법사위 의무 회부\"",
+   "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1GeE9kVkdxYkM1Tl9ya2VUOXpmUzhSektzS1FPdjFSNDJra0FvZ1Zsci1aX2tXbkp5eXRBR0p3MzA2RUdXZWl5RXNtZDVWU0E0bE00a1gxWHd0Q1nSAWBBVV95cUxOeXI5VEtQamVpZE9rcHM3MnpOME9PTXdTclE5U0pVcFBIUEFvenFkODR2aGQyd2E5b1dxc2llVEIwbFRaQ1RxY3ZxX2tCU3g5bE1rVlFvdUpMTGNFRDc5VlY?oc=5",
+   "press": "연합뉴스",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2026-12-31"
+  },
+  {
+   "date": "2026-12-30",
+   "title": "민주당 '줄탄핵' 제동 걸까... 신동욱, 탄핵남발 방지법 발의",
+   "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBvemNodzBndzk3RTBUdlF5ZjByS1NSTk9wcWFVcnlncm82UVRUWTc1a2F2cGlFOU0tQWQ5SHVQSF9mU0JMSklQc1M0Nk92N0ttZGN4ZzJnclEtNUhGa2Y3dnUxODU?oc=5",
+   "press": "법률방송뉴스",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2026-12-31"
+  },
+  {
+   "date": "2026-12-30",
+   "title": "신동욱 '탄핵남발 방지법' 발의…\"법사위 조사·당사자 소명 의무화\"",
+   "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE0xRDQxOVZGRmZaWWQ4WjEtR1ZabTRjaFpRSWU1XzN0by1xNjdlUmY4eTBRUkR6MVhtMEpfY01QcUstREpQTmJ2WVFScTBuN25RX0l4d3F1dHE5UQ?oc=5",
+   "press": "뉴스1",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2026-12-31"
+  },
+  {
+   "date": "2026-12-30",
+   "title": "국힘 신동욱, '탄핵 남발 방지법' 발의…\"'묻지마 탄핵' 반복 막아야\"",
+   "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBobkRYVEF2SlZjazRxbWx5a0NvRU5Tb0JkQmxfUVJOMlIxck9fbFZRQ2hfVDFJWC1HdEt2eEs4TFU0TlZsSDY5WktnOVZpX3BUckdobzk5TUFVY3BaV2dDU9IBeEFVX3lxTE1kOWNrTloyMDRTT19CSWRLNmpnOVRrakdWbTNKaURQZV9lTkROdzV6NW1PcU1pUDE0ck5rNlFRVVdHQnhsWXhZWFBCWm5CeFJubm5uMFY5b1VHZ0poM1BPWVlGcUhUUWRpc0lnQm5CUkYwTXhNRjNEZQ?oc=5",
+   "press": "뉴시스",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2026-12-31"
+  },
+  {
+   "date": "2026-12-30",
+   "title": "신동욱, 탄핵안 숙의 절차 담은 국회법 개정안 대표 발의",
+   "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE5VSm9zdGNJWGdUN3pQYnByZ1JRMXNIRktpd2hOZXdZVzVCS1dOejV6VnJyUVBOQXc5Uk5oc2JUX0o3QlpqSWx6cFpWdw?oc=5",
+   "press": "재경일보",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2026-12-31"
+  },
   {
    "date": "2026-12-28",
    "title": "대화 나누는 장동혁-신동욱",
@@ -694,6 +739,15 @@
    "img": "",
    "via": "구글 뉴스 검색",
    "linked": "2026-12-27"
+  },
+  {
+   "date": "2026-12-14",
+   "title": "국힘 신동욱, '1세대 1주택자 종부세 면제법' 대표발의",
+   "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9mbFU0Z2VwUjYxd2pjYXRkZUw0a0ZXeGtXQzdINi1ySUZUaG42bm1uYjVDS1lka1Q5X19ZT014YXM3RThzSzdFRHFZZ3lKT09EYW5VTVFxdzJRUQ?oc=5",
+   "press": "파이낸셜뉴스",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2026-12-31"
   },
   {
    "date": "2026-12-13",
@@ -1369,6 +1423,15 @@
    "img": "",
    "via": "구글 뉴스 검색",
    "linked": "2026-11-28"
+  },
+  {
+   "date": "2026-10-29",
+   "title": "신동욱 \"대한민국 정상화 첫걸음\"…147일 만에 투표지 재개표",
+   "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBDejZnV3BvckFJVW1tbkxtLW15MHNRdk0zYnAxWGJtXzRKRnJPNEpublNqQnVYOFl5NjZHMEF3U3VCREdSbWhtamJNSkJmRDcxdWNaeFBEVzJKVlZhdHU1b1JPdTNBQzg2cmRiNW1fTnA?oc=5",
+   "press": "시사연합신문",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2026-12-31"
   },
   {
    "date": "2026-10-28",
@@ -2336,7 +2399,7 @@
  ],
  "incidents": {
   "method": "자동 분류(기사 제목 키워드) — 사실 확인 전 단계 포함, 유무죄를 뜻하지 않음",
-  "updated": "2026-12-29",
+  "updated": "2026-12-31",
   "items": [
    {
     "date": "2026-12-22",
@@ -2391,7 +2454,7 @@
  },
  "media": {
   "method": "통계(연결된 기사 헤드라인 단어 빈도)",
-  "updated": "2026-12-29",
+  "updated": "2026-12-31",
   "top_words": [
    [
     "국민의힘",
@@ -2410,16 +2473,16 @@
     15
    ],
    [
+    "국힘",
+    14
+   ],
+   [
     "폭행",
     14
    ],
    [
     "항의하는",
     13
-   ],
-   [
-    "국힘",
-    12
    ],
    [
     "경비부장",
@@ -2442,6 +2505,10 @@
     9
    ],
    [
+    "민주당",
+    8
+   ],
+   [
     "혐의",
     8
    ],
@@ -2458,11 +2525,15 @@
     7
    ],
    [
-    "민주당",
-    7
+    "발의",
+    6
    ],
    [
     "대화하는",
+    6
+   ],
+   [
+    "대표발의",
     6
    ],
    [
@@ -2478,6 +2549,10 @@
     6
    ],
    [
+    "탄핵",
+    5
+   ],
+   [
     "나누는",
     5
    ],
@@ -2490,7 +2565,7 @@
     5
    ],
    [
-    "대표발의",
+    "종부세",
     5
    ],
    [
@@ -2500,21 +2575,27 @@
    [
     "특검법",
     5
-   ],
-   [
-    "발언하는",
-    5
-   ],
-   [
-    "전대",
-    5
-   ],
-   [
-    "인사말",
-    5
    ]
   ],
   "quotes": [
+   {
+    "date": "2026-12-30",
+    "quote": "법사위 의무 회부",
+    "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1GeE9kVkdxYkM1Tl9ya2VUOXpmUzhSektzS1FPdjFSNDJra0FvZ1Zsci1aX2tXbkp5eXRBR0p3MzA2RUdXZWl5RXNtZDVWU0E0bE00a1gxWHd0Q1nSAWBBVV95cUxOeXI5VEtQamVpZE9rcHM3MnpOME9PTXdTclE5U0pVcFBIUEFvenFkODR2aGQyd2E5b1dxc2llVEIwbFRaQ1RxY3ZxX2tCU3g5bE1rVlFvdUpMTGNFRDc5VlY?oc=5",
+    "press": "연합뉴스"
+   },
+   {
+    "date": "2026-12-30",
+    "quote": "법사위 조사·당사자 소명 의무화",
+    "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE0xRDQxOVZGRmZaWWQ4WjEtR1ZabTRjaFpRSWU1XzN0by1xNjdlUmY4eTBRUkR6MVhtMEpfY01QcUstREpQTmJ2WVFScTBuN25RX0l4d3F1dHE5UQ?oc=5",
+    "press": "뉴스1"
+   },
+   {
+    "date": "2026-12-30",
+    "quote": "'묻지마 탄핵' 반복 막아야",
+    "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBobkRYVEF2SlZjazRxbWx5a0NvRU5Tb0JkQmxfUVJOMlIxck9fbFZRQ2hfVDFJWC1HdEt2eEs4TFU0TlZsSDY5WktnOVZpX3BUckdobzk5TUFVY3BaV2dDU9IBeEFVX3lxTE1kOWNrTloyMDRTT19CSWRLNmpnOVRrakdWbTNKaURQZV9lTkROdzV6NW1PcU1pUDE0ck5rNlFRVVdHQnhsWXhZWFBCWm5CeFJubm5uMFY5b1VHZ0poM1BPWVlGcUhUUWRpc0lnQm5CUkYwTXhNRjNEZQ?oc=5",
+    "press": "뉴시스"
+   },
    {
     "date": "2026-12-23",
     "quote": "민주당이 내란당",
@@ -2726,6 +2807,12 @@
     "press": "더퍼블릭"
    },
    {
+    "date": "2026-10-29",
+    "quote": "대한민국 정상화 첫걸음",
+    "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBDejZnV3BvckFJVW1tbkxtLW15MHNRdk0zYnAxWGJtXzRKRnJPNEpublNqQnVYOFl5NjZHMEF3U3VCREdSbWhtamJNSkJmRDcxdWNaeFBEVzJKVlZhdHU1b1JPdTNBQzg2cmRiNW1fTnA?oc=5",
+    "press": "시사연합신문"
+   },
+   {
     "date": "2026-10-28",
     "quote": "대한민국 정상화 첫걸음",
     "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBCQnVONkJMZmdRUFpuelE4RUs1MS10SkhDOGJQOWUwcHJkcEJjbVVyb2JwTzd2VlU5b1Fwbjg0V2dpRzdtaXJWUi1WaC14YzZvbTdNZFFvX2tEQjhZbXYzT1ZHaVpxWWRqa2ZHY3NZZ9IBb0FVX3lxTFBCQnVONkJMZmdRUFpuelE4RUs1MS10SkhDOGJQOWUwcHJkcEJjbVVyb2JwTzd2VlU5b1Fwbjg0V2dpRzdtaXJWUi1WaC14YzZvbTdNZFFvX2tEQjhZbXYzT1ZHaVpxWWRqa2ZHY3NZZw?oc=5",
@@ -2850,30 +2937,6 @@
     "quote": "경찰이 보좌진 목 조르려했다",
     "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNX0VXM0tLbGZ6S0NXOEZCNkRfT0ctamFuMDhFYktVRkNZY3lYZ1d0OTNaa1N0dlVLN1VvUWFwbXBQT1NaTllyRHhKUlFwbC1wYnhSVUJ2QXFpbjhQZHFGRXZUem5tNFpoaE5WdW53UVl6bXpUS05KcWhBNHJ1OGZnQUVBSFdVTV9SYkw4dGVB?oc=5",
     "press": "국제신문"
-   },
-   {
-    "date": "2026-05-27",
-    "quote": "추경호는 예산·경제 전문가",
-    "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFByT0tPamtkRGdhc2hzYU9iazRBTGlBRS1FY2xqLTZIVGFiRWFNVU9QM3MxdVhQNUtRUnU4WE9KcGE2a21rM3ducGZoZ0VKckgtOFE5RmxwVENaSHh1M183Z2w3NDhfS09MaHpF?oc=5",
-    "press": "웹플러스뉴스"
-   },
-   {
-    "date": "2026-05-26",
-    "quote": "경쟁후보 격려도 못 하나",
-    "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5JclpXanlLVVkya3JhVThNU2RYYmhQbDlJWDI4TndsUEIzTDNLcThXUXZhcmxVUm1xWUNxdHcyb0xrUkVPY3ZMaHF3aDlWZEcwUVN4VkZnR08yQ05fNmFjTkdIeHlDRl90c25IQ2FBdEFIOGFr?oc=5",
-    "press": "한겨레"
-   },
-   {
-    "date": "2026-05-23",
-    "quote": "하정우 화이팅",
-    "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1vM1JIN3FqMmdqRWpiUmZUWFc2OUZteXVpdTkzeGNWV2lpVFBuNWVsVEFNYS0teHE5UEVjVDM0dGFzQUtMZ3JpV184YzVRY1dLaW9ISHIxbzdJdEpFdFZ0aGE4SElHcHpuWHNmQ0daZVhzLTZo?oc=5",
-    "press": "한겨레"
-   },
-   {
-    "date": "2026-05-22",
-    "quote": "하정우 화이팅",
-    "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBzZUVpRVVCdXlST0RlT0ZWNzkwZWZLbGRXSm1sUm5aZ09yT25YdDl4c0NDNDMwOUZBNXYyb0NicUY1bnhQMVpTUVlKQjUzcHVlMGRzR3BIOWItUdIBX0FVX3lxTE5nR0NLZ25TbzlTSE4zdW41UEhvem80NFF4amN0OGVGdkY5dTBuTWhLUmdNbGlMZHZrdlluYVR4b3Jhc3Nudk1GOW0wdnpYbVVwVmw1UUNDRlJzMFBNenRF?oc=5",
-    "press": "경향신문"
    }
   ],
   "by_month": {
@@ -2896,22 +2959,22 @@
    "2026-07": 6,
    "2026-08": 4,
    "2026-09": 7,
-   "2026-10": 26,
+   "2026-10": 27,
    "2026-11": 56,
-   "2026-12": 40
+   "2026-12": 46
   },
   "presses": [
    [
     "연합뉴스",
-    19
+    20
    ],
    [
     "뉴시스",
-    18
+    19
    ],
    [
     "뉴스1",
-    15
+    16
    ],
    [
     "KBS 뉴스",
