@@ -37,6 +37,9 @@
 
   var resolvedCache = Object.create(null);
   var dynamicOrgs = CORE_ORGS.slice();
+  var knownMap = Object.create(null);
+  var knownFallbacks = Object.create(null);
+  var titledState = Object.create(null);
   var running = false;
   var timer = null;
 
@@ -64,6 +67,8 @@
 
   function upgradeSpan(span, kind, name) {
     resolveEntity(kind, name).then(function (res) {
+      var fallback = knownFallbacks[kind + '|' + name];
+      if (fallback && res && res.found) res = Object.assign({}, res, { ambiguous: true, url: fallback });
       if (!span.isConnected) return;
       if (!res || !res.found || !res.url) {
         span.removeAttribute('data-plain-pending');
@@ -144,7 +149,68 @@
     return nodes;
   }
 
+  function validBoundary(text, idx, len, kind) {
+    var before = idx > 0 ? text.charAt(idx - 1) : '';
+    if (before && /[가-힣A-Za-z0-9]/.test(before)) return false;
+    var rest = text.slice(idx + len);
+    if (!rest || !/^[가-힣A-Za-z0-9]/.test(rest)) return true;
+    if (/^(?:은|는|이|가|을|를|의|에게|에서는|에서|에도|에|으로|로|와|과|도|만|까지|부터|처럼|보다|이나|나|이며|이고|이라는|라고|이란|란|측|씨)(?=$|[^가-힣])/.test(rest)) return true;
+    return kind === 'statute' && /^(?:상|위반|개정|폐지)/.test(rest);
+  }
+
+  function scanKnownTerms(root) {
+    var nodes = collectTextNodes(root);
+    var termMap = Object.assign(Object.create(null), knownMap);
+    var discovered = [];
+    nodes.forEach(function (node) {
+      var re = /(?:^|[^가-힣A-Za-z0-9])([가-힣]{2,4})\s+(?:대통령|국무총리|총리|장관|차관|의원|대법원장|대법관|후보|대표|위원장|회장|교수|감독|선수|작가|변호사)(?=$|[^가-힣]|은|는|이|가|을|를|의|과|와|도|에)/g;
+      var m;
+      while ((m = re.exec(node.nodeValue || '')) !== null) {
+        var name = m[1];
+        if (!termMap[name] && discovered.indexOf(name) < 0 && discovered.length < 80) discovered.push(name);
+      }
+    });
+    discovered.forEach(function (name) {
+      var state = titledState[name];
+      if (state === 1) termMap[name] = 'person';
+      else if (state === undefined && window.LetsEntity) {
+        titledState[name] = 0;
+        resolveEntity('person', name).then(function (res) {
+          titledState[name] = res && res.found && res.url ? 1 : -1;
+          if (titledState[name] === 1) schedule();
+        });
+      }
+    });
+    var names = Object.keys(termMap).sort(function (a, b) { return b.length - a.length; });
+    if (!names.length) return;
+    var special = '.*+?^|{}()[]' + String.fromCharCode(36) + String.fromCharCode(92);
+    var re = new RegExp(names.map(function (name) {
+      return Array.from(name).map(function (ch) {
+        return special.indexOf(ch) >= 0 ? String.fromCharCode(92) + ch : ch;
+      }).join('');
+    }).join('|'), 'g');
+    var counts = Object.create(null);
+    nodes.forEach(function (node) {
+      var current = node;
+      while (current && current.isConnected && current.nodeValue) {
+        var text = current.nodeValue, m, kind = null;
+        re.lastIndex = 0;
+        while ((m = re.exec(text)) !== null) {
+          var candidateKind = termMap[m[0]];
+          if ((counts[m[0]] || 0) < 6 && validBoundary(text, m.index, m[0].length, candidateKind)) {
+            kind = candidateKind;
+            break;
+          }
+        }
+        if (!kind || !m) break;
+        counts[m[0]] = (counts[m[0]] || 0) + 1;
+        current = wrapMatchInTextNode(current, m.index, m[0].length, kind, m[0]);
+      }
+    });
+  }
+
   function scanTextMentions(root) {
+    scanKnownTerms(root);
     var nodes = collectTextNodes(root);
     var linkedPerTerm = Object.create(null);
 
@@ -212,7 +278,18 @@
     fetch(base + 'data/ledger_links.json', { cache: 'default' })
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (doc) {
-        if (!doc || !doc.kinds || !doc.kinds.org) return;
+        if (!doc || !doc.kinds) return;
+        // 발행된 인물·법령·판례·의안 이름으로 본문의 평문을 연결한다.
+        ['person', 'statute', 'precedent', 'bill'].forEach(function (kind) {
+          var entries = doc.kinds[kind] || {};
+          Object.keys(entries).forEach(function (key) {
+            var entry = entries[key];
+            if (!entry || !entry.name || entry.name.length < 2 || !entry.url) return;
+            if (!knownMap[entry.name]) knownMap[entry.name] = kind;
+            if (kind === 'person' && entry.ambiguous) knownFallbacks[kind + '|' + entry.name] = entry.url;
+          });
+        });
+        if (!doc.kinds.org) { schedule(); return; }
         var seen = Object.create(null);
         dynamicOrgs.forEach(function (x) { seen[x] = 1; });
         Object.keys(doc.kinds.org).forEach(function (k) {

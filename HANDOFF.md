@@ -369,3 +369,4 @@
 - **스토리라인 인물 0건 보정:** `scripts/v4/build_home.py`가 전체 건수(`have`)가 아닌 인물 스토리라인 건수 기준으로 보충하도록 수정하고 `detect_flip_stories()`에 `subject_type`/`subject`를 명시해 `news_storyline↔people` 집계가 0건으로 떨어지지 않게 했습니다.
 - **범위 제한:** 자체 인물·법조인 수집(`people.yml`, `legal-careers.yml`, `legal` 브랜치)은 기존 그대로 유지했고, 규격 외 타 서비스 연결은 추가하지 않았습니다.
 - **누락 큐 배포 주의:** main 브랜치의 `data/`는 여러 워크플로가 data 브랜치를 체크아웃하는 경로이므로 main에 파일을 추적하지 않습니다. 누락 큐는 배포 때 `_site/data/missing-queue.json`으로 생성하고, `--restore-published`로 직전 발행본을 이어받습니다. 첫 발행본이 없을 때의 초기값은 `scripts/ledger_missing_queue_seed.json`입니다.
+- **본문 인물·법령 연결:** `js/plain-linkify.js`는 `data/ledger_links.json`에 발행된 인물·법령·판례·의안 이름과 직함이 붙은 인물 이름을 본문에서 찾아 연결합니다. 기존 링크와 버튼 내부는 변경하지 않습니다.
