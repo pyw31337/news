@@ -139,6 +139,16 @@ sync_data(){
     fi
   done
   git -C data add -f -- observability/latest.json observability/runs.jsonl summary_gate.json 2>/dev/null || true
+  # 기자(reporters_local.json)와 공공데이터(gov/, briefs.json, global_weather.json, db/briefs)는
+  # 아이맥의 전용 LaunchAgent(newsboard-journalists 매시 :50, newsboard-gov 매시 :20)만 발행한다.
+  # 이 실행기의 data 체크아웃은 원격보다 오래될 수 있어, 원격이 바뀐 뒤 soft reset 하면
+  # 오래된 사본이 전용 발행본을 되돌린다(2026-12-31 11:43·11:51 실측). 그래서 항상 원격본을 쓴다.
+  for p in reporters_local.json gov briefs.json global_weather.json db/briefs; do
+    if git -C data cat-file -e "origin/data:$p" 2>/dev/null; then
+      git -C data checkout -q origin/data -- "$p" || { echo "원격본 복원 실패: $p"; queue_status; return 1; }
+    fi
+  done
+  git -C data add -A -- reporters_local.json gov briefs.json global_weather.json db/briefs 2>/dev/null || true
   if ! git -C data diff --cached --quiet; then
     git -C data -c user.name="newsboard-$(hostname -s)" -c user.email=local@users.noreply.github.com \
       commit -qm "local data: preserve current observability"
