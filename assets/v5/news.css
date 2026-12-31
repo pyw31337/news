@@ -229,7 +229,7 @@ main{display:block;min-height:60vh}
 .kv span{font-size:var(--fs-sm);color:var(--c-ink-3)}
 .rel{display:flex;flex-wrap:wrap;gap:var(--s-2)}
 .rel a{display:inline-flex;align-items:center;gap:var(--s-2);min-height:var(--lds-hit,44px);padding:0 var(--s-4);border-radius:var(--r-full);border:1px solid var(--c-line-strong);font-size:var(--fs-sm);font-weight:600;transition:background .14s}
-.rel a:hover{background:var(--c-sunken)}
+@media (hover: hover){.rel a:hover{background:var(--c-sunken)}}
 .rel small{font-size:var(--fs-xs);color:var(--c-ink-3)}
 
 /* 이동 안내 · 상태 */
@@ -544,3 +544,8 @@ main{display:block;min-height:60vh}
 }
 
 .flame-sparks span{box-shadow:none!important}
+
+/* 서비스 간 원장 인라인 링크 (ledger-link-contract §4 · lets-ui-standards 준수) */
+a.lds-entity{color:inherit;text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--c-accent,#2563eb) 45%,transparent);text-decoration-thickness:1px;text-underline-offset:2px;word-break:keep-all;overflow-wrap:anywhere;transition:color .14s,text-decoration-color .14s}
+@media (hover: hover){a.lds-entity:hover{color:var(--c-accent,#2563eb);text-decoration-color:var(--c-accent,#2563eb)}}
+@media (hover: none){a.lds-entity:hover,.rel a:hover{background:transparent}}

@@ -355,3 +355,16 @@
 - 덮어쓰기 수정: 아이맥 `com.pyw31337.newsboard-ai`(30분마다, `~/Developer/newsboard-local/run.sh`)가 오래된 data 체크아웃으로 첫 발행본을 되돌렸습니다(2026-12-31 11:43 KST `3763db8d`, 11:51 KST `ba093b3b`; `reporters_local.json`이 맥미니 12-28 판으로, 날씨·주식 파일도 일부 이전 판으로 복귀). `a6d95de2`에서 `local/run.sh`가 업로드 전에 `reporters_local.json`, `gov/`, `briefs.json`, `global_weather.json`, `db/briefs`를 항상 `origin/data` 판으로 맞추도록 고쳤고, 11:57 KST에 아이맥 실행본에도 적용했습니다. 이후 기자 `49ee439d`(11:57:15 KST, source `imac`, 51명)와 공공데이터 날씨 `975b0482`(11:58:31 KST)를 다시 발행했습니다. 12:18 KST까지 두 파일의 재되돌림은 없었습니다. 로컬 모의 시험에서 수정 전 스크립트는 되돌렸고 수정 후 스크립트는 최신 원격본을 유지했습니다. 단, 11:43에 되돌아간 `gov/stocks.json`은 12:18 KST 기준 아직 2026-12-30 16:19 판입니다.
 - 변경 전 파일 백업: `~/Developer/newsboard-imac-local/backup-new3-20261231/`.
 - 되돌리기: `launchctl bootout gui/$(id -u)/com.pyw31337.newsboard-gov`, 기자 에이전트는 `launchctl bootout gui/$(id -u)/com.pyw31337.newsboard-journalists && launchctl disable gui/$(id -u)/com.pyw31337.newsboard-journalists`.
+
+## 2026-12-31 · 서비스 간 원장 연결 1차 (Wave 1 · 정적 샤드 전용)
+
+- **규격:** `pyw31337/all/docs/ledger-link-contract.md` (PR #46~#51, `lets.missing_queue.v1`) 및 `ledger-registry.json`, 공용 SDK `lets-entity.js` v2.0.0 (`?v=20261231-redirects1`).
+- **정적 샤드 전용(D1 교차 조회 금지):**
+  - `scripts/ledger_link.py`가 `people/ledger/index.json`(`person`, `org` + 은퇴 ID 리다이렉트 `profile-aliases/{shard}.json`, `orgs/redirects.json`)과 `law/ledger/index.json`(`statute`, `precedent`, `bill`) 정적 샤드만 읽어 `data/missing-queue.json`과 `data/ledger_links.json`을 생성합니다.
+  - 소유 원장 장애 시 기존 연결·큐를 보존하고 `ext.people_sync` / `ext.law_sync`에 상태(`ok`|`preserved`)와 경고를 기록하며 배포를 멈추지 않습니다.
+- **프론트엔드·배포 수정:**
+  - `js/plain-linkify.js`: SDK v2.0.0(`lets` PR #150)에 맞춰 인라인 텍스트 요소만 링크로 승격하며, `org` 샤드와 `law`(`statute`/`precedent`/`bill`) 샤드를 비동기 해석합니다(미구축·0건은 평문 유지).
+  - `assets/v5/news.js`: 이슈 상세에서 `#relPeople`(은퇴 ID 리다이렉트 추적)·`#relOrgs`·`#relLaws`를 정적 샤드로 하이드레이션하고 `.lds-entity` 마크업과 모바일 안전 스타일(`word-break: keep-all`, `overflow-wrap: anywhere`, `@media (hover: hover)`)을 적용했습니다.
+  - `.github/workflows/pages.yml`, `collect.yml`: `_site` 복사 목록에 `js`를 추가해 `/news/js/plain-linkify.js` 404를 해소하고 빌드 시 `scripts/ledger_link.py`를 실행합니다(`taste.html` 경로·`sw.js` 캐시 버전 `nb-20261231a` 갱신).
+- **스토리라인 인물 0건 보정:** `scripts/v4/build_home.py`가 전체 건수(`have`)가 아닌 인물 스토리라인 건수 기준으로 보충하도록 수정하고 `detect_flip_stories()`에 `subject_type`/`subject`를 명시해 `news_storyline↔people` 집계가 0건으로 떨어지지 않게 했습니다.
+- **범위 제한:** 자체 인물·법조인 수집(`people.yml`, `legal-careers.yml`, `legal` 브랜치)은 기존 그대로 유지했고, 규격 외 타 서비스 연결은 추가하지 않았습니다.

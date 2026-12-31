@@ -34,18 +34,93 @@
   /* 정치 기사에서는 정치·법조·공공·경제 분야의 사람만 잇는다. 이름만 같은 선수·연구자로 잘못 이어지느니 비워 둔다
      (정치 기사의 김민석 → 피겨 선수·연구자 김민석). */
   function personFits(row, cat) { return cat !== '정치' || /^(?:politics|legal|public|social|business|economy)$/.test(row[2] || ''); }
+  function waitLetsSdk(ms) {
+    if (window.LetsEntity && typeof window.LetsEntity.resolve === 'function') return Promise.resolve(window.LetsEntity);
+    return new Promise(function (resolve) {
+      var elapsed = 0, step = 100;
+      var t = setInterval(function () {
+        elapsed += step;
+        if (window.LetsEntity && typeof window.LetsEntity.resolve === 'function') { clearInterval(t); resolve(window.LetsEntity); return; }
+        if (elapsed >= (ms || 2500)) { clearInterval(t); resolve(null); }
+      }, step);
+    });
+  }
   function hydratePeople() {
     var box = document.getElementById('relPeople'); if (!box) return;
     var cat = box.getAttribute('data-cat') || '';
     var names = (box.getAttribute('data-names') || '').split('|').filter(Boolean).slice(0, 14);
-    Promise.all(names.map(function (n) { return resolvePerson(n).then(function (rows) { return { n: n, rows: rows }; }); })).then(function (res) {
-      var out = res.map(function (x) { return { n: x.n, rows: x.rows.filter(function (r) { return personFits(r, cat); }) }; }).filter(function (x) { return x.rows.length; }).map(function (x) {
-        if (x.rows.length > 1) return '<a href="' + PEOPLE + encodeURIComponent(x.n) + '" target="_blank" rel="noopener">' + esc(x.n) + ' <small>동명 ' + x.rows.length + '명 · 렛츠피플 ↗</small></a>';
+    Promise.all([waitLetsSdk(1500), Promise.all(names.map(function (n) { return resolvePerson(n).then(function (rows) { return { n: n, rows: rows }; }); }))]).then(function (pair) {
+      var sdk = pair[0], res = pair[1];
+      var filtered = res.map(function (x) { return { n: x.n, rows: x.rows.filter(function (r) { return personFits(r, cat); }) }; }).filter(function (x) { return x.rows.length; });
+      Promise.all(filtered.map(function (x) {
+        if (x.rows.length > 1) return Promise.resolve('<a class="lds-entity" data-kind="person" href="' + PEOPLE + encodeURIComponent(x.n) + '" target="_blank" rel="noopener">' + esc(x.n) + ' <small>동명 ' + x.rows.length + '명 · 렛츠피플 ↗</small></a>');
         var r = x.rows[0], photo = /^https:/.test(r[8] || '') ? '<img src="' + esc(r[8]) + '" alt="" width="28" height="28" loading="lazy" style="border-radius:50%;object-fit:cover;vertical-align:middle;margin-right:6px">' : '';
-        return '<a href="' + PEOPLE_HOME + 'person.html?id=' + encodeURIComponent(r[0]) + '" target="_blank" rel="noopener">' + photo + esc(x.n) + ' <small>' + esc(r[4] || '렛츠피플') + ' · 상세 ↗</small></a>';
+        var urlP = (sdk && typeof sdk.urlAsync === 'function')
+          ? sdk.urlAsync('person', r[0]).catch(function () { return PEOPLE_HOME + 'person.html?id=' + encodeURIComponent(r[0]); })
+          : Promise.resolve(PEOPLE_HOME + 'person.html?id=' + encodeURIComponent(r[0]));
+        return urlP.then(function (href) {
+          return '<a class="lds-entity" data-kind="person" href="' + esc(href || (PEOPLE_HOME + 'person.html?id=' + encodeURIComponent(r[0]))) + '" target="_blank" rel="noopener">' + photo + esc(x.n) + ' <small>' + esc(r[4] || '렛츠피플') + ' · 상세 ↗</small></a>';
+        });
+      })).then(function (out) {
+        if (!out.length) return;
+        box.querySelector('.rel').innerHTML = out.join(''); box.hidden = false;
       });
-      if (!out.length) return;
-      box.querySelector('.rel').innerHTML = out.join(''); box.hidden = false;
+    });
+  }
+  function hydrateOrgs() {
+    var box = document.getElementById('relOrgs'); if (!box) return;
+    var names = (box.getAttribute('data-names') || '').split('|').filter(Boolean).slice(0, 14);
+    if (!names.length) return;
+    waitLetsSdk(2500).then(function (sdk) {
+      if (!sdk) return;
+      Promise.all(names.map(function (n) {
+        return sdk.resolve('org', n).then(function (r) { return { n: n, r: r }; }).catch(function () { return { n: n, r: null }; });
+      })).then(function (items) {
+        var out = items.filter(function (x) { return x.r && x.r.found && x.r.url; }).map(function (x) {
+          var sub = x.r.ambiguous ? ('동명 ' + (x.r.candidates ? x.r.candidates.length : 2) + '건 · 렛츠피플 ↗') : '렛츠피플 기관 · 상세 ↗';
+          return '<a class="lds-entity" data-kind="org" href="' + esc(x.r.url) + '" target="_blank" rel="noopener">' + esc(x.n) + ' <small>' + esc(sub) + '</small></a>';
+        });
+        if (!out.length) return;
+        box.querySelector('.rel').innerHTML = out.join(''); box.hidden = false;
+      });
+    });
+  }
+  function extractLawRefs(it) {
+    var txt = [it.title || '', it.lead || ''].concat(arr(it.summary), arr(it.sources).slice(0, 8).map(function (a) { return a && a.title || ''; })).join(' ');
+    var refs = [], seen = {};
+    function addRef(kind, name) {
+      var k = kind + '|' + name;
+      if (seen[k] || refs.length >= 12) return;
+      seen[k] = 1; refs.push({ kind: kind, name: name });
+    }
+    var m, precRe = /(?:19|20)\d{2}[가-힣]{1,3}\d{2,6}/g;
+    while ((m = precRe.exec(txt)) !== null) addRef('precedent', m[0]);
+    var billRe = /[가-힣][가-힣A-Za-z0-9· ]{2,32}(?:일부개정법률안|전부개정법률안|제정법률안|특별법안|개정법률안|법률안)/g;
+    while ((m = billRe.exec(txt)) !== null) addRef('bill', m[0].replace(/\s+/g, ' ').trim());
+    var stop = { 방법: 1, 기법: 1, 화법: 1, 해법: 1, 수법: 1, 불법: 1, 합법: 1, 적법: 1, 위법: 1, 사법: 1, 입법: 1, 건강법: 1, 일몰법: 1, 개정법: 1, 현행법: 1, 관련법: 1, 특별법: 1, 기본법: 1 };
+    var statRe = /[가-힣][가-힣A-Za-z0-9·]{1,24}(?:특별조치법|특례법|특별법|기본법|법률|법)/g;
+    while ((m = statRe.exec(txt)) !== null) { if (!stop[m[0]]) addRef('statute', m[0]); }
+    return refs;
+  }
+  function hydrateLaws() {
+    var box = document.getElementById('relLaws'); if (!box) return;
+    var raw = (box.getAttribute('data-refs') || '').split('|').filter(Boolean).slice(0, 12);
+    if (!raw.length) return;
+    waitLetsSdk(2500).then(function (sdk) {
+      if (!sdk) return;
+      Promise.all(raw.map(function (entry) {
+        var idx = entry.indexOf(':');
+        var kind = idx > 0 ? entry.slice(0, idx) : 'statute', name = idx > 0 ? entry.slice(idx + 1) : entry;
+        return sdk.resolve(kind, name).then(function (r) { return { kind: kind, name: name, r: r }; }).catch(function () { return { kind: kind, name: name, r: null }; });
+      })).then(function (items) {
+        var labelOf = { statute: '법령', precedent: '판례', bill: '의안' };
+        var out = items.filter(function (x) { return x.r && x.r.found && x.r.url; }).map(function (x) {
+          var sub = (labelOf[x.kind] || '법률') + (x.r.ambiguous ? ' 목록' : ' 원문') + ' · 렛츠로 ↗';
+          return '<a class="lds-entity" data-kind="' + esc(x.kind) + '" href="' + esc(x.r.url) + '" target="_blank" rel="noopener">' + esc(x.name) + ' <small>' + esc(sub) + '</small></a>';
+        });
+        if (!out.length) return;
+        box.querySelector('.rel').innerHTML = out.join(''); box.hidden = false;
+      });
     });
   }
 
@@ -1480,7 +1555,15 @@ function taFilter() {
     }
     var relNames = arr(it.entities).filter(isPersonName);
     if (relNames.length) {
-      s += '<section class="sec" id="relPeople" hidden data-cat="' + esc(it.category || '') + '" data-names="' + esc(relNames.join('|')) + '"><div class="sec-h"><h2>관련 인물 ' + info('인물 정보는 렛츠피플의 DB를 그대로 씁니다. 눌러서 약력·관계·경력을 확인하세요. 이름이 렛츠피플의 한 사람과 정확히 맞을 때만 상세 페이지로 잇습니다.') + '</h2></div><div class="rel"></div></section>';
+      s += '<section class="sec" id="relPeople" hidden data-cat="' + esc(it.category || '') + '" data-names="' + esc(relNames.join('|')) + '"><div class="sec-h"><h2>관련 인물 ' + info('인물 정보는 렛츠피플의 정적 원장을 그대로 씁니다. 은퇴 ID는 대표 ID로 자동 연결되며, 정확히 한 사람과 맞을 때만 상세로 잇습니다.') + '</h2></div><div class="rel"></div></section>';
+    }
+    var relOrgNames = arr(it.entities).filter(function (e) { return typeof e === 'string' && e.length >= 2 && (ORG_NAME.test(e) || personType(e) === 'org'); });
+    if (relOrgNames.length) {
+      s += '<section class="sec" id="relOrgs" hidden data-names="' + esc(relOrgNames.join('|')) + '"><div class="sec-h"><h2>관련 기관·기업 ' + info('기관·기업 정보는 렛츠피플 org 원장 샤드로 연결합니다.') + '</h2></div><div class="rel"></div></section>';
+    }
+    var relLawRefs = extractLawRefs(it);
+    if (relLawRefs.length) {
+      s += '<section class="sec" id="relLaws" hidden data-refs="' + esc(relLawRefs.map(function (x) { return x.kind + ':' + x.name; }).join('|')) + '"><div class="sec-h"><h2>관련 법령·판례·의안 ' + info('렛츠로 정적 샤드와 정확히 일치하는 법령·판례·의안만 연결합니다.') + '</h2></div><div class="rel"></div></section>';
     }
     s += '<section class="sec dsec" id="sec-voice"><div class="sec-h"><h2>독자 반응</h2></div>' + voiceHTML(it) + '</section>';
     /* 예전 주소(?tab=context)는 합쳐진 보도 흐름으로 보낸다. */
@@ -1918,7 +2001,7 @@ function taFilter() {
     if (!soft && rn !== 'issue') window.scrollTo(0, 0);
     if (rn === 'search') fillPast(); else if (rn === 'me') { fillKwPast(); if (needThreads()) loadThreads(); fillDaily(); }
     initPull();
-    if (rn === 'issue') hydratePeople();
+    if (rn === 'issue') { hydratePeople(); hydrateOrgs(); hydrateLaws(); }
     document.dispatchEvent(new Event('lds:rendered'));
     if (window.LdsInfo && window.LdsInfo.init) { try { window.LdsInfo.init(); } catch (x) {} }
     var rb = document.getElementById('retry'); if (rb) rb.onclick = function () { load(rb); };
