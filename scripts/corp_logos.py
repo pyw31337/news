@@ -96,7 +96,7 @@ def main():
         return src, words, None
     with ThreadPoolExecutor(8) as ex: got = list(ex.map(one, CORPS.items()))
     for k, words in POOL.items():
-        got.append((k, words, urllib.request.urlopen(f'https://pyw31337.github.io/lets/assets/shared/brands/{k}/symbol.png', timeout=30).read()))
+        got.append((k, words, urllib.request.urlopen(f'https://pyw31337.github.io/lets-sdk/assets/shared/brands/{k}/symbol.png', timeout=30).read()))
     if a.insu:
         P = json.load(open(os.path.join(a.insu, 'data', 'provider_catalog.json'), encoding='utf-8'))
         P = P.get('providers', P) if isinstance(P, dict) else P

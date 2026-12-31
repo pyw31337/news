@@ -279,7 +279,7 @@
       '<section class="nb-sec"><div class="nb-sech"><h2>오늘의 맞춤 이슈</h2><span>' + dayKey().replace(/-/g, '.') + ' · 매일 0시 새로 골라집니다</span></div>' +
       (recs.length ? '<div class="nb-grid">' + recs.map(function (x) { return card(x.it, x); }).join('') + '</div>' : '<p class="nb-quiet">추천할 이슈가 아직 없습니다. 취향 표시를 더 남겨 보세요.</p>') +
       '</section>' +
-      (likes.length ? '<section class="nb-sec"><div class="nb-sech"><h2>♥ 좋아요로 모은 이슈</h2><span><a href="https://pyw31337.github.io/lets/me.html">마이페이지에서 전체 보기</a></span></div><div class="nb-grid">' + likes.slice(0, 9).map(function (it) { return card(it); }).join('') + '</div></section>' : '') +
+      (likes.length ? '<section class="nb-sec"><div class="nb-sech"><h2>♥ 좋아요로 모은 이슈</h2><span><a href="https://pyw31337.github.io/lets-sdk/me.html">마이페이지에서 전체 보기</a></span></div><div class="nb-grid">' + likes.slice(0, 9).map(function (it) { return card(it); }).join('') + '</div></section>' : '') +
       '<p class="nb-fine">♥ 좋아요는 마이페이지 목록에, 👍👎 취향 표시는 맞춤 추천에만 씁니다(공개하지 않습니다). 렛츠뉴스는 기사 원문을 그대로 연결하고 판단을 대신하지 않습니다.</p>';
   }
 

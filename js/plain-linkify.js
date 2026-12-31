@@ -5,7 +5,7 @@
 (function () {
   'use strict';
 
-  var SDK = 'https://pyw31337.github.io/lets/sdk/lets-entity.js?v=20261231-redirects1';
+  var SDK = 'https://pyw31337.github.io/lets-sdk/sdk/lets-entity.js?v=20261231-redirects1';
   var SKIP_SELECTOR = 'a,button,script,style,noscript,code,pre,input,textarea,select,svg,[data-lets-entity],[data-lets-bound],[data-plain-checked],[data-plain-pending]';
   var INLINE_TAGS = { SPAN: 1, EM: 1, STRONG: 1, B: 1, I: 1, MARK: 1, SMALL: 1, ABBR: 1, CITE: 1, Q: 1, S: 1, SUB: 1, SUP: 1, TIME: 1, U: 1, VAR: 1 };
 
