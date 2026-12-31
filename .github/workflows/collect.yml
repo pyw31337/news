@@ -383,7 +383,7 @@ jobs:
           python scripts/media_r2.py rewrite _site media || true
           git clone -q --depth 1 --branch news-ledger "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" news_ledger 2>/dev/null || mkdir -p news_ledger
           python scripts/build_pages.py _site
-          python scripts/ledger_link.py --today _site/data/today.json --v4-home _site/data/v4_home.json --law-cases _site/data/law_cases.json --queue-out _site/data/missing-queue.json --links-out _site/data/ledger_links.json || (echo "::warning::ledger link build failed; keeping fallback missing-queue.json" && cp data/missing-queue.json _site/data/missing-queue.json 2>/dev/null || true)
+          python scripts/ledger_link.py --today _site/data/today.json --v4-home _site/data/v4_home.json --law-cases _site/data/law_cases.json --queue-out _site/data/missing-queue.json --links-out _site/data/ledger_links.json --restore-published || (echo "::warning::ledger link build failed; keeping fallback missing-queue.json" && cp scripts/ledger_missing_queue_seed.json _site/data/missing-queue.json 2>/dev/null || true)
           python scripts/split_today.py _site || true
           (cp data/summary_gate.json _site/data/ 2>/dev/null || true); (cp data/thumbnail_coverage.json _site/data/ 2>/dev/null || true)
           python scripts/inject_cache_version.py _site || true
