@@ -132,12 +132,12 @@
   {
    "name": "열린국회정보 국회의원 정보통합 API(ALLNAMEMBER)",
    "url": "https://open.assembly.go.kr/portal/data/service/selectAPIServicePage.do/OOWY4R001216HX11439",
-   "fetched": "2026-12-31"
+   "fetched": "2027-01-02"
   },
   {
    "name": "열린국회정보 국회의원 인적사항(nwvrqwxyaytdsfvhu)",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-31"
+   "fetched": "2027-01-02"
   }
  ],
  "bills": {
@@ -145,7 +145,7 @@
    "22"
   ],
   "lead_count": 154,
-  "co_count": 644,
+  "co_count": 645,
   "passed": 35,
   "by_result": {
    "계류": 118,
@@ -187,7 +187,7 @@
     "name": "노인복지법 일부개정법률안",
     "date": "2026-12-30",
     "age": 22,
-    "committee": null,
+    "committee": "보건복지위원회",
     "result": "계류",
     "proc_date": null,
     "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_C1EABAEF05904D40A255CDC10AFDC8&ageFrom=22&ageTo=22",
@@ -199,7 +199,7 @@
     "name": "국회입법조사처법 일부개정법률안",
     "date": "2026-12-30",
     "age": 22,
-    "committee": null,
+    "committee": "국회운영위원회",
     "result": "계류",
     "proc_date": null,
     "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_1C6D8906149B42ADAECD822606AA36&ageFrom=22&ageTo=22",
@@ -545,10 +545,19 @@
   "source": {
    "name": "열린국회정보 국회의원 발의법률안 API",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-31"
+   "fetched": "2027-01-02"
   }
  },
  "news": [
+  {
+   "date": "2026-12-31",
+   "title": "[PICK! 이 안건] 김도읍 등 10인 \"국회도서관 설립 목적 명확히 해야\"",
+   "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5nWUI0OXIwOWwwN0N0UkRUempEQ0lGeEI4djhoV0pudTRWR3R4NVpxalM3WUdvcVBRUXN5azdJYTREUkR2c0VjWDMwNF9laHRqYU1INjBRQW5tXzE2c01FaXMxZXRCeVVKYk5MZU9n?oc=5",
+   "press": "전국매일신문",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2027-01-02"
+  },
   {
    "date": "2026-12-27",
    "title": "김도읍 의원, 노인 일자리 대기 해소·복지 안전망 보완 추진",
@@ -2379,7 +2388,7 @@
  ],
  "incidents": {
   "method": "자동 분류(기사 제목 키워드) — 사실 확인 전 단계 포함, 유무죄를 뜻하지 않음",
-  "updated": "2026-12-30",
+  "updated": "2027-01-02",
   "items": [
    {
     "date": "2026-11-05",
@@ -2406,7 +2415,7 @@
  },
  "media": {
   "method": "통계(연결된 기사 헤드라인 단어 빈도)",
-  "updated": "2026-12-30",
+  "updated": "2027-01-02",
   "top_words": [
    [
     "국민의힘",
@@ -2530,6 +2539,12 @@
    ]
   ],
   "quotes": [
+   {
+    "date": "2026-12-31",
+    "quote": "국회도서관 설립 목적 명확히 해야",
+    "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5nWUI0OXIwOWwwN0N0UkRUempEQ0lGeEI4djhoV0pudTRWR3R4NVpxalM3WUdvcVBRUXN5azdJYTREUkR2c0VjWDMwNF9laHRqYU1INjBRQW5tXzE2c01FaXMxZXRCeVVKYk5MZU9n?oc=5",
+    "press": "전국매일신문"
+   },
    {
     "date": "2026-12-23",
     "quote": "이재명 대통령 결단 촉구",
@@ -2883,12 +2898,6 @@
     "quote": "소임 여기까지",
     "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE4wUVBHTUkwNV9Hcy1FeEUzNXZYQWhSRG1JSXllUEg3bUlBMzRCVmtYMWZ5azh2dzYxV3lTVUtNOFUySGNjYTB0ZEVCY2RVTHFPRkFSZGlTREloX2pIdHJvSlJ4RGgwWng3Yk82SVhKWQ?oc=5",
     "press": "YTN"
-   },
-   {
-    "date": "2026-01-05",
-    "quote": "지도부 회의서 당 지지율 우려 표해",
-    "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE10RGZlNjBrVE1meFk1VGd4Y08yelZkOWl2aDY3ZHp3T2JGcXFIWTE4NXk4MmFJVk1pWF9FbzJLQmJxaEF6R3FGaXpIekw2S09yVmVsUWZmUlNGd9IBX0FVX3lxTE5Vb0dWN2lITVBTekRJUnZveng3amtKR0U2TnZNNlh1MFRsWDY0VURCYkx1X241b3ZjM25oeGRNSVBEZ0xLYmRSaDM0bHZVN19RcnRwUEtvVXR6WlRTdndZ?oc=5",
-    "press": "경향신문"
    }
   ],
   "by_month": {
@@ -2913,7 +2922,7 @@
    "2026-09": 21,
    "2026-10": 50,
    "2026-11": 20,
-   "2026-12": 14
+   "2026-12": 15
   },
   "presses": [
    [

@@ -54,12 +54,12 @@
   {
    "name": "열린국회정보 국회의원 정보통합 API(ALLNAMEMBER)",
    "url": "https://open.assembly.go.kr/portal/data/service/selectAPIServicePage.do/OOWY4R001216HX11439",
-   "fetched": "2026-12-31"
+   "fetched": "2027-01-02"
   },
   {
    "name": "열린국회정보 국회의원 인적사항(nwvrqwxyaytdsfvhu)",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-31"
+   "fetched": "2027-01-02"
   }
  ],
  "bills": {
@@ -67,11 +67,11 @@
    "22"
   ],
   "lead_count": 113,
-  "co_count": 1625,
-  "passed": 14,
+  "co_count": 1626,
+  "passed": 15,
   "by_result": {
-   "계류": 98,
-   "대안반영폐기": 12,
+   "계류": 97,
+   "대안반영폐기": 13,
    "철회": 1,
    "수정가결": 2
   },
@@ -312,8 +312,8 @@
     "date": "2026-11-17",
     "age": 22,
     "committee": "행정안전위원회",
-    "result": "계류",
-    "proc_date": null,
+    "result": "대안반영폐기",
+    "proc_date": "2026-12-31",
     "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_T2U6S0T9S0Z9A1Y5Z3X4Y4W2E4F2D1&ageFrom=22&ageTo=22",
     "proposer": "이광희의원 등 11인"
    },
@@ -465,7 +465,7 @@
   "source": {
    "name": "열린국회정보 국회의원 발의법률안 API",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-31"
+   "fetched": "2027-01-02"
   }
  },
  "news": [

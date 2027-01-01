@@ -63,23 +63,23 @@
   {
    "name": "열린국회정보 국회의원 정보통합 API(ALLNAMEMBER)",
    "url": "https://open.assembly.go.kr/portal/data/service/selectAPIServicePage.do/OOWY4R001216HX11439",
-   "fetched": "2026-12-31"
+   "fetched": "2027-01-02"
   },
   {
    "name": "열린국회정보 국회의원 인적사항(nwvrqwxyaytdsfvhu)",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-31"
+   "fetched": "2027-01-02"
   }
  ],
  "bills": {
   "ages": [
    "22"
   ],
-  "lead_count": 374,
-  "co_count": 2258,
+  "lead_count": 376,
+  "co_count": 2273,
   "passed": 121,
   "by_result": {
-   "계류": 249,
+   "계류": 251,
    "원안가결": 2,
    "대안반영폐기": 114,
    "수정가결": 4,
@@ -119,9 +119,33 @@
    "2026-09": 7,
    "2026-10": 11,
    "2026-11": 8,
-   "2026-12": 6
+   "2026-12": 8
   },
   "recent": [
+   {
+    "id": "PRC_5212C4D0680E46B4A51F5480460F1B",
+    "no": "2224681",
+    "name": "농업발전기금법 일부개정법률안",
+    "date": "2026-12-31",
+    "age": 22,
+    "committee": null,
+    "result": "계류",
+    "proc_date": null,
+    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_5212C4D0680E46B4A51F5480460F1B&ageFrom=22&ageTo=22",
+    "proposer": "윤준병의원 등 15인"
+   },
+   {
+    "id": "PRC_A2DC1BC4A1F8413CB5417F51D43F5C",
+    "no": "2224657",
+    "name": "식품 등의 표시ㆍ광고에 관한 법률 일부개정법률안",
+    "date": "2026-12-31",
+    "age": 22,
+    "committee": null,
+    "result": "계류",
+    "proc_date": null,
+    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_A2DC1BC4A1F8413CB5417F51D43F5C&ageFrom=22&ageTo=22",
+    "proposer": "윤준병의원 등 14인"
+   },
    {
     "id": "PRC_6E4F4A9B0B724BFEA08CED17CD5C23",
     "no": "2224483",
@@ -457,36 +481,12 @@
     "proc_date": null,
     "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_X2X6W0W8U2V7R1P1Q2O6O0N2O7V7W1&ageFrom=22&ageTo=22",
     "proposer": "윤준병의원 등 10인"
-   },
-   {
-    "id": "PRC_F2G6E0M8N2L7L1K1K2J4J5R0Q1Q3P3",
-    "no": "2221221",
-    "name": "지방공무원법 일부개정법률안",
-    "date": "2026-09-09",
-    "age": 22,
-    "committee": "행정안전위원회",
-    "result": "계류",
-    "proc_date": null,
-    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_F2G6E0M8N2L7L1K1K2J4J5R0Q1Q3P3&ageFrom=22&ageTo=22",
-    "proposer": "윤준병의원 등 11인"
-   },
-   {
-    "id": "PRC_G2H6G0E8E2D7D1L1M2K5L2J7J6I5Q3",
-    "no": "2221220",
-    "name": "국가공무원법 일부개정법률안",
-    "date": "2026-09-09",
-    "age": 22,
-    "committee": "행정안전위원회",
-    "result": "계류",
-    "proc_date": null,
-    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_G2H6G0E8E2D7D1L1M2K5L2J7J6I5Q3&ageFrom=22&ageTo=22",
-    "proposer": "윤준병의원 등 11인"
    }
   ],
   "source": {
    "name": "열린국회정보 국회의원 발의법률안 API",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-31"
+   "fetched": "2027-01-02"
   }
  },
  "news": [

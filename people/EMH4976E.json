@@ -52,23 +52,23 @@
   {
    "name": "열린국회정보 국회의원 정보통합 API(ALLNAMEMBER)",
    "url": "https://open.assembly.go.kr/portal/data/service/selectAPIServicePage.do/OOWY4R001216HX11439",
-   "fetched": "2026-12-31"
+   "fetched": "2027-01-02"
   },
   {
    "name": "열린국회정보 국회의원 인적사항(nwvrqwxyaytdsfvhu)",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-31"
+   "fetched": "2027-01-02"
   }
  ],
  "bills": {
   "ages": [
    "22"
   ],
-  "lead_count": 102,
-  "co_count": 687,
+  "lead_count": 103,
+  "co_count": 688,
   "passed": 22,
   "by_result": {
-   "계류": 79,
+   "계류": 80,
    "수정가결": 2,
    "대안반영폐기": 20,
    "철회": 1
@@ -103,16 +103,28 @@
    "2026-09": 1,
    "2026-10": 2,
    "2026-11": 9,
-   "2026-12": 3
+   "2026-12": 4
   },
   "recent": [
+   {
+    "id": "PRC_39FE62950FD5480CAFFA2A10B53262",
+    "no": "2224637",
+    "name": "환경영향평가법 일부개정법률안",
+    "date": "2026-12-31",
+    "age": 22,
+    "committee": null,
+    "result": "계류",
+    "proc_date": null,
+    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_39FE62950FD5480CAFFA2A10B53262&ageFrom=22&ageTo=22",
+    "proposer": "박지혜의원 등 10인"
+   },
    {
     "id": "PRC_9FEDA8086BF94DA7A6B453002ACC3D",
     "no": "2224612",
     "name": "외국인근로자의 고용 등에 관한 법률 일부개정법률안",
     "date": "2026-12-30",
     "age": 22,
-    "committee": null,
+    "committee": "기후에너지환경노동위원회",
     "result": "계류",
     "proc_date": null,
     "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_9FEDA8086BF94DA7A6B453002ACC3D&ageFrom=22&ageTo=22",
@@ -453,24 +465,12 @@
     "proc_date": "2026-09-03",
     "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_S2Q6R0P1X2Y6W1W8V0W7U1U9C2D7B0&ageFrom=22&ageTo=22",
     "proposer": "박지혜의원 등 11인"
-   },
-   {
-    "id": "PRC_Y2W6X0V1W2E6F1D7D4B3A0B0I7J5H4",
-    "no": "2217152",
-    "name": "화학무기·생물무기의 금지와 특정화학물질·생물작용제 등의 제조·수출입 규제 등에 관한 법률 일부개정법률안",
-    "date": "2026-02-27",
-    "age": 22,
-    "committee": "산업통상자원중소벤처기업위원회",
-    "result": "계류",
-    "proc_date": null,
-    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_Y2W6X0V1W2E6F1D7D4B3A0B0I7J5H4&ageFrom=22&ageTo=22",
-    "proposer": "박지혜의원 등 10인"
    }
   ],
   "source": {
    "name": "열린국회정보 국회의원 발의법률안 API",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-31"
+   "fetched": "2027-01-02"
   }
  },
  "news": [

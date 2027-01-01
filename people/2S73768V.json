@@ -59,23 +59,23 @@
   {
    "name": "열린국회정보 국회의원 정보통합 API(ALLNAMEMBER)",
    "url": "https://open.assembly.go.kr/portal/data/service/selectAPIServicePage.do/OOWY4R001216HX11439",
-   "fetched": "2026-12-31"
+   "fetched": "2027-01-02"
   },
   {
    "name": "열린국회정보 국회의원 인적사항(nwvrqwxyaytdsfvhu)",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-31"
+   "fetched": "2027-01-02"
   }
  ],
  "bills": {
   "ages": [
    "22"
   ],
-  "lead_count": 136,
-  "co_count": 1016,
+  "lead_count": 138,
+  "co_count": 1019,
   "passed": 25,
   "by_result": {
-   "계류": 111,
+   "계류": 113,
    "대안반영폐기": 24,
    "수정가결": 1
   },
@@ -107,16 +107,40 @@
    "2026-08": 4,
    "2026-09": 3,
    "2026-11": 1,
-   "2026-12": 13
+   "2026-12": 15
   },
   "recent": [
+   {
+    "id": "PRC_F028B633EE7B4AF88DDDFE7CDAA2BD",
+    "no": "2224687",
+    "name": "위성항법정보체계 개발 및 활용 촉진에 관한 법률안",
+    "date": "2026-12-31",
+    "age": 22,
+    "committee": null,
+    "result": "계류",
+    "proc_date": null,
+    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_F028B633EE7B4AF88DDDFE7CDAA2BD&ageFrom=22&ageTo=22",
+    "proposer": "이훈기의원 등 10인"
+   },
+   {
+    "id": "PRC_B6A22EABE31249628362B8ABFBA81F",
+    "no": "2224660",
+    "name": "정보통신망 이용촉진 및 정보보호 등에 관한 법률 일부개정법률안",
+    "date": "2026-12-31",
+    "age": 22,
+    "committee": null,
+    "result": "계류",
+    "proc_date": null,
+    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_B6A22EABE31249628362B8ABFBA81F&ageFrom=22&ageTo=22",
+    "proposer": "이훈기의원 등 10인"
+   },
    {
     "id": "PRC_F63B9ED13C0341D389F8260F4E9B6E",
     "no": "2224631",
     "name": "인천바이오과학기술원법안",
     "date": "2026-12-30",
     "age": 22,
-    "committee": null,
+    "committee": "과학기술정보방송통신위원회",
     "result": "계류",
     "proc_date": null,
     "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_F63B9ED13C0341D389F8260F4E9B6E&ageFrom=22&ageTo=22",
@@ -128,7 +152,7 @@
     "name": "정보통신망 이용촉진 및 정보보호 등에 관한 법률 일부개정법률안",
     "date": "2026-12-30",
     "age": 22,
-    "committee": null,
+    "committee": "과학기술정보방송통신위원회",
     "result": "계류",
     "proc_date": null,
     "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_6746EE684B014B629882F39913276E&ageFrom=22&ageTo=22",
@@ -445,36 +469,12 @@
     "proc_date": null,
     "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_K2S6T0R5R1Q5R1P3P1X1W2W1U9V6U8&ageFrom=22&ageTo=22",
     "proposer": "이훈기의원 등 10인"
-   },
-   {
-    "id": "PRC_W2C6B0A5Z1I9E0I9F3O7N0M7G4F2E2",
-    "no": "2219307",
-    "name": "위치정보의 보호 및 이용 등에 관한 법률 일부개정법률안",
-    "date": "2026-06-17",
-    "age": 22,
-    "committee": "과학기술정보방송통신위원회",
-    "result": "계류",
-    "proc_date": null,
-    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_W2C6B0A5Z1I9E0I9F3O7N0M7G4F2E2&ageFrom=22&ageTo=22",
-    "proposer": "이훈기의원 등 10인"
-   },
-   {
-    "id": "PRC_M2K6K0J5F1F5D1E3C0D8C3J8K7I0J1",
-    "no": "2219297",
-    "name": "의료법 일부개정법률안",
-    "date": "2026-06-17",
-    "age": 22,
-    "committee": "보건복지위원회",
-    "result": "계류",
-    "proc_date": null,
-    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_M2K6K0J5F1F5D1E3C0D8C3J8K7I0J1&ageFrom=22&ageTo=22",
-    "proposer": "이훈기의원 등 11인"
    }
   ],
   "source": {
    "name": "열린국회정보 국회의원 발의법률안 API",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-31"
+   "fetched": "2027-01-02"
   }
  },
  "news": [

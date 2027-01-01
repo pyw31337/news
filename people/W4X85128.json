@@ -89,23 +89,23 @@
   {
    "name": "열린국회정보 국회의원 정보통합 API(ALLNAMEMBER)",
    "url": "https://open.assembly.go.kr/portal/data/service/selectAPIServicePage.do/OOWY4R001216HX11439",
-   "fetched": "2026-12-31"
+   "fetched": "2027-01-02"
   },
   {
    "name": "열린국회정보 국회의원 인적사항(nwvrqwxyaytdsfvhu)",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-31"
+   "fetched": "2027-01-02"
   }
  ],
  "bills": {
   "ages": [
    "22"
   ],
-  "lead_count": 48,
+  "lead_count": 50,
   "co_count": 382,
   "passed": 25,
   "by_result": {
-   "계류": 22,
+   "계류": 24,
    "대안반영폐기": 19,
    "수정가결": 3,
    "원안가결": 1,
@@ -128,9 +128,33 @@
    "2026-06": 5,
    "2026-07": 1,
    "2026-11": 2,
-   "2026-12": 1
+   "2026-12": 3
   },
   "recent": [
+   {
+    "id": "PRC_D0A2B8EE289F49AD8E4BC65EA1E1C7",
+    "no": "2224675",
+    "name": "혁신도시 조성 및 발전에 관한 특별법 일부개정법률안",
+    "date": "2026-12-31",
+    "age": 22,
+    "committee": null,
+    "result": "계류",
+    "proc_date": null,
+    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_D0A2B8EE289F49AD8E4BC65EA1E1C7&ageFrom=22&ageTo=22",
+    "proposer": "박대출의원 등 10인"
+   },
+   {
+    "id": "PRC_8880DEC6FEBB4499B82BEEC78E5AFE",
+    "no": "2224663",
+    "name": "소비자생활협동조합법 일부개정법률안",
+    "date": "2026-12-31",
+    "age": 22,
+    "committee": null,
+    "result": "계류",
+    "proc_date": null,
+    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_8880DEC6FEBB4499B82BEEC78E5AFE&ageFrom=22&ageTo=22",
+    "proposer": "박대출의원 등 11인"
+   },
    {
     "id": "PRC_032CD1D7C69944A99268B48C83AFBD",
     "no": "2224129",
@@ -466,36 +490,12 @@
     "proc_date": "2025-02-27",
     "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_X2W4V0T9B3C0A1A5Y3U6T4U0S4Q4Y5&ageFrom=22&ageTo=22",
     "proposer": "박대출의원 등 10인"
-   },
-   {
-    "id": "PRC_H2P4O1M0N2M9U1T2R3S6R2M8L3M5K7",
-    "no": "2205038",
-    "name": "법학전문대학원 설치·운영에 관한 법률 일부개정법률안",
-    "date": "2024-10-30",
-    "age": 22,
-    "committee": "교육위원회",
-    "result": "계류",
-    "proc_date": null,
-    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_H2P4O1M0N2M9U1T2R3S6R2M8L3M5K7&ageFrom=22&ageTo=22",
-    "proposer": "박대출의원 등 10인"
-   },
-   {
-    "id": "PRC_Q2P4N1M0N1V6U1S9R4R9Z5Y7W8X2W9",
-    "no": "2204886",
-    "name": "법인세법 일부개정법률안",
-    "date": "2024-10-24",
-    "age": 22,
-    "committee": "기획재정위원회",
-    "result": "수정가결",
-    "proc_date": "2025-02-27",
-    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_Q2P4N1M0N1V6U1S9R4R9Z5Y7W8X2W9&ageFrom=22&ageTo=22",
-    "proposer": "박대출의원 등 12인"
    }
   ],
   "source": {
    "name": "열린국회정보 국회의원 발의법률안 API",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-31"
+   "fetched": "2027-01-02"
   }
  },
  "news": [

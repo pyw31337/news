@@ -41,12 +41,12 @@
   {
    "name": "열린국회정보 국회의원 정보통합 API(ALLNAMEMBER)",
    "url": "https://open.assembly.go.kr/portal/data/service/selectAPIServicePage.do/OOWY4R001216HX11439",
-   "fetched": "2026-12-31"
+   "fetched": "2027-01-02"
   },
   {
    "name": "열린국회정보 국회의원 인적사항(nwvrqwxyaytdsfvhu)",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-31"
+   "fetched": "2027-01-02"
   }
  ],
  "bills": {
@@ -54,7 +54,7 @@
    "22"
   ],
   "lead_count": 81,
-  "co_count": 1022,
+  "co_count": 1033,
   "passed": 28,
   "by_result": {
    "계류": 53,
@@ -94,7 +94,7 @@
     "name": "제주특별자치도 설치 및 국제자유도시 조성을 위한 특별법 일부개정법률안",
     "date": "2026-12-30",
     "age": 22,
-    "committee": null,
+    "committee": "행정안전위원회",
     "result": "계류",
     "proc_date": null,
     "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_C8218103055643EFB9DB86EBD2A0B2&ageFrom=22&ageTo=22",
@@ -106,7 +106,7 @@
     "name": "산림보호법 일부개정법률안",
     "date": "2026-12-30",
     "age": 22,
-    "committee": null,
+    "committee": "농림축산식품해양수산위원회",
     "result": "계류",
     "proc_date": null,
     "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_80C2583C1BCA480C84EDA8973902AA&ageFrom=22&ageTo=22",
@@ -118,7 +118,7 @@
     "name": "농어업재해대책법 일부개정법률안",
     "date": "2026-12-30",
     "age": 22,
-    "committee": null,
+    "committee": "농림축산식품해양수산위원회",
     "result": "계류",
     "proc_date": null,
     "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_90F88E882FD44AED85CC070CE57224&ageFrom=22&ageTo=22",
@@ -130,7 +130,7 @@
     "name": "치유농업 연구개발 및 육성에 관한 법률 일부개정법률안",
     "date": "2026-12-30",
     "age": 22,
-    "committee": null,
+    "committee": "농림축산식품해양수산위원회",
     "result": "계류",
     "proc_date": null,
     "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_FFB4A2E0D61D45CFB89CDB28A61CC8&ageFrom=22&ageTo=22",
@@ -142,7 +142,7 @@
     "name": "농업기계화 촉진법 일부개정법률안",
     "date": "2026-12-30",
     "age": 22,
-    "committee": null,
+    "committee": "농림축산식품해양수산위원회",
     "result": "계류",
     "proc_date": null,
     "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_CEB4529F475C4062821687E6B47A58&ageFrom=22&ageTo=22",
@@ -452,7 +452,7 @@
   "source": {
    "name": "열린국회정보 국회의원 발의법률안 API",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-31"
+   "fetched": "2027-01-02"
   }
  },
  "news": [

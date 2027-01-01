@@ -69,12 +69,12 @@
   {
    "name": "열린국회정보 국회의원 정보통합 API(ALLNAMEMBER)",
    "url": "https://open.assembly.go.kr/portal/data/service/selectAPIServicePage.do/OOWY4R001216HX11439",
-   "fetched": "2026-12-31"
+   "fetched": "2027-01-02"
   },
   {
    "name": "열린국회정보 국회의원 인적사항(nwvrqwxyaytdsfvhu)",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-31"
+   "fetched": "2027-01-02"
   }
  ],
  "bills": {
@@ -82,7 +82,7 @@
    "22"
   ],
   "lead_count": 65,
-  "co_count": 836,
+  "co_count": 837,
   "passed": 18,
   "by_result": {
    "계류": 47,
@@ -120,7 +120,7 @@
     "name": "국가공무원법 일부개정법률안",
     "date": "2026-12-30",
     "age": 22,
-    "committee": null,
+    "committee": "행정안전위원회",
     "result": "계류",
     "proc_date": null,
     "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_24843DA0F6E24E7FAFA80FE69CC7E0&ageFrom=22&ageTo=22",
@@ -132,7 +132,7 @@
     "name": "지방공무원법 일부개정법률안",
     "date": "2026-12-30",
     "age": 22,
-    "committee": null,
+    "committee": "행정안전위원회",
     "result": "계류",
     "proc_date": null,
     "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_F7F1279ACE8C4B64878EFE99C0A2DF&ageFrom=22&ageTo=22",
@@ -144,7 +144,7 @@
     "name": "지방공기업법 일부개정법률안",
     "date": "2026-12-30",
     "age": 22,
-    "committee": null,
+    "committee": "행정안전위원회",
     "result": "계류",
     "proc_date": null,
     "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_60DABE9EF3C149059E203076813314&ageFrom=22&ageTo=22",
@@ -156,7 +156,7 @@
     "name": "지방자치단체 출자·출연 기관의 운영에 관한 법률 일부개정법률안",
     "date": "2026-12-30",
     "age": 22,
-    "committee": null,
+    "committee": "행정안전위원회",
     "result": "계류",
     "proc_date": null,
     "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_477868BF6ED6479D98740214AF6C93&ageFrom=22&ageTo=22",
@@ -168,7 +168,7 @@
     "name": "공공기관의 운영에 관한 법률 일부개정법률안",
     "date": "2026-12-30",
     "age": 22,
-    "committee": null,
+    "committee": "재정경제기획위원회",
     "result": "계류",
     "proc_date": null,
     "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_C977B49D894D4ED6BE178600AD02C6&ageFrom=22&ageTo=22",
@@ -478,7 +478,7 @@
   "source": {
    "name": "열린국회정보 국회의원 발의법률안 API",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-31"
+   "fetched": "2027-01-02"
   }
  },
  "news": [

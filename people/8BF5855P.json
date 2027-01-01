@@ -109,12 +109,12 @@
   {
    "name": "열린국회정보 국회의원 정보통합 API(ALLNAMEMBER)",
    "url": "https://open.assembly.go.kr/portal/data/service/selectAPIServicePage.do/OOWY4R001216HX11439",
-   "fetched": "2026-12-31"
+   "fetched": "2027-01-02"
   },
   {
    "name": "열린국회정보 국회의원 인적사항(nwvrqwxyaytdsfvhu)",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-31"
+   "fetched": "2027-01-02"
   }
  ],
  "bills": {
@@ -155,7 +155,7 @@
     "name": "법학전문대학원 설치·운영에 관한 법률 일부개정법률안",
     "date": "2026-12-30",
     "age": 22,
-    "committee": null,
+    "committee": "교육위원회",
     "result": "계류",
     "proc_date": null,
     "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_G2F5F0N7N1M5K1L1J4K0F4G5E5F6D4&ageFrom=22&ageTo=22",
@@ -167,7 +167,7 @@
     "name": "변호사법 일부개정법률안",
     "date": "2026-12-30",
     "age": 22,
-    "committee": null,
+    "committee": "법제사법위원회",
     "result": "계류",
     "proc_date": null,
     "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_H2H6F0H9F1F0N1M1M4E8C5D4K6L1J0&ageFrom=22&ageTo=22",
@@ -179,7 +179,7 @@
     "name": "도로법 일부개정법률안",
     "date": "2026-12-30",
     "age": 22,
-    "committee": null,
+    "committee": "국토교통위원회",
     "result": "계류",
     "proc_date": null,
     "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_Y2X5Y0W7W1V5V1D1C3C1A2B7A0A0I5&ageFrom=22&ageTo=22",
@@ -191,7 +191,7 @@
     "name": "인구감소지역 지원 특별법 일부개정법률안",
     "date": "2026-12-30",
     "age": 22,
-    "committee": null,
+    "committee": "행정안전위원회",
     "result": "계류",
     "proc_date": null,
     "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_Z2Z5X0Y7W1X5W1D1E3C2C1B5C1A1A8&ageFrom=22&ageTo=22",
@@ -513,7 +513,7 @@
   "source": {
    "name": "열린국회정보 국회의원 발의법률안 API",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-31"
+   "fetched": "2027-01-02"
   }
  },
  "news": [

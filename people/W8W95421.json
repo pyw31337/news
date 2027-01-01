@@ -50,12 +50,12 @@
   {
    "name": "열린국회정보 국회의원 정보통합 API(ALLNAMEMBER)",
    "url": "https://open.assembly.go.kr/portal/data/service/selectAPIServicePage.do/OOWY4R001216HX11439",
-   "fetched": "2026-12-31"
+   "fetched": "2027-01-02"
   },
   {
    "name": "열린국회정보 국회의원 인적사항(nwvrqwxyaytdsfvhu)",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-31"
+   "fetched": "2027-01-02"
   }
  ],
  "bills": {
@@ -63,12 +63,12 @@
    "22"
   ],
   "lead_count": 55,
-  "co_count": 638,
-  "passed": 18,
+  "co_count": 648,
+  "passed": 19,
   "by_result": {
-   "계류": 35,
+   "계류": 34,
    "철회": 2,
-   "대안반영폐기": 16,
+   "대안반영폐기": 17,
    "수정가결": 2
   },
   "by_month": {
@@ -232,8 +232,8 @@
     "date": "2026-04-23",
     "age": 22,
     "committee": "행정안전위원회",
-    "result": "계류",
-    "proc_date": null,
+    "result": "대안반영폐기",
+    "proc_date": "2026-12-31",
     "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_S2A6Y0Z4X1Y5W1X5E3D6E1C8C9B4C0&ageFrom=22&ageTo=22",
     "proposer": "이상식의원 등 12인"
    },
@@ -457,7 +457,7 @@
   "source": {
    "name": "열린국회정보 국회의원 발의법률안 API",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-31"
+   "fetched": "2027-01-02"
   }
  },
  "news": [

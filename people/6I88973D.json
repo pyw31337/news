@@ -50,24 +50,24 @@
   {
    "name": "열린국회정보 국회의원 정보통합 API(ALLNAMEMBER)",
    "url": "https://open.assembly.go.kr/portal/data/service/selectAPIServicePage.do/OOWY4R001216HX11439",
-   "fetched": "2026-12-31"
+   "fetched": "2027-01-02"
   },
   {
    "name": "열린국회정보 국회의원 인적사항(nwvrqwxyaytdsfvhu)",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-31"
+   "fetched": "2027-01-02"
   }
  ],
  "bills": {
   "ages": [
    "22"
   ],
-  "lead_count": 42,
-  "co_count": 538,
-  "passed": 8,
+  "lead_count": 43,
+  "co_count": 542,
+  "passed": 9,
   "by_result": {
    "계류": 34,
-   "대안반영폐기": 5,
+   "대안반영폐기": 6,
    "수정가결": 3
   },
   "by_month": {
@@ -89,16 +89,28 @@
    "2026-09": 1,
    "2026-10": 1,
    "2026-11": 1,
-   "2026-12": 8
+   "2026-12": 9
   },
   "recent": [
+   {
+    "id": "PRC_8815C98F047A4407A7C536C2721563",
+    "no": "2224684",
+    "name": "지하안전관리에 관한 특별법 일부개정법률안",
+    "date": "2026-12-31",
+    "age": 22,
+    "committee": null,
+    "result": "계류",
+    "proc_date": null,
+    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_8815C98F047A4407A7C536C2721563&ageFrom=22&ageTo=22",
+    "proposer": "부승찬의원 등 17인"
+   },
    {
     "id": "PRC_7B9A25AA2221452CA6692D44CA21FC",
     "no": "2224577",
     "name": "민간임대주택에 관한 특별법 일부개정법률안",
     "date": "2026-12-30",
     "age": 22,
-    "committee": null,
+    "committee": "국토교통위원회",
     "result": "계류",
     "proc_date": null,
     "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_7B9A25AA2221452CA6692D44CA21FC&ageFrom=22&ageTo=22",
@@ -110,7 +122,7 @@
     "name": "산업안전보건법 일부개정법률안",
     "date": "2026-12-30",
     "age": 22,
-    "committee": null,
+    "committee": "기후에너지환경노동위원회",
     "result": "계류",
     "proc_date": null,
     "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_F0B721DEBE4943F4BCE1D570E8D658&ageFrom=22&ageTo=22",
@@ -207,8 +219,8 @@
     "date": "2026-10-27",
     "age": 22,
     "committee": "행정안전위원회",
-    "result": "계류",
-    "proc_date": null,
+    "result": "대안반영폐기",
+    "proc_date": "2026-12-31",
     "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_61EE0F7EA089437C85034923E669EE&ageFrom=22&ageTo=22",
     "proposer": "부승찬의원 등 12인"
    },
@@ -439,24 +451,12 @@
     "proc_date": null,
     "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_S2T5A0Z4A1Y8Y1W6X2F9G2E8D8D0B8&ageFrom=22&ageTo=22",
     "proposer": "부승찬의원 등 10인"
-   },
-   {
-    "id": "PRC_U2S5T0R1S1Q9R1Z3X5X7W4X2V1V5E8",
-    "no": "2208122",
-    "name": "방위산업 발전 및 지원에 관한 법률 일부개정법률안",
-    "date": "2025-02-13",
-    "age": 22,
-    "committee": "국방위원회",
-    "result": "대안반영폐기",
-    "proc_date": "2026-02-12",
-    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_U2S5T0R1S1Q9R1Z3X5X7W4X2V1V5E8&ageFrom=22&ageTo=22",
-    "proposer": "부승찬의원 등 14인"
    }
   ],
   "source": {
    "name": "열린국회정보 국회의원 발의법률안 API",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-31"
+   "fetched": "2027-01-02"
   }
  },
  "news": [

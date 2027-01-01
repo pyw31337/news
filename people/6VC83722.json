@@ -43,12 +43,12 @@
   {
    "name": "열린국회정보 국회의원 정보통합 API(ALLNAMEMBER)",
    "url": "https://open.assembly.go.kr/portal/data/service/selectAPIServicePage.do/OOWY4R001216HX11439",
-   "fetched": "2026-12-31"
+   "fetched": "2027-01-02"
   },
   {
    "name": "열린국회정보 국회의원 인적사항(nwvrqwxyaytdsfvhu)",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-31"
+   "fetched": "2027-01-02"
   }
  ],
  "bills": {
@@ -56,7 +56,7 @@
    "22"
   ],
   "lead_count": 133,
-  "co_count": 1155,
+  "co_count": 1156,
   "passed": 26,
   "by_result": {
    "계류": 105,
@@ -457,7 +457,7 @@
   "source": {
    "name": "열린국회정보 국회의원 발의법률안 API",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-31"
+   "fetched": "2027-01-02"
   }
  },
  "news": [
@@ -921,6 +921,15 @@
    "linked": "2026-12-17"
   },
   {
+   "date": "2025-01-06",
+   "title": "김현정 의원 \"경제 살려면 윤석열 파면 급하다\"",
+   "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9aRndtUjc4QzRtT2JCejY5TU9rVzFZYmdSakwyV3JiMkdVRHFockR2VllKV3kwLUZZNWR3enVtSl9UV1FuN3JBRFVLSU1ISXpKZHNGb3VwaFBDY3F5OGtlM1I3b2NtVTdtek9uanZoT2s?oc=5",
+   "press": "전국뉴스",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2027-01-02"
+  },
+  {
    "date": "2024-10-09",
    "title": "김현정 의원, “국가보훈부, 누구를 위해 게임 만드나” 집중추궁",
    "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9STTY1QXF3RjBGb29EMlluTG9tWmdBOF9jdTBtZTJ4aHpiWnNTLXZCUWRBMS1QeS1FdWQ2Zml4S2VBcVBEMms1c1ZxQm02OEppYUhWZlNkODB3cTBLTXBsR3RxSDEtVlhOQ0o5N3pqWQ?oc=5",
@@ -1067,12 +1076,12 @@
  ],
  "incidents": {
   "method": "자동 분류(기사 제목 키워드) — 사실 확인 전 단계 포함, 유무죄를 뜻하지 않음",
-  "updated": "2026-12-30",
+  "updated": "2027-01-02",
   "items": []
  },
  "media": {
   "method": "통계(연결된 기사 헤드라인 단어 빈도)",
-  "updated": "2026-12-30",
+  "updated": "2027-01-02",
   "top_words": [
    [
     "민주",
@@ -1159,6 +1168,10 @@
     3
    ],
    [
+    "윤석열",
+    3
+   ],
+   [
     "자본시장법",
     3
    ],
@@ -1188,10 +1201,6 @@
    ],
    [
     "김봉현",
-    3
-   ],
-   [
-    "주도",
     3
    ]
   ],
@@ -1341,6 +1350,12 @@
     "press": "세계일보"
    },
    {
+    "date": "2025-01-06",
+    "quote": "경제 살려면 윤석열 파면 급하다",
+    "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9aRndtUjc4QzRtT2JCejY5TU9rVzFZYmdSakwyV3JiMkdVRHFockR2VllKV3kwLUZZNWR3enVtSl9UV1FuN3JBRFVLSU1ISXpKZHNGb3VwaFBDY3F5OGtlM1I3b2NtVTdtek9uanZoT2s?oc=5",
+    "press": "전국뉴스"
+   },
+   {
     "date": "2024-10-09",
     "quote": "국가보훈부, 누구를 위해 게임 만드나",
     "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9STTY1QXF3RjBGb29EMlluTG9tWmdBOF9jdTBtZTJ4aHpiWnNTLXZCUWRBMS1QeS1FdWQ2Zml4S2VBcVBEMms1c1ZxQm02OEppYUhWZlNkODB3cTBLTXBsR3RxSDEtVlhOQ0o5N3pqWQ?oc=5",
@@ -1379,7 +1394,7 @@
    "2024-08": 2,
    "2024-09": 2,
    "2024-10": 1,
-   "2025-01": 1,
+   "2025-01": 2,
    "2025-02": 1,
    "2025-03": 1,
    "2025-05": 1,

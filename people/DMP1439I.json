@@ -56,12 +56,12 @@
   {
    "name": "열린국회정보 국회의원 정보통합 API(ALLNAMEMBER)",
    "url": "https://open.assembly.go.kr/portal/data/service/selectAPIServicePage.do/OOWY4R001216HX11439",
-   "fetched": "2026-12-31"
+   "fetched": "2027-01-02"
   },
   {
    "name": "열린국회정보 국회의원 인적사항(nwvrqwxyaytdsfvhu)",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-31"
+   "fetched": "2027-01-02"
   }
  ],
  "bills": {
@@ -69,7 +69,7 @@
    "22"
   ],
   "lead_count": 92,
-  "co_count": 1117,
+  "co_count": 1118,
   "passed": 18,
   "by_result": {
    "계류": 74,
@@ -111,7 +111,7 @@
     "name": "음악산업진흥에 관한 법률 일부개정법률안",
     "date": "2026-12-30",
     "age": 22,
-    "committee": null,
+    "committee": "문화체육관광위원회",
     "result": "계류",
     "proc_date": null,
     "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_30C92619BC7F48368560C393869589&ageFrom=22&ageTo=22",
@@ -123,7 +123,7 @@
     "name": "국민체육진흥법 일부개정법률안",
     "date": "2026-12-30",
     "age": 22,
-    "committee": null,
+    "committee": "문화체육관광위원회",
     "result": "계류",
     "proc_date": null,
     "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_Y2X6X0V9W1V6V1D8C2C1A5B7Z7A2I0&ageFrom=22&ageTo=22",
@@ -469,10 +469,28 @@
   "source": {
    "name": "열린국회정보 국회의원 발의법률안 API",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-31"
+   "fetched": "2027-01-02"
   }
  },
  "news": [
+  {
+   "date": "2027-01-01",
+   "title": "김재원 국회의원(조국혁신당), 체육단체 개혁·소규모 공연장 규제 완화 위한 법안 2건 발의",
+   "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1VemE5NDVhNnhhTTZxMlRYSlJyWDZESEMwRGxQdzlqZXhDODBORjh4djlHelF4VmV1OVFfeVRQWnAwRndPVDVFLVBlRGFLRG85YlBxdUx0MmJWajRLSVp3X0YzemliZ2VvWEE?oc=5",
+   "press": "의정일보",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2027-01-02"
+  },
+  {
+   "date": "2026-12-31",
+   "title": "김재원 의원, 체육단체 감독 강화·소규모 공연장 규제 완화 법안 발의",
+   "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE4xMUx5RVNQQ0lhOE5JTWZjU21KSndBVktfdjFmYlNIM3B4SFdWTFVrbUxjR2dUc3FTcnZTUFVtSkNGMW85eUFmczluSmN0MEwzc2lKcnQ4bXdkbWFucU9NMEo5NXlwYzU5T1Q40gFvQVVfeXFMTk43eHVQUUJEdkpDRjUxbnJhTTNLSGxvZGpQQTYtSmYzOHJnWDl4WUtzWE5aYmRRa050UVRScWYyT3pZb0k3SUlJMGRLVFd6cV92ZF8zLV9XZ2xmYy1hNXQ4V2l4TzhHLUxSRk16d2Zz?oc=5",
+   "press": "투데이신문",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2027-01-02"
+  },
   {
    "date": "2026-12-28",
    "title": "[인물포커스] - 김재원 조국혁신당 국회의원",
@@ -499,6 +517,15 @@
    "img": "",
    "via": "구글 뉴스 검색",
    "linked": "2026-12-30"
+  },
+  {
+   "date": "2026-12-28",
+   "title": "인사말 하는 김재원 조국혁신당 의원",
+   "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBINFhBSksyeTQxWk5jQkJNZzZjNTFLcE54dXVKN3pqd0dCN2JoX1c1SjdKZzlNOTFNT1VySFh2bFBNWEJKXzYtMmtwRkVYaGZ1M2dxTnZ2dFRuT3A2ZXE5bA?oc=5",
+   "press": "뉴시스",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2027-01-02"
   },
   {
    "date": "2026-12-25",
@@ -616,6 +643,15 @@
    "img": "",
    "via": "구글 뉴스 검색",
    "linked": "2026-12-18"
+  },
+  {
+   "date": "2026-12-11",
+   "title": "김재원 “문화영토 확장, 국가전략으로 삼아야”…강유정에 중장기 비전 주문",
+   "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBfaUM1STA3QXFIVGVkc3QyWTREWW0xLVZyc2dPSnA3TFFva2w2dElPMjZKR3FZdzIzXzhWZ1UzY1g2Z1lubDVZcTl6LXV0dnczZ3B1WE5IazXSAVdBVV95cUxNQVVnRGcxcFhFVGpOMW81VWZYaVZVWGltcXFOaThndVJNc0ZrYmdkTEg1WHdhLXFuWUE3VzZfamJSZWlrRTNCWVh0cThhZnhDX3F3T1laS2s?oc=5",
+   "press": "세계일보",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2027-01-02"
   },
   {
    "date": "2026-12-04",
@@ -2177,7 +2213,7 @@
  ],
  "incidents": {
   "method": "자동 분류(기사 제목 키워드) — 사실 확인 전 단계 포함, 유무죄를 뜻하지 않음",
-  "updated": "2026-12-30",
+  "updated": "2027-01-02",
   "items": [
    {
     "date": "2026-11-20",
@@ -2232,19 +2268,19 @@
  },
  "media": {
   "method": "통계(연결된 기사 헤드라인 단어 빈도)",
-  "updated": "2026-12-30",
+  "updated": "2027-01-02",
   "top_words": [
    [
     "조국혁신당",
-    59
-   ],
-   [
-    "국회의원",
-    19
+    61
    ],
    [
     "발의",
-    19
+    21
+   ],
+   [
+    "국회의원",
+    20
    ],
    [
     "축구협회",
@@ -2263,6 +2299,10 @@
     13
    ],
    [
+    "법안",
+    12
+   ],
+   [
     "의혹",
     12
    ],
@@ -2279,12 +2319,12 @@
     10
    ],
    [
-    "법안",
-    10
-   ],
-   [
     "혁신당",
     9
+   ],
+   [
+    "강화",
+    8
    ],
    [
     "개선",
@@ -2293,10 +2333,6 @@
    [
     "블랙리스트",
     8
-   ],
-   [
-    "강화",
-    7
    ],
    [
     "추진",
@@ -2402,6 +2438,12 @@
     "date": "2026-12-11",
     "quote": "문화영토 확장, 국가전략으로 삼아야",
     "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBfaUM1STA3QXFIVGVkc3QyWTREWW0xLVZyc2dPSnA3TFFva2w2dElPMjZKR3FZdzIzXzhWZ1UzY1g2Z1lubDVZcTl6LXV0dnczZ3B1WE5IazU?oc=5",
+    "press": "세계일보"
+   },
+   {
+    "date": "2026-12-11",
+    "quote": "문화영토 확장, 국가전략으로 삼아야",
+    "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBfaUM1STA3QXFIVGVkc3QyWTREWW0xLVZyc2dPSnA3TFFva2w2dElPMjZKR3FZdzIzXzhWZ1UzY1g2Z1lubDVZcTl6LXV0dnczZ3B1WE5IazXSAVdBVV95cUxNQVVnRGcxcFhFVGpOMW81VWZYaVZVWGltcXFOaThndVJNc0ZrYmdkTEg1WHdhLXFuWUE3VzZfamJSZWlrRTNCWVh0cThhZnhDX3F3T1laS2s?oc=5",
     "press": "세계일보"
    },
    {
@@ -2709,12 +2751,6 @@
     "quote": "선불금 보호·국감서 사각지대 정밀 검증",
     "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE5VRjVuWktVd0JMQWNONlhYVHQ0ZF94Ym5qcnp1MmhQaXVUUDlBeFRpa2J0czdMTTI2U09lcmVYMURJQ082OGZ0TDFGdjlvd3drS2lYR2JHcGtxX0ducTl3bEZHZDlTY0Vub3pFckxVc1ZpZw?oc=5",
     "press": "한양경제"
-   },
-   {
-    "date": "2026-09-01",
-    "quote": "강원FC 日원정응원 도비 지원, 선거법 위반 수사해야",
-    "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE03eERwWU9Zc0NhVlN0OXk4UG5UaUxXWnFoM21hMHQ1dnYtLXE4OUZJRkpZWUJfYkJHcnYwNGlzelVjNjVrMFkwTEdwWWt5WC00Vl96dkp5clhOVFA3WXNFNNIBeEFVX3lxTFBQbHkxcmFkeFJRS0VuY0ZRQV9nb0U0WE11QVpocFpnMlBGcElMcW5XbnFDN2wzeEI3TFBLX3FZOExoVExaT3VXbWs0V2dKN1F5dThoX2wxOVF1Tm5NMmh5VXhLTjVXMDJDRmQ0Zi1kWF9saW5Fb05WMA?oc=5",
-    "press": "뉴시스"
    }
   ],
   "by_month": {
@@ -2740,19 +2776,20 @@
    "2026-09": 4,
    "2026-10": 58,
    "2026-11": 41,
-   "2026-12": 25
+   "2026-12": 28,
+   "2027-01": 1
   },
   "presses": [
    [
+    "투데이신문",
+    13
+   ],
+   [
     "뉴시스",
-    12
+    13
    ],
    [
     "뉴스핌",
-    12
-   ],
-   [
-    "투데이신문",
     12
    ],
    [

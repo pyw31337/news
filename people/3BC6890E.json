@@ -59,12 +59,12 @@
   {
    "name": "열린국회정보 국회의원 정보통합 API(ALLNAMEMBER)",
    "url": "https://open.assembly.go.kr/portal/data/service/selectAPIServicePage.do/OOWY4R001216HX11439",
-   "fetched": "2026-12-31"
+   "fetched": "2027-01-02"
   },
   {
    "name": "열린국회정보 국회의원 인적사항(nwvrqwxyaytdsfvhu)",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-31"
+   "fetched": "2027-01-02"
   }
  ],
  "bills": {
@@ -116,7 +116,7 @@
     "name": "국내입양에 관한 특별법 일부개정법률안",
     "date": "2026-12-30",
     "age": 22,
-    "committee": null,
+    "committee": "보건복지위원회",
     "result": "계류",
     "proc_date": null,
     "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_9CDDA671B49F4288B69EF0DCA631DB&ageFrom=22&ageTo=22",
@@ -474,10 +474,46 @@
   "source": {
    "name": "열린국회정보 국회의원 발의법률안 API",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-31"
+   "fetched": "2027-01-02"
   }
  },
  "news": [
+  {
+   "date": "2027-01-01",
+   "title": "김미애 의원, 국정감사 ‘국리민복상’·국민의힘 ‘공로의원’ 동시 수상",
+   "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBoZi1KOUlvRndMZ3NhcWxTUjBxd3pQbmVWc3NPajFSNmJBZi1yRFQ3ajUyQUxkeFpPeld4YW8wR0kteEtHTktwenJ5LW5fLVRXcmVTbjQyX29HaENUdk1DZWVWWjVXUVprTjFQOEZvUmY?oc=5",
+   "press": "이머니뉴스",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2027-01-02"
+  },
+  {
+   "date": "2026-12-31",
+   "title": "김미애 국회의원, 국정감사 ‘국리민복상’·국민의힘 ‘공로의원’ 동시 수상",
+   "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1EcGRtV2tES3N6MEZObE5sbi13U3Y5UGNlWDA5eXNrU3hjdmM3YzA0Tm5famx3MEt2amVrZmdSU1k0UVZ1ZWM4Z1BaQnk1dTZ1d0JQMVluWXBkRUd1SHpzYVpUUmZJUnM?oc=5",
+   "press": "영남경제",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2027-01-02"
+  },
+  {
+   "date": "2026-12-31",
+   "title": "김미애 의원, 국감 국리민복상·국힘 공로의원 동시 수상",
+   "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1UZzNJSl9YQTcxa3RLeS1HMFJBMm5IQVpaVndKX21oSkF3Y1lLcG92WkxyY2pJbzhmSXVva2RrY0otc1pNaXhqVU5tbllNajhlTkZqX3lRbGRjR18tUm1fRUpDc3ZlTDU3ZVBieXlR?oc=5",
+   "press": "국제뉴스",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2027-01-02"
+  },
+  {
+   "date": "2026-12-31",
+   "title": "김미애, ‘입양 골든타임 3법’ 발의… 결연 6개월 이내 원칙 성립",
+   "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE11bnhieHJvMnRSdjZnRktOR1NyeEFVNVZZT05IRkw3dzhtVFF2UzFpMHB1N2VURnNvcTVIMlpWLTVoLUJYbTJkN0ZJSmR5RVRtVWp2a2t4cl82Sy1wd2otYUEwSkctc3lIdkFZ0gFvQVVfeXFMUFhMWlV2bWl4VkVfanQzd013ekRPY2VjWlFxTmtPVFdEUmJkYWFpWDkyQ19Sd29QNHd0cUExN0d0ZjVBdks1MmY4VlVnM0w1V0wzM2dxbW1BQ0JKcHJXTmZnaUloSWRDM1hQUjd4MDhv?oc=5",
+   "press": "한스경제",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2027-01-02"
+  },
   {
    "date": "2026-12-30",
    "title": "野김미애, '입양 골든타임 3법' 대표발의…\"절차 지연 개선해야\"",
@@ -540,6 +576,60 @@
    "img": "",
    "via": "구글 뉴스 검색",
    "linked": "2026-12-30"
+  },
+  {
+   "date": "2026-12-30",
+   "title": "김미애 의원, '입양 골든타임 3법' 발의…\"6개월 내 결연 원칙\"",
+   "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE80c3dYSVJsenVObHdUaDJBaXRfMnBITFFRUnBUb3hiQ042V3JBMU5LcHNub0JVZUV5NFRvWWNvVXFPZVZZMzBYTGtFdm5QLVk4R0p5bkxwRS1GZEFQNUJtOVZzUnNaTjNuQ28zeA?oc=5",
+   "press": "매경헬스",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2027-01-02"
+  },
+  {
+   "date": "2026-12-30",
+   "title": "김미애 의원, ‘입양 골든타임 3법’ 대표발의…아동의 신속한 새 가정 찾기 나서",
+   "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5adDJPbDBDeDVvbERMbU5tak9XWi12N1QyS2dvZVNMSjc4Nk1uZW1wTWZicHFLaExfOXctWFYxUXpzN19XX0ZiM3QtNHEwNHNGdkcteTl3UEM3ZEFPRTExdG9Hd1Uxdkd4OWtidG1iWQ?oc=5",
+   "press": "대한일보",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2027-01-02"
+  },
+  {
+   "date": "2026-12-30",
+   "title": "김미애의원, `입양 골든타임 3법` 대표발의",
+   "url": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE5yMG43UlQxYmxYeXEyTjkyQTNUQ3hVNzA2V1duQnR6WXdIVnJ2eGY4ZHRSUGczZHBSc2dCVzYtQTNDUDViemRMSDFR?oc=5",
+   "press": "sisakoreanews.kr",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2027-01-02"
+  },
+  {
+   "date": "2026-12-30",
+   "title": "김미애 의원, '입양 골든타임 3법' 대표발의... 입양 대기 아동 341명",
+   "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFA5TjhHSjZJa1NDNUFTSm8tOFFRTEtQUVkzcENXS3BCOThtNzRKa2tHZ3RjMlIydFNvZkNlMXZqaFU3VnZMLWdOQUFocV9ESUwybHJIX25yeXAyNnFKSE1xN1ZfTmt5SWZxWTVhbw?oc=5",
+   "press": "베이비뉴스",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2027-01-02"
+  },
+  {
+   "date": "2026-12-30",
+   "title": "[법안 X-ray] 행정은 빠르게, 검증은 빈틈없이…김미애의 '입양 골든타임 3법'",
+   "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5lZGNuUHFzelVwNmowYmF2ZGJEUHRBVTNMMDFsOE13emplVzZQQzhick1BazR6ZHItU3E2djVNSDBJNDBWcXhCei02YWV2VlhpR1h3N1E4TVBZdWFDZFBXeTJINEk2b0szRlE?oc=5",
+   "press": "월요신문",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2027-01-02"
+  },
+  {
+   "date": "2026-12-30",
+   "title": "입양 신청 후 6개월 내 결연 원칙…김미애 ‘입양 골든타임 3법’ 발의",
+   "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFBTTkE5TmtITnFnWlh4UWFXdGd2ZUUydE9SM2NGUjQ5clZ4WWZCRk01d0t6YmZZSS05Ty15NWYza3liRFZfdHpGVWNmV2NueHUxb09LQS16TWZpelRadEE?oc=5",
+   "press": "불탑뉴스",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2027-01-02"
   },
   {
    "date": "2026-12-29",
@@ -720,6 +810,15 @@
    "img": "",
    "via": "구글 뉴스 검색",
    "linked": "2026-12-22"
+  },
+  {
+   "date": "2026-12-14",
+   "title": "국민의힘 김미애·최수진 의원, 탄핵 반대 농성 중 부상 사진 공개…국회의장실과 공방",
+   "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFBwWHRQZHJ6Zy0wbF83NHJkWUNNZnlJMkdxTV9vM1BlTWVTcFB1Q1pDYTdDR1R2bk85SENUcUhjbzgyMER0cENrRHdNLXIxd0k?oc=5",
+   "press": "뉴스21일간",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2027-01-02"
   },
   {
    "date": "2026-12-11",
@@ -2687,7 +2786,7 @@
  ],
  "incidents": {
   "method": "자동 분류(기사 제목 키워드) — 사실 확인 전 단계 포함, 유무죄를 뜻하지 않음",
-  "updated": "2027-01-01",
+  "updated": "2027-01-02",
   "items": [
    {
     "date": "2026-12-19",
@@ -2707,19 +2806,19 @@
  },
  "media": {
   "method": "통계(연결된 기사 헤드라인 단어 빈도)",
-  "updated": "2027-01-01",
+  "updated": "2027-01-02",
   "top_words": [
    [
     "국민의힘",
-    54
+    57
    ],
    [
     "발의",
-    34
+    37
    ],
    [
     "대표발의",
-    26
+    29
    ],
    [
     "선관위",
@@ -2738,35 +2837,43 @@
     20
    ],
    [
-    "LCC",
+    "국회의원",
     19
    ],
    [
-    "국회의원",
-    18
+    "입양",
+    19
+   ],
+   [
+    "LCC",
+    19
    ],
    [
     "본사",
     18
    ],
    [
-    "개정안",
+    "국힘",
     17
    ],
    [
-    "국힘",
-    16
+    "개정안",
+    17
    ],
    [
     "개혁",
     16
    ],
    [
+    "골든타임",
+    14
+   ],
+   [
     "확보",
     11
    ],
    [
-    "입양",
+    "수상",
     10
    ],
    [
@@ -2806,7 +2913,11 @@
     8
    ],
    [
-    "골든타임",
+    "최수진",
+    7
+   ],
+   [
+    "공개",
     7
    ],
    [
@@ -2816,18 +2927,6 @@
    [
     "정책이주지",
     7
-   ],
-   [
-    "수상",
-    7
-   ],
-   [
-    "떡값",
-    7
-   ],
-   [
-    "끝까지",
-    6
    ]
   ],
   "quotes": [
@@ -2860,6 +2959,12 @@
     "quote": "새가정 신속 결연은 국가 책무",
     "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1oZjNDZnl3cWRZNmZEVlFJZUgxYTNqa1B0N1ZEZVd2ZGp5dWVWNDF1NW1uMlpUdUhiV3BkblZKOGZOdVJsR2R4cEFwNmVPOW55cmRuVjc5UW7SAVNBVV95cUxQb3JaUkt0QnBWSUJmUFpmNmt0ZFoxSXBtQ3ZPeXdpaGpZWUlxazZfTlVNUFE0N0ZPQzhTVW1NaVpKdmdRb2w4OE1NRXI1aW42TzhGMA?oc=5",
     "press": "더팩트"
+   },
+   {
+    "date": "2026-12-30",
+    "quote": "6개월 내 결연 원칙",
+    "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE80c3dYSVJsenVObHdUaDJBaXRfMnBITFFRUnBUb3hiQ042V3JBMU5LcHNub0JVZUV5NFRvWWNvVXFPZVZZMzBYTGtFdm5QLVk4R0p5bkxwRS1GZEFQNUJtOVZzUnNaTjNuQ28zeA?oc=5",
+    "press": "매경헬스"
    },
    {
     "date": "2026-12-29",
@@ -3184,12 +3289,6 @@
     "quote": "처방 한 줄로 현장 혼란",
     "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE5UR25pbEppanJsaG5xRVlSbzQxYTRxcm1IWTVOVzlRU2hhcDA0c1BYb29OaVN5QUFWQlVCLTNjVmJENFZMcTJzYkhQNTFYZURjOXphNlZFTUJqdFpHU2xjdGM1RkhnZGFuZlN6dlZiRFVjZw?oc=5",
     "press": "의협신문"
-   },
-   {
-    "date": "2026-03-20",
-    "quote": "지난해 이후 1명도 입양 안 돼‥공적 입양체계 실패",
-    "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE50UEVub2laSmE3RWJ6cFlWTkwxOUZ0Ykh2RnJncllKeF9KZUJwS0JabWN5SUZJZEhIVU1NVnJCQjVGdi1nLUI0YjhtdG1TdnBZdkdka3Y1blFyZ2RhZjc4OGlINktJMldHZGktU3hRdEFTUE9XX0dQOdIBeEFVX3lxTE9ndzE1d01WMEZfOEVjYl9ZdVg5TkZvRnZPSjIxbG85RnBsMF9xSno3QWtPS0VLMUlBekpjclljOVdpQUdXZWUwdWljQl9qUVZ1SHZ0N29EaFNFaUJjR2tmSlljelJlQUtISWNRenFLaXlSQlItZUFtYg?oc=5",
-    "press": "MBC 뉴스"
    }
   ],
   "by_month": {
@@ -3222,7 +3321,8 @@
    "2026-09": 5,
    "2026-10": 30,
    "2026-11": 70,
-   "2026-12": 60
+   "2026-12": 70,
+   "2027-01": 1
   },
   "presses": [
    [
@@ -3239,7 +3339,7 @@
    ],
    [
     "국제뉴스",
-    11
+    12
    ],
    [
     "전자신문",

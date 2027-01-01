@@ -42,12 +42,12 @@
   {
    "name": "열린국회정보 국회의원 정보통합 API(ALLNAMEMBER)",
    "url": "https://open.assembly.go.kr/portal/data/service/selectAPIServicePage.do/OOWY4R001216HX11439",
-   "fetched": "2026-12-31"
+   "fetched": "2027-01-02"
   },
   {
    "name": "열린국회정보 국회의원 인적사항(nwvrqwxyaytdsfvhu)",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-31"
+   "fetched": "2027-01-02"
   }
  ],
  "bills": {
@@ -55,7 +55,7 @@
    "22"
   ],
   "lead_count": 11,
-  "co_count": 133,
+  "co_count": 136,
   "passed": 0,
   "by_result": {
    "계류": 11
@@ -203,10 +203,19 @@
   "source": {
    "name": "열린국회정보 국회의원 발의법률안 API",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-31"
+   "fetched": "2027-01-02"
   }
  },
  "news": [
+  {
+   "date": "2026-12-13",
+   "title": "장동혁 \"김상환 헌재소장 형이 민주당 김준환 의원…형이 보낸 曺탄핵안 동생이 판결\"",
+   "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5DRHY2enl5dWQxdmptckRaQnhVSlJvd01YRGpqR2gtdUp6QTExREFac1JCekdKT3pCZVBFVF8yQmVSTFhsNFNNUVNOV085Uk9PN0JSV2VyU2tQMFdjZlhkbtIBeEFVX3lxTE40Qmh6OVdpYUNFUTBYdDY0Vmtuc090RUxpX1lrZkRLbXgzWXdaelhtWUVvalN3dExLTm9qMkRIOHBfVHNoeVV5dkZiZ0RnNzNKdTJRVEI4TVdoVzFnZnNJaGJQcHltcUwxOTNvMHQ0RGp6el80LTlkSg?oc=5",
+   "press": "뉴시스",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2027-01-02"
+  },
   {
    "date": "2026-09-01",
    "title": "'탈북' 박충권에 ‘김일성 만세 부르던 사람’ … 국민의힘, 민주 김준환 징계안 제출",
@@ -516,12 +525,12 @@
  ],
  "incidents": {
   "method": "자동 분류(기사 제목 키워드) — 사실 확인 전 단계 포함, 유무죄를 뜻하지 않음",
-  "updated": "2026-12-30",
+  "updated": "2027-01-02",
   "items": []
  },
  "media": {
   "method": "통계(연결된 기사 헤드라인 단어 빈도)",
-  "updated": "2026-12-30",
+  "updated": "2027-01-02",
   "top_words": [
    [
     "국정원",
@@ -548,6 +557,10 @@
     8
    ],
    [
+    "민주당",
+    7
+   ],
+   [
     "만세하던",
     7
    ],
@@ -565,10 +578,6 @@
    ],
    [
     "막말",
-    6
-   ],
-   [
-    "민주당",
     6
    ],
    [
@@ -612,6 +621,18 @@
     3
    ],
    [
+    "김상환",
+    2
+   ],
+   [
+    "헌재소장",
+    2
+   ],
+   [
+    "형이",
+    2
+   ],
+   [
     "탈북",
     2
    ],
@@ -629,18 +650,6 @@
    ],
    [
     "사람들",
-    2
-   ],
-   [
-    "더불어민주당",
-    2
-   ],
-   [
-    "국회의원직",
-    2
-   ],
-   [
-    "선관위",
     2
    ]
   ],
@@ -711,12 +720,17 @@
    "2026-04": 1,
    "2026-07": 2,
    "2026-08": 9,
-   "2026-09": 3
+   "2026-09": 3,
+   "2026-12": 1
   },
   "presses": [
    [
     "동아일보",
     5
+   ],
+   [
+    "뉴시스",
+    3
    ],
    [
     "연합뉴스",
@@ -728,10 +742,6 @@
    ],
    [
     "서울경제",
-    2
-   ],
-   [
-    "뉴시스",
     2
    ],
    [

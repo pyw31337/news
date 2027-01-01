@@ -64,23 +64,23 @@
   {
    "name": "열린국회정보 국회의원 정보통합 API(ALLNAMEMBER)",
    "url": "https://open.assembly.go.kr/portal/data/service/selectAPIServicePage.do/OOWY4R001216HX11439",
-   "fetched": "2026-12-31"
+   "fetched": "2027-01-02"
   },
   {
    "name": "열린국회정보 국회의원 인적사항(nwvrqwxyaytdsfvhu)",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-31"
+   "fetched": "2027-01-02"
   }
  ],
  "bills": {
   "ages": [
    "22"
   ],
-  "lead_count": 92,
+  "lead_count": 93,
   "co_count": 640,
   "passed": 16,
   "by_result": {
-   "계류": 76,
+   "계류": 77,
    "수정가결": 1,
    "대안반영폐기": 15
   },
@@ -107,9 +107,21 @@
    "2026-07": 6,
    "2026-08": 5,
    "2026-11": 3,
-   "2026-12": 2
+   "2026-12": 3
   },
   "recent": [
+   {
+    "id": "PRC_2F80F95716EA40DFBB8D0855ABFF65",
+    "no": "2224638",
+    "name": "전통시장 및 상점가 육성을 위한 특별법 일부개정법률안",
+    "date": "2026-12-31",
+    "age": 22,
+    "committee": null,
+    "result": "계류",
+    "proc_date": null,
+    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_2F80F95716EA40DFBB8D0855ABFF65&ageFrom=22&ageTo=22",
+    "proposer": "김승원의원 등 10인"
+   },
    {
     "id": "PRC_A5E2174061D445E6899EB487497D77",
     "no": "2224063",
@@ -457,24 +469,12 @@
     "proc_date": null,
     "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_R2Q6Q0O2W2X4V1W3U0V1T4U7P7O5O3&ageFrom=22&ageTo=22",
     "proposer": "김승원의원 등 11인"
-   },
-   {
-    "id": "PRC_N2O6M0N1L0M7K1K1S1R9S0Q7Q2P4P6",
-    "no": "2217110",
-    "name": "가상자산 이용자 보호 등에 관한 법률 일부개정법률안",
-    "date": "2026-02-26",
-    "age": 22,
-    "committee": "정무위원회",
-    "result": "계류",
-    "proc_date": null,
-    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_N2O6M0N1L0M7K1K1S1R9S0Q7Q2P4P6&ageFrom=22&ageTo=22",
-    "proposer": "김승원의원 등 10인"
    }
   ],
   "source": {
    "name": "열린국회정보 국회의원 발의법률안 API",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-31"
+   "fetched": "2027-01-02"
   }
  },
  "news": [
@@ -1207,6 +1207,15 @@
    "linked": "2026-12-30"
   },
   {
+   "date": "2026-09-06",
+   "title": "민주 김동아, ‘김승원 녹취 공개’ 한동훈 고발…“정치적 목적의 범죄”",
+   "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1SMDU3SGVwZEVpNndTeXNCald6T3pDNUczZjY4OEpzUHZqYzViSE5yWkpMV1g5X3FwYWVNYmVqLWtCRnVBRmpRbUV3NGduU0JTQ2I4Qm9jWFd4S0xxR0V3RnhfZ0JCcUFOQVgzODNn?oc=5",
+   "press": "KBS 뉴스",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2027-01-02"
+  },
+  {
    "date": "2026-09-05",
    "title": "민주, ‘김승원 녹취 공개’ 한동훈에 “수사비밀 누설 판단돼” 역공",
    "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE9Pci1nOEFaejZOUDI1dWFLSEZEa1Vfa250TW1Eb2FBWXg0VTdESlBUU1F5bTNPbVFXQU9KSVBFbmo5eWctQzdzUjVlVUJSckxvYV9qY3hYWmo3RGtyZENlY0FsM0ZRTVhoM194YW9CX1FQNkxX?oc=5",
@@ -1805,6 +1814,15 @@
    "linked": "2026-10-28"
   },
   {
+   "date": "2022-10-25",
+   "title": "野 김승원 \"檢, 관리인에 영장 안보여줘\" vs 한동훈 \"8층서 보여줘\"",
+   "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNVi1vU3NSQ0tFaVVPTGlpekw1OHcxa3Y2cTRVM0N4VVVUMTlZNG5JSkVkWnQ3ekxwYUZrODJlX0dmMWpJX3pZdXdSMVZZejN0QmstV0ZwWm02S3VhdW9YZnBMMm1HMzhucmZQN19Ma2k1VXlrNEpPbzVRbVcxSF9NOVRTZi02ZnN5RjBHYy03QnE?oc=5",
+   "press": "조선일보",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2027-01-02"
+  },
+  {
    "date": "2022-10-24",
    "title": "김승원 \"檢 영장 안보여줬다\" vs 한동훈 \"의원님도 봤잖아요\"[2022국감]",
    "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPNFU3dE9RdzVDazdjQXZYbzVHLWg5d1N2emNrYmE5cmNmNmZLZFdEM3pMaGV3a3k0VTdEX0RCQjJIRVViZEVLYmoya1JSenVlSDJfa09yVmVWQ2dVWmozZXJCbDIwazVwUnVST0pKMUs3LUp3OW9CYjNhZEZHbWdJbQ?oc=5",
@@ -1852,7 +1870,7 @@
  ],
  "incidents": {
   "method": "자동 분류(기사 제목 키워드) — 사실 확인 전 단계 포함, 유무죄를 뜻하지 않음",
-  "updated": "2027-01-01",
+  "updated": "2027-01-02",
   "items": [
    {
     "date": "2026-09-22",
@@ -1935,15 +1953,15 @@
  },
  "media": {
   "method": "통계(연결된 기사 헤드라인 단어 빈도)",
-  "updated": "2027-01-01",
+  "updated": "2027-01-02",
   "top_words": [
    [
     "민주",
-    48
+    49
    ],
    [
     "한동훈",
-    25
+    27
    ],
    [
     "후보자",
@@ -1990,16 +2008,16 @@
     10
    ],
    [
+    "범죄",
+    9
+   ],
+   [
     "법무부",
     9
    ],
    [
     "더불어민주당",
     9
-   ],
-   [
-    "범죄",
-    8
    ],
    [
     "기자회견",
@@ -2246,6 +2264,12 @@
     "press": "KBS 뉴스"
    },
    {
+    "date": "2026-09-06",
+    "quote": "정치적 목적의 범죄",
+    "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1SMDU3SGVwZEVpNndTeXNCald6T3pDNUczZjY4OEpzUHZqYzViSE5yWkpMV1g5X3FwYWVNYmVqLWtCRnVBRmpRbUV3NGduU0JTQ2I4Qm9jWFd4S0xxR0V3RnhfZ0JCcUFOQVgzODNn?oc=5",
+    "press": "KBS 뉴스"
+   },
+   {
     "date": "2026-09-05",
     "quote": "수사비밀 누설 판단돼",
     "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE9Pci1nOEFaejZOUDI1dWFLSEZEa1Vfa250TW1Eb2FBWXg0VTdESlBUU1F5bTNPbVFXQU9KSVBFbmo5eWctQzdzUjVlVUJSckxvYV9qY3hYWmo3RGtyZENlY0FsM0ZRTVhoM194YW9CX1FQNkxX?oc=5",
@@ -2408,23 +2432,17 @@
     "press": "로리더"
    },
    {
-    "date": "2022-10-24",
-    "quote": "檢 영장 안보여줬다",
-    "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPNFU3dE9RdzVDazdjQXZYbzVHLWg5d1N2emNrYmE5cmNmNmZLZFdEM3pMaGV3a3k0VTdEX0RCQjJIRVViZEVLYmoya1JSenVlSDJfa09yVmVWQ2dVWmozZXJCbDIwazVwUnVST0pKMUs3LUp3OW9CYjNhZEZHbWdJbQ?oc=5",
-    "press": "edaily.co.kr"
-   },
-   {
-    "date": "2021-08-31",
-    "quote": "박병석~GSGG",
-    "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBuSjFlYXgxUEdERVEzSllicTNjMjVSR2pad0gwdUY5a2RrMmFaZHp4a05pWnBrX2p4YUpvS1RXOThOLXAzZlp0UWVpdjlMUDBaVFFlTUhOQXVqbzTSAWBBVV95cUxPblhnUGdOdGoxdE1xWHM1dTVITXU0SU9SOUM4S3ZyN0VCX1NSRzEyajJaQ3h5cHRfVzJBTFhUSEpXdFZ6LVdtTVAtc1MzTzdJd3VpdjduRmMxZUYzLUlPRS0?oc=5",
-    "press": "연합뉴스"
+    "date": "2022-10-25",
+    "quote": "檢, 관리인에 영장 안보여줘",
+    "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNVi1vU3NSQ0tFaVVPTGlpekw1OHcxa3Y2cTRVM0N4VVVUMTlZNG5JSkVkWnQ3ekxwYUZrODJlX0dmMWpJX3pZdXdSMVZZejN0QmstV0ZwWm02S3VhdW9YZnBMMm1HMzhucmZQN19Ma2k1VXlrNEpPbzVRbVcxSF9NOVRTZi02ZnN5RjBHYy03QnE?oc=5",
+    "press": "조선일보"
    }
   ],
   "by_month": {
    "2021-02": 1,
    "2021-03": 1,
    "2021-08": 2,
-   "2022-10": 1,
+   "2022-10": 2,
    "2023-01": 1,
    "2023-07": 1,
    "2024-02": 4,
@@ -2442,7 +2460,7 @@
    "2026-01": 1,
    "2026-04": 2,
    "2026-08": 18,
-   "2026-09": 89,
+   "2026-09": 90,
    "2026-10": 1
   },
   "presses": [

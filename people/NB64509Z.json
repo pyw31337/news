@@ -44,23 +44,23 @@
   {
    "name": "열린국회정보 국회의원 정보통합 API(ALLNAMEMBER)",
    "url": "https://open.assembly.go.kr/portal/data/service/selectAPIServicePage.do/OOWY4R001216HX11439",
-   "fetched": "2026-12-31"
+   "fetched": "2027-01-02"
   },
   {
    "name": "열린국회정보 국회의원 인적사항(nwvrqwxyaytdsfvhu)",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-31"
+   "fetched": "2027-01-02"
   }
  ],
  "bills": {
   "ages": [
    "22"
   ],
-  "lead_count": 73,
-  "co_count": 570,
+  "lead_count": 75,
+  "co_count": 571,
   "passed": 6,
   "by_result": {
-   "계류": 67,
+   "계류": 69,
    "대안반영폐기": 6
   },
   "by_month": {
@@ -85,9 +85,33 @@
    "2026-09": 7,
    "2026-10": 1,
    "2026-11": 1,
-   "2026-12": 5
+   "2026-12": 7
   },
   "recent": [
+   {
+    "id": "PRC_10D7D7BDBFA449A2916400D521FA33",
+    "no": "2224677",
+    "name": "감정평가 및 감정평가사에 관한 법률 일부개정법률안",
+    "date": "2026-12-31",
+    "age": 22,
+    "committee": null,
+    "result": "계류",
+    "proc_date": null,
+    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_10D7D7BDBFA449A2916400D521FA33&ageFrom=22&ageTo=22",
+    "proposer": "김용만의원 등 11인"
+   },
+   {
+    "id": "PRC_A0D88597417748219564153ACAE0A5",
+    "no": "2224671",
+    "name": "은행법 일부개정법률안",
+    "date": "2026-12-31",
+    "age": 22,
+    "committee": null,
+    "result": "계류",
+    "proc_date": null,
+    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_A0D88597417748219564153ACAE0A5&ageFrom=22&ageTo=22",
+    "proposer": "김용만의원 등 10인"
+   },
    {
     "id": "PRC_5A08550CE8F54087AB2B15F979892D",
     "no": "2224330",
@@ -423,36 +447,12 @@
     "proc_date": null,
     "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_N2V6V0U2U1T9U1S3S5A6A4Z5X7Y9W2&ageFrom=22&ageTo=22",
     "proposer": "김용만의원 등 10인"
-   },
-   {
-    "id": "PRC_G2F6F0B2B0A9B1Z4A3Y6Y1G0E7F5E6",
-    "no": "2216840",
-    "name": "대규모유통업에서의 거래 공정화에 관한 법률 일부개정법률안",
-    "date": "2026-02-12",
-    "age": 22,
-    "committee": "정무위원회",
-    "result": "대안반영폐기",
-    "proc_date": "2026-09-17",
-    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_G2F6F0B2B0A9B1Z4A3Y6Y1G0E7F5E6&ageFrom=22&ageTo=22",
-    "proposer": "김용만의원 등 10인"
-   },
-   {
-    "id": "PRC_J2K6R0S2Q0R6P0Q9O2P5X3V5V3U3V8",
-    "no": "2216823",
-    "name": "119구조·구급에 관한 법률 일부개정법률안",
-    "date": "2026-02-12",
-    "age": 22,
-    "committee": "행정안전위원회",
-    "result": "계류",
-    "proc_date": null,
-    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_J2K6R0S2Q0R6P0Q9O2P5X3V5V3U3V8&ageFrom=22&ageTo=22",
-    "proposer": "김용만의원 등 10인"
    }
   ],
   "source": {
    "name": "열린국회정보 국회의원 발의법률안 API",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-31"
+   "fetched": "2027-01-02"
   }
  },
  "news": [

@@ -42,23 +42,23 @@
   {
    "name": "열린국회정보 국회의원 정보통합 API(ALLNAMEMBER)",
    "url": "https://open.assembly.go.kr/portal/data/service/selectAPIServicePage.do/OOWY4R001216HX11439",
-   "fetched": "2026-12-31"
+   "fetched": "2027-01-02"
   },
   {
    "name": "열린국회정보 국회의원 인적사항(nwvrqwxyaytdsfvhu)",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-31"
+   "fetched": "2027-01-02"
   }
  ],
  "bills": {
   "ages": [
    "22"
   ],
-  "lead_count": 46,
-  "co_count": 890,
+  "lead_count": 47,
+  "co_count": 894,
   "passed": 15,
   "by_result": {
-   "계류": 31,
+   "계류": 32,
    "대안반영폐기": 12,
    "원안가결": 1,
    "수정가결": 2
@@ -85,9 +85,22 @@
    "2026-08": 1,
    "2026-09": 1,
    "2026-10": 4,
-   "2026-11": 1
+   "2026-11": 1,
+   "2026-12": 1
   },
   "recent": [
+   {
+    "id": "PRC_ADEEAB70DAA54447B8098F1172F128",
+    "no": "2224664",
+    "name": "지방주도성장을 위한 초광역권전략산업특구 지정 및 운영에 관한 특별법안",
+    "date": "2026-12-31",
+    "age": 22,
+    "committee": null,
+    "result": "계류",
+    "proc_date": null,
+    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_ADEEAB70DAA54447B8098F1172F128&ageFrom=22&ageTo=22",
+    "proposer": "손명수의원 등 12인"
+   },
    {
     "id": "PRC_4F58159012D342F0B82FA0068F2847",
     "no": "2222731",
@@ -435,24 +448,12 @@
     "proc_date": null,
     "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_U2R5Z0X8R0R1F1C0Z2W8V1C2B3A8H1&ageFrom=22&ageTo=22",
     "proposer": "손명수의원 등 16인"
-   },
-   {
-    "id": "PRC_X2W5W0U5V0T1B1C4A5B2Z5A3Y5Z1U4",
-    "no": "2210438",
-    "name": "철도산업발전기본법 일부개정법률안",
-    "date": "2025-05-09",
-    "age": 22,
-    "committee": "국토교통위원회",
-    "result": "원안가결",
-    "proc_date": "2025-11-13",
-    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_X2W5W0U5V0T1B1C4A5B2Z5A3Y5Z1U4&ageFrom=22&ageTo=22",
-    "proposer": "손명수의원ㆍ윤영석의원 등 56인"
    }
   ],
   "source": {
    "name": "열린국회정보 국회의원 발의법률안 API",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-31"
+   "fetched": "2027-01-02"
   }
  },
  "news": [

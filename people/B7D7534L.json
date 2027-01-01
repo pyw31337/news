@@ -66,12 +66,12 @@
   {
    "name": "열린국회정보 국회의원 정보통합 API(ALLNAMEMBER)",
    "url": "https://open.assembly.go.kr/portal/data/service/selectAPIServicePage.do/OOWY4R001216HX11439",
-   "fetched": "2026-12-31"
+   "fetched": "2027-01-02"
   },
   {
    "name": "열린국회정보 국회의원 인적사항(nwvrqwxyaytdsfvhu)",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-31"
+   "fetched": "2027-01-02"
   }
  ],
  "bills": {
@@ -476,10 +476,19 @@
   "source": {
    "name": "열린국회정보 국회의원 발의법률안 API",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-31"
+   "fetched": "2027-01-02"
   }
  },
  "news": [
+  {
+   "date": "2026-12-29",
+   "title": "친문 김영배, 김민석에 “책임 회피하는 듯한 자세나 태도는 옳지 못헤”",
+   "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5HRVE3OVBkZlRRVlBneGc5R3lTTTZ0V2czWTBHdGxqRVQ5dzNCc0tpa2JNTkh2dlF3VHIzbHhESTVucnRCWDBnX20tdDJuRV9sb18tZnJfZko3eWVyYlE?oc=5",
+   "press": "주간경향",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2027-01-02"
+  },
   {
    "date": "2026-12-11",
    "title": "與김영배 \"한미의원연맹 방미 무산, 안타까워\"…'조희대 탄핵' 여파",
@@ -497,6 +506,15 @@
    "img": "",
    "via": "구글 뉴스 검색",
    "linked": "2026-11-22"
+  },
+  {
+   "date": "2026-11-05",
+   "title": "與서울의원들 오늘 모인다…김영배 \"부동산 세제 의견 모아 靑 협의\"",
+   "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5XSGVDME5uU05KMjJfZXhoUVo1ZWgyOU5VVk9TYWhOek1IV214MFhiTHV6RjJRMUV2VkxTeDFpVm9Rbmo0aWF6UE40aDBnaWMxbXdQNnpkSXBCUQ?oc=5",
+   "press": "뉴스1",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2027-01-02"
   },
   {
    "date": "2026-10-30",
@@ -978,7 +996,7 @@
  ],
  "incidents": {
   "method": "자동 분류(기사 제목 키워드) — 사실 확인 전 단계 포함, 유무죄를 뜻하지 않음",
-  "updated": "2026-12-30",
+  "updated": "2027-01-02",
   "items": [
    {
     "date": "2024-10-14",
@@ -991,7 +1009,7 @@
  },
  "media": {
   "method": "통계(연결된 기사 헤드라인 단어 빈도)",
-  "updated": "2026-12-30",
+  "updated": "2027-01-02",
   "top_words": [
    [
     "민주",
@@ -1042,6 +1060,10 @@
     4
    ],
    [
+    "부동산",
+    3
+   ],
+   [
     "총선",
     3
    ],
@@ -1078,7 +1100,7 @@
     2
    ],
    [
-    "부동산",
+    "의견",
     2
    ],
    [
@@ -1108,13 +1130,15 @@
    [
     "핵심",
     2
-   ],
-   [
-    "공급",
-    2
    ]
   ],
   "quotes": [
+   {
+    "date": "2026-12-29",
+    "quote": "책임 회피하는 듯한 자세나 태도는 옳지 못헤",
+    "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5HRVE3OVBkZlRRVlBneGc5R3lTTTZ0V2czWTBHdGxqRVQ5dzNCc0tpa2JNTkh2dlF3VHIzbHhESTVucnRCWDBnX20tdDJuRV9sb18tZnJfZko3eWVyYlE?oc=5",
+    "press": "주간경향"
+   },
    {
     "date": "2026-12-11",
     "quote": "한미의원연맹 방미 무산, 안타까워",
@@ -1126,6 +1150,12 @@
     "quote": "1주택 종부세 공제액 '14억 통일'이 다수 의견",
     "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE1YUWtycXBuX2JHbDRfVXMzZGNtYVphLTVSS3JkOHhjVkplX1VQR1gwUnV2QjM1NTJlb2RFZklkTkZDMFBIQVJoT2w0ZHR1cHFQVTNXQzJOTmItMk5mclMzTURyR0ZScGk2WjB6NlZVbnpvT2VfLWhTR9IBeEFVX3lxTFA4LWhfdURBQ0VKYzJ4dGk1bzc5cER1clk2VDdRTjdBNldxeTg2alNNb243em5KOERxQnpKMlp6a0tuWDRQcnVpRXZVbnBjV3VsalJTeUx0TXduY0pCOFNMcXBVaGpjYnFBMXFqWmEwWElQUEVtaC1zQQ?oc=5",
     "press": "MBC 뉴스"
+   },
+   {
+    "date": "2026-11-05",
+    "quote": "부동산 세제 의견 모아 靑 협의",
+    "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5XSGVDME5uU05KMjJfZXhoUVo1ZWgyOU5VVk9TYWhOek1IV214MFhiTHV6RjJRMUV2VkxTeDFpVm9Rbmo0aWF6UE40aDBnaWMxbXdQNnpkSXBCUQ?oc=5",
+    "press": "뉴스1"
    },
    {
     "date": "2026-10-21",
@@ -1338,8 +1368,8 @@
    "2026-08": 8,
    "2026-09": 1,
    "2026-10": 2,
-   "2026-11": 1,
-   "2026-12": 1
+   "2026-11": 2,
+   "2026-12": 2
   },
   "presses": [
    [

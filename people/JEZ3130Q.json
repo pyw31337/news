@@ -69,12 +69,12 @@
   {
    "name": "열린국회정보 국회의원 정보통합 API(ALLNAMEMBER)",
    "url": "https://open.assembly.go.kr/portal/data/service/selectAPIServicePage.do/OOWY4R001216HX11439",
-   "fetched": "2026-12-31"
+   "fetched": "2027-01-02"
   },
   {
    "name": "열린국회정보 국회의원 인적사항(nwvrqwxyaytdsfvhu)",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-31"
+   "fetched": "2027-01-02"
   }
  ],
  "bills": {
@@ -477,10 +477,28 @@
   "source": {
    "name": "열린국회정보 국회의원 발의법률안 API",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-31"
+   "fetched": "2027-01-02"
   }
  },
  "news": [
+  {
+   "date": "2027-01-01",
+   "title": "김형동 의원, 안동서 사법수호대회…“이재명 정권, 헌법 유린”",
+   "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1kaTdJZXRab1lONTBJTkVyOEwxdmFhX3pCcXVteTFGamh3UTNhVEpaTWI2cDlmZHNXWV9lUWUyc0xqRW5GeXZnbXJWUWVmMk5nQXRsby1HUTg4Ym5LaVNURFVDTTVBSUlqOU9sNg?oc=5",
+   "press": "서울뉴스통신",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2027-01-02"
+  },
+  {
+   "date": "2026-12-30",
+   "title": "김형동 의원, 마약류 관리법 개정안 발의..\"의료용 대마 국산화\"",
+   "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5OZGtkRE9NdWdmZ09XNEtfNTRZZkVkczhJVjViY0F5YUlxX1pwc0RkdVladEQ5dDdybkprLWc3ZWpLT0tNaVZCa1FnY0FOMUFEUDl2M0JsQUk?oc=5",
+   "press": "안동MBC",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2027-01-02"
+  },
   {
    "date": "2026-12-26",
    "title": "김형동 의원 , 안동 ‧ 예천 국회의원 예비후보 등록 완료",
@@ -2293,7 +2311,7 @@
  ],
  "incidents": {
   "method": "자동 분류(기사 제목 키워드) — 사실 확인 전 단계 포함, 유무죄를 뜻하지 않음",
-  "updated": "2026-12-30",
+  "updated": "2027-01-02",
   "items": [
    {
     "date": "2026-11-03",
@@ -2355,7 +2373,7 @@
  },
  "media": {
   "method": "통계(연결된 기사 헤드라인 단어 빈도)",
-  "updated": "2026-12-30",
+  "updated": "2027-01-02",
   "top_words": [
    [
     "국민의힘",
@@ -2374,15 +2392,15 @@
     13
    ],
    [
+    "안동서",
+    12
+   ],
+   [
     "선출",
     12
    ],
    [
     "예천",
-    11
-   ],
-   [
-    "안동서",
     11
    ],
    [
@@ -2404,6 +2422,18 @@
    [
     "TK",
     9
+   ],
+   [
+    "이재명",
+    8
+   ],
+   [
+    "개정안",
+    8
+   ],
+   [
+    "발의",
+    8
    ],
    [
     "정국인터뷰",
@@ -2438,10 +2468,6 @@
     7
    ],
    [
-    "이재명",
-    7
-   ],
-   [
     "국비",
     7
    ],
@@ -2458,14 +2484,6 @@
     7
    ],
    [
-    "발의",
-    7
-   ],
-   [
-    "개정안",
-    7
-   ],
-   [
     "의대",
     7
    ],
@@ -2479,6 +2497,18 @@
    ]
   ],
   "quotes": [
+   {
+    "date": "2027-01-01",
+    "quote": "이재명 정권, 헌법 유린",
+    "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1kaTdJZXRab1lONTBJTkVyOEwxdmFhX3pCcXVteTFGamh3UTNhVEpaTWI2cDlmZHNXWV9lUWUyc0xqRW5GeXZnbXJWUWVmMk5nQXRsby1HUTg4Ym5LaVNURFVDTTVBSUlqOU9sNg?oc=5",
+    "press": "서울뉴스통신"
+   },
+   {
+    "date": "2026-12-30",
+    "quote": "의료용 대마 국산화",
+    "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5OZGtkRE9NdWdmZ09XNEtfNTRZZkVkczhJVjViY0F5YUlxX1pwc0RkdVladEQ5dDdybkprLWc3ZWpLT0tNaVZCa1FnY0FOMUFEUDl2M0JsQUk?oc=5",
+    "press": "안동MBC"
+   },
    {
     "date": "2026-12-21",
     "quote": "사법부 독립은 민주주의 요체",
@@ -2826,12 +2856,6 @@
     "quote": "군위군 대구편입 4월 국회로",
     "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE50X0tacGRUdVRZSzBlSklTZXE5VGotNDBXWEk0aThjODZDR2xzbzl3OFVhSEZlOGZ4My0tWGRWdm5mWWpfYVFDeXh6WVhQZ1pNUENpdEh4NGxycXpoZjhNS21yS0l3SVE?oc=5",
     "press": "영남경제"
-   },
-   {
-    "date": "2020-10-13",
-    "quote": "얼어붙을지언정 곁불 안 쬔다",
-    "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1JV3FjamhTUDRUX0tiVUExVXh6bEhIRjJSX1pqUkFYbXYyZENpMXVWcUhlbmlWQ3pFS29JSDMyMlNzZ002bl9nV0ZXRzNwUUFuWlY0VTB3?oc=5",
-    "press": "중앙일보"
    }
   ],
   "by_month": {
@@ -2873,7 +2897,8 @@
    "2026-09": 17,
    "2026-10": 30,
    "2026-11": 33,
-   "2026-12": 33
+   "2026-12": 34,
+   "2027-01": 1
   },
   "presses": [
    [
@@ -2893,16 +2918,16 @@
     8
    ],
    [
+    "안동MBC",
+    7
+   ],
+   [
     "프레시안",
     7
    ],
    [
     "예천연합뉴스",
     7
-   ],
-   [
-    "안동MBC",
-    6
    ],
    [
     "OhmyNews",

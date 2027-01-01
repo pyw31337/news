@@ -53,12 +53,12 @@
   {
    "name": "열린국회정보 국회의원 정보통합 API(ALLNAMEMBER)",
    "url": "https://open.assembly.go.kr/portal/data/service/selectAPIServicePage.do/OOWY4R001216HX11439",
-   "fetched": "2026-12-31"
+   "fetched": "2027-01-02"
   },
   {
    "name": "열린국회정보 국회의원 인적사항(nwvrqwxyaytdsfvhu)",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-31"
+   "fetched": "2027-01-02"
   }
  ],
  "bills": {
@@ -66,7 +66,7 @@
    "22"
   ],
   "lead_count": 77,
-  "co_count": 352,
+  "co_count": 356,
   "passed": 29,
   "by_result": {
    "계류": 47,
@@ -110,7 +110,7 @@
     "name": "성폭력범죄의 처벌 등에 관한 특례법 일부개정법률안",
     "date": "2026-12-30",
     "age": 22,
-    "committee": null,
+    "committee": "법제사법위원회",
     "result": "계류",
     "proc_date": null,
     "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_07810C71BF4E4600ACF71EA9A78650&ageFrom=22&ageTo=22",
@@ -122,7 +122,7 @@
     "name": "개인정보 보호법 일부개정법률안",
     "date": "2026-12-30",
     "age": 22,
-    "committee": null,
+    "committee": "정무위원회",
     "result": "계류",
     "proc_date": null,
     "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_D90DC7BEAD384C0BBC30AE21CF1759&ageFrom=22&ageTo=22",
@@ -468,7 +468,7 @@
   "source": {
    "name": "열린국회정보 국회의원 발의법률안 API",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-31"
+   "fetched": "2027-01-02"
   }
  },
  "news": [
@@ -770,6 +770,15 @@
    "linked": "2026-10-30"
   },
   {
+   "date": "2024-04-03",
+   "title": "[총선 D-7] 민주, '김준혁 막말' 노심초사…'2012년 김용민' 악몽 우려도",
+   "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE02R1ZINjd1SlZDMV9ZWWxfQlBCZ1V4MmJIUy15ejVmNDVzSzlpY0UwUV9peUhGMFI2Q2JtLWg1Z0hkeWtPazl3NnJBdG5yQnF4UVdUeWh4bkhGUE3SAWBBVV95cUxQVW9Qa251dmw5S3ZRbl92UThWUVdyR1VzcVp6SkVlTHdVZ2RyVThLZUh4d25ndGFzVUxLMFB4U3laNG8yVXhrTUpJN19KSDdTYWRIb1hQcm9acEVOczg4TG8?oc=5",
+   "press": "연합뉴스",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2027-01-02"
+  },
+  {
    "date": "2024-03-28",
    "title": "더불어민주당 남양주병 김용민 후보, 본격 출정식 개최",
    "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9jV2tzMGVFdVJGTkl6aWNIeWNtWmc0UnF6NE9VVUdqOG9kRXpncnRpUXBTMnBBYlZSNVBUN1JVNVZCNGFObkQwS1h0R1VDQy10ODVOSUlEQ2RUd3M0X1lmNTBXYUpDQlpD?oc=5",
@@ -903,6 +912,15 @@
    "img": "",
    "via": "구글 뉴스 검색",
    "linked": "2026-12-17"
+  },
+  {
+   "date": "2022-10-14",
+   "title": "‘윤석열 퇴진 촛불집회’ 참석…김용민 민주 의원 고발당해",
+   "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9mUXBMbUktRWR5cXFHWlRfd01YaTFUNGVKTkNHVkhBVWpJb29vUXdFdUYteWl0b19DelJvck1pbGZXNmhMUzY5ZU9wM1NaeUR3NDUyWEI2bXVfRlF3S3JZbGhkOEh2UDVqSGp3?oc=5",
+   "press": "헤럴드경제",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2027-01-02"
   },
   {
    "date": "2022-08-22",
@@ -1096,7 +1114,7 @@
  ],
  "incidents": {
   "method": "자동 분류(기사 제목 키워드) — 사실 확인 전 단계 포함, 유무죄를 뜻하지 않음",
-  "updated": "2026-12-30",
+  "updated": "2027-01-02",
   "items": [
    {
     "date": "2024-04-03",
@@ -1118,16 +1136,23 @@
     "title": "\"尹대통령 빨리 퇴진시키자\" 김용민… '내란선동 혐의'로 고발 당해",
     "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE5UQ0NrN0xXX1paMnRnV3JSUm4wMVVMVktoa3ROa2VXY0FIbXg3YWNpLUZDX09pekVVampBbVdDX2ljZmVEWWtXOFZqNGFCYU1kWHRpS3FZYkdXemNVUjRtMEFVUlUwbTdoTkhvc0F1MkJEQUhscmVFTkc0WdIBgAFBVV95cUxOYWd4em9vSUNJSmVkdG9QNzVsQXRfTVIyTTVrMXZYTjhuN0FZTVMxakVubG5OWkV2MVppVkJzLXVxWnU4VXloMXRnV19WcW9vTlhIY0dvY184TE56a0VJNlBBc1FGdXNCV1diQTlINjN5TlQxYnVRZjZQb29uNl82Mw?oc=5",
     "press": "뉴데일리"
+   },
+   {
+    "date": "2022-10-14",
+    "stage": "수사",
+    "title": "‘윤석열 퇴진 촛불집회’ 참석…김용민 민주 의원 고발당해",
+    "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9mUXBMbUktRWR5cXFHWlRfd01YaTFUNGVKTkNHVkhBVWpJb29vUXdFdUYteWl0b19DelJvck1pbGZXNmhMUzY5ZU9wM1NaeUR3NDUyWEI2bXVfRlF3S3JZbGhkOEh2UDVqSGp3?oc=5",
+    "press": "헤럴드경제"
    }
   ]
  },
  "media": {
   "method": "통계(연결된 기사 헤드라인 단어 빈도)",
-  "updated": "2026-12-30",
+  "updated": "2027-01-02",
   "top_words": [
    [
     "민주",
-    23
+    25
    ],
    [
     "민주당",
@@ -1166,6 +1191,10 @@
     4
    ],
    [
+    "윤석열",
+    4
+   ],
+   [
     "개최",
     4
    ],
@@ -1175,10 +1204,6 @@
    ],
    [
     "아냐",
-    3
-   ],
-   [
-    "윤석열",
     3
    ],
    [
@@ -1484,7 +1509,7 @@
    "2022-05": 3,
    "2022-07": 1,
    "2022-08": 1,
-   "2022-10": 2,
+   "2022-10": 3,
    "2023-01": 1,
    "2023-04": 1,
    "2023-05": 1,
@@ -1494,7 +1519,7 @@
    "2023-11": 1,
    "2023-12": 2,
    "2024-03": 4,
-   "2024-04": 1,
+   "2024-04": 2,
    "2024-08": 1,
    "2024-11": 1,
    "2024-12": 1,

@@ -53,23 +53,23 @@
   {
    "name": "열린국회정보 국회의원 정보통합 API(ALLNAMEMBER)",
    "url": "https://open.assembly.go.kr/portal/data/service/selectAPIServicePage.do/OOWY4R001216HX11439",
-   "fetched": "2026-12-31"
+   "fetched": "2027-01-02"
   },
   {
    "name": "열린국회정보 국회의원 인적사항(nwvrqwxyaytdsfvhu)",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-31"
+   "fetched": "2027-01-02"
   }
  ],
  "bills": {
   "ages": [
    "22"
   ],
-  "lead_count": 122,
-  "co_count": 1500,
+  "lead_count": 123,
+  "co_count": 1504,
   "passed": 43,
   "by_result": {
-   "계류": 77,
+   "계류": 78,
    "수정가결": 1,
    "철회": 2,
    "대안반영폐기": 38,
@@ -106,16 +106,28 @@
    "2026-09": 3,
    "2026-10": 2,
    "2026-11": 2,
-   "2026-12": 6
+   "2026-12": 7
   },
   "recent": [
+   {
+    "id": "PRC_6700690FF5334EDAA994D0B283FF89",
+    "no": "2224682",
+    "name": "건축기본법 전부개정법률안",
+    "date": "2026-12-31",
+    "age": 22,
+    "committee": null,
+    "result": "계류",
+    "proc_date": null,
+    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_6700690FF5334EDAA994D0B283FF89&ageFrom=22&ageTo=22",
+    "proposer": "조인철의원 등 11인"
+   },
    {
     "id": "PRC_F1D18BAFE9D5460BB48D5522489329",
     "no": "2224580",
     "name": "자동차관리법 일부개정법률안",
     "date": "2026-12-30",
     "age": 22,
-    "committee": null,
+    "committee": "국토교통위원회",
     "result": "계류",
     "proc_date": null,
     "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_F1D18BAFE9D5460BB48D5522489329&ageFrom=22&ageTo=22",
@@ -456,24 +468,12 @@
     "proc_date": null,
     "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_P2O6M0T3S1R8V1B0A5Z5Y3F2D0C6L0&ageFrom=22&ageTo=22",
     "proposer": "조인철의원 등 20인"
-   },
-   {
-    "id": "PRC_S2R6Q0Q3Y2X4W1U0V1K1J4I6G8Y5W8",
-    "no": "2217749",
-    "name": "고향사랑 기부금에 관한 법률 일부개정법률안",
-    "date": "2026-03-25",
-    "age": 22,
-    "committee": "행정안전위원회",
-    "result": "계류",
-    "proc_date": null,
-    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_S2R6Q0Q3Y2X4W1U0V1K1J4I6G8Y5W8&ageFrom=22&ageTo=22",
-    "proposer": "조인철의원 등 19인"
    }
   ],
   "source": {
    "name": "열린국회정보 국회의원 발의법률안 API",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-31"
+   "fetched": "2027-01-02"
   }
  },
  "news": [

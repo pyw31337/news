@@ -77,23 +77,23 @@
   {
    "name": "열린국회정보 국회의원 정보통합 API(ALLNAMEMBER)",
    "url": "https://open.assembly.go.kr/portal/data/service/selectAPIServicePage.do/OOWY4R001216HX11439",
-   "fetched": "2026-12-31"
+   "fetched": "2027-01-02"
   },
   {
    "name": "열린국회정보 국회의원 인적사항(nwvrqwxyaytdsfvhu)",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-31"
+   "fetched": "2027-01-02"
   }
  ],
  "bills": {
   "ages": [
    "22"
   ],
-  "lead_count": 74,
-  "co_count": 829,
+  "lead_count": 75,
+  "co_count": 834,
   "passed": 23,
   "by_result": {
-   "계류": 51,
+   "계류": 52,
    "대안반영폐기": 21,
    "수정가결": 2
   },
@@ -115,9 +115,21 @@
    "2026-09": 3,
    "2026-10": 2,
    "2026-11": 3,
-   "2026-12": 5
+   "2026-12": 6
   },
   "recent": [
+   {
+    "id": "PRC_A6B2CE59DBDA4C86806E245A869688",
+    "no": "2224662",
+    "name": "폐기물처리시설 설치촉진 및 주변지역지원 등에 관한 법률 일부개정법률안",
+    "date": "2026-12-31",
+    "age": 22,
+    "committee": null,
+    "result": "계류",
+    "proc_date": null,
+    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_A6B2CE59DBDA4C86806E245A869688&ageFrom=22&ageTo=22",
+    "proposer": "안호영의원 등 11인"
+   },
    {
     "id": "PRC_596F089FEAEC41BE8C361F54B1CE82",
     "no": "2224291",
@@ -465,24 +477,12 @@
     "proc_date": "2026-10-01",
     "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_V2T5S1S2Q0R1Z1A7Y5Y1X3V3W1M2M7&ageFrom=22&ageTo=22",
     "proposer": "안호영의원 등 11인"
-   },
-   {
-    "id": "PRC_U2U5Q1Q2O0P1O1O7N5N6V4V9U8S8T8",
-    "no": "2214947",
-    "name": "분산에너지 활성화 특별법 일부개정법률안",
-    "date": "2025-12-05",
-    "age": 22,
-    "committee": "기후에너지환경노동위원회",
-    "result": "대안반영폐기",
-    "proc_date": "2026-08-20",
-    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_U2U5Q1Q2O0P1O1O7N5N6V4V9U8S8T8&ageFrom=22&ageTo=22",
-    "proposer": "안호영의원 등 11인"
    }
   ],
   "source": {
    "name": "열린국회정보 국회의원 발의법률안 API",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-31"
+   "fetched": "2027-01-02"
   }
  },
  "news": [

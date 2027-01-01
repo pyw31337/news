@@ -100,12 +100,12 @@
   {
    "name": "열린국회정보 국회의원 정보통합 API(ALLNAMEMBER)",
    "url": "https://open.assembly.go.kr/portal/data/service/selectAPIServicePage.do/OOWY4R001216HX11439",
-   "fetched": "2026-12-31"
+   "fetched": "2027-01-02"
   },
   {
    "name": "열린국회정보 국회의원 인적사항(nwvrqwxyaytdsfvhu)",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-31"
+   "fetched": "2027-01-02"
   }
  ],
  "bills": {
@@ -113,7 +113,7 @@
    "22"
   ],
   "lead_count": 51,
-  "co_count": 465,
+  "co_count": 468,
   "passed": 9,
   "by_result": {
    "계류": 42,
@@ -502,10 +502,19 @@
   "source": {
    "name": "열린국회정보 국회의원 발의법률안 API",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-31"
+   "fetched": "2027-01-02"
   }
  },
  "news": [
+  {
+   "date": "2026-12-31",
+   "title": "김석기 \"캄보디아 구금된 경주시 공무원 석방 위해 최선 다하겠다\"",
+   "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1CYnVZR1RNV1FfZ0pldXZXNjFnank1RHdoV2pFVkZTamFOdXI5bWFsa3BYc0l1Wnc1aEc5T0Eyd0pXZ1dKdVRSUnpEVkRCLVlhQTAzQXdueG05dw?oc=5",
+   "press": "한국경제",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2027-01-02"
+  },
   {
    "date": "2026-12-29",
    "title": "`외교통` 김석기…뒤늦은 대응에 외교 역량 시험대",
@@ -1868,7 +1877,7 @@
  ],
  "incidents": {
   "method": "자동 분류(기사 제목 키워드) — 사실 확인 전 단계 포함, 유무죄를 뜻하지 않음",
-  "updated": "2026-12-30",
+  "updated": "2027-01-02",
   "items": [
    {
     "date": "2026-12-20",
@@ -1923,7 +1932,7 @@
  },
  "media": {
   "method": "통계(연결된 기사 헤드라인 단어 빈도)",
-  "updated": "2026-12-30",
+  "updated": "2027-01-02",
   "top_words": [
    [
     "국민의힘",
@@ -1942,15 +1951,15 @@
     14
    ],
    [
+    "경주시",
+    12
+   ],
+   [
     "대법원장",
     12
    ],
    [
     "반대",
-    11
-   ],
-   [
-    "경주시",
     11
    ],
    [
@@ -2047,6 +2056,12 @@
    ]
   ],
   "quotes": [
+   {
+    "date": "2026-12-31",
+    "quote": "캄보디아 구금된 경주시 공무원 석방 위해 최선 다하겠다",
+    "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1CYnVZR1RNV1FfZ0pldXZXNjFnank1RHdoV2pFVkZTamFOdXI5bWFsa3BYc0l1Wnc1aEc5T0Eyd0pXZ1dKdVRSUnpEVkRCLVlhQTAzQXdueG05dw?oc=5",
+    "press": "한국경제"
+   },
    {
     "date": "2026-12-24",
     "quote": "세상만사 참견하더니",
@@ -2360,7 +2375,7 @@
    "2026-09": 10,
    "2026-10": 15,
    "2026-11": 6,
-   "2026-12": 29
+   "2026-12": 30
   },
   "presses": [
    [

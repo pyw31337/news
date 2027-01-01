@@ -67,23 +67,23 @@
   {
    "name": "열린국회정보 국회의원 정보통합 API(ALLNAMEMBER)",
    "url": "https://open.assembly.go.kr/portal/data/service/selectAPIServicePage.do/OOWY4R001216HX11439",
-   "fetched": "2026-12-31"
+   "fetched": "2027-01-02"
   },
   {
    "name": "열린국회정보 국회의원 인적사항(nwvrqwxyaytdsfvhu)",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-31"
+   "fetched": "2027-01-02"
   }
  ],
  "bills": {
   "ages": [
    "22"
   ],
-  "lead_count": 256,
-  "co_count": 1965,
+  "lead_count": 259,
+  "co_count": 1967,
   "passed": 80,
   "by_result": {
-   "계류": 176,
+   "계류": 179,
    "수정가결": 10,
    "원안가결": 3,
    "대안반영폐기": 67
@@ -119,16 +119,52 @@
    "2026-09": 8,
    "2026-10": 13,
    "2026-11": 1,
-   "2026-12": 9
+   "2026-12": 12
   },
   "recent": [
+   {
+    "id": "PRC_B1FC825729AE4DEC842757F3EDF33F",
+    "no": "2224690",
+    "name": "주민등록법 일부개정법률안",
+    "date": "2026-12-31",
+    "age": 22,
+    "committee": null,
+    "result": "계류",
+    "proc_date": null,
+    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_B1FC825729AE4DEC842757F3EDF33F&ageFrom=22&ageTo=22",
+    "proposer": "이수진의원 등 10인"
+   },
+   {
+    "id": "PRC_5B88F258A27D4598863A7395FD01D8",
+    "no": "2224689",
+    "name": "보건의료기술 진흥법 일부개정법률안",
+    "date": "2026-12-31",
+    "age": 22,
+    "committee": null,
+    "result": "계류",
+    "proc_date": null,
+    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_5B88F258A27D4598863A7395FD01D8&ageFrom=22&ageTo=22",
+    "proposer": "이수진의원 등 12인"
+   },
+   {
+    "id": "PRC_DF610146AAD944AEAC527A9B94A406",
+    "no": "2224652",
+    "name": "소송촉진 등에 관한 특례법 일부개정법률안",
+    "date": "2026-12-31",
+    "age": 22,
+    "committee": null,
+    "result": "계류",
+    "proc_date": null,
+    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_DF610146AAD944AEAC527A9B94A406&ageFrom=22&ageTo=22",
+    "proposer": "이수진의원 등 10인"
+   },
    {
     "id": "PRC_247D8D624757429784DA9BBCB82548",
     "no": "2224630",
     "name": "국민연금법 일부개정법률안",
     "date": "2026-12-30",
     "age": 22,
-    "committee": null,
+    "committee": "보건복지위원회",
     "result": "계류",
     "proc_date": null,
     "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_247D8D624757429784DA9BBCB82548&ageFrom=22&ageTo=22",
@@ -445,48 +481,12 @@
     "proc_date": "2026-09-17",
     "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_A2I6H0H9F0G8E1F8A1B4Z4Y7Y2X4X2&ageFrom=22&ageTo=22",
     "proposer": "이수진의원 등 13인"
-   },
-   {
-    "id": "PRC_J2K6I0H9H0P8P1O8P1N3N1M8U8U7S7",
-    "no": "2221224",
-    "name": "성매매방지 및 피해자보호 등에 관한 법률 일부개정법률안",
-    "date": "2026-09-09",
-    "age": 22,
-    "committee": "성평등가족위원회",
-    "result": "원안가결",
-    "proc_date": "2026-09-17",
-    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_J2K6I0H9H0P8P1O8P1N3N1M8U8U7S7&ageFrom=22&ageTo=22",
-    "proposer": "이수진의원 등 11인"
-   },
-   {
-    "id": "PRC_H2I6E0E9D0B8C1A8B1I4J0H9G7G0F3",
-    "no": "2221223",
-    "name": "아동·청소년의 성보호에 관한 법률 일부개정법률안",
-    "date": "2026-09-09",
-    "age": 22,
-    "committee": "성평등가족위원회",
-    "result": "대안반영폐기",
-    "proc_date": "2026-09-17",
-    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_H2I6E0E9D0B8C1A8B1I4J0H9G7G0F3&ageFrom=22&ageTo=22",
-    "proposer": "이수진의원 등 11인"
-   },
-   {
-    "id": "PRC_B2Z6A0H9I0H7F1F5E5F8M2N7L1K5K1",
-    "no": "2221151",
-    "name": "기초연금법 일부개정법률안",
-    "date": "2026-09-08",
-    "age": 22,
-    "committee": "보건복지위원회",
-    "result": "계류",
-    "proc_date": null,
-    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_B2Z6A0H9I0H7F1F5E5F8M2N7L1K5K1&ageFrom=22&ageTo=22",
-    "proposer": "이수진의원 등 11인"
    }
   ],
   "source": {
    "name": "열린국회정보 국회의원 발의법률안 API",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-31"
+   "fetched": "2027-01-02"
   }
  },
  "news": [

@@ -71,23 +71,23 @@
   {
    "name": "열린국회정보 국회의원 정보통합 API(ALLNAMEMBER)",
    "url": "https://open.assembly.go.kr/portal/data/service/selectAPIServicePage.do/OOWY4R001216HX11439",
-   "fetched": "2026-12-31"
+   "fetched": "2027-01-02"
   },
   {
    "name": "열린국회정보 국회의원 인적사항(nwvrqwxyaytdsfvhu)",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-31"
+   "fetched": "2027-01-02"
   }
  ],
  "bills": {
   "ages": [
    "22"
   ],
-  "lead_count": 65,
-  "co_count": 691,
+  "lead_count": 66,
+  "co_count": 692,
   "passed": 12,
   "by_result": {
-   "계류": 53,
+   "계류": 54,
    "대안반영폐기": 10,
    "수정가결": 2
   },
@@ -109,9 +109,22 @@
    "2026-07": 7,
    "2026-08": 1,
    "2026-10": 10,
-   "2026-11": 1
+   "2026-11": 1,
+   "2026-12": 1
   },
   "recent": [
+   {
+    "id": "PRC_330E692DCCE8454B87891510A5874E",
+    "no": "2224679",
+    "name": "교통약자의 이동편의 증진법 일부개정법률안",
+    "date": "2026-12-31",
+    "age": 22,
+    "committee": null,
+    "result": "계류",
+    "proc_date": null,
+    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_330E692DCCE8454B87891510A5874E&ageFrom=22&ageTo=22",
+    "proposer": "진성준의원 등 11인"
+   },
    {
     "id": "PRC_E8168BA35F4F4F7D8B6D5DECF13351",
     "no": "2223091",
@@ -459,24 +472,12 @@
     "proc_date": null,
     "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_U2C5A1A1Z2A8Y1Y3G4H0F5E5E2D5D9&ageFrom=22&ageTo=22",
     "proposer": "진성준의원 등 11인"
-   },
-   {
-    "id": "PRC_O2N5N1V1W2U8V1T3T4S0S1I7G2G0F8",
-    "no": "2214929",
-    "name": "장애인·노인 등을 위한 보조기기 지원 및 활용촉진에 관한 법률 일부개정법률안",
-    "date": "2025-12-04",
-    "age": 22,
-    "committee": "보건복지위원회",
-    "result": "계류",
-    "proc_date": null,
-    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_O2N5N1V1W2U8V1T3T4S0S1I7G2G0F8&ageFrom=22&ageTo=22",
-    "proposer": "진성준의원 등 10인"
    }
   ],
   "source": {
    "name": "열린국회정보 국회의원 발의법률안 API",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-31"
+   "fetched": "2027-01-02"
   }
  },
  "news": [
@@ -1188,12 +1189,12 @@
  ],
  "incidents": {
   "method": "자동 분류(기사 제목 키워드) — 사실 확인 전 단계 포함, 유무죄를 뜻하지 않음",
-  "updated": "2027-01-01",
+  "updated": "2027-01-02",
   "items": []
  },
  "media": {
   "method": "통계(연결된 기사 헤드라인 단어 빈도)",
-  "updated": "2027-01-01",
+  "updated": "2027-01-02",
   "top_words": [
    [
     "민주",

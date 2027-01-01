@@ -59,12 +59,12 @@
   {
    "name": "열린국회정보 국회의원 정보통합 API(ALLNAMEMBER)",
    "url": "https://open.assembly.go.kr/portal/data/service/selectAPIServicePage.do/OOWY4R001216HX11439",
-   "fetched": "2026-12-31"
+   "fetched": "2027-01-02"
   },
   {
    "name": "열린국회정보 국회의원 인적사항(nwvrqwxyaytdsfvhu)",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-31"
+   "fetched": "2027-01-02"
   }
  ],
  "bills": {
@@ -459,7 +459,7 @@
   "source": {
    "name": "열린국회정보 국회의원 발의법률안 API",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-31"
+   "fetched": "2027-01-02"
   }
  },
  "news": [
@@ -471,6 +471,16 @@
    "img": "",
    "via": "구글 뉴스 검색",
    "linked": "2027-01-01"
+  },
+  {
+   "date": "2027-01-01",
+   "title": "진종오 \"장동혁, 결국 한동훈 죽이러…李에게 고마운 국민의힘 대표\"",
+   "url": "https://n.news.naver.com/article/119/0003173198",
+   "press": "데일리안",
+   "img": "https://imgnews.pstatic.net/image/119/2027/01/01/0003173198_001_20270101174211997.jpg?type=w800",
+   "via": "렛츠뉴스 수집",
+   "issue": "i27c6f0e0",
+   "linked": "2027-01-02"
   },
   {
    "date": "2026-12-30",
@@ -2896,7 +2906,7 @@
  ],
  "incidents": {
   "method": "자동 분류(기사 제목 키워드) — 사실 확인 전 단계 포함, 유무죄를 뜻하지 않음",
-  "updated": "2027-01-01",
+  "updated": "2027-01-02",
   "items": [
    {
     "date": "2026-12-10",
@@ -3000,11 +3010,11 @@
  },
  "media": {
   "method": "통계(연결된 기사 헤드라인 단어 빈도)",
-  "updated": "2027-01-01",
+  "updated": "2027-01-02",
   "top_words": [
    [
     "국민의힘",
-    62
+    63
    ],
    [
     "징계",
@@ -3032,7 +3042,7 @@
    ],
    [
     "장동혁",
-    27
+    28
    ],
    [
     "투포환",
@@ -3047,12 +3057,12 @@
     24
    ],
    [
-    "돌려차기",
+    "한동훈",
     22
    ],
    [
-    "한동훈",
-    21
+    "돌려차기",
+    22
    ],
    [
     "가처분",
@@ -3129,6 +3139,12 @@
     "quote": "당 윤리위 징계 부당…근거 요구",
     "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9lNkpWVjQ3cUtLVEdVdzhYZWhmNV9HNC1MTGlrTTdUZkYxbUVyVjNwSmtMVWRTRS1BNHp1TndEaHJPVW84MWJDU3pGTmFWY296eEl4djU2YmsxZ2p6cHc?oc=5",
     "press": "KBS 뉴스"
+   },
+   {
+    "date": "2027-01-01",
+    "quote": "장동혁, 결국 한동훈 죽이러…李에게 고마운 국민의힘 대표",
+    "url": "https://n.news.naver.com/article/119/0003173198",
+    "press": "데일리안"
    },
    {
     "date": "2026-12-30",
@@ -3477,12 +3493,6 @@
     "quote": "동료를 '죄수'라 한 박충권, 사과하고 대변인직 사퇴를",
     "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE50Znk2b3JONG02LW9ndDlBSTk0enBVU0RnMDhwVHMyMmdyQzVTU1pPS2VuNHo4VUdyOTZnamtYUGlSRXEyUi1TeE9uUmJSX1ZSQWhQeWpaMktpUQ?oc=5",
     "press": "뉴스1"
-   },
-   {
-    "date": "2026-12-02",
-    "quote": "비상계엄 다시 사과…국민 신뢰 되찾았는지 물어야",
-    "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE1uQlpRZXNleEQ2X2hIYzZpam52em5HQTlDVk9lYmNMUlg2V3RGSTZkWkRzRjZjemcxVUUwMTZGNllVYVMtckhiMzRyVnk5Zw?oc=5",
-    "press": "www.dt.co.kr"
    }
   ],
   "by_month": {
@@ -3502,7 +3512,7 @@
    "2026-10": 61,
    "2026-11": 33,
    "2026-12": 85,
-   "2027-01": 1
+   "2027-01": 2
   },
   "presses": [
    [
@@ -3519,7 +3529,7 @@
    ],
    [
     "데일리안",
-    13
+    14
    ],
    [
     "뉴스핌",

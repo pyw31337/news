@@ -44,23 +44,23 @@
   {
    "name": "열린국회정보 국회의원 정보통합 API(ALLNAMEMBER)",
    "url": "https://open.assembly.go.kr/portal/data/service/selectAPIServicePage.do/OOWY4R001216HX11439",
-   "fetched": "2026-12-31"
+   "fetched": "2027-01-02"
   },
   {
    "name": "열린국회정보 국회의원 인적사항(nwvrqwxyaytdsfvhu)",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-31"
+   "fetched": "2027-01-02"
   }
  ],
  "bills": {
   "ages": [
    "22"
   ],
-  "lead_count": 106,
-  "co_count": 1699,
+  "lead_count": 107,
+  "co_count": 1701,
   "passed": 15,
   "by_result": {
-   "계류": 90,
+   "계류": 91,
    "대안반영폐기": 11,
    "원안가결": 2,
    "철회": 1,
@@ -87,9 +87,21 @@
    "2026-07": 4,
    "2026-08": 5,
    "2026-11": 15,
-   "2026-12": 7
+   "2026-12": 8
   },
   "recent": [
+   {
+    "id": "PRC_27A0FC31131B4508ACD7EF3E9AD73B",
+    "no": "2224654",
+    "name": "관광진흥법 일부개정법률안",
+    "date": "2026-12-31",
+    "age": 22,
+    "committee": null,
+    "result": "계류",
+    "proc_date": null,
+    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_27A0FC31131B4508ACD7EF3E9AD73B&ageFrom=22&ageTo=22",
+    "proposer": "조계원의원 등 10인"
+   },
    {
     "id": "PRC_A2EDB4E0A86C4125BF36D92B28C77E",
     "no": "2224003",
@@ -437,24 +449,12 @@
     "proc_date": null,
     "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_W2V6V0T7U1C4A1B6Z0A7Y0Z1G4H0G9&ageFrom=22&ageTo=22",
     "proposer": "조계원의원 등 10인"
-   },
-   {
-    "id": "PRC_I2N6T0T6S1Q8X1W4V2R1Q4Z2Y5X3F0",
-    "no": "2220088",
-    "name": "문화예술진흥법 전부개정법률안",
-    "date": "2026-07-21",
-    "age": 22,
-    "committee": "문화체육관광위원회",
-    "result": "계류",
-    "proc_date": null,
-    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_I2N6T0T6S1Q8X1W4V2R1Q4Z2Y5X3F0&ageFrom=22&ageTo=22",
-    "proposer": "조계원의원 등 14인"
    }
   ],
   "source": {
    "name": "열린국회정보 국회의원 발의법률안 API",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-31"
+   "fetched": "2027-01-02"
   }
  },
  "news": [

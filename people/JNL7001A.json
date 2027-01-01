@@ -60,24 +60,24 @@
   {
    "name": "열린국회정보 국회의원 정보통합 API(ALLNAMEMBER)",
    "url": "https://open.assembly.go.kr/portal/data/service/selectAPIServicePage.do/OOWY4R001216HX11439",
-   "fetched": "2026-12-31"
+   "fetched": "2027-01-02"
   },
   {
    "name": "열린국회정보 국회의원 인적사항(nwvrqwxyaytdsfvhu)",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-31"
+   "fetched": "2027-01-02"
   }
  ],
  "bills": {
   "ages": [
    "22"
   ],
-  "lead_count": 225,
-  "co_count": 1799,
-  "passed": 71,
+  "lead_count": 227,
+  "co_count": 1800,
+  "passed": 72,
   "by_result": {
-   "계류": 154,
-   "대안반영폐기": 57,
+   "계류": 155,
+   "대안반영폐기": 58,
    "수정가결": 11,
    "원안가결": 3
   },
@@ -111,9 +111,33 @@
    "2026-09": 5,
    "2026-10": 6,
    "2026-11": 24,
-   "2026-12": 26
+   "2026-12": 28
   },
   "recent": [
+   {
+    "id": "PRC_F458769180244A3198CE9573CA2804",
+    "no": "2224676",
+    "name": "농어업인의 안전보험 및 안전재해예방에 관한 법률 일부개정법률안",
+    "date": "2026-12-31",
+    "age": 22,
+    "committee": null,
+    "result": "계류",
+    "proc_date": null,
+    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_F458769180244A3198CE9573CA2804&ageFrom=22&ageTo=22",
+    "proposer": "김선교의원 등 11인"
+   },
+   {
+    "id": "PRC_657EF768613148B19C7EA3970BFCAD",
+    "no": "2224655",
+    "name": "지방세특례제한법 일부개정법률안",
+    "date": "2026-12-31",
+    "age": 22,
+    "committee": null,
+    "result": "계류",
+    "proc_date": null,
+    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_657EF768613148B19C7EA3970BFCAD&ageFrom=22&ageTo=22",
+    "proposer": "김선교의원 등 12인"
+   },
    {
     "id": "PRC_85043DEE482643468359D57725C3D5",
     "no": "2224504",
@@ -449,39 +473,24 @@
     "proc_date": null,
     "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_E8ED06A117FA4BB58CBC8B00B2B682&ageFrom=22&ageTo=22",
     "proposer": "김선교의원 등 10인"
-   },
-   {
-    "id": "PRC_314DBFDDC6764F0C9FBDF5D0ED5701",
-    "no": "2223353",
-    "name": "지역사랑상품권 이용 활성화에 관한 법률 일부개정법률안",
-    "date": "2026-11-27",
-    "age": 22,
-    "committee": "행정안전위원회",
-    "result": "계류",
-    "proc_date": null,
-    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_314DBFDDC6764F0C9FBDF5D0ED5701&ageFrom=22&ageTo=22",
-    "proposer": "김선교의원 등 10인"
-   },
-   {
-    "id": "PRC_C6E2AAD56D87461390C4FDBA950E4B",
-    "no": "2223341",
-    "name": "통일교육 지원법 일부개정법률안",
-    "date": "2026-11-27",
-    "age": 22,
-    "committee": "외교통일위원회",
-    "result": "계류",
-    "proc_date": null,
-    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_C6E2AAD56D87461390C4FDBA950E4B&ageFrom=22&ageTo=22",
-    "proposer": "김선교의원 등 10인"
    }
   ],
   "source": {
    "name": "열린국회정보 국회의원 발의법률안 API",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-31"
+   "fetched": "2027-01-02"
   }
  },
  "news": [
+  {
+   "date": "2026-12-31",
+   "title": "[신년사] 김선교 의원 “식품산업 발전 가로막는 불합리한 제도 개선”",
+   "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9RU0J0RUhBcTFXVHhNUEVmZ2hpTmI0clNsek5NYzNLekFvNUktTVNSRmVGai1ON0dPb25ueTEzTWs2QTBOMWZSeUdUUFpYZTI0UEZFRm94NG5SeVN3TzZWejVwNkFpZw?oc=5",
+   "press": "푸드투데이",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2027-01-02"
+  },
   {
    "date": "2026-12-30",
    "title": "김선교 의원,바다에서 강·호수까지 해양레저산업 미래 성장 동력으로「해양레저산업 육성 및 지원에 관한 법률」대표발의!",
@@ -510,6 +519,15 @@
    "linked": "2026-12-30"
   },
   {
+   "date": "2026-12-30",
+   "title": "김선교 의원, 산림 내 불법행위 대부분 ‘산지전용’",
+   "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTFBXWXo4aGJ1aGtKT1Q5aENySldQVHdLYWhYWTItcUM4dDVXZEg2S1Z0cEtuXzdINzh2TWRsMjA0bnloQ05RLV9wX2RZell6WWY4dVVqdFVPTjRBS2ZrOV9QcXNRbFFKSnk3cEZkUE5PVG5tdVoteWhuMw?oc=5",
+   "press": "ecojournal.co.kr",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2027-01-02"
+  },
+  {
    "date": "2026-12-29",
    "title": "김선교 의원, 해양레저산업 육성법 대표 발의",
    "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1fNmc5RERLQzNUNmhUNm5ldVV6bklGT3U1MHZKOVg0SE9pVUI2Q2I3MHo3Z2pyeE9zN1U0VFg1U2VncWhvaWpjNldsS0JCUWNsYWtIbTM4QTFGcDZUMmlkdldIMC1RMjUyeUhub0VB?oc=5",
@@ -517,6 +535,24 @@
    "img": "",
    "via": "구글 뉴스 검색",
    "linked": "2026-12-30"
+  },
+  {
+   "date": "2026-12-29",
+   "title": "김선교 의원,'해양레저산업 육성법' 대표발의",
+   "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1naEtqM1Uyd1E3MDVZczNkU1hVWmFrbGREN3FrWDFoci14MW55WGs3RFYxTDJ5ZDh4cVNlVm5RN2k4V09HQXZodGRvWXlsZnhKS3FfQzZvMXBhRGZpSnlYR21fdVIyT05RdENjUEtlZmFJYkY3?oc=5",
+   "press": "글로벌뉴스통신GNA",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2027-01-02"
+  },
+  {
+   "date": "2026-12-29",
+   "title": "김선교 의원, `해양레저산업 육성 및 지원에 관한 법률` 대표발의!",
+   "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE5EZldTR3lBTjdCNjUwQW1ITHhMY3QzYzBmdUVCYzVkOWxrM0gwbmRGQ3FGUHdUMzQweW9FZDR5Q0pSSGc0V21la0JmenBFNjlWOHJwd0NPTW4tSnhGbVZraE9TUQ?oc=5",
+   "press": "더뉴스코리아",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2027-01-02"
   },
   {
    "date": "2026-12-24",
@@ -553,6 +589,15 @@
    "img": "",
    "via": "구글 뉴스 검색",
    "linked": "2026-12-20"
+  },
+  {
+   "date": "2026-12-18",
+   "title": "[팝업뉴스 현장취재] 김선교 의원, 양평군민회 창립 추진 환영…“지역 발전의 구심체 되길”",
+   "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBUMlJmLW5pazRULTVRTTBTNDFWb1E3S2czZ3N3SkJRek8zS2JRQWJhdDZvQWxtQWliT3c3RmtsV00wNE55UUxmdTNNYkNmSXFCRV9yUkFR?oc=5",
+   "press": "팝업뉴스",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2027-01-02"
   },
   {
    "date": "2026-12-16",
@@ -1282,6 +1327,15 @@
    "img": "",
    "via": "구글 뉴스 검색",
    "linked": "2026-10-30"
+  },
+  {
+   "date": "2026-10-14",
+   "title": "[국감] 김선교 \"식당 점령한 중국산 김치, 휴게소부터 100% 국산으로\"",
+   "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE4xTWtyQ3MtUDZNcFNZX252RjRUZ2l0cm9STWZkZmxNUTFzd011VXFWQ2hOZmtyR3paeHU2T19yb1lSdmpYM0lQX0NuTWY1NGotd1ZSUU5kLVg0b3pZWWtvbzJndk42MThG?oc=5",
+   "press": "일간경기",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2027-01-02"
   },
   {
    "date": "2026-10-13",
@@ -2357,7 +2411,7 @@
  ],
  "incidents": {
   "method": "자동 분류(기사 제목 키워드) — 사실 확인 전 단계 포함, 유무죄를 뜻하지 않음",
-  "updated": "2026-12-30",
+  "updated": "2027-01-02",
   "items": [
    {
     "date": "2026-12-16",
@@ -2580,7 +2634,7 @@
  },
  "media": {
   "method": "통계(연결된 기사 헤드라인 단어 빈도)",
-  "updated": "2026-12-30",
+  "updated": "2027-01-02",
   "top_words": [
    [
     "국민의힘",
@@ -2627,16 +2681,16 @@
     10
    ],
    [
+    "추진",
+    9
+   ],
+   [
     "농협",
     9
    ],
    [
     "특혜",
     9
-   ],
-   [
-    "추진",
-    8
    ],
    [
     "공흥지구",
@@ -2655,6 +2709,10 @@
     8
    ],
    [
+    "대표발의",
+    7
+   ],
+   [
     "내년",
     7
    ],
@@ -2669,6 +2727,10 @@
    [
     "출석",
     7
+   ],
+   [
+    "해양레저산업",
+    6
    ],
    [
     "발의",
@@ -2693,22 +2755,26 @@
    [
     "일가",
     6
-   ],
-   [
-    "선출",
-    6
-   ],
-   [
-    "경기도당위원장",
-    6
    ]
   ],
   "quotes": [
+   {
+    "date": "2026-12-31",
+    "quote": "식품산업 발전 가로막는 불합리한 제도 개선",
+    "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9RU0J0RUhBcTFXVHhNUEVmZ2hpTmI0clNsek5NYzNLekFvNUktTVNSRmVGai1ON0dPb25ueTEzTWs2QTBOMWZSeUdUUFpYZTI0UEZFRm94NG5SeVN3TzZWejVwNkFpZw?oc=5",
+    "press": "푸드투데이"
+   },
    {
     "date": "2026-12-21",
     "quote": "군사기밀 누설행위에 대한 처벌 강화해야",
     "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBUeDRKV3hKRkQxZlg3TWdmckwzRHJ1SWt0ZmJILWpuc3kwNGJ6My0zS29oU2FwTVo0N0RrbllHdG5wNmQyR2tmR29zRjRDMDJ4TF9rejNOdmVMVE5HLXJHWlZULTcyc2tOR2dBN3Bn?oc=5",
     "press": "전국매일신문"
+   },
+   {
+    "date": "2026-12-18",
+    "quote": "지역 발전의 구심체 되길",
+    "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBUMlJmLW5pazRULTVRTTBTNDFWb1E3S2czZ3N3SkJRek8zS2JRQWJhdDZvQWxtQWliT3c3RmtsV00wNE55UUxmdTNNYkNmSXFCRV9yUkFR?oc=5",
+    "press": "팝업뉴스"
    },
    {
     "date": "2026-12-15",
@@ -2921,6 +2987,12 @@
     "press": "머니투데이"
    },
    {
+    "date": "2026-10-14",
+    "quote": "식당 점령한 중국산 김치, 휴게소부터 100% 국산으로",
+    "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE4xTWtyQ3MtUDZNcFNZX252RjRUZ2l0cm9STWZkZmxNUTFzd011VXFWQ2hOZmtyR3paeHU2T19yb1lSdmpYM0lQX0NuTWY1NGotd1ZSUU5kLVg0b3pZWWtvbzJndk42MThG?oc=5",
+    "press": "일간경기"
+   },
+   {
     "date": "2026-10-12",
     "quote": "해양교통안전공단, 5년 연속 채용 부적정 적발",
     "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5UOEkyNkV3TjMyQktzbHRuYTVnQkxibWpZOUR5WnB3VmZCQ0tWTDduNE9iLXJPNndyaHN1NGpOaTduMktSU1F6a0N0OWRmNElRdlRWR3pjS2xrcHB2Uzg3U1lDNGh2dzBhS1NR?oc=5",
@@ -3045,24 +3117,6 @@
     "quote": "죄송하다, 긴장했다",
     "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBVUTI4RjhkWUk2dktCZjRLSjhDek5SOEVTVHdZZVByZkFwWDNrT1IyQUxSdVh3eFM5YUw5eUVINHpDUjRLNHhKZ0cxWEJFQjhXMjVyLXgwRnpSZ3M?oc=5",
     "press": "KBS 뉴스"
-   },
-   {
-    "date": "2026-05-22",
-    "quote": "결과 내는 시장 필요",
-    "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE55bEtvNDVZdVQyNkxMa1ZWWHpoLUJUSnY0UW5EN1lRalJ2NkZTOEFiMjBKUl84MmMwNW5OcmVJQmxGUjlsakllSU0yTlZCTng3OEx4VkdYSk9ZNE0?oc=5",
-    "press": "경기일보"
-   },
-   {
-    "date": "2026-05-20",
-    "quote": "반도체 특별법 ‘수도권 배제’는 자해 행위…조항 철회해야",
-    "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE56My1uQTdEblBnR2lkeXQtSVhGaGRrUFdMU2lZNTZlYUlOV1NWSzNIUDQzY252RXcxbGVTdzFXUnhPVHpISFp3OFhybVBpN092Y3hwVV9zb1ROMlU?oc=5",
-    "press": "경기일보"
-   },
-   {
-    "date": "2026-05-06",
-    "quote": "경기도가 이겨야 대한민국 살아…오만한 정권 폭주 막겠다",
-    "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1iU2tRX1hzV2h0NzZHeXlRWGZlY0d5NDFldUdNdnJ3UUlDRlotOVRKXy1rUG9aWkQwMjZ1dGVraGhsZFFHdGdrMkQ1a0RiYkprY2xKYmJaTjlEdTg?oc=5",
-    "press": "경기일보"
    }
   ],
   "by_month": {
@@ -3092,9 +3146,9 @@
    "2026-07": 12,
    "2026-08": 9,
    "2026-09": 15,
-   "2026-10": 51,
+   "2026-10": 52,
    "2026-11": 32,
-   "2026-12": 17
+   "2026-12": 22
   },
   "presses": [
    [
@@ -3103,7 +3157,7 @@
    ],
    [
     "팝업뉴스",
-    9
+    10
    ],
    [
     "일간투데이",

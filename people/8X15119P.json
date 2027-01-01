@@ -82,23 +82,23 @@
   {
    "name": "열린국회정보 국회의원 정보통합 API(ALLNAMEMBER)",
    "url": "https://open.assembly.go.kr/portal/data/service/selectAPIServicePage.do/OOWY4R001216HX11439",
-   "fetched": "2026-12-31"
+   "fetched": "2027-01-02"
   },
   {
    "name": "열린국회정보 국회의원 인적사항(nwvrqwxyaytdsfvhu)",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-31"
+   "fetched": "2027-01-02"
   }
  ],
  "bills": {
   "ages": [
    "22"
   ],
-  "lead_count": 44,
+  "lead_count": 45,
   "co_count": 634,
   "passed": 12,
   "by_result": {
-   "계류": 32,
+   "계류": 33,
    "대안반영폐기": 11,
    "수정가결": 1
   },
@@ -118,9 +118,21 @@
    "2026-08": 1,
    "2026-10": 1,
    "2026-11": 1,
-   "2026-12": 2
+   "2026-12": 3
   },
   "recent": [
+   {
+    "id": "PRC_2EA93F8FC7F94E51A107E5D272C492",
+    "no": "2224646",
+    "name": "철도산업발전기본법 일부개정법률안",
+    "date": "2026-12-31",
+    "age": 22,
+    "committee": null,
+    "result": "계류",
+    "proc_date": null,
+    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_2EA93F8FC7F94E51A107E5D272C492&ageFrom=22&ageTo=22",
+    "proposer": "윤한홍의원 등 10인"
+   },
    {
     "id": "PRC_8F643783FB344D5A8A0579ABA520B8",
     "no": "2224198",
@@ -468,24 +480,12 @@
     "proc_date": null,
     "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_X2E5F0E2C2C4A1B7X2Y1W4W0V9T9U9&ageFrom=22&ageTo=22",
     "proposer": "윤한홍의원 등 12인"
-   },
-   {
-    "id": "PRC_M2N5L0M2K2K4T1R7R1Q2Q4P5P2L1M0",
-    "no": "2208581",
-    "name": "고엽제후유의증 등 환자지원 및 단체설립에 관한 법률 일부개정법률안",
-    "date": "2025-02-28",
-    "age": 22,
-    "committee": "정무위원회",
-    "result": "계류",
-    "proc_date": null,
-    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_M2N5L0M2K2K4T1R7R1Q2Q4P5P2L1M0&ageFrom=22&ageTo=22",
-    "proposer": "윤한홍의원 등 12인"
    }
   ],
   "source": {
    "name": "열린국회정보 국회의원 발의법률안 API",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-31"
+   "fetched": "2027-01-02"
   }
  },
  "news": [

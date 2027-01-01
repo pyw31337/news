@@ -33,12 +33,12 @@
   {
    "name": "열린국회정보 국회의원 정보통합 API(ALLNAMEMBER)",
    "url": "https://open.assembly.go.kr/portal/data/service/selectAPIServicePage.do/OOWY4R001216HX11439",
-   "fetched": "2026-12-31"
+   "fetched": "2027-01-02"
   },
   {
    "name": "열린국회정보 국회의원 인적사항(nwvrqwxyaytdsfvhu)",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-31"
+   "fetched": "2027-01-02"
   }
  ],
  "bills": {
@@ -46,7 +46,7 @@
    "22"
   ],
   "lead_count": 48,
-  "co_count": 683,
+  "co_count": 684,
   "passed": 9,
   "by_result": {
    "계류": 39,
@@ -437,7 +437,7 @@
   "source": {
    "name": "열린국회정보 국회의원 발의법률안 API",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-31"
+   "fetched": "2027-01-02"
   }
  },
  "news": [
@@ -485,6 +485,15 @@
    "img": "",
    "via": "구글 뉴스 검색",
    "linked": "2026-12-30"
+  },
+  {
+   "date": "2026-12-28",
+   "title": "노종면 '고법 판사 탄핵' 발언 파장…주진우 \"이재명 죄 지우기 목적 자백한 것\"",
+   "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE12dWlLQXMxNHFCTV90d3lfdVhXY2RKbHFSRXJwSGpsRXF3dmhXZGVkamxodjZoYklicU9ZVThUNWwyb1pxalh0VXRNRXE4N1VTSWpZekhLczQ0dnJ0cDdJTmRlRlBUamVxN3JIdVBKd9IBc0FVX3lxTFBvVHFoUHdEeThtSFFGNU15QVlpNnpma2ZUQU9CbUgxZ1lRNExxSmdweVE0NWJCdzd3VGV3NEU4NC1FZHZtU2l3RWVvZVhJSmxPUW5oTmY0WTdKanNFZWlZUjNNS3poMmNONTZkZVpVcXpmczg?oc=5",
+   "press": "뉴스웍스",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2027-01-02"
   },
   {
    "date": "2026-12-17",
@@ -930,7 +939,7 @@
  ],
  "incidents": {
   "method": "자동 분류(기사 제목 키워드) — 사실 확인 전 단계 포함, 유무죄를 뜻하지 않음",
-  "updated": "2026-12-30",
+  "updated": "2027-01-02",
   "items": [
    {
     "date": "2025-01-07",
@@ -950,7 +959,7 @@
  },
  "media": {
   "method": "통계(연결된 기사 헤드라인 단어 빈도)",
-  "updated": "2026-12-30",
+  "updated": "2027-01-02",
   "top_words": [
    [
     "민주",
@@ -961,12 +970,12 @@
     11
    ],
    [
-    "부평갑",
+    "탄핵",
     6
    ],
    [
-    "탄핵",
-    5
+    "부평갑",
+    6
    ],
    [
     "국힘",
@@ -981,6 +990,10 @@
     5
    ],
    [
+    "판사",
+    4
+   ],
+   [
     "이성만",
     4
    ],
@@ -989,11 +1002,15 @@
     4
    ],
    [
-    "판사",
+    "손발",
     3
    ],
    [
-    "손발",
+    "고법",
+    3
+   ],
+   [
+    "발언",
     3
    ],
    [
@@ -1057,15 +1074,7 @@
     2
    ],
    [
-    "고법",
-    2
-   ],
-   [
     "자백",
-    2
-   ],
-   [
-    "발언",
     2
    ],
    [
@@ -1097,6 +1106,12 @@
     "quote": "李 대통령 파기환송 때 '고법 판사 탄핵' 당내 주장 있었다",
     "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE15ZE1zcmcxN0dEclJtVTlsbjBybHcxZEJmY0dzVk5QTnozcGh0U1NmZzNMdmlKbkNZaTJUbXlQWnhPZnVJdnlKU2EycTFCcTFsYklHU2hxUDlRSV8wQ2lpQ1J6anBIVDViRmlfcmx5RmNzMER4Q1NoS3ppY9IBgAFBVV95cUxPTWltUkk3NjNOaW1zNWdoNG0zZnUyYkpxNmE2dHBQWkgwNW5acUJtMTB2SHQyRnlYUTZFZDZJRDhqSDlCd2FuQl8xY2k3X09iWGo2eF9xS3l2S25uMng1Yk5sd3I0TllNMDlwVG5ZcEdLeFl0RmhQQVFnM29PSkNCZQ?oc=5",
     "press": "뉴데일리"
+   },
+   {
+    "date": "2026-12-28",
+    "quote": "이재명 죄 지우기 목적 자백한 것",
+    "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE12dWlLQXMxNHFCTV90d3lfdVhXY2RKbHFSRXJwSGpsRXF3dmhXZGVkamxodjZoYklicU9ZVThUNWwyb1pxalh0VXRNRXE4N1VTSWpZekhLczQ0dnJ0cDdJTmRlRlBUamVxN3JIdVBKd9IBc0FVX3lxTFBvVHFoUHdEeThtSFFGNU15QVlpNnpma2ZUQU9CbUgxZ1lRNExxSmdweVE0NWJCdzd3VGV3NEU4NC1FZHZtU2l3RWVvZVhJSmxPUW5oTmY0WTdKanNFZWlZUjNNS3poMmNONTZkZVpVcXpmczg?oc=5",
+    "press": "뉴스웍스"
    },
    {
     "date": "2026-12-17",
@@ -1249,7 +1264,7 @@
    "2026-09": 2,
    "2026-10": 1,
    "2026-11": 1,
-   "2026-12": 11
+   "2026-12": 12
   },
   "presses": [
    [

@@ -100,23 +100,23 @@
   {
    "name": "열린국회정보 국회의원 정보통합 API(ALLNAMEMBER)",
    "url": "https://open.assembly.go.kr/portal/data/service/selectAPIServicePage.do/OOWY4R001216HX11439",
-   "fetched": "2026-12-31"
+   "fetched": "2027-01-02"
   },
   {
    "name": "열린국회정보 국회의원 인적사항(nwvrqwxyaytdsfvhu)",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-31"
+   "fetched": "2027-01-02"
   }
  ],
  "bills": {
   "ages": [
    "22"
   ],
-  "lead_count": 95,
+  "lead_count": 96,
   "co_count": 828,
   "passed": 23,
   "by_result": {
-   "계류": 71,
+   "계류": 72,
    "대안반영폐기": 19,
    "철회": 1,
    "수정가결": 3,
@@ -144,9 +144,21 @@
    "2026-06": 2,
    "2026-07": 3,
    "2026-10": 3,
-   "2026-12": 5
+   "2026-12": 6
   },
   "recent": [
+   {
+    "id": "PRC_03238DA22E1C41CC92A9E0799F2AD8",
+    "no": "2224683",
+    "name": "자동차관리법 일부개정법률안",
+    "date": "2026-12-31",
+    "age": 22,
+    "committee": null,
+    "result": "계류",
+    "proc_date": null,
+    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_03238DA22E1C41CC92A9E0799F2AD8&ageFrom=22&ageTo=22",
+    "proposer": "강대식의원 등 11인"
+   },
    {
     "id": "PRC_W2W6U0V9D0B7C1A0B0Z6A2I0G4H9F2",
     "no": "2224264",
@@ -494,24 +506,12 @@
     "proc_date": null,
     "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_N2N5M1N1U0V7T1S0S1Q1R0M0N7M5M8&ageFrom=22&ageTo=22",
     "proposer": "강대식의원 등 10인"
-   },
-   {
-    "id": "PRC_A2Y5Y0W9X3W0W0E8F4D6B2C3A0B9J5",
-    "no": "2213951",
-    "name": "장생탄광 강제동원 진상규명 및 희생자 지원에 관한 특별법안",
-    "date": "2025-11-06",
-    "age": 22,
-    "committee": "행정안전위원회",
-    "result": "계류",
-    "proc_date": null,
-    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_A2Y5Y0W9X3W0W0E8F4D6B2C3A0B9J5&ageFrom=22&ageTo=22",
-    "proposer": "강대식의원 등 10인"
    }
   ],
   "source": {
    "name": "열린국회정보 국회의원 발의법률안 API",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-31"
+   "fetched": "2027-01-02"
   }
  },
  "news": [

@@ -56,23 +56,23 @@
   {
    "name": "열린국회정보 국회의원 정보통합 API(ALLNAMEMBER)",
    "url": "https://open.assembly.go.kr/portal/data/service/selectAPIServicePage.do/OOWY4R001216HX11439",
-   "fetched": "2026-12-31"
+   "fetched": "2027-01-02"
   },
   {
    "name": "열린국회정보 국회의원 인적사항(nwvrqwxyaytdsfvhu)",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-31"
+   "fetched": "2027-01-02"
   }
  ],
  "bills": {
   "ages": [
    "22"
   ],
-  "lead_count": 33,
-  "co_count": 645,
+  "lead_count": 36,
+  "co_count": 646,
   "passed": 5,
   "by_result": {
-   "계류": 27,
+   "계류": 30,
    "대안반영폐기": 4,
    "수정가결": 1,
    "철회": 1
@@ -95,9 +95,45 @@
    "2026-09": 1,
    "2026-10": 1,
    "2026-11": 4,
-   "2026-12": 4
+   "2026-12": 7
   },
   "recent": [
+   {
+    "id": "PRC_5E44BFC6F3564F8290136BFE54CDB5",
+    "no": "2224686",
+    "name": "민원 처리에 관한 법률 일부개정법률안",
+    "date": "2026-12-31",
+    "age": 22,
+    "committee": null,
+    "result": "계류",
+    "proc_date": null,
+    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_5E44BFC6F3564F8290136BFE54CDB5&ageFrom=22&ageTo=22",
+    "proposer": "박선원의원 등 10인"
+   },
+   {
+    "id": "PRC_4753DEC1743F420FA7C3DD5C0774E1",
+    "no": "2224672",
+    "name": "인공지능 발전과 신뢰 기반 조성 등에 관한 기본법 일부개정법률안",
+    "date": "2026-12-31",
+    "age": 22,
+    "committee": null,
+    "result": "계류",
+    "proc_date": null,
+    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_4753DEC1743F420FA7C3DD5C0774E1&ageFrom=22&ageTo=22",
+    "proposer": "박선원의원 등 10인"
+   },
+   {
+    "id": "PRC_8D4E013E4D884EDC8B004DF9C66C4E",
+    "no": "2224665",
+    "name": "산업안전보건법 일부개정법률안",
+    "date": "2026-12-31",
+    "age": 22,
+    "committee": null,
+    "result": "계류",
+    "proc_date": null,
+    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_8D4E013E4D884EDC8B004DF9C66C4E&ageFrom=22&ageTo=22",
+    "proposer": "박선원의원 등 10인"
+   },
    {
     "id": "PRC_0C650D37F57246D4AE21E8075DB1E9",
     "no": "2224360",
@@ -421,48 +457,12 @@
     "proc_date": "2026-03-12",
     "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_G2O4M0N7L1M6K1L4T1T4R3Q9Q5P8P3&ageFrom=22&ageTo=22",
     "proposer": "박선원의원 등 10인"
-   },
-   {
-    "id": "PRC_I2J4B0U9U2Y0K1T7F5M6E5O7O8Q7K2",
-    "no": "2204150",
-    "name": "계엄법 일부개정법률안",
-    "date": "2024-09-20",
-    "age": 22,
-    "committee": "국방위원회",
-    "result": "철회",
-    "proc_date": "2024-11-04",
-    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_I2J4B0U9U2Y0K1T7F5M6E5O7O8Q7K2&ageFrom=22&ageTo=22",
-    "proposer": "박선원의원 등 10인"
-   },
-   {
-    "id": "PRC_L2J4K0P7Q2O2L1J4H0I3H4P9O3M0N0",
-    "no": "2202166",
-    "name": "형법 일부개정법률안",
-    "date": "2024-07-23",
-    "age": 22,
-    "committee": "법제사법위원회",
-    "result": "대안반영폐기",
-    "proc_date": "2026-02-26",
-    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_L2J4K0P7Q2O2L1J4H0I3H4P9O3M0N0&ageFrom=22&ageTo=22",
-    "proposer": "박선원의원 등 18인"
-   },
-   {
-    "id": "PRC_E2D4E0C7C0B5X1X6V1W6V5V9T6B2C6",
-    "no": "2201637",
-    "name": "소득세법 일부개정법률안",
-    "date": "2024-07-11",
-    "age": 22,
-    "committee": "재정경제기획위원회",
-    "result": "계류",
-    "proc_date": null,
-    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_E2D4E0C7C0B5X1X6V1W6V5V9T6B2C6&ageFrom=22&ageTo=22",
-    "proposer": "박선원의원 등 12인"
    }
   ],
   "source": {
    "name": "열린국회정보 국회의원 발의법률안 API",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-31"
+   "fetched": "2027-01-02"
   }
  },
  "news": [

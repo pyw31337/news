@@ -55,23 +55,23 @@
   {
    "name": "열린국회정보 국회의원 정보통합 API(ALLNAMEMBER)",
    "url": "https://open.assembly.go.kr/portal/data/service/selectAPIServicePage.do/OOWY4R001216HX11439",
-   "fetched": "2026-12-31"
+   "fetched": "2027-01-02"
   },
   {
    "name": "열린국회정보 국회의원 인적사항(nwvrqwxyaytdsfvhu)",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-31"
+   "fetched": "2027-01-02"
   }
  ],
  "bills": {
   "ages": [
    "22"
   ],
-  "lead_count": 182,
-  "co_count": 1008,
+  "lead_count": 183,
+  "co_count": 1009,
   "passed": 60,
   "by_result": {
-   "계류": 121,
+   "계류": 122,
    "대안반영폐기": 60,
    "철회": 1
   },
@@ -100,16 +100,28 @@
    "2026-09": 2,
    "2026-10": 1,
    "2026-11": 7,
-   "2026-12": 1
+   "2026-12": 2
   },
   "recent": [
+   {
+    "id": "PRC_08353F6576074063AF2EEBF987E0F9",
+    "no": "2224688",
+    "name": "전기사업법 일부개정법률안",
+    "date": "2026-12-31",
+    "age": 22,
+    "committee": null,
+    "result": "계류",
+    "proc_date": null,
+    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_08353F6576074063AF2EEBF987E0F9&ageFrom=22&ageTo=22",
+    "proposer": "이용우의원 등 11인"
+   },
    {
     "id": "PRC_77477C56E8A94F12BA69CC13EA1D35",
     "no": "2224621",
     "name": "통합발전회사 설립 및 지원에 관한 특별법안",
     "date": "2026-12-30",
     "age": 22,
-    "committee": null,
+    "committee": "기후에너지환경노동위원회",
     "result": "계류",
     "proc_date": null,
     "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_77477C56E8A94F12BA69CC13EA1D35&ageFrom=22&ageTo=22",
@@ -450,24 +462,12 @@
     "proc_date": null,
     "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_Z2A6H0I3G0H3F1G1E1E7B0Z8Z3X2Y1&ageFrom=22&ageTo=22",
     "proposer": "이용우의원 등 11인"
-   },
-   {
-    "id": "PRC_M2N6L0M3K0L3J1J1F1E6E3C9D1B4C0",
-    "no": "2217232",
-    "name": "정치자금법 일부개정법률안",
-    "date": "2026-03-04",
-    "age": 22,
-    "committee": "행정안전위원회",
-    "result": "계류",
-    "proc_date": null,
-    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_M2N6L0M3K0L3J1J1F1E6E3C9D1B4C0&ageFrom=22&ageTo=22",
-    "proposer": "이용우의원 등 11인"
    }
   ],
   "source": {
    "name": "열린국회정보 국회의원 발의법률안 API",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-31"
+   "fetched": "2027-01-02"
   }
  },
  "news": [

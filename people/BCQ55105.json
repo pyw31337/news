@@ -64,12 +64,12 @@
   {
    "name": "열린국회정보 국회의원 정보통합 API(ALLNAMEMBER)",
    "url": "https://open.assembly.go.kr/portal/data/service/selectAPIServicePage.do/OOWY4R001216HX11439",
-   "fetched": "2026-12-31"
+   "fetched": "2027-01-02"
   },
   {
    "name": "열린국회정보 국회의원 인적사항(nwvrqwxyaytdsfvhu)",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-31"
+   "fetched": "2027-01-02"
   }
  ],
  "bills": {
@@ -466,10 +466,70 @@
   "source": {
    "name": "열린국회정보 국회의원 발의법률안 API",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-31"
+   "fetched": "2027-01-02"
   }
  },
  "news": [
+  {
+   "date": "2027-01-01",
+   "title": "한준호 장관이 서울대 철학과?…행안부 \"전임자 학력\" 사과",
+   "url": "https://n.news.naver.com/article/079/0004225974",
+   "press": "노컷뉴스",
+   "img": "https://imgnews.pstatic.net/image/079/2027/01/01/0004225974_001_20270101172209922.jpg?type=w800",
+   "via": "렛츠뉴스 수집",
+   "issue": "if4750e17",
+   "linked": "2027-01-02"
+  },
+  {
+   "date": "2027-01-01",
+   "title": "한준호 장관 학력이 ‘서울대 철학과’…행안부 “전임 장관 프로필 수정 중 오류”",
+   "url": "https://n.news.naver.com/article/087/0001241967",
+   "press": "강원일보",
+   "img": "https://imgnews.pstatic.net/image/087/2027/01/01/0001241967_001_20270101201816627.jpg?type=w800",
+   "via": "렛츠뉴스 수집",
+   "issue": "if4750e17",
+   "linked": "2027-01-02"
+  },
+  {
+   "date": "2027-01-01",
+   "title": "한준호 이번엔 ‘서울대 철학과’?…행안부 “전임 장관 프로필 남은 것”",
+   "url": "https://n.news.naver.com/article/009/0005785847",
+   "press": "매일경제",
+   "img": "https://mimgnews.pstatic.net/image/origin/009/2027/01/01/5785847.jpg?type=nf70_70",
+   "via": "렛츠뉴스 수집",
+   "issue": "if4750e17",
+   "linked": "2027-01-02"
+  },
+  {
+   "date": "2027-01-01",
+   "title": "행안부, 한준호 장관 '서울대 철학과' 오기 사과…\"전임 장관 이력\"",
+   "url": "https://n.news.naver.com/article/421/0009377039",
+   "press": "뉴스1",
+   "img": "https://imgnews.pstatic.net/image/421/2027/01/01/0009377039_001_20270101171009877.jpg?type=w800",
+   "via": "렛츠뉴스 수집",
+   "issue": "if4750e17",
+   "linked": "2027-01-02"
+  },
+  {
+   "date": "2027-01-01",
+   "title": "한준호 장관 학력, 이번엔 ‘서울대 철학과’?···행안부 “장관 프로필 수정 중 전임자 파일 노출” 해명",
+   "url": "https://n.news.naver.com/article/032/0003492689",
+   "press": "경향신문",
+   "img": "https://imgnews.pstatic.net/image/032/2027/01/01/0003492689_001_20270101181008282.jpeg?type=w800",
+   "via": "렛츠뉴스 수집",
+   "issue": "if4750e17",
+   "linked": "2027-01-02"
+  },
+  {
+   "date": "2027-01-01",
+   "title": "한준호 장관이 ‘서울대 철학과 학사’?…행안부 “홈피에 前장관 이력 노출” 사과",
+   "url": "https://n.news.naver.com/article/020/0003774019",
+   "press": "동아일보",
+   "img": "https://imgnews.pstatic.net/image/020/2027/01/01/0003774019_001_20270101182909566.jpg?type=w800",
+   "via": "렛츠뉴스 수집",
+   "issue": "if4750e17",
+   "linked": "2027-01-02"
+  },
   {
    "date": "2026-12-30",
    "title": "野, 李 대통령 가짜뉴스 대응 지시에 맹공…“한준호부터 경질하라”",
@@ -2962,7 +3022,7 @@
  ],
  "incidents": {
   "method": "자동 분류(기사 제목 키워드) — 사실 확인 전 단계 포함, 유무죄를 뜻하지 않음",
-  "updated": "2027-01-01",
+  "updated": "2027-01-02",
   "items": [
    {
     "date": "2026-12-13",
@@ -3059,27 +3119,27 @@
  },
  "media": {
   "method": "통계(연결된 기사 헤드라인 단어 빈도)",
-  "updated": "2027-01-01",
+  "updated": "2027-01-02",
   "top_words": [
    [
     "대통령",
     63
    ],
    [
+    "장관",
+    58
+   ],
+   [
     "민주",
     53
    ],
    [
-    "장관",
-    50
+    "행안부",
+    29
    ],
    [
     "문자",
     24
-   ],
-   [
-    "행안부",
-    23
    ],
    [
     "후보자",
@@ -3090,16 +3150,16 @@
     21
    ],
    [
-    "의원들에",
-    18
+    "사과",
+    19
    ],
    [
     "학력",
-    16
+    18
    ],
    [
-    "사과",
-    16
+    "의원들에",
+    18
    ],
    [
     "논란",
@@ -3183,6 +3243,42 @@
    ]
   ],
   "quotes": [
+   {
+    "date": "2027-01-01",
+    "quote": "전임자 학력",
+    "url": "https://n.news.naver.com/article/079/0004225974",
+    "press": "노컷뉴스"
+   },
+   {
+    "date": "2027-01-01",
+    "quote": "전임 장관 프로필 수정 중 오류",
+    "url": "https://n.news.naver.com/article/087/0001241967",
+    "press": "강원일보"
+   },
+   {
+    "date": "2027-01-01",
+    "quote": "전임 장관 프로필 남은 것",
+    "url": "https://n.news.naver.com/article/009/0005785847",
+    "press": "매일경제"
+   },
+   {
+    "date": "2027-01-01",
+    "quote": "전임 장관 이력",
+    "url": "https://n.news.naver.com/article/421/0009377039",
+    "press": "뉴스1"
+   },
+   {
+    "date": "2027-01-01",
+    "quote": "장관 프로필 수정 중 전임자 파일 노출",
+    "url": "https://n.news.naver.com/article/032/0003492689",
+    "press": "경향신문"
+   },
+   {
+    "date": "2027-01-01",
+    "quote": "홈피에 前장관 이력 노출",
+    "url": "https://n.news.naver.com/article/020/0003774019",
+    "press": "동아일보"
+   },
    {
     "date": "2026-12-29",
     "quote": "좀 챙겨보시겠느냐",
@@ -3506,42 +3602,6 @@
     "quote": "이건 코미디",
     "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9nRUlvUDc2WGdMamxkM0otT2xVLU4xUDdjVGo0WEd1XzNuQk1DVm91QTRRRnhVNDMxeFpwWno1Z2psNDJ3VjYwVW45UW94V2c?oc=5",
     "press": "사이렌스"
-   },
-   {
-    "date": "2026-12-06",
-    "quote": "허언증 장관 안돼",
-    "url": "https://n.news.naver.com/article/006/0000139119",
-    "press": "미디어오늘"
-   },
-   {
-    "date": "2026-12-05",
-    "quote": "동문 자랑스럽다",
-    "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFB2MFpyRG5tUk5NUnFIVFBiR3lnX0dkd0JfVnYxczY1YVdnNTJ4cEpIYkgyNFZpUmpsZUtTQ2E0eHdBeEJUQXlXSWI2bHFsR2ZmcGs0eUtn?oc=5",
-    "press": "헤럴드경제"
-   },
-   {
-    "date": "2026-12-04",
-    "quote": " 치켜세웠는데…민주 ",
-    "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE1NNGZWNjVIaEZTTmF0NGdiQTZ5aGptRFNpX2ZnSm9Vcnd5SFZ0WFlWRTc5UE1WdUZ1WE1pWDJ0cTJUNC1IRVJYQmVuRXFYUFRXX1FVcg?oc=5",
-    "press": "JTBC"
-   },
-   {
-    "date": "2026-12-04",
-    "quote": " 치켜세웠는데…민주 ",
-    "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFAwV1hGVTFfNW0xRlphWGlLaGRya21FNjhORkdFZHJWOGNDNWlGVE9kTUpBdlhGRUZVaVV5RDNTWTNsQ09nZTNKcXFUbllseFExV3c?oc=5",
-    "press": "JTBC"
-   },
-   {
-    "date": "2026-11-23",
-    "quote": "무거운 책임감, 국민 안전 지키는 행안부 역할 다할 것",
-    "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1rMzIwMnU3cGVpZm5NV0VsaUF2Rl9NR1oyb0JzSlZHZmlYNHRZY3lMSnlXU2F0d1U2dE03emhmSW52QUtzU0ZvbDFGSmtmaUZv?oc=5",
-    "press": "cpbc News"
-   },
-   {
-    "date": "2026-09-22",
-    "quote": "성남라인 보은 인사냐",
-    "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFBHUUlXVU90b1dzMTNDYlkxLW5zZTA4cVVqYkpMVVJUWlhCUkU2Qm5wclJyT1JjYTNnS29Fb0tZMW1ENUFoUVRtUm9GS1Q4aWQ4b2w2MjY5MkZjQmdYRnBpbHFB?oc=5",
-    "press": "매일신문"
    }
   ],
   "by_month": {
@@ -3569,7 +3629,8 @@
    "2026-07": 1,
    "2026-09": 4,
    "2026-11": 9,
-   "2026-12": 158
+   "2026-12": 158,
+   "2027-01": 6
   },
   "presses": [
    [
@@ -3585,12 +3646,20 @@
     9
    ],
    [
+    "뉴스1",
+    7
+   ],
+   [
     "YTN",
     7
    ],
    [
     "더팩트",
     7
+   ],
+   [
+    "강원일보",
+    6
    ],
    [
     "부산일보",
@@ -3601,16 +3670,8 @@
     6
    ],
    [
-    "뉴스1",
-    6
-   ],
-   [
     "뉴시스",
     6
-   ],
-   [
-    "연합뉴스TV",
-    5
    ]
   ]
  },

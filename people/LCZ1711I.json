@@ -41,23 +41,23 @@
   {
    "name": "열린국회정보 국회의원 정보통합 API(ALLNAMEMBER)",
    "url": "https://open.assembly.go.kr/portal/data/service/selectAPIServicePage.do/OOWY4R001216HX11439",
-   "fetched": "2026-12-31"
+   "fetched": "2027-01-02"
   },
   {
    "name": "열린국회정보 국회의원 인적사항(nwvrqwxyaytdsfvhu)",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-31"
+   "fetched": "2027-01-02"
   }
  ],
  "bills": {
   "ages": [
    "22"
   ],
-  "lead_count": 168,
-  "co_count": 915,
+  "lead_count": 169,
+  "co_count": 917,
   "passed": 25,
   "by_result": {
-   "계류": 142,
+   "계류": 143,
    "대안반영폐기": 20,
    "수정가결": 4,
    "원안가결": 1,
@@ -91,16 +91,28 @@
    "2026-08": 1,
    "2026-10": 4,
    "2026-11": 21,
-   "2026-12": 22
+   "2026-12": 23
   },
   "recent": [
+   {
+    "id": "PRC_6862F305E7524D6AA56748F7710E86",
+    "no": "2224636",
+    "name": "가사근로자의 고용개선 등에 관한 법률 일부개정법률안",
+    "date": "2026-12-31",
+    "age": 22,
+    "committee": null,
+    "result": "계류",
+    "proc_date": null,
+    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_6862F305E7524D6AA56748F7710E86&ageFrom=22&ageTo=22",
+    "proposer": "김위상의원 등 12인"
+   },
    {
     "id": "PRC_01EEBCB51CA54DCFADCED11B54C2A6",
     "no": "2224629",
     "name": "고용보험법 일부개정법률안",
     "date": "2026-12-30",
     "age": 22,
-    "committee": null,
+    "committee": "기후에너지환경노동위원회",
     "result": "계류",
     "proc_date": null,
     "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_01EEBCB51CA54DCFADCED11B54C2A6&ageFrom=22&ageTo=22",
@@ -112,7 +124,7 @@
     "name": "고용보험 및 산업재해보상보험의 보험료징수 등에 관한 법률 일부개정법률안",
     "date": "2026-12-30",
     "age": 22,
-    "committee": null,
+    "committee": "기후에너지환경노동위원회",
     "result": "계류",
     "proc_date": null,
     "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_07A6BEAC4F774733BF8621A25C5B7A&ageFrom=22&ageTo=22",
@@ -124,7 +136,7 @@
     "name": "가사근로자의 고용개선 등에 관한 법률 일부개정법률안",
     "date": "2026-12-30",
     "age": 22,
-    "committee": null,
+    "committee": "기후에너지환경노동위원회",
     "result": "계류",
     "proc_date": null,
     "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_C4B694FF5F5F45C28FAA58CBEE7858&ageFrom=22&ageTo=22",
@@ -136,7 +148,7 @@
     "name": "남녀고용평등과 일·가정 양립 지원에 관한 법률 일부개정법률안",
     "date": "2026-12-30",
     "age": 22,
-    "committee": null,
+    "committee": "기후에너지환경노동위원회",
     "result": "계류",
     "proc_date": null,
     "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_16BBDC0B6190444A88926F2A69EF64&ageFrom=22&ageTo=22",
@@ -441,27 +453,51 @@
     "proc_date": null,
     "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_BA32CBB4548E4810B14114DCD32BC6&ageFrom=22&ageTo=22",
     "proposer": "김위상의원 등 11인"
-   },
-   {
-    "id": "PRC_961DEF1A817A4FAAB252592C142558",
-    "no": "2223066",
-    "name": "법학전문대학원 설치·운영에 관한 법률 일부개정법률안",
-    "date": "2026-11-20",
-    "age": 22,
-    "committee": "교육위원회",
-    "result": "계류",
-    "proc_date": null,
-    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_961DEF1A817A4FAAB252592C142558&ageFrom=22&ageTo=22",
-    "proposer": "김위상의원 등 11인"
    }
   ],
   "source": {
    "name": "열린국회정보 국회의원 발의법률안 API",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-31"
+   "fetched": "2027-01-02"
   }
  },
  "news": [
+  {
+   "date": "2026-12-31",
+   "title": "김위상 의원, 예술인·노무제공자 ‘육아수당’ 도입 법안 발의",
+   "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE9wWUxLR2ZqdXJtUDBZc3RvQld2NGlnZ0RFaW1UXzk2SmFvb1R1MEtYckFJYm1fdDlsYzFGSW9TWlpmWWZlVHVSTWZfTWlTVzJGWUdNY2tJT3hNXzdmT2VySERWcUFxVXZWQVRJU1ZzZ2VqY3pv?oc=5",
+   "press": "글로벌뉴스통신GNA",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2027-01-02"
+  },
+  {
+   "date": "2026-12-31",
+   "title": "김위상 의원, 예술인·노무제공자도 육아수당 받도록…고용보험법 개정안 대표발의",
+   "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBEaGRZLVZkVHh3emlWei1jZVRwU2dkZ0NIWmVLaWtpakVGaTlQT2lJbEhqc1lGc2kyRHV6ZV9UY3pMOWJwY2w5QkxyaDhGSERLOFhoY3ZmU3RIamhzQTg0Sk9yLUp0VUtwWkRGNkt0UQ?oc=5",
+   "press": "월드장애인사랑뉴스",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2027-01-02"
+  },
+  {
+   "date": "2026-12-31",
+   "title": "김위상 \"예술인·노무제공자도 육아수당…법 개정 추진\"",
+   "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE0yNUY4QURKaU01SDB2X2tVbENrNi1SRjJ0c2w3anA1NTlnUE96OEhoRWJWOFRSaTBPVDRGZHVTUFJQRzVFSDBpYUtTT3M3QkowVEVpajR2dGxYUmJ0S3hidHRGWFlCb21yRGZnb1l3?oc=5",
+   "press": "국제뉴스",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2027-01-02"
+  },
+  {
+   "date": "2026-12-31",
+   "title": "김위상, ‘고용보험법’ 개정안 대표발의",
+   "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTFBZb25haEZxRlNPNEFzTFN5NkdSR2dtXzBvOHZmSFVGWnJ1MHFHUHNEU1VZcS1LQk9VWTVxMGRiR3FwdVk3OUNIb3NzYll3NzZHQTc5VDJsWlNackc2SjBYMmxzUFJTdGlJTi1JekkxQ2dOTDZs?oc=5",
+   "press": "아시아뉴스통신",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2027-01-02"
+  },
   {
    "date": "2026-12-30",
    "title": "[포토] 김위상·한국노총·공무원노조연맹의 입법촉구 기자회견",
@@ -506,6 +542,33 @@
    "img": "",
    "via": "구글 뉴스 검색",
    "linked": "2026-12-30"
+  },
+  {
+   "date": "2026-12-30",
+   "title": "김위상·공무원연맹 “65세 정년연장 조속 입법”…정치권 결단 촉구",
+   "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1aTlJkM2V4bWVvSjQ0NE1GQmJnZW1lQzhlMmVfVlV0bzRJUzYtR3RockRJVERkNU9hTjN2TjJkV0tLMUcwbjNKV0FOOXpNQ0tURzA1SkFpUEFJSWNDX1NtcEQ0WmFzQ3VJYkI0M0hhNNIBb0FVX3lxTE1aTlJkM2V4bWVvSjQ0NE1GQmJnZW1lQzhlMmVfVlV0bzRJUzYtR3RockRJVERkNU9hTjN2TjJkV0tLMUcwbjNKV0FOOXpNQ0tURzA1SkFpUEFJSWNDX1NtcEQ0WmFzQ3VJYkI0M0hhNA?oc=5",
+   "press": "한스경제",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2027-01-02"
+  },
+  {
+   "date": "2026-12-30",
+   "title": "[아통포토] 김위상 국민의힘 의원 65세 정년연장 입법 촉구",
+   "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTFBZblJxNEplT2k5Qi1zZU52eXhDX0FhNzhZY19Ob1J2LTY3dGpzNnROOUNmWnNnUWt4T1RQZVBoM3lrN2tKNUxlWFdpUlphanRjemg5YXR0TkE4THdlM1V6d3hXX25ZTlJJcGl1QkpvajVEQ0NM?oc=5",
+   "press": "아시아뉴스통신",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2027-01-02"
+  },
+  {
+   "date": "2026-12-30",
+   "title": "[아통포토] 65세 정년연장 입법촉구 기자회견 하는 김위상 국민의힘 의원",
+   "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE04Yk1VZWNLZHdqeVRRa3FocGo4OG10SnVsWVJkTEl0a2hsYkNQNXA5Q3QtYVVGb0VtbE12VUo4emN6b01mUm1ncXlLT1NibGxYUmRCSW9ycE4xcS1Bc3VMR3hR?oc=5",
+   "press": "아시아뉴스통신",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2027-01-02"
   },
   {
    "date": "2026-12-22",
@@ -1878,7 +1941,7 @@
  ],
  "incidents": {
   "method": "자동 분류(기사 제목 키워드) — 사실 확인 전 단계 포함, 유무죄를 뜻하지 않음",
-  "updated": "2026-12-30",
+  "updated": "2027-01-02",
   "items": [
    {
     "date": "2026-11-18",
@@ -1891,19 +1954,23 @@
  },
  "media": {
   "method": "통계(연결된 기사 헤드라인 단어 빈도)",
-  "updated": "2026-12-30",
+  "updated": "2027-01-02",
   "top_words": [
    [
     "AI",
     28
    ],
    [
+    "국민의힘",
+    25
+   ],
+   [
     "부정행위",
     25
    ],
    [
-    "국민의힘",
-    23
+    "발의",
+    22
    ],
    [
     "방지",
@@ -1914,24 +1981,20 @@
     21
    ],
    [
-    "발의",
-    21
-   ],
-   [
     "대표발의",
-    16
+    18
    ],
    [
-    "사망",
+    "법안",
     9
    ],
    [
     "추진",
-    8
+    9
    ],
    [
-    "법안",
-    8
+    "사망",
+    9
    ],
    [
     "대구",
@@ -1950,6 +2013,18 @@
     7
    ],
    [
+    "개정안",
+    6
+   ],
+   [
+    "정년연장",
+    6
+   ],
+   [
+    "입법",
+    6
+   ],
+   [
     "점검",
     6
    ],
@@ -1964,6 +2039,10 @@
    [
     "노동위원회",
     6
+   ],
+   [
+    "촉구",
+    5
    ],
    [
     "국가자격시험",
@@ -1996,29 +2075,25 @@
    [
     "괴롭힘",
     5
-   ],
-   [
-    "한국노총",
-    4
-   ],
-   [
-    "입법",
-    4
-   ],
-   [
-    "우수기업",
-    4
-   ],
-   [
-    "국회의원",
-    4
    ]
   ],
   "quotes": [
    {
+    "date": "2026-12-31",
+    "quote": "예술인·노무제공자도 육아수당…법 개정 추진",
+    "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE0yNUY4QURKaU01SDB2X2tVbENrNi1SRjJ0c2w3anA1NTlnUE96OEhoRWJWOFRSaTBPVDRGZHVTUFJQRzVFSDBpYUtTT3M3QkowVEVpajR2dGxYUmJ0S3hidHRGWFlCb21yRGZnb1l3?oc=5",
+    "press": "국제뉴스"
+   },
+   {
     "date": "2026-12-30",
     "quote": "65세 정년연장 조속 입법",
     "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5LamRGWGFteENtM0M5R3hCaEpEUkFvOU10MVFMYUxoVmRJcUtTaEZyUFl4YkgxeTJMMHE1U1dVWjdYLXJmOENvWWNpbUFrdTFnaGpqOHgxSkh4V2I4ekRTWVN6TU1JMFVfR0RBNdIBb0FVX3lxTE1aTlJkM2V4bWVvSjQ0NE1GQmJnZW1lQzhlMmVfVlV0bzRJUzYtR3RockRJVERkNU9hTjN2TjJkV0tLMUcwbjNKV0FOOXpNQ0tURzA1SkFpUEFJSWNDX1NtcEQ0WmFzQ3VJYkI0M0hhNA?oc=5",
+    "press": "한스경제"
+   },
+   {
+    "date": "2026-12-30",
+    "quote": "65세 정년연장 조속 입법",
+    "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1aTlJkM2V4bWVvSjQ0NE1GQmJnZW1lQzhlMmVfVlV0bzRJUzYtR3RockRJVERkNU9hTjN2TjJkV0tLMUcwbjNKV0FOOXpNQ0tURzA1SkFpUEFJSWNDX1NtcEQ0WmFzQ3VJYkI0M0hhNNIBb0FVX3lxTE1aTlJkM2V4bWVvSjQ0NE1GQmJnZW1lQzhlMmVfVlV0bzRJUzYtR3RockRJVERkNU9hTjN2TjJkV0tLMUcwbjNKV0FOOXpNQ0tURzA1SkFpUEFJSWNDX1NtcEQ0WmFzQ3VJYkI0M0hhNA?oc=5",
     "press": "한스경제"
    },
    {
@@ -2378,12 +2453,12 @@
    "2026-09": 6,
    "2026-10": 35,
    "2026-11": 38,
-   "2026-12": 13
+   "2026-12": 20
   },
   "presses": [
    [
     "월드장애인사랑뉴스",
-    10
+    11
    ],
    [
     "서울경제TV",
@@ -2402,11 +2477,15 @@
     7
    ],
    [
+    "글로벌뉴스통신GNA",
+    6
+   ],
+   [
     "뉴스1",
     6
    ],
    [
-    "글로벌뉴스통신GNA",
+    "아시아뉴스통신",
     5
    ],
    [
@@ -2415,10 +2494,6 @@
    ],
    [
     "BBS불교방송",
-    5
-   ],
-   [
-    "뉴시스",
     5
    ]
   ]

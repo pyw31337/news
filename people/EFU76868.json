@@ -46,23 +46,23 @@
   {
    "name": "열린국회정보 국회의원 정보통합 API(ALLNAMEMBER)",
    "url": "https://open.assembly.go.kr/portal/data/service/selectAPIServicePage.do/OOWY4R001216HX11439",
-   "fetched": "2026-12-31"
+   "fetched": "2027-01-02"
   },
   {
    "name": "열린국회정보 국회의원 인적사항(nwvrqwxyaytdsfvhu)",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-31"
+   "fetched": "2027-01-02"
   }
  ],
  "bills": {
   "ages": [
    "22"
   ],
-  "lead_count": 102,
-  "co_count": 922,
+  "lead_count": 103,
+  "co_count": 925,
   "passed": 18,
   "by_result": {
-   "계류": 83,
+   "계류": 84,
    "수정가결": 1,
    "대안반영폐기": 17,
    "철회": 1
@@ -94,9 +94,21 @@
    "2026-08": 2,
    "2026-10": 1,
    "2026-11": 5,
-   "2026-12": 2
+   "2026-12": 3
   },
   "recent": [
+   {
+    "id": "PRC_FD733D52056C4CC6A5DDBD792AA621",
+    "no": "2224661",
+    "name": "형사소송법 일부개정법률안",
+    "date": "2026-12-31",
+    "age": 22,
+    "committee": null,
+    "result": "계류",
+    "proc_date": null,
+    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_FD733D52056C4CC6A5DDBD792AA621&ageFrom=22&ageTo=22",
+    "proposer": "권향엽의원 등 11인"
+   },
    {
     "id": "PRC_371DC82C5E634D00A8607E32F38C39",
     "no": "2223968",
@@ -444,24 +456,12 @@
     "proc_date": null,
     "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_H2H6F0G4F1F4E1L1M0L9L1J4I5I9Q0&ageFrom=22&ageTo=22",
     "proposer": "권향엽의원 등 10인"
-   },
-   {
-    "id": "PRC_X2Y6W0W4U1R4R1P1Q0O8P2N7O7V1U5",
-    "no": "2219005",
-    "name": "국회법 일부개정법률안",
-    "date": "2026-05-18",
-    "age": 22,
-    "committee": "국회운영위원회",
-    "result": "계류",
-    "proc_date": null,
-    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_X2Y6W0W4U1R4R1P1Q0O8P2N7O7V1U5&ageFrom=22&ageTo=22",
-    "proposer": "권향엽의원 등 10인"
    }
   ],
   "source": {
    "name": "열린국회정보 국회의원 발의법률안 API",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-31"
+   "fetched": "2027-01-02"
   }
  },
  "news": [

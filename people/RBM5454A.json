@@ -65,23 +65,23 @@
   {
    "name": "열린국회정보 국회의원 정보통합 API(ALLNAMEMBER)",
    "url": "https://open.assembly.go.kr/portal/data/service/selectAPIServicePage.do/OOWY4R001216HX11439",
-   "fetched": "2026-12-31"
+   "fetched": "2027-01-02"
   },
   {
    "name": "열린국회정보 국회의원 인적사항(nwvrqwxyaytdsfvhu)",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-31"
+   "fetched": "2027-01-02"
   }
  ],
  "bills": {
   "ages": [
    "22"
   ],
-  "lead_count": 74,
-  "co_count": 1072,
+  "lead_count": 75,
+  "co_count": 1082,
   "passed": 7,
   "by_result": {
-   "계류": 66,
+   "계류": 67,
    "대안반영폐기": 6,
    "수정가결": 1,
    "철회": 1
@@ -100,16 +100,28 @@
    "2026-09": 2,
    "2026-10": 4,
    "2026-11": 7,
-   "2026-12": 16
+   "2026-12": 17
   },
   "recent": [
+   {
+    "id": "PRC_6AEAE6D8A7A8437EA3BEFFF66EE345",
+    "no": "2224659",
+    "name": "정보통신망 이용촉진 및 정보보호 등에 관한 법률 일부개정법률안",
+    "date": "2026-12-31",
+    "age": 22,
+    "committee": null,
+    "result": "계류",
+    "proc_date": null,
+    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_6AEAE6D8A7A8437EA3BEFFF66EE345&ageFrom=22&ageTo=22",
+    "proposer": "이주희의원 등 17인"
+   },
    {
     "id": "PRC_DD16E8F5086A4FC08051F5ED83917C",
     "no": "2224613",
     "name": "정보통신망 이용촉진 및 정보보호 등에 관한 법률 일부개정법률안",
     "date": "2026-12-30",
     "age": 22,
-    "committee": null,
+    "committee": "과학기술정보방송통신위원회",
     "result": "계류",
     "proc_date": null,
     "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_DD16E8F5086A4FC08051F5ED83917C&ageFrom=22&ageTo=22",
@@ -121,7 +133,7 @@
     "name": "우주개발 진흥법 일부개정법률안",
     "date": "2026-12-30",
     "age": 22,
-    "committee": null,
+    "committee": "과학기술정보방송통신위원회",
     "result": "계류",
     "proc_date": null,
     "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_F5FDC4932341455886366B35B15886&ageFrom=22&ageTo=22",
@@ -450,24 +462,12 @@
     "proc_date": null,
     "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_W2W6V0D9D1C1C1A6B1Z3A3P5O7O8M2&ageFrom=22&ageTo=22",
     "proposer": "이주희의원 등 10인"
-   },
-   {
-    "id": "PRC_Y2G6F0F8E2E1C1D4L4L6K1I0J5H4I6",
-    "no": "2220853",
-    "name": "미디어교육지원법안",
-    "date": "2026-08-27",
-    "age": 22,
-    "committee": "과학기술정보방송통신위원회",
-    "result": "계류",
-    "proc_date": null,
-    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_Y2G6F0F8E2E1C1D4L4L6K1I0J5H4I6&ageFrom=22&ageTo=22",
-    "proposer": "이주희의원 등 17인"
    }
   ],
   "source": {
    "name": "열린국회정보 국회의원 발의법률안 API",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-31"
+   "fetched": "2027-01-02"
   }
  },
  "news": [

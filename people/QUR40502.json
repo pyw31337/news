@@ -55,23 +55,23 @@
   {
    "name": "열린국회정보 국회의원 정보통합 API(ALLNAMEMBER)",
    "url": "https://open.assembly.go.kr/portal/data/service/selectAPIServicePage.do/OOWY4R001216HX11439",
-   "fetched": "2026-12-31"
+   "fetched": "2027-01-02"
   },
   {
    "name": "열린국회정보 국회의원 인적사항(nwvrqwxyaytdsfvhu)",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-31"
+   "fetched": "2027-01-02"
   }
  ],
  "bills": {
   "ages": [
    "22"
   ],
-  "lead_count": 116,
-  "co_count": 1227,
+  "lead_count": 117,
+  "co_count": 1230,
   "passed": 22,
   "by_result": {
-   "계류": 94,
+   "계류": 95,
    "대안반영폐기": 20,
    "수정가결": 2
   },
@@ -102,16 +102,28 @@
    "2026-09": 4,
    "2026-10": 2,
    "2026-11": 3,
-   "2026-12": 8
+   "2026-12": 9
   },
   "recent": [
+   {
+    "id": "PRC_1288382572B343D18A67D14504E953",
+    "no": "2224656",
+    "name": "노인·장애인 등 사회복지시설의 급식안전 지원에 관한 법률 일부개정법률안",
+    "date": "2026-12-31",
+    "age": 22,
+    "committee": null,
+    "result": "계류",
+    "proc_date": null,
+    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_1288382572B343D18A67D14504E953&ageFrom=22&ageTo=22",
+    "proposer": "전진숙의원 등 11인"
+   },
    {
     "id": "PRC_189E95C9BE054B3293A51F27A8ACCE",
     "no": "2224615",
     "name": "국민연금법 일부개정법률안",
     "date": "2026-12-30",
     "age": 22,
-    "committee": null,
+    "committee": "보건복지위원회",
     "result": "계류",
     "proc_date": null,
     "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_189E95C9BE054B3293A51F27A8ACCE&ageFrom=22&ageTo=22",
@@ -123,7 +135,7 @@
     "name": "체외진단의료기기법 일부개정법률안",
     "date": "2026-12-30",
     "age": 22,
-    "committee": null,
+    "committee": "보건복지위원회",
     "result": "계류",
     "proc_date": null,
     "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_4336C2293B60422489C2A9FDD5173C&ageFrom=22&ageTo=22",
@@ -452,24 +464,12 @@
     "proc_date": null,
     "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_L2K6L0K3I2Q0P1O1O0N6J4I5G7H1F6&ageFrom=22&ageTo=22",
     "proposer": "전진숙의원 등 10인"
-   },
-   {
-    "id": "PRC_F2D6E0C2C1B2J1J4H4I6H1H6F2G5B0",
-    "no": "2217332",
-    "name": "약사법 일부개정법률안",
-    "date": "2026-03-09",
-    "age": 22,
-    "committee": "보건복지위원회",
-    "result": "계류",
-    "proc_date": null,
-    "url": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_F2D6E0C2C1B2J1J4H4I6H1H6F2G5B0&ageFrom=22&ageTo=22",
-    "proposer": "전진숙의원 등 10인"
    }
   ],
   "source": {
    "name": "열린국회정보 국회의원 발의법률안 API",
    "url": "https://open.assembly.go.kr",
-   "fetched": "2026-12-31"
+   "fetched": "2027-01-02"
   }
  },
  "news": [
