@@ -450,6 +450,24 @@
  },
  "news": [
   {
+   "date": "2027-01-01",
+   "title": "서명옥 국회의원 신년사",
+   "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE8yUjduTlVQRTNncVIwNjM1X1IydDRfY1hCNkZPXzJfbHRJY1JYc1RvZFNzNENFVE1QZlk4bnRab0dySGtYbzFsNDdJV1U0VHpfUk5XNnpIdDFiUUpGUXhZVkx3YzFFZ3hT?oc=5",
+   "press": "서울자치신문",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2027-01-02"
+  },
+  {
+   "date": "2027-01-01",
+   "title": "[2026 행안위 종감] 서명옥 “공상 인정도 제대로 못 받는 소방공무원, 상업용 행사까지 동원”:FPN Daily",
+   "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPWDg5RjZVdmZpanctQ0tvaTJlXy1kYTFyVEJlX2JHbE9iYXJJYUh1Z3ZRNmdZd2FoUU5KelZiZGRzak12d3FFdDFpVzFob0hXVlgtZHhKWDFvMEdfZ3ZGVm0tcmJqdHdGZXdhaGxTLVdQM2RNeDRfNmdYVDNyOHE3Q0JodjlxZmRTN1l4YjB5UExUZkRuRUU5MmluVnlwOV9pdFQ1VGlIRmFBR2szSThKcVNVUVRVbGU3cktXdEdGSndzM2cyWWVRZ0ZWZlg?oc=5",
+   "press": "소방방재신문",
+   "img": "",
+   "via": "구글 뉴스 검색",
+   "linked": "2027-01-02"
+  },
+  {
    "date": "2026-12-29",
    "title": "정희용·서명옥·이달희·이진숙 ‘경북대 출신’ 의원들 “후배들 자랑스럽다” 응원",
    "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFB1Z1ZjN2FaMzBnNk5qb2M2d2o0OTBrWXJRc3FrTXZPZzUwbW5Pblg2NzAwVjZIYTBacXl4ckc0S2swUmprZERxNVVGM2dNczcwdklZUW1sOS1VUQ?oc=5",
@@ -1676,7 +1694,7 @@
  ],
  "incidents": {
   "method": "자동 분류(기사 제목 키워드) — 사실 확인 전 단계 포함, 유무죄를 뜻하지 않음",
-  "updated": "2026-12-31",
+  "updated": "2027-01-02",
   "items": [
    {
     "date": "2026-12-15",
@@ -1717,7 +1735,7 @@
  },
  "media": {
   "method": "통계(연결된 기사 헤드라인 단어 빈도)",
-  "updated": "2026-12-31",
+  "updated": "2027-01-02",
   "top_words": [
    [
     "국민의힘",
@@ -1733,7 +1751,7 @@
    ],
    [
     "국회의원",
-    9
+    10
    ],
    [
     "이해민",
@@ -1832,15 +1850,21 @@
     4
    ],
    [
-    "후배들",
+    "FPN",
     3
    ],
    [
-    "고의",
+    "후배들",
     3
    ]
   ],
   "quotes": [
+   {
+    "date": "2027-01-01",
+    "quote": "공상 인정도 제대로 못 받는 소방공무원, 상업용 행사까지 동원",
+    "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPWDg5RjZVdmZpanctQ0tvaTJlXy1kYTFyVEJlX2JHbE9iYXJJYUh1Z3ZRNmdZd2FoUU5KelZiZGRzak12d3FFdDFpVzFob0hXVlgtZHhKWDFvMEdfZ3ZGVm0tcmJqdHdGZXdhaGxTLVdQM2RNeDRfNmdYVDNyOHE3Q0JodjlxZmRTN1l4YjB5UExUZkRuRUU5MmluVnlwOV9pdFQ1VGlIRmFBR2szSThKcVNVUVRVbGU3cktXdEdGSndzM2cyWWVRZ0ZWZlg?oc=5",
+    "press": "소방방재신문"
+   },
    {
     "date": "2026-12-29",
     "quote": "후배들 자랑스럽다",
@@ -2115,12 +2139,13 @@
    "2026-09": 8,
    "2026-10": 36,
    "2026-11": 8,
-   "2026-12": 13
+   "2026-12": 13,
+   "2027-01": 2
   },
   "presses": [
    [
     "서울자치신문",
-    12
+    13
    ],
    [
     "연합뉴스",
