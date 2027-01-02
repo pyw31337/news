@@ -1,7 +1,23 @@
 {
-  "updated": "2027-01-02T20:20:27.439470+09:00",
-  "alerts_count": 25,
+  "updated": "2027-01-02T19:15:24.518771+09:00",
+  "alerts_count": 27,
   "alerts": [
+    {
+      "id": "urn:oid:2.49.0.1.840.0.0a18cc2617a8932acbe65cceaf649caf9a152dae.001.1",
+      "t": "2027-01-02 02:14",
+      "country": "US",
+      "flag": "🇺🇸",
+      "country_ko": "미국",
+      "country_en": "United States",
+      "area": "Coastal Waters from San Mateo Point to the Mexican Border and out to 10 nm",
+      "area_en": "Coastal Waters from San Mateo Point to the Mexican Border and out to 10 nm",
+      "event": "Special Marine Warning",
+      "event_en": "Special Marine Warning",
+      "severity": "Severe",
+      "headline_ko": "Coastal Waters from San Mateo Point to the Mexican Border and out to 10 nm Special Marine Warning",
+      "headline_en": "Coastal Waters from San Mateo Point to the Mexican Border and out to 10 nm Special Marine Warning",
+      "desc": "SMWSGX\n\nThe National Weather Service in San Diego has issued a\n\n* Special Marine Warning for...\nCoastal Waters from San Mateo Point to the Mexican Border and out\nto 10 nm...\n\n* Until 245 AM PST.\n\n* At 214 AM PST, a severe thunderstorm capable of producing\nwaterspouts was located 13 NM southwest of C"
+    },
     {
       "id": "urn:oid:2.49.0.1.840.0.761930bdb5566f0d4e39a8e3acf20577619f12c0.001.4",
       "t": "2027-01-02 01:34",
@@ -81,6 +97,22 @@
       "headline_ko": "Southern Trinity 겨울 폭풍 경보",
       "headline_en": "Southern Trinity Winter Storm Warning",
       "desc": "* WHAT...Heavy snow for elevations above 2500 feet. Total snow\naccumulations of 4 to 8 inches along most passes of HWY 36 and HWY\n3. The highest passes of HWY 3 starting 10 miles north of\nWeaverville to the Siskiyou County border could see total\naccumulations of 10 to 18 inches. Buckhorn Summit on H"
+    },
+    {
+      "id": "urn:oid:2.49.0.1.840.0.8d55324fb8c7fe8cad28856d2267031fbfbcfa71.001.3",
+      "t": "2027-01-01 18:40",
+      "country": "US",
+      "flag": "🇺🇸",
+      "country_ko": "미국",
+      "country_en": "United States",
+      "area": "Coastal waters from Florence to Cape Blanco OR out 10 nm",
+      "area_en": "Coastal waters from Florence to Cape Blanco OR out 10 nm",
+      "event": "Storm Warning",
+      "event_en": "Storm Warning",
+      "severity": "Severe",
+      "headline_ko": "Coastal waters from Florence to Cape Blanco OR out 10 nm Storm Warning",
+      "headline_en": "Coastal waters from Florence to Cape Blanco OR out 10 nm Storm Warning",
+      "desc": "* WHAT...Northwest winds 15 to 25 kt with gusts up to 30 kt and\nseas 10 to 14 ft at 14 seconds. Saturday afternoon, south winds\nbecoming 35 to 50 kt with gusts up to 60 kt and very steep\nwind-driven seas 13 to 18 ft.\n\n* WHERE...All southern Oregon coastal waters.\n\n* WHEN...For the Small Craft Adviso"
     },
     {
       "id": "urn:oid:2.49.0.1.840.0.1440087b6aa6eadbf9bd76a6c6cc0959bedd1634.001.1",
@@ -209,38 +241,6 @@
       "headline_ko": "Bering Sea Offshore East of 171W 해상 결빙 경보",
       "headline_en": "Bering Sea Offshore East of 171W Heavy Freezing Spray Warning",
       "desc": "Offshore Waters Forecast for the Bering Sea\n\nWind forecasts reflect the predominant speed and direction\nexpected. Sea forecasts represent an average of the highest\none-third of the combined wind wave and swell height.\n\n.TODAY...N wind 20 to 35 kt. Seas 11 to 19 ft. Snow. Heavy\nfreezing spray.\n.TONIG"
-    },
-    {
-      "id": "urn:oid:2.49.0.1.840.0.5adbe9700864a35491b5afd290881a1239555e6f.035.1",
-      "t": "2027-01-01 04:00",
-      "country": "US",
-      "flag": "🇺🇸",
-      "country_ko": "미국",
-      "country_en": "United States",
-      "area": "Kuskokwim Delta from 15 to 80 NM",
-      "area_en": "Kuskokwim Delta from 15 to 80 NM",
-      "event": "해상 결빙 경보",
-      "event_en": "Heavy Freezing Spray Warning",
-      "severity": "Severe",
-      "headline_ko": "Kuskokwim Delta from 15 to 80 NM 해상 결빙 경보",
-      "headline_en": "Kuskokwim Delta from 15 to 80 NM Heavy Freezing Spray Warning",
-      "desc": "Coastal Waters Forecast for Southwest Alaska+Bristol Bay+The\nAlaska Peninsula Waters and the Aleutian Islands up to 100 nm out.\n\nWind forecasts reflect the predominant speed and direction\nexpected. Sea forecasts represent an average of the highest\none-third of the combined wind wave and swell height"
-    },
-    {
-      "id": "urn:oid:2.49.0.1.840.0.5adbe9700864a35491b5afd290881a1239555e6f.037.2",
-      "t": "2027-01-01 04:00",
-      "country": "US",
-      "flag": "🇺🇸",
-      "country_ko": "미국",
-      "country_en": "United States",
-      "area": "Saint Matthew Island Waters",
-      "area_en": "Saint Matthew Island Waters",
-      "event": "해상 결빙 경보",
-      "event_en": "Heavy Freezing Spray Warning",
-      "severity": "Severe",
-      "headline_ko": "Saint Matthew Island Waters 해상 결빙 경보",
-      "headline_en": "Saint Matthew Island Waters Heavy Freezing Spray Warning",
-      "desc": "Coastal Waters Forecast for Southwest Alaska+Bristol Bay+The\nAlaska Peninsula Waters and the Aleutian Islands up to 100 nm out.\n\nWind forecasts reflect the predominant speed and direction\nexpected. Sea forecasts represent an average of the highest\none-third of the combined wind wave and swell height"
     }
   ],
   "quakes": [
@@ -334,11 +334,11 @@
       "flag": "🇺🇸",
       "lat": 40.7128,
       "lon": -74.006,
-      "temp": 1.4,
-      "apparent_temp": -1.9,
-      "humidity": 86,
+      "temp": 1.0,
+      "apparent_temp": -2.8,
+      "humidity": 82,
       "code": 3,
-      "wind": 7.5
+      "wind": 9.8
     },
     {
       "id": "losangeles",
@@ -348,11 +348,11 @@
       "flag": "🇺🇸",
       "lat": 34.0522,
       "lon": -118.2437,
-      "temp": 10.0,
-      "apparent_temp": 8.8,
+      "temp": 10.3,
+      "apparent_temp": 9.5,
       "humidity": 91,
-      "code": 2,
-      "wind": 5.6
+      "code": 3,
+      "wind": 3.4
     },
     {
       "id": "london",
@@ -362,11 +362,11 @@
       "flag": "🇬🇧",
       "lat": 51.5074,
       "lon": -0.1278,
-      "temp": 2.8,
-      "apparent_temp": -1.1,
-      "humidity": 82,
+      "temp": 2.1,
+      "apparent_temp": -1.4,
+      "humidity": 87,
       "code": 0,
-      "wind": 12.2
+      "wind": 9.4
     },
     {
       "id": "paris",
@@ -376,11 +376,11 @@
       "flag": "🇫🇷",
       "lat": 48.8566,
       "lon": 2.3522,
-      "temp": 5.1,
-      "apparent_temp": 1.7,
-      "humidity": 78,
-      "code": 2,
-      "wind": 10.5
+      "temp": 3.8,
+      "apparent_temp": 0.5,
+      "humidity": 82,
+      "code": 3,
+      "wind": 9.2
     },
     {
       "id": "frankfurt",
@@ -390,11 +390,11 @@
       "flag": "🇩🇪",
       "lat": 50.1109,
       "lon": 8.6821,
-      "temp": 4.4,
-      "apparent_temp": 0.6,
-      "humidity": 72,
+      "temp": 3.9,
+      "apparent_temp": -0.0,
+      "humidity": 73,
       "code": 3,
-      "wind": 11.4
+      "wind": 11.8
     },
     {
       "id": "tokyo",
@@ -404,11 +404,11 @@
       "flag": "🇯🇵",
       "lat": 35.6895,
       "lon": 139.6917,
-      "temp": 4.5,
-      "apparent_temp": 0.9,
-      "humidity": 50,
+      "temp": 5.1,
+      "apparent_temp": 1.5,
+      "humidity": 47,
       "code": 0,
-      "wind": 6.0
+      "wind": 5.7
     },
     {
       "id": "beijing",
@@ -418,11 +418,11 @@
       "flag": "🇨🇳",
       "lat": 39.9042,
       "lon": 116.4074,
-      "temp": -0.8,
-      "apparent_temp": -5.6,
-      "humidity": 26,
+      "temp": -0.3,
+      "apparent_temp": -5.2,
+      "humidity": 25,
       "code": 1,
-      "wind": 7.8
+      "wind": 8.2
     },
     {
       "id": "singapore",
@@ -432,11 +432,11 @@
       "flag": "🇸🇬",
       "lat": 1.3521,
       "lon": 103.8198,
-      "temp": 25.9,
-      "apparent_temp": 31.4,
-      "humidity": 94,
+      "temp": 26.3,
+      "apparent_temp": 31.7,
+      "humidity": 92,
       "code": 51,
-      "wind": 7.6
+      "wind": 9.3
     },
     {
       "id": "sydney",
@@ -446,11 +446,11 @@
       "flag": "🇦🇺",
       "lat": -33.8688,
       "lon": 151.2093,
-      "temp": 20.4,
+      "temp": 20.7,
       "apparent_temp": 19.9,
-      "humidity": 75,
+      "humidity": 73,
       "code": 0,
-      "wind": 16.8
+      "wind": 18.0
     },
     {
       "id": "toronto",
@@ -461,10 +461,10 @@
       "lat": 43.6532,
       "lon": -79.3832,
       "temp": -0.4,
-      "apparent_temp": -4.8,
+      "apparent_temp": -4.7,
       "humidity": 83,
       "code": 0,
-      "wind": 12.8
+      "wind": 12.1
     },
     {
       "id": "dubai",
@@ -474,11 +474,11 @@
       "flag": "🇦🇪",
       "lat": 25.2048,
       "lon": 55.2708,
-      "temp": 21.2,
-      "apparent_temp": 18.1,
-      "humidity": 50,
+      "temp": 21.4,
+      "apparent_temp": 17.9,
+      "humidity": 49,
       "code": 0,
-      "wind": 22.6
+      "wind": 24.2
     },
     {
       "id": "saopaulo",
@@ -488,12 +488,21 @@
       "flag": "🇧🇷",
       "lat": -23.5505,
       "lon": -46.6333,
-      "temp": 24.2,
-      "apparent_temp": 27.0,
-      "humidity": 77,
-      "code": 1,
-      "wind": 6.3
+      "temp": 22.5,
+      "apparent_temp": 25.7,
+      "humidity": 85,
+      "code": 2,
+      "wind": 4.6
     }
   ],
-  "stories": []
+  "stories": [
+    {
+      "id": "gd0702f3a",
+      "title": "Dozens feared dead after avalanche ‘buries’ Kashmir village",
+      "press": "Guardian World",
+      "image": "https://npr.brightspotcdn.com/dims3/default/strip/false/crop/5724x3220+0+298/resize/1400/quality/85/format/webp/?url=https%3A%2F%2Fnpr-production-npr.s3.us-east-1.amazonaws.com%2Fbrightspot%2Fe2%2F88%2F712d5bae43a99d3e139def879a52%2Fap26365355706067.jpg",
+      "score": 14.6,
+      "url": "g/gd0702f3a"
+    }
+  ]
 }
