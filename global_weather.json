@@ -1,71 +1,7 @@
 {
-  "updated": "2027-01-02T22:20:13.630972+09:00",
-  "alerts_count": 28,
+  "updated": "2027-01-02T21:20:13.904771+09:00",
+  "alerts_count": 24,
   "alerts": [
-    {
-      "id": "urn:oid:2.49.0.1.840.0.0b428ef7f406365d849bcdb4321ce1a29a71a120.037.1",
-      "t": "2027-01-02 03:36",
-      "country": "US",
-      "flag": "🇺🇸",
-      "country_ko": "미국",
-      "country_en": "United States",
-      "area": "Saint Matthew Island Waters",
-      "area_en": "Saint Matthew Island Waters",
-      "event": "해상 결빙 경보",
-      "event_en": "Heavy Freezing Spray Warning",
-      "severity": "Severe",
-      "headline_ko": "Saint Matthew Island Waters 해상 결빙 경보",
-      "headline_en": "Saint Matthew Island Waters Heavy Freezing Spray Warning",
-      "desc": "Coastal Waters Forecast for Southwest Alaska+Bristol Bay+The\nAlaska Peninsula Waters and the Aleutian Islands up to 100 nm out.\n\nWind forecasts reflect the predominant speed and direction\nexpected. Sea forecasts represent an average of the highest\none-third of the combined wind wave and swell height"
-    },
-    {
-      "id": "urn:oid:2.49.0.1.840.0.3c86cb8d25a83f8a23f0c6618922d5c41193f538.005.1",
-      "t": "2027-01-02 03:36",
-      "country": "US",
-      "flag": "🇺🇸",
-      "country_ko": "미국",
-      "country_en": "United States",
-      "area": "Bering Sea Offshore East of 171W",
-      "area_en": "Bering Sea Offshore East of 171W",
-      "event": "해상 결빙 경보",
-      "event_en": "Heavy Freezing Spray Warning",
-      "severity": "Severe",
-      "headline_ko": "Bering Sea Offshore East of 171W 해상 결빙 경보",
-      "headline_en": "Bering Sea Offshore East of 171W Heavy Freezing Spray Warning",
-      "desc": "Offshore Waters Forecast for the Bering Sea\n\nWind forecasts reflect the predominant speed and direction\nexpected. Sea forecasts represent an average of the highest\none-third of the combined wind wave and swell height.\n\n.TODAY...N wind 25 kt. Seas 8 to 13 ft. Heavy freezing spray.\n.TONIGHT...N wind 1"
-    },
-    {
-      "id": "urn:oid:2.49.0.1.840.0.0b428ef7f406365d849bcdb4321ce1a29a71a120.028.1",
-      "t": "2027-01-02 03:36",
-      "country": "US",
-      "flag": "🇺🇸",
-      "country_ko": "미국",
-      "country_en": "United States",
-      "area": "Kiska to Attu Bering Side",
-      "area_en": "Kiska to Attu Bering Side",
-      "event": "Storm Warning",
-      "event_en": "Storm Warning",
-      "severity": "Severe",
-      "headline_ko": "Kiska to Attu Bering Side Storm Warning",
-      "headline_en": "Kiska to Attu Bering Side Storm Warning",
-      "desc": "Coastal Waters Forecast for Southwest Alaska+Bristol Bay+The\nAlaska Peninsula Waters and the Aleutian Islands up to 100 nm out.\n\nWind forecasts reflect the predominant speed and direction\nexpected. Sea forecasts represent an average of the highest\none-third of the combined wind wave and swell height"
-    },
-    {
-      "id": "urn:oid:2.49.0.1.840.0.0b428ef7f406365d849bcdb4321ce1a29a71a120.029.1",
-      "t": "2027-01-02 03:36",
-      "country": "US",
-      "flag": "🇺🇸",
-      "country_ko": "미국",
-      "country_en": "United States",
-      "area": "Kiska to Attu Pacific Side",
-      "area_en": "Kiska to Attu Pacific Side",
-      "event": "Storm Warning",
-      "event_en": "Storm Warning",
-      "severity": "Severe",
-      "headline_ko": "Kiska to Attu Pacific Side Storm Warning",
-      "headline_en": "Kiska to Attu Pacific Side Storm Warning",
-      "desc": "Coastal Waters Forecast for Southwest Alaska+Bristol Bay+The\nAlaska Peninsula Waters and the Aleutian Islands up to 100 nm out.\n\nWind forecasts reflect the predominant speed and direction\nexpected. Sea forecasts represent an average of the highest\none-third of the combined wind wave and swell height"
-    },
     {
       "id": "urn:oid:2.49.0.1.840.0.761930bdb5566f0d4e39a8e3acf20577619f12c0.001.4",
       "t": "2027-01-02 01:34",
@@ -211,6 +147,22 @@
       "desc": "Coastal Waters Forecast for Southwest Alaska+Bristol Bay+The\nAlaska Peninsula Waters and the Aleutian Islands up to 100 nm out.\n\nWind forecasts reflect the predominant speed and direction\nexpected. Sea forecasts represent an average of the highest\none-third of the combined wind wave and swell height"
     },
     {
+      "id": "urn:oid:2.49.0.1.840.0.11d5fb7c33ca628042369611b2092aaf9299ff45.002.1",
+      "t": "2027-01-01 12:07",
+      "country": "US",
+      "flag": "🇺🇸",
+      "country_ko": "미국",
+      "country_en": "United States",
+      "area": "East Slopes Sacramento Mountains Below 7500 Feet",
+      "area_en": "East Slopes Sacramento Mountains Below 7500 Feet",
+      "event": "강풍 주의보",
+      "event_en": "High Wind Watch",
+      "severity": "Severe",
+      "headline_ko": "East Slopes Sacramento Mountains Below 7500 Feet 강풍 주의보",
+      "headline_en": "East Slopes Sacramento Mountains Below 7500 Feet High Wind Watch",
+      "desc": "The High Wind Watch has been replaced. Please see the latest information from NWS El Paso Tx/Santa Teresa NM on this developing situation."
+    },
+    {
       "id": "urn:oid:2.49.0.1.840.0.11d5fb7c33ca628042369611b2092aaf9299ff45.001.1",
       "t": "2027-01-01 12:07",
       "country": "US",
@@ -227,20 +179,68 @@
       "desc": "The High Wind Watch has been replaced. Please see the latest information from NWS El Paso Tx/Santa Teresa NM on this developing situation."
     },
     {
-      "id": "urn:oid:2.49.0.1.840.0.11d5fb7c33ca628042369611b2092aaf9299ff45.002.1",
-      "t": "2027-01-01 12:07",
+      "id": "urn:oid:2.49.0.1.840.0.43330ece35d86f8658e62ad93b0c6b11cb8c9825.005.2",
+      "t": "2027-01-01 04:01",
       "country": "US",
       "flag": "🇺🇸",
       "country_ko": "미국",
       "country_en": "United States",
-      "area": "East Slopes Sacramento Mountains Below 7500 Feet",
-      "area_en": "East Slopes Sacramento Mountains Below 7500 Feet",
-      "event": "강풍 주의보",
-      "event_en": "High Wind Watch",
+      "area": "Bering Sea Offshore East of 171W",
+      "area_en": "Bering Sea Offshore East of 171W",
+      "event": "해상 결빙 경보",
+      "event_en": "Heavy Freezing Spray Warning",
       "severity": "Severe",
-      "headline_ko": "East Slopes Sacramento Mountains Below 7500 Feet 강풍 주의보",
-      "headline_en": "East Slopes Sacramento Mountains Below 7500 Feet High Wind Watch",
-      "desc": "The High Wind Watch has been replaced. Please see the latest information from NWS El Paso Tx/Santa Teresa NM on this developing situation."
+      "headline_ko": "Bering Sea Offshore East of 171W 해상 결빙 경보",
+      "headline_en": "Bering Sea Offshore East of 171W Heavy Freezing Spray Warning",
+      "desc": "Offshore Waters Forecast for the Bering Sea\n\nWind forecasts reflect the predominant speed and direction\nexpected. Sea forecasts represent an average of the highest\none-third of the combined wind wave and swell height.\n\n.TODAY...N wind 20 to 35 kt. Seas 11 to 19 ft. Snow. Heavy\nfreezing spray.\n.TONIG"
+    },
+    {
+      "id": "urn:oid:2.49.0.1.840.0.5adbe9700864a35491b5afd290881a1239555e6f.035.1",
+      "t": "2027-01-01 04:00",
+      "country": "US",
+      "flag": "🇺🇸",
+      "country_ko": "미국",
+      "country_en": "United States",
+      "area": "Kuskokwim Delta from 15 to 80 NM",
+      "area_en": "Kuskokwim Delta from 15 to 80 NM",
+      "event": "해상 결빙 경보",
+      "event_en": "Heavy Freezing Spray Warning",
+      "severity": "Severe",
+      "headline_ko": "Kuskokwim Delta from 15 to 80 NM 해상 결빙 경보",
+      "headline_en": "Kuskokwim Delta from 15 to 80 NM Heavy Freezing Spray Warning",
+      "desc": "Coastal Waters Forecast for Southwest Alaska+Bristol Bay+The\nAlaska Peninsula Waters and the Aleutian Islands up to 100 nm out.\n\nWind forecasts reflect the predominant speed and direction\nexpected. Sea forecasts represent an average of the highest\none-third of the combined wind wave and swell height"
+    },
+    {
+      "id": "urn:oid:2.49.0.1.840.0.5adbe9700864a35491b5afd290881a1239555e6f.037.2",
+      "t": "2027-01-01 04:00",
+      "country": "US",
+      "flag": "🇺🇸",
+      "country_ko": "미국",
+      "country_en": "United States",
+      "area": "Saint Matthew Island Waters",
+      "area_en": "Saint Matthew Island Waters",
+      "event": "해상 결빙 경보",
+      "event_en": "Heavy Freezing Spray Warning",
+      "severity": "Severe",
+      "headline_ko": "Saint Matthew Island Waters 해상 결빙 경보",
+      "headline_en": "Saint Matthew Island Waters Heavy Freezing Spray Warning",
+      "desc": "Coastal Waters Forecast for Southwest Alaska+Bristol Bay+The\nAlaska Peninsula Waters and the Aleutian Islands up to 100 nm out.\n\nWind forecasts reflect the predominant speed and direction\nexpected. Sea forecasts represent an average of the highest\none-third of the combined wind wave and swell height"
+    },
+    {
+      "id": "urn:oid:2.49.0.1.840.0.95946d4c1094d24ccb78058df42075dfa2b4c830.037.2",
+      "t": "2026-12-31 14:59",
+      "country": "US",
+      "flag": "🇺🇸",
+      "country_ko": "미국",
+      "country_en": "United States",
+      "area": "Saint Matthew Island Waters",
+      "area_en": "Saint Matthew Island Waters",
+      "event": "해상 결빙 경보",
+      "event_en": "Heavy Freezing Spray Warning",
+      "severity": "Severe",
+      "headline_ko": "Saint Matthew Island Waters 해상 결빙 경보",
+      "headline_en": "Saint Matthew Island Waters Heavy Freezing Spray Warning",
+      "desc": "Coastal Waters Forecast for Southwest Alaska+Bristol Bay+The\nAlaska Peninsula Waters and the Aleutian Islands up to 100 nm out.\n\nWind forecasts reflect the predominant speed and direction\nexpected. Sea forecasts represent an average of the highest\none-third of the combined wind wave and swell height"
     }
   ],
   "quakes": [
@@ -334,11 +334,11 @@
       "flag": "🇺🇸",
       "lat": 40.7128,
       "lon": -74.006,
-      "temp": 1.5,
-      "apparent_temp": -2.2,
-      "humidity": 79,
+      "temp": 1.0,
+      "apparent_temp": -3.3,
+      "humidity": 86,
       "code": 3,
-      "wind": 8.7
+      "wind": 13.4
     },
     {
       "id": "losangeles",
@@ -349,10 +349,10 @@
       "lat": 34.0522,
       "lon": -118.2437,
       "temp": 9.5,
-      "apparent_temp": 8.8,
-      "humidity": 91,
-      "code": 0,
-      "wind": 1.6
+      "apparent_temp": 7.4,
+      "humidity": 83,
+      "code": 2,
+      "wind": 9.0
     },
     {
       "id": "london",
@@ -362,11 +362,11 @@
       "flag": "🇬🇧",
       "lat": 51.5074,
       "lon": -0.1278,
-      "temp": 4.0,
-      "apparent_temp": 0.3,
-      "humidity": 72,
+      "temp": 3.5,
+      "apparent_temp": -0.4,
+      "humidity": 77,
       "code": 0,
-      "wind": 10.8
+      "wind": 12.2
     },
     {
       "id": "paris",
@@ -376,11 +376,11 @@
       "flag": "🇫🇷",
       "lat": 48.8566,
       "lon": 2.3522,
-      "temp": 7.2,
-      "apparent_temp": 3.6,
-      "humidity": 70,
-      "code": 2,
-      "wind": 11.9
+      "temp": 6.4,
+      "apparent_temp": 2.9,
+      "humidity": 72,
+      "code": 0,
+      "wind": 11.4
     },
     {
       "id": "frankfurt",
@@ -390,11 +390,11 @@
       "flag": "🇩🇪",
       "lat": 50.1109,
       "lon": 8.6821,
-      "temp": 5.2,
-      "apparent_temp": 1.3,
-      "humidity": 66,
-      "code": 3,
-      "wind": 11.6
+      "temp": 4.8,
+      "apparent_temp": 0.9,
+      "humidity": 68,
+      "code": 2,
+      "wind": 11.2
     },
     {
       "id": "tokyo",
@@ -404,11 +404,11 @@
       "flag": "🇯🇵",
       "lat": 35.6895,
       "lon": 139.6917,
-      "temp": 3.6,
-      "apparent_temp": -0.2,
-      "humidity": 52,
+      "temp": 4.0,
+      "apparent_temp": 0.2,
+      "humidity": 51,
       "code": 0,
-      "wind": 6.4
+      "wind": 6.2
     },
     {
       "id": "beijing",
@@ -418,11 +418,11 @@
       "flag": "🇨🇳",
       "lat": 39.9042,
       "lon": 116.4074,
-      "temp": -1.7,
-      "apparent_temp": -5.9,
-      "humidity": 30,
-      "code": 0,
-      "wind": 3.8
+      "temp": -1.0,
+      "apparent_temp": -5.5,
+      "humidity": 28,
+      "code": 1,
+      "wind": 5.3
     },
     {
       "id": "singapore",
@@ -432,11 +432,11 @@
       "flag": "🇸🇬",
       "lat": 1.3521,
       "lon": 103.8198,
-      "temp": 25.5,
-      "apparent_temp": 31.0,
-      "humidity": 92,
-      "code": 3,
-      "wind": 5.1
+      "temp": 25.6,
+      "apparent_temp": 31.1,
+      "humidity": 94,
+      "code": 1,
+      "wind": 6.3
     },
     {
       "id": "sydney",
@@ -446,11 +446,11 @@
       "flag": "🇦🇺",
       "lat": -33.8688,
       "lon": 151.2093,
-      "temp": 19.4,
-      "apparent_temp": 19.9,
-      "humidity": 80,
+      "temp": 20.0,
+      "apparent_temp": 20.1,
+      "humidity": 77,
       "code": 0,
-      "wind": 9.9
+      "wind": 13.0
     },
     {
       "id": "toronto",
@@ -460,11 +460,11 @@
       "flag": "🇨🇦",
       "lat": 43.6532,
       "lon": -79.3832,
-      "temp": -0.8,
-      "apparent_temp": -4.9,
-      "humidity": 86,
+      "temp": -0.5,
+      "apparent_temp": -4.7,
+      "humidity": 83,
       "code": 0,
-      "wind": 10.9
+      "wind": 11.6
     },
     {
       "id": "dubai",
@@ -474,11 +474,11 @@
       "flag": "🇦🇪",
       "lat": 25.2048,
       "lon": 55.2708,
-      "temp": 20.6,
-      "apparent_temp": 17.8,
-      "humidity": 52,
+      "temp": 20.9,
+      "apparent_temp": 17.7,
+      "humidity": 51,
       "code": 0,
-      "wind": 19.8
+      "wind": 22.6
     },
     {
       "id": "saopaulo",
@@ -488,11 +488,11 @@
       "flag": "🇧🇷",
       "lat": -23.5505,
       "lon": -46.6333,
-      "temp": 28.0,
-      "apparent_temp": 32.4,
-      "humidity": 57,
-      "code": 51,
-      "wind": 3.7
+      "temp": 26.3,
+      "apparent_temp": 29.2,
+      "humidity": 64,
+      "code": 3,
+      "wind": 4.3
     }
   ],
   "stories": []
