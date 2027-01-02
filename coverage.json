@@ -1,14 +1,14 @@
 {
   "schema": 1,
-  "updated": "2027-01-02T06:04+09:00",
+  "updated": "2027-01-02T11:59+09:00",
   "purpose": "개인 학습·검토용 법률정보 아카이브",
   "categories": {
     "court_precedent": {
       "label": "법원 판례",
-      "current": 117215,
+      "current": 118394,
       "official_catalog": 90000,
       "status": "collecting",
-      "coverage_pct": 130.24,
+      "coverage_pct": 131.55,
       "remaining": 0
     },
     "constitutional": {
@@ -37,7 +37,7 @@
     },
     "news_cases": {
       "label": "판결 보도 구조화",
-      "current": 6153,
+      "current": 6173,
       "official_catalog": null,
       "status": "supplemental",
       "coverage_pct": null,
@@ -45,7 +45,7 @@
     },
     "judges_from_news": {
       "label": "판사·재판관 색인",
-      "current": 504,
+      "current": 507,
       "official_catalog": null,
       "status": "supplemental",
       "coverage_pct": null,
@@ -55,10 +55,10 @@
   "official_source": {
     "owner": "pyw31337/law",
     "branch": "legal",
-    "revision": "efcd4befb7a5a4966844959f627e643f8052e735",
-    "updated": "2027-01-02T03:20:00+09:00",
+    "revision": "0aad87d8cc0d43ffdecbd434922316496eb60da7",
+    "updated": "2027-01-02T09:16:00+09:00",
     "counts": {
-      "prec": 117215,
+      "prec": 118394,
       "detc": 38795,
       "expc": 9030,
       "decc": 35533
@@ -104,7 +104,7 @@
   ],
   "local_counts": {
     "lawgo_files": 62788,
-    "news_case_files": 6153,
+    "news_case_files": 6173,
     "press_items": 68
   },
   "quality_rules": [
