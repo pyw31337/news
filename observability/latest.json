@@ -1,0 +1,167 @@
+{
+  "run_id": "53282908817",
+  "observed_at": "2027-01-02T10:26:43+00:00",
+  "observed_at_kst": "2027-01-02T19:26:43+09:00",
+  "source": "github_actions",
+  "workflow": "collect-news",
+  "commit": "44c48ed843c3d5aa6cad61b5af0e42a70aeb8241",
+  "host": "github-actions",
+  "stages": {
+    "collect": {
+      "status": "success",
+      "ok": 299,
+      "fail": 0,
+      "errors": 0,
+      "artifact": true
+    },
+    "analyze": {
+      "status": "degraded",
+      "ok": 424,
+      "fail": 1,
+      "errors": 1,
+      "artifact": true
+    },
+    "quality": {
+      "status": "success",
+      "quality_issue_count": 10,
+      "event_quality_present": true,
+      "detail": {
+        "low_score": 9,
+        "low_photo": 4,
+        "low_source": 4,
+        "missing_event_stages": 8
+      }
+    },
+    "publish": {
+      "status": "success",
+      "published_at": "2027-01-02T10:27:24+00:00",
+      "data_commit": "a2b4df9b53362f8a1a6d98b94778f5683719a6af",
+      "note": "data 브랜치 커밋 이후 게시 확인"
+    }
+  },
+  "counts": {
+    "issues": 10,
+    "sources": 216,
+    "entities": 36,
+    "global_issues": 12,
+    "quality_issues": 10
+  },
+  "artifacts": {
+    "today": "3b2a016ec3fc8fe94986373550ff9bd7d0c384bf4025c1e79484f763827c3f9d",
+    "global": "19a8923f9b6890ce3dffba1b5f0f236aa029f7ea4208066027af7c5cd7429eaa",
+    "quality": "fde06a16a4de37958991836d5d0ac01ee99ac0ed013e26994568899d25fb9378",
+    "status": "7dce789b78d662fe0a0a74665ecc77e0d1f24ced98fb85c22f0336e034373c87",
+    "event_quality": "6fa18a93081f2f295591c3fb293c483103e27dd3f0836398abdc3ff7e8a32f7c"
+  },
+  "diagnostics": {
+    "collect": {
+      "by_kind": {},
+      "by_host": {},
+      "surface": {
+        "core": 0,
+        "auxiliary": 0
+      },
+      "expected_missing": {
+        "ko.wikipedia.org": 15
+      },
+      "examples": []
+    },
+    "analyze": {
+      "by_kind": {
+        "timeout": 1
+      },
+      "by_host": {
+        "n.news.naver.com": 1
+      },
+      "surface": {
+        "core": 1,
+        "auxiliary": 0
+      },
+      "expected_missing": {
+        "ko.wikipedia.org": 18
+      },
+      "examples": [
+        {
+          "t": "19:14:24",
+          "host": "n.news.naver.com",
+          "path": "/article/437/0000528500",
+          "err": "The read operation timed out"
+        }
+      ]
+    },
+    "global": {
+      "by_kind": {
+        "other": 3
+      },
+      "by_host": {
+        "www.wsj.com": 1,
+        "www.france24.com": 1,
+        "www.heraldtribune.com": 1
+      },
+      "surface": {
+        "core": 3,
+        "auxiliary": 0
+      },
+      "expected_missing": {},
+      "examples": [
+        {
+          "t": "19:15:11",
+          "host": "www.wsj.com",
+          "path": "/livecoverage/us-iran-war-latest-news/card/u-s-embassy-in-ri",
+          "err": "HTTP Error 401: HTTP Forbidden"
+        },
+        {
+          "t": "19:15:11",
+          "host": "www.france24.com",
+          "path": "/en/middle-east/20270102-live-the-us-and-israel-strike-iran-",
+          "err": "HTTP Error 403: Forbidden"
+        },
+        {
+          "t": "19:15:14",
+          "host": "www.heraldtribune.com",
+          "path": "/story/entertainment/arts/2027/01/02/top-sarasota-area-event",
+          "err": "HTTP Error 402: Payment Required"
+        }
+      ]
+    },
+    "other": {
+      "db": {
+        "by_kind": {},
+        "by_host": {},
+        "surface": {
+          "core": 0,
+          "auxiliary": 0
+        },
+        "expected_missing": {},
+        "examples": []
+      },
+      "official": {
+        "by_kind": {},
+        "by_host": {
+          "dart": 1
+        },
+        "surface": {
+          "core": 0,
+          "auxiliary": 0
+        },
+        "expected_missing": {},
+        "examples": []
+      },
+      "naver": {
+        "by_kind": {},
+        "by_host": {},
+        "surface": {
+          "core": 0,
+          "auxiliary": 0
+        },
+        "expected_missing": {},
+        "examples": []
+      }
+    }
+  },
+  "status_snapshot": {
+    "updated": "2027-01-02T19:26:09.792514+09:00",
+    "error_count": 4
+  },
+  "publish_verified_at": "2027-01-02T10:27:24+00:00"
+}

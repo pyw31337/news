@@ -1,0 +1,337 @@
+{
+  "schema": "newsboard.editorial-queue.v2",
+  "date": "2027-01-02",
+  "generated_at": "2027-01-02T19:26:09+09:00",
+  "handoff": {
+    "state": "brief_ready",
+    "owner": "unassigned",
+    "daily_minimum": "Select one highest-priority reviewed candidate for a bespoke visual asset. Other candidates may use the safe fallback.",
+    "daily_caps": {
+      "comics": 3,
+      "card_news": 3
+    },
+    "providers": [
+      "Claude",
+      "Gemini",
+      "Grok",
+      "local Apple model",
+      "human editor"
+    ],
+    "next_action": "Select one item, check every story beat against linked sources, create or reuse an asset that satisfies visual_contract, then register it in assets/editorial-art.json.",
+    "resume_commands": [
+      "python scripts/editorial_queue.py --validate",
+      "FUN_DATA=data FUN_AI_SEC=0 python scripts/fun.py",
+      "npm run validate"
+    ],
+    "completion_definition": "A comic/card item has four evidence-backed beats, a registered visual asset or safe fallback, and passes the no-filler validator."
+  },
+  "candidates": [
+    {
+      "issue_id": "i66fcb73f",
+      "title": "정부 “국제유가 급등하면 휘발유 최고가격제 재도입 검토”…해제 하루만",
+      "category": "경제",
+      "rank": 1,
+      "priority_score": 37,
+      "production_types": [
+        "comic",
+        "card_news"
+      ],
+      "status": "needs_fact_review",
+      "facts": [
+        "미국과 이스라엘의 이란 공습이 재개된 가운데 정부는 국제유가가 급등하면 휘발유 최고가격제를 재도입하는 방안을 검토할 것이라고 밝혔다.",
+        "정부 “국제유가 급등하면 휘발유 최고가격제 재도입 검토”…해제 하루만",
+        "국제유가 급등으로 휘발유 가격이 가파르게 오르면 휘발유 최고가격제 재도입도 검토할 방침입니다.",
+        "재정경제부는 오늘(2일) 권대영 재경부 1차관이 주재로 '관계기관 합동 긴급 경제상황점검회의'를 열고 이같은 대응...",
+        "과도하게 올리는 주유소 등이 없도록 1월 4일부터 관계부처 합동 현장점검을 실시할 것”이라고 언급했다."
+      ],
+      "sources": [
+        {
+          "press": "조선비즈",
+          "title": "정부 “국제유가 급등하면 휘발유 최고가격제 재도입 검토”…해제 하루만",
+          "url": "https://n.news.naver.com/article/366/0001215297"
+        },
+        {
+          "press": "biz.sbs.co.kr",
+          "title": "정부, 중동사태에 24시간 점검체계 가동…\"시장 급변시 신속 조치\"",
+          "url": "https://n.news.naver.com/mnews/article/374/0000552565?sid=101"
+        },
+        {
+          "press": "mk.co.kr",
+          "title": "[속보] 정부, 24시간 점검체계 가동…“시장 급변 시 신속 조치”",
+          "url": "https://n.news.naver.com/mnews/article/009/0005785967?sid=100"
+        },
+        {
+          "press": "ekn.kr",
+          "title": "정부, 이란 상황 24시간 점검…“국제유가·금융시장 급변 시 신속 조치...",
+          "url": "https://www.ekn.kr/web/view.php?key=20270102025410542"
+        }
+      ],
+      "story_beats": [
+        {
+          "panel": 1,
+          "purpose": "무슨 일이 있었나",
+          "evidence": "미국과 이스라엘의 이란 공습이 재개된 가운데 정부는 국제유가가 급등하면 휘발유 최고가격제를 재도입하는 방안을 검토할 것이라고 밝혔다."
+        },
+        {
+          "panel": 2,
+          "purpose": "왜 이 일이 생겼나",
+          "evidence": "이어 \"국제유가 급등으로 국내 휘발유 가격이 가파르게 상승할 경우 휘발유 최고가격제 재도입을 검토하는 등 서민물가 안정에 최선을 다하겠다\"고 강조했다."
+        },
+        {
+          "panel": 3,
+          "purpose": "핵심 수치·근거",
+          "evidence": "재정경제부는 오늘(2일) 권대영 재경부 1차관이 주재로 '관계기관 합동 긴급 경제상황점검회의'를 열고 이같은 대응..."
+        },
+        {
+          "panel": 4,
+          "purpose": "다음에 검증할 지표·조건",
+          "evidence": "다음 발표에서 원인이 된 조건과 핵심 수치의 변화를 확인"
+        }
+      ],
+      "visual_brief": {
+        "scene": "reportage",
+        "direction": "사건을 설명하는 실제 사물·공간을 쓰고 도시 배경·노을 반복을 피할 것",
+        "comic": "세로 4컷: 상단 가로 와이드 1컷 → 가운데 좌·우 분할 2컷 → 하단 가로 와이드 1컷. 같은 보리·누리 캐릭터의 의상·비율을 유지하되, 네 컷의 카메라·행동·실제 사물은 모두 달리한다. 이미지 안에는 읽을 한글, 말풍선, 회사 로고, 실존 인물 얼굴을 넣지 않는다. 말풍선과 대사는 웹 오버레이로 제공한다.",
+        "card_news": "표지 1장 + 사건·원인·근거·다음 신호를 독립 카드로. 각 카드에는 해당 사실을 설명하는 고유한 도표·물체·공간을 쓰며, 근거 없는 장식 문구와 같은 배경 재사용을 금지한다."
+      },
+      "visual_contract": {
+        "layout": "comic: 1-wide / 2-split / 1-wide, card: one visual idea per card",
+        "continuity": "Bori is warm orange; Nuri is navy. Keep silhouette and costume consistent across the four panels.",
+        "composition": "Leave clean upper-side negative space for two HTML speech bubbles. Do not place essential evidence behind bubble zones.",
+        "evidence": "Every panel must visibly support its assigned story beat; panel 2 is the cause, panel 3 is the named number or evidence, panel 4 is a concrete next signal.",
+        "forbid": [
+          "read-the-original CTA",
+          "generic city sunset",
+          "generic classroom chalkboard",
+          "copied panel composition",
+          "invented chart number",
+          "real-person likeness"
+        ],
+        "acceptance": [
+          "four distinct panel scenes",
+          "no rasterized text or speech bubbles",
+          "source beats checked",
+          "asset registered in assets/editorial-art.json"
+        ]
+      },
+      "asset": {
+        "existing": "",
+        "action": "generate_after_human_fact_check"
+      },
+      "quality_gate": {
+        "cause_grounded": true,
+        "numeric_or_specific_evidence": true,
+        "sources": 4,
+        "continuity_quality": 0.84,
+        "continuity_gaps": [
+          "발단·의혹",
+          "입장·공방",
+          "사법·처분"
+        ],
+        "no_generic_closing": true
+      }
+    },
+    {
+      "issue_id": "iba36617d",
+      "title": "청와대, ‘美 이란 공습 재개’에 긴급 NSC 실무조정회의…“국민·기업 보호”",
+      "category": "경제",
+      "rank": 7,
+      "priority_score": 37,
+      "production_types": [
+        "comic",
+        "card_news"
+      ],
+      "status": "ready_for_editorial_review",
+      "facts": [
+        "청와대 국가안보실은 미국과 이스라엘의 이란 공습 재개와 관련해 2일 오후 긴급 NSC(국가안전보장회의) 실무 조정회의를 개최했다.",
+        "청와대, ‘美 이란 공습 재개’에 긴급 NSC 실무조정회의…“국민·기업 보호”",
+        "청와대 국가안보실은 미국과 이스라엘의 이란 공격 재개와 관련, 2일 오후 긴급 NSC(국가안전보장회의) 실무 조정회의를 개최했다.",
+        "청와대 국가안보실은 유관 부처들과 상시적인 공조를 통해 국민과 기업을 보호하고...",
+        "국가안보실은 2일 오후 긴급 국가안전보장회의(NSC) 실무조정회의를 열고 현지 상황과 우리 안보·경제에 미칠 영향을 분석했다고 밝혔다."
+      ],
+      "sources": [
+        {
+          "press": "조선비즈",
+          "title": "청와대, ‘美 이란 공습 재개’에 긴급 NSC 실무조정회의…“국민·기업 보호”",
+          "url": "https://n.news.naver.com/article/366/0001215299"
+        },
+        {
+          "press": "조선일보",
+          "title": "청와대, ‘美 이란 공습 재개’에 긴급 NSC 실무조정회의…“국민·기업 보호”",
+          "url": "https://www.chosun.com/economy/economy_general/2027/01/02/MUYDIMDGGJQTSZDEHA2TGMLCMM/"
+        },
+        {
+          "press": "mediatoday.co.kr",
+          "title": "[속보] 또 전쟁, 청와대 \"국민·기업 보호 조치 지속\"",
+          "url": "https://n.news.naver.com/mnews/article/006/0000139567?sid=100"
+        },
+        {
+          "press": "daejonilbo.com",
+          "title": "靑, 美·이스라엘 이란 공습에 긴급회의…\"국민·기업 보호 조치 지속\"",
+          "url": "https://n.news.naver.com/mnews/article/656/0000197237?sid=100"
+        }
+      ],
+      "story_beats": [
+        {
+          "panel": 1,
+          "purpose": "무슨 일이 있었나",
+          "evidence": "청와대 국가안보실은 미국과 이스라엘의 이란 공습 재개와 관련해 2일 오후 긴급 NSC(국가안전보장회의) 실무 조정회의를 개최했다."
+        },
+        {
+          "panel": 2,
+          "purpose": "왜 이 일이 생겼나",
+          "evidence": "국가안보실은 2일 오후 긴급 국가안전보장회의(NSC) 실무조정회의를 열고 현지 상황과 우리 안보·경제에 미칠 영향을 분석했다고 밝혔다."
+        },
+        {
+          "panel": 3,
+          "purpose": "핵심 수치·근거",
+          "evidence": "청와대 국가안보실은 미국과 이스라엘의 이란 공격 재개와 관련, 2일 오후 긴급 NSC(국가안전보장회의) 실무 조정회의를 개최했다."
+        },
+        {
+          "panel": 4,
+          "purpose": "다음에 검증할 지표·조건",
+          "evidence": "다음 발표에서 원인이 된 조건과 핵심 수치의 변화를 확인"
+        }
+      ],
+      "visual_brief": {
+        "scene": "reportage",
+        "direction": "사건을 설명하는 실제 사물·공간을 쓰고 도시 배경·노을 반복을 피할 것",
+        "comic": "세로 4컷: 상단 가로 와이드 1컷 → 가운데 좌·우 분할 2컷 → 하단 가로 와이드 1컷. 같은 보리·누리 캐릭터의 의상·비율을 유지하되, 네 컷의 카메라·행동·실제 사물은 모두 달리한다. 이미지 안에는 읽을 한글, 말풍선, 회사 로고, 실존 인물 얼굴을 넣지 않는다. 말풍선과 대사는 웹 오버레이로 제공한다.",
+        "card_news": "표지 1장 + 사건·원인·근거·다음 신호를 독립 카드로. 각 카드에는 해당 사실을 설명하는 고유한 도표·물체·공간을 쓰며, 근거 없는 장식 문구와 같은 배경 재사용을 금지한다."
+      },
+      "visual_contract": {
+        "layout": "comic: 1-wide / 2-split / 1-wide, card: one visual idea per card",
+        "continuity": "Bori is warm orange; Nuri is navy. Keep silhouette and costume consistent across the four panels.",
+        "composition": "Leave clean upper-side negative space for two HTML speech bubbles. Do not place essential evidence behind bubble zones.",
+        "evidence": "Every panel must visibly support its assigned story beat; panel 2 is the cause, panel 3 is the named number or evidence, panel 4 is a concrete next signal.",
+        "forbid": [
+          "read-the-original CTA",
+          "generic city sunset",
+          "generic classroom chalkboard",
+          "copied panel composition",
+          "invented chart number",
+          "real-person likeness"
+        ],
+        "acceptance": [
+          "four distinct panel scenes",
+          "no rasterized text or speech bubbles",
+          "source beats checked",
+          "asset registered in assets/editorial-art.json"
+        ]
+      },
+      "asset": {
+        "existing": "",
+        "action": "generate_after_human_fact_check"
+      },
+      "quality_gate": {
+        "cause_grounded": true,
+        "numeric_or_specific_evidence": true,
+        "sources": 4,
+        "continuity_quality": 1.0,
+        "continuity_gaps": [],
+        "no_generic_closing": true
+      }
+    },
+    {
+      "issue_id": "if3cf1f51",
+      "title": "공습에 1세 아기도 숨져…보복 나선 이란, 중동 곳곳에 미사일 공격",
+      "category": "세계",
+      "rank": 3,
+      "priority_score": 37,
+      "production_types": [
+        "comic",
+        "card_news"
+      ],
+      "status": "ready_for_editorial_review",
+      "facts": [
+        "미국과 이스라엘의 대규모 공습으로 이란 31개 주 가운데 최소 27개 주가 공격받아 민간인 사상자가 잇따르고 있다.",
+        "공습에 1세 아기도 숨져…보복 나선 이란, 중동 곳곳에 미사일 공격",
+        "미국 정보수장들도 2일 이란이 이번 미국·이스라엘의 공습 전까지 화학무기를 탑재한 탄두 개발에 속도를 내왔다고 거들었다.",
+        "클레이턴 국장과 존 랫클리프 중앙정보국(CIA) 국장은 성명에서 이란이 지난해 11월...",
+        "정부가 미국과 이스라엘의 이란 공습 재개에 따른 중동 정세 불안에 대응해 국제유가와 국내외 금융시장에 대한 24시간 점검체계를 가동하고, 시장 변동성이 확대될 경우 신속하게 조치하기로 했다."
+      ],
+      "sources": [
+        {
+          "press": "한국일보",
+          "title": "공습에 1세 아기도 숨져…보복 나선 이란, 중동 곳곳에 미사일 공격",
+          "url": "https://n.news.naver.com/article/469/0000975068"
+        },
+        {
+          "press": "busan.com",
+          "title": "[속보] 美 \"이란발 탄저균 텔아비브 공격시 2만명 사망\" 시나리오 문건...",
+          "url": "https://n.news.naver.com/mnews/article/082/0001414560?sid=104"
+        },
+        {
+          "press": "ekn.kr",
+          "title": "정부, 이란 상황 24시간 점검…“국제유가·금융시장 급변 시 신속 조치...",
+          "url": "https://www.ekn.kr/web/view.php?key=20270102025410542"
+        },
+        {
+          "press": "news1.kr",
+          "title": "\"美, 이란 공습 재개에 호르무즈 해협 통항 지원 중단\"",
+          "url": "https://n.news.naver.com/mnews/article/421/0009377627?sid=104"
+        }
+      ],
+      "story_beats": [
+        {
+          "panel": 1,
+          "purpose": "무슨 일이 있었나",
+          "evidence": "미국과 이스라엘의 대규모 공습으로 이란 31개 주 가운데 최소 27개 주가 공격받아 민간인 사상자가 잇따르고 있다."
+        },
+        {
+          "panel": 2,
+          "purpose": "왜 이 일이 생겼나",
+          "evidence": "새해 연휴가 끝나고 오는 4일 정규장이 열리면 공습 여파로 유가와 금융시장이 크게..."
+        },
+        {
+          "panel": 3,
+          "purpose": "핵심 수치·근거",
+          "evidence": "공습에 1세 아기도 숨져…보복 나선 이란, 중동 곳곳에 미사일 공격"
+        },
+        {
+          "panel": 4,
+          "purpose": "다음에 검증할 지표·조건",
+          "evidence": "다음 발표에서 원인이 된 조건과 핵심 수치의 변화를 확인"
+        }
+      ],
+      "visual_brief": {
+        "scene": "ledger",
+        "direction": "장부·물류·그래프를 쓰되 실제 회사 로고·실제 인물은 제외",
+        "comic": "세로 4컷: 상단 가로 와이드 1컷 → 가운데 좌·우 분할 2컷 → 하단 가로 와이드 1컷. 같은 보리·누리 캐릭터의 의상·비율을 유지하되, 네 컷의 카메라·행동·실제 사물은 모두 달리한다. 이미지 안에는 읽을 한글, 말풍선, 회사 로고, 실존 인물 얼굴을 넣지 않는다. 말풍선과 대사는 웹 오버레이로 제공한다.",
+        "card_news": "표지 1장 + 사건·원인·근거·다음 신호를 독립 카드로. 각 카드에는 해당 사실을 설명하는 고유한 도표·물체·공간을 쓰며, 근거 없는 장식 문구와 같은 배경 재사용을 금지한다."
+      },
+      "visual_contract": {
+        "layout": "comic: 1-wide / 2-split / 1-wide, card: one visual idea per card",
+        "continuity": "Bori is warm orange; Nuri is navy. Keep silhouette and costume consistent across the four panels.",
+        "composition": "Leave clean upper-side negative space for two HTML speech bubbles. Do not place essential evidence behind bubble zones.",
+        "evidence": "Every panel must visibly support its assigned story beat; panel 2 is the cause, panel 3 is the named number or evidence, panel 4 is a concrete next signal.",
+        "forbid": [
+          "read-the-original CTA",
+          "generic city sunset",
+          "generic classroom chalkboard",
+          "copied panel composition",
+          "invented chart number",
+          "real-person likeness"
+        ],
+        "acceptance": [
+          "four distinct panel scenes",
+          "no rasterized text or speech bubbles",
+          "source beats checked",
+          "asset registered in assets/editorial-art.json"
+        ]
+      },
+      "asset": {
+        "existing": "",
+        "action": "generate_after_human_fact_check"
+      },
+      "quality_gate": {
+        "cause_grounded": true,
+        "numeric_or_specific_evidence": true,
+        "sources": 4,
+        "continuity_quality": 1.0,
+        "continuity_gaps": [],
+        "no_generic_closing": true
+      }
+    }
+  ]
+}

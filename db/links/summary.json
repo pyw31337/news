@@ -1,0 +1,49 @@
+{
+ "updated": "2027-01-02T09:58:53+09:00",
+ "urls_known": 2153,
+ "urls_checked_ever": 1656,
+ "status": {
+  "ok": 1517,
+  "geo": 98,
+  "dead": 3,
+  "error": 7,
+  "changed": 3,
+  "repaired": 17,
+  "redirect": 9,
+  "missing": 2
+ },
+ "by_kind": {
+  "news": 291,
+  "bio": 751,
+  "photo": 26,
+  "case": 588
+ },
+ "today": {
+  "checked": 178,
+  "status": {
+   "ok": 168,
+   "repaired": 4,
+   "error": 3,
+   "missing": 1,
+   "geo": 2
+  },
+  "wikidata_checked": 3086,
+  "wikidata_status": {
+   "ok": 3086
+  }
+ },
+ "wikidata_known": 89509,
+ "wikidata_status": {
+  "ok": 47582,
+  "repaired": 5
+ },
+ "schedule": {
+  "tier12_days": 14,
+  "tier3_days": 30,
+  "wikidata_days": 30,
+  "host_gap_sec": 2.0,
+  "max_per_day": 2500
+ },
+ "full_cycle_days": 30,
+ "seconds": 230
+}
